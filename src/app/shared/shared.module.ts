@@ -31,7 +31,7 @@ import { VectormapDirective } from './directives/vectormap/vectormap.directive';
 import { NowDirective } from './directives/now/now.directive';
 import { ScrollableDirective } from './directives/scrollable/scrollable.directive';
 import { JqcloudDirective } from './directives/jqcloud/jqcloud.directive';
-import { StorageService } from 'app/shared/storage/storage.service';
+import { StorageService } from '../shared/storage/storage.service';
 
 // https://angular.io/styleguide#!#04-10
 @NgModule({

@@ -1,0 +1,391 @@
+import { validate } from 'codelyzer/walkerFactory/walkerFn';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Http } from '@angular/http';
+import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
+import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
+
+import { ColorsService } from '../../shared/colors/colors.service';
+import { UserService } from '../../shared/users/user.service';
+import { EnvVariables } from '../../service/env-variables';
+import { Router } from '@angular/router';
+import { StorageService } from '../../shared/storage/storage.service';
+import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
+import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
+import { CustomValidators } from 'ng2-validation';
+
+import * as AWS from 'aws-sdk/global';
+import * as S3 from 'aws-sdk/clients/s3';
+
+const swal = require('sweetalert');
+@Component({
+    selector: 'access',
+    templateUrl: './access.component.html',
+    styleUrls: ['./access.component.scss']
+})
+export class AccessComponent {
+
+    @ViewChild('equipmentDlg') equipmentDlg: ModalComponent;
+    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('termDlg') termDlg: ModalComponent;
+    @ViewChild('fileInput') fileInput: ElementRef;
+    @ViewChild('fileInput1') fileInput1: ElementRef;
+    @ViewChild('productImg') productImg: ElementRef;
+    @ViewChild('productImg1') productImg1: ElementRef;
+    @ViewChild('paymentDlg') paymentDlg: ModalComponent;
+
+    searchOpt: any = {
+        type: 'All',
+        name: '',
+        address: '',
+    };
+
+    valForm1: FormGroup;
+    curMembership = 0;
+    showLoadingSpinner = false;
+    stripeObj: any;
+    card: any;
+    firstName = "";
+    lastName = "";
+    email = "";
+    password = "";
+    addressForPayment = "";
+    cityForPayment = "";
+    stateForPayment = "";
+    zipForPayment = "";
+    nameOnCard = "";
+    verifyType;
+    customerId = "";
+    paymentType = -1;
+    userType = "";
+    paidAccount = 0;
+    termAgreed = 0;
+    agreeBtTitle = "Agree with terms of use and privacy";
+
+    public config : ToasterConfig = new ToasterConfig({
+        positionClass: 'toast-bottom-right'
+    });
+
+    constructor(
+        public colors: ColorsService,
+        public http: Http,
+        private route: ActivatedRoute,
+        private router: Router,
+        private userInfo: UserService,
+        private storage: StorageService,
+        private mdToast: ToasterService,
+        fb: FormBuilder,
+    ) {
+        this.valForm1 = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'password': [null, Validators.required],
+            'firstName': [null, Validators.required],
+            'lastName': [null, Validators.required],
+            'verified method': [],
+            'phoneNumber': [],
+        });
+    }
+
+    onAgreeTerm() {
+        if(this.termAgreed == 0) {
+            this.termDlg.open();
+        }
+    }
+
+    AgreecheckboxChange(values:any){
+        if(values.currentTarget.checked){
+            this.termAgreed = 1;
+        }
+        else
+        {
+            this.termAgreed = 0;
+        }
+    }
+
+    onAgree() {
+        this.termAgreed = 1;
+        this.agreeBtTitle = "You agreed with terms of use and privacy"
+        this.termDlg.close();
+    }
+
+    onCancelAgree() {
+        this.termDlg.close();
+    }
+
+    onSignUpNow() {
+        
+        if(this.paymentType == -1) {
+            this.toast("Please select user type!", "failed");
+            return;
+        }
+
+        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
+            this.toast("Please input your information", "failed");
+            return;
+        }
+
+        if(!this.termAgreed) {
+            this.toast("Please agree with terms of use and privacy", "failed");
+            return;
+        }
+
+        var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
+        this.stripeObj = stripe;
+        var elements = stripe.elements();
+
+        var card = elements.create('card', {
+            iconStyle: 'solid',
+            style: {
+                base: {
+                iconColor: '#8898AA',
+                color: 'black',
+                lineHeight: '36px',
+                fontWeight: 300,
+                fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
+                fontSize: '19px',
+
+                '::placeholder': {
+                    color: '#8898AA',
+                },
+                },
+                invalid: {
+                iconColor: '#e85746',
+                color: '#e85746',
+                }
+            },
+            classes: {
+                focus: 'is-focused',
+                empty: 'is-empty',
+            },
+        });
+        this.card = card;
+        card.mount('#card-element');
+
+        var inputs = document.querySelectorAll('input.field');
+        Array.prototype.forEach.call(inputs, function(input) {
+            input.addEventListener('focus', function() {
+                input.classList.add('is-focused');
+            });
+            input.addEventListener('blur', function() {
+                input.classList.remove('is-focused');
+            });
+            input.addEventListener('keyup', function() {
+                if (input.value.length === 0) {
+                input.classList.add('is-empty');
+                } else {
+                input.classList.remove('is-empty');
+                }
+            });
+        });
+
+        function setOutcome(result) {
+            console.log("result", result);
+            var successElement = document.querySelector('.success');
+            var errorElement = document.querySelector('.error');
+            successElement.classList.remove('visible');
+            errorElement.classList.remove('visible');
+
+            if (result.token) {
+                // Use the token to create a charge or a customer
+                // https://stripe.com/docs/charges
+                successElement.querySelector('.token').textContent = result.token.id;
+                successElement.classList.add('visible');
+            } else if (result.error) {
+                errorElement.textContent = result.error.message;
+                errorElement.classList.add('visible');
+            }
+        }
+
+        card.addEventListener('change', function(event) {
+            setOutcome(event);
+        });
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var form = document.querySelector('form');
+            var extraDetails = {
+                name: form.querySelector('input[name=cardholder-name]').innerHTML,
+            };
+            stripe.createToken(card, extraDetails).then(setOutcome);
+        });
+        
+        this.paymentDlg.open();
+    }
+
+    onFreeTrial() {
+        if(this.paymentType == -1) {
+            this.toast("Please select user type!", "failed");
+            return;
+        }
+        
+        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
+            this.toast("Please input your information", "failed");
+            return;
+        }
+
+        if(!this.termAgreed) {
+            this.toast("Please agree with terms of use and privacy", "failed");
+            return;
+        }
+
+        switch(this.paymentType) {
+            case 4:
+                this.userType = "HVAC";
+                break;
+            case 0:
+                this.userType = "Commercial Services";
+                break;
+            case 1:
+                this.userType = "Roofing";
+                break;
+            case 2:
+                this.userType = "Construction";
+                break;
+            case 3:
+                this.userType = "Restaurants";
+                break;
+        }
+        
+        this.paidAccount = 0;
+        this.registerAccount();
+    }
+
+    onPay() {
+        if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
+            this.toast("Please input your information", "failed");
+            return;
+        }
+
+        var promise = this.stripeObj.createToken(this.card);
+        promise.then((result) => {
+            console.log("Test card result", result);
+
+            if(result.error) {
+                this.toast(result.error.message, "failed");
+                return;
+            }
+            console.log("CARD RESULT", result.token);
+            let params = {
+                Email: this.email,
+                CardToken: result.token.id,
+                Street: this.addressForPayment,
+                City: this.cityForPayment,
+                State: this.stateForPayment,
+                ZipCode: this.zipForPayment,
+                NameOnCard: this.nameOnCard
+            };
+            console.log("Create Card PARAM", params);
+            this.paymentDlg.close();
+            this.showLoadingSpinner = true;
+
+            let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
+            this.http.post(url, params).subscribe(response => {
+                let result = response.json();
+                if(result.code == 201) {
+                    this.userInfo.setStripeAccountId(result.customerID);
+                    this.customerId = result.customerID;
+                    this.paidAccount = 1;
+                    this.registerAccount();
+                    console.log("User Info", this.userInfo);
+                    this.toast("Your membership is purchased successfully", "success");
+                } else {
+                    if(result.code == 199 || result.code == 200) {
+                        this.toast(result.codeText, "failed");
+                        this.showLoadingSpinner = false;
+                        return;
+                    }
+                }
+                console.log("STRIPE CUSTOMER RESULT", result);
+                this.showLoadingSpinner = false;
+            }, error => {
+                this.toast("Error on http request!", "failed");
+                this.showLoadingSpinner = false;
+            });
+        });
+    }
+
+
+    registerAccount() {
+        let params = {
+            Email: this.email,
+            Password: this.password,
+            FirstName: this.firstName,
+            LastName: this.lastName,
+            GymId: 0, 
+            VerifyType: this.verifyType,
+            PhoneNumber: "",
+            DocumentUrl: "",
+            AccountId: this.customerId,
+            Address: this.addressForPayment,
+            NameOnCard: this.nameOnCard, 
+            UserType: this.userType,
+
+        }
+        console.log("payment params:", params);
+
+        this.showLoadingSpinner = true;
+        let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            console.log("register result:", result);
+            if(result.Success == true) {
+                this.sweetalertDemo3();
+                this.clearValues();
+                this.router.navigate(['/login']);
+            } else {
+                console.log(result.code);
+                if(result.Code == 401) {
+                    this.toast("This account is already registered", "failed");
+                    return;
+                }
+                this.toast("Failed on registering with document!", "failed");
+            }
+            this.showLoadingSpinner = false;
+        }, error => {
+            this.toast("Error on http request!", "failed");
+            this.showLoadingSpinner = false;
+        });
+    }
+
+    sweetalertDemo3() {
+        console.log("sweatalert");
+        swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
+    }
+
+    onCancelPaymentDialog() {
+        this.paymentDlg.close();
+    }
+
+    goToLogin() {
+        this.router.navigate(['/login']);
+    }
+
+    clearValues() {
+        this.firstName = "";
+        this.lastName = "";
+        this.email = "";
+        this.password = "";
+        this.userType = "";
+    }
+
+    onSelectTd(id) {
+        this.paymentType = id;
+    }
+
+    goToChat() {
+        window.open("https://spark.adobe.com/page/s8YG8su4HdaYr/", "_blank");
+    }
+
+    getHelp() {
+        window.open("http://dasolgroup.freshdesk.com/", "_blank");
+    }
+
+    public toast(text, type) {
+        var toast: Toast = {
+            type: type,
+            title: text,
+            showCloseButton: true
+        };
+        
+        this.mdToast.pop(toast);
+    }
+}

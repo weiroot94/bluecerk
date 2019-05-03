@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { ChartsModule } from 'ng2-charts';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
@@ -10,6 +10,7 @@ import { UserRoutingModule } from './user-routing.module';
 @NgModule({
   imports: [
     FormsModule,
+    ReactiveFormsModule,
     UserRoutingModule,
     ChartsModule,
     BsDropdownModule,
@@ -17,4 +18,4 @@ import { UserRoutingModule } from './user-routing.module';
   ],
   declarations: [ UserComponent ]
 })
-export class UserModule { }
+export class UserJSModule { }

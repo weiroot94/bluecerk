@@ -1,11 +1,15 @@
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
+import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+
+import { HttpClientModule } from '@angular/common/http';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
@@ -13,9 +17,12 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
 
 import { AppComponent } from './app.component';
 
+
 // Import containers
 import { DefaultLayoutComponent } from './containers';
 
+import { LoginComponent } from './views/login/login.component';
+import { AccessComponent} from './views/access/access.component';
 const APP_CONTAINERS = [
   DefaultLayoutComponent
 ];
@@ -26,7 +33,7 @@ import {
   AppHeaderModule,
   AppFooterModule,
   AppSidebarModule,
-} from '@coreui/angular';
+ } from '@coreui/angular';
 
 // Import routing module
 import { AppRoutingModule } from './app.routing';
@@ -40,6 +47,9 @@ import { CalendarComponent } from './components/calendar/calendar.component';
 @NgModule({
   imports: [
     BrowserModule,
+    FormsModule,
+     ReactiveFormsModule,
+     HttpClientModule,
     BrowserAnimationsModule,
     AppRoutingModule,
     AppAsideModule,
@@ -47,17 +57,22 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     AppFooterModule,
     AppHeaderModule,
     AppSidebarModule,
-    PerfectScrollbarModule,
+     PerfectScrollbarModule,
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
-    ChartsModule
+    ChartsModule,
+   
   ],
   declarations: [
     AppComponent,
     ...APP_CONTAINERS,
-    CalendarComponent
+    LoginComponent,
+    AccessComponent,
+    CalendarComponent,
+    ModalComponent,
+    
   ],
-  providers: [{
+  providers: [{ 
     provide: LocationStrategy,
     useClass: HashLocationStrategy
   }],

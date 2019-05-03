@@ -1,0 +1,18 @@
+.wrapper {
+    background: url('../../../assets/img/bg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+}
+.error-text {
+    text-align: right;
+    font-weight: bold;
+    color: red;
+}
+.btn-success {
+    font-size: 16px;
+    background-color: #1e2957;
+    opacity: 0.8;
+    border-color: white;
+}
