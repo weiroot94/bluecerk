@@ -21,6 +21,7 @@ export const routes: Routes = [
       title: 'Login Page'
     }
   },
+  { path: 'access', pathMatch: 'full', component: AccessComponent} ,
   {
     path: '',
     component: DefaultLayoutComponent,
@@ -36,6 +37,7 @@ export const routes: Routes = [
         path: 'user',
         loadChildren: './views/user/user.module#UserJSModule'
       },
+     
     ]
   }
 ];

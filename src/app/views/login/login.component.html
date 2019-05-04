@@ -1,7 +1,7 @@
-<div class="wrapper">
-        <div class="block-center mt-xl wd-xl">
-        <!-- START panel-->
-        <div class="panel panel-light panel-flat">
+<!-- <div class="wrapper">
+        <div class="block-center mt-xl wd-xl"> -->
+       
+        <!-- <div class="panel panel-light panel-flat">
             <div class="panel-heading text-center">
                 <img class="block-center img-rounded" style="width: 75%; padding-top: 20px;" src="assets/img/logo.jpg" alt="Image" />
                 <p class="text-center pv">SIGN IN TO CONTINUE.</p>
@@ -35,4 +35,65 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
+
+<div class="app-body">
+    <main class="main d-flex align-items-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 mx-auto">
+            <div class="card-group">
+              <div class="card p-4">
+                    <img class="block-center img-rounded" style="width: 75%; padding-top: 20px;" src="assets/img/logo.jpg" alt="Image" />
+                <div class="card-body">
+                        <form [formGroup]="valForm" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm.value)">
+                                <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                        </div>
+                                        <input class="form-control" id="exampleInputEmail1" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                                        <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm.controls['email'].hasError('email') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field must be a valid email address</span>
+                                </div>
+
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                        </div>
+                                        <input class="form-control" id="exampleInputPassword1" type="password" name="password" placeholder="Password" formControlName="password" required="" />
+                                        <span class="text-danger" *ngIf="valForm.controls['password'].hasError('required') && (valForm.controls['password'].dirty || valForm.controls['password'].touched)">This field is required</span>
+                                </div>
+
+                                <div class="clearfix">
+                                    <div class="checkbox c-checkbox pull-left mt0">
+                                        <label>
+                                            <input type="checkbox" value="" name="account_remember" formControlName='remember'/>
+                                            <span class="fa fa-check"></span>Remember Me</label>
+                                    </div>
+                                    <div class="pull-right"><a class="text-muted" [routerLink]="'/recover'">Forgot your password?</a>
+                                    </div>
+                                </div>
+                                <button class="btn btn-block btn-primary mt-lg">Login</button>
+                                <!-- <button class="btn btn-block btn-primary mt-lg" (click)="onGetAccess()">Get the access</button> -->
+                            </form>
+                </div>
+              </div>
+              <div class="card text-white bg-primary py-5 d-md-down-none" style="width:44%">
+                <div class="card-body text-center">
+                  <div>
+                    <h2>Sign up</h2>
+                     <img class="block-center img-rounded" style="width: 75%; padding-top: 20px;" src="assets/img/logo.jpg" alt="Image" />
+                <p class="text-center pv">SIGN IN TO CONTINUE.</p>
+                <button type="button" class="btn btn-primary active mt-3" (click)="onGetAccess()">Get the access</button>
+                    <!-- <button type="button" class="btn btn-primary active mt-3">Register Now!</button> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  

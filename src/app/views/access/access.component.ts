@@ -1,8 +1,9 @@
 import { validate } from 'codelyzer/walkerFactory/walkerFn';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { Http } from '@angular/http';
+import { HttpClient,HttpHeaders} from '@angular/common/http';
+import {Headers} from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
-import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
+import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
 
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
@@ -15,6 +16,7 @@ import { CustomValidators } from 'ng2-validation';
 
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
+import { ToasterConfig } from 'angular2-toaster';
 
 const swal = require('sweetalert');
 @Component({
@@ -67,12 +69,12 @@ export class AccessComponent {
 
     constructor(
         public colors: ColorsService,
-        public http: Http,
+        public http: HttpClient,
         private route: ActivatedRoute,
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService,
+        private mdToast: ToastrService,
         fb: FormBuilder,
     ) {
         this.valForm1 = fb.group({
@@ -114,17 +116,18 @@ export class AccessComponent {
     onSignUpNow() {
         
         if(this.paymentType == -1) {
-            this.toast("Please select user type!", "failed");
+            //  this.toast.success("I'm a toast!", "Success!");
+            this.mdToast.success("Please select user type!", "failed");
             return;
         }
 
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
-            this.toast("Please input your information", "failed");
+            this.mdToast.success("Please input your information", "failed");
             return;
         }
 
         if(!this.termAgreed) {
-            this.toast("Please agree with terms of use and privacy", "failed");
+            this.mdToast.success("Please agree with terms of use and privacy", "failed");
             return;
         }
 
@@ -213,17 +216,17 @@ export class AccessComponent {
 
     onFreeTrial() {
         if(this.paymentType == -1) {
-            this.toast("Please select user type!", "failed");
+            this.mdToast.success("Please select user type!", "failed");
             return;
         }
         
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
-            this.toast("Please input your information", "failed");
+            this.mdToast.success("Please input your information", "failed");
             return;
         }
 
         if(!this.termAgreed) {
-            this.toast("Please agree with terms of use and privacy", "failed");
+            this.mdToast.success("Please agree with terms of use and privacy", "failed");
             return;
         }
 
@@ -251,7 +254,7 @@ export class AccessComponent {
 
     onPay() {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
-            this.toast("Please input your information", "failed");
+            this.mdToast.success("Please input your information", "failed");
             return;
         }
 
@@ -260,7 +263,7 @@ export class AccessComponent {
             console.log("Test card result", result);
 
             if(result.error) {
-                this.toast(result.error.message, "failed");
+                this.mdToast.success(result.error.message, "failed");
                 return;
             }
             console.log("CARD RESULT", result.token);
@@ -279,25 +282,26 @@ export class AccessComponent {
 
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
-                let result = response.json();
-                if(result.code == 201) {
-                    this.userInfo.setStripeAccountId(result.customerID);
-                    this.customerId = result.customerID;
-                    this.paidAccount = 1;
-                    this.registerAccount();
-                    console.log("User Info", this.userInfo);
-                    this.toast("Your membership is purchased successfully", "success");
-                } else {
-                    if(result.code == 199 || result.code == 200) {
-                        this.toast(result.codeText, "failed");
-                        this.showLoadingSpinner = false;
-                        return;
-                    }
-                }
-                console.log("STRIPE CUSTOMER RESULT", result);
-                this.showLoadingSpinner = false;
+                let g = response;
+                // let result = response.json();
+                // if(result.code == 201) {
+                //     this.userInfo.setStripeAccountId(result.customerID);
+                //     this.customerId = result.customerID;
+                //     this.paidAccount = 1;
+                //     this.registerAccount();
+                //     console.log("User Info", this.userInfo);
+                //     this.toast("Your membership is purchased successfully", "success");
+                // } else {
+                //     if(result.code == 199 || result.code == 200) {
+                //         this.toast(result.codeText, "failed");
+                //         this.showLoadingSpinner = false;
+                //         return;
+                //     }
+                // }
+                // console.log("STRIPE CUSTOMER RESULT", result);
+                // this.showLoadingSpinner = false;
             }, error => {
-                this.toast("Error on http request!", "failed");
+                this.mdToast.success("Error on http request!", "failed");
                 this.showLoadingSpinner = false;
             });
         });
@@ -325,23 +329,24 @@ export class AccessComponent {
         this.showLoadingSpinner = true;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
         this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            console.log("register result:", result);
-            if(result.Success == true) {
-                this.sweetalertDemo3();
-                this.clearValues();
-                this.router.navigate(['/login']);
-            } else {
-                console.log(result.code);
-                if(result.Code == 401) {
-                    this.toast("This account is already registered", "failed");
-                    return;
-                }
-                this.toast("Failed on registering with document!", "failed");
-            }
-            this.showLoadingSpinner = false;
+            let u= response;
+            // let result = response.json();
+            // console.log("register result:", result);
+            // if(result.Success == true) {
+            //     this.sweetalertDemo3();
+            //     this.clearValues();
+            //     this.router.navigate(['/login']);
+            // } else {
+            //     console.log(result.code);
+            //     if(result.Code == 401) {
+            //         this.toast("This account is already registered", "failed");
+            //         return;
+            //     }
+            //     this.toast("Failed on registering with document!", "failed");
+            // }
+            // this.showLoadingSpinner = false;
         }, error => {
-            this.toast("Error on http request!", "failed");
+            this.mdToast.success("Error on http request!", "failed");
             this.showLoadingSpinner = false;
         });
     }
@@ -379,13 +384,13 @@ export class AccessComponent {
         window.open("http://dasolgroup.freshdesk.com/", "_blank");
     }
 
-    public toast(text, type) {
-        var toast: Toast = {
-            type: type,
-            title: text,
-            showCloseButton: true
-        };
+    // public toast(text, type) {
+    //     var toast: Toast = {
+    //         : type,
+    //         title: text,
+    //         showCloseButton: true
+    //     };
         
-        this.mdToast.pop(toast);
-    }
+    //     this.mdToast.pop(toast);
+    // }
 }

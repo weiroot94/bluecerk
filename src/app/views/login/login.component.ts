@@ -3,12 +3,16 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
 import { HttpClient,HttpHeaders} from '@angular/common/http';
-import {RequestOptions,Headers} from '@angular/http';
+import {Headers} from '@angular/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
+import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
+import { ToasterConfig } from 'angular2-toaster';
+import 'rxjs/add/operator/map';
+
+// import { ToasterConfig } from 'angular2-toaster';
 
 @Component({
     selector: 'app-login',
@@ -19,7 +23,7 @@ export class LoginComponent implements OnInit {
     param = '';
     valForm: FormGroup;
     errText: String = "";
-    public config : ToasterConfig = new ToasterConfig({
+    public config : ToastrConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
     subscribe = 0;
@@ -32,7 +36,7 @@ export class LoginComponent implements OnInit {
         private storage: StorageService,
         private router: Router,
         private route: ActivatedRoute,
-        private mdToast: ToasterService,
+        private mdToast: ToastrService,
     ) {
         this.valForm = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
@@ -62,6 +66,7 @@ export class LoginComponent implements OnInit {
     }
 
     submitForm($ev, value: any) {
+        debugger;
         $ev.preventDefault();
         for (let c in this.valForm.controls) {
             this.valForm.controls[c].markAsTouched();
@@ -150,24 +155,43 @@ export class LoginComponent implements OnInit {
     }
 
     onGetAccess() {
-        this.router.navigate(['/access']);
+        this.router.navigate(['/access']).then( (e) => {
+            if (e) {
+              console.log("Navigation is successful!");
+            } else {
+              console.log("Navigation has failed!");
+            }
+          });
+        //this.router.navigate(['/access']);
     }
 
     checkLogin() {
+        debugger;
         let apiURL = EnvVariables.CHECK_LOGIN;
         let body = {
             Id: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
         };
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json'
+         });
+         let options = {
+            headers: headers
+         }
+        let header = new Headers({
+            'Content-Type':'application/json',
+            
+        });
 
-        let header = new Headers({'Content-Type':'application/json'});
-        let options = new RequestOptions({headers:header});
+       // let header = new Headers({'Content-Type':'application/json'});
+       // let options = new RequestOptions({headers:header});
         this.http.post(apiURL, body, options).subscribe(response => {
-            let result = response.json();
-            if(result.Success == true) {
-                this.errText = '';
-                this.router.navigate(['/main']);
-            }
+            debugger;
+            let result = response;
+            // .map((response: any) => response.json())
+            // .subscribe(response => console.log(response));
+            //     this.router.navigate(['/main']);
+           
         }, error => {
             console.log("[login.component] Your account not saved!");
         });
@@ -177,13 +201,13 @@ export class LoginComponent implements OnInit {
         this.router.navigate(['/access']);
     }
 
-    public toast(text, type) {
-        var toast: Toast = {
-            type: type,
-            title: text,
-            showCloseButton: true
-        };
+    // public toast(text, type) {
+    //     var toast: Toast = {
+    //         type: type,
+    //         title: text,
+    //         showCloseButton: true
+    //     };
         
-        this.mdToast.pop(toast);
-    }
+    //     this.mdToast.pop(toast);
+    // }
 }

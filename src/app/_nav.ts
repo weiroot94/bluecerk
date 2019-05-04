@@ -38,7 +38,8 @@ export const navItems: NavData[] = [
       variant: 'info',
       text: 'NEW'
     }
-  },{
+  },
+  {
     title: true,
     name: 'Schedule'
   },
@@ -130,6 +131,11 @@ export const navItems: NavData[] = [
       {
         name: 'Login',
         url: '/login',
+        icon: 'icon-star'
+      },
+      {
+        name: 'Access',
+        url: '/access',
         icon: 'icon-star'
       },
       {

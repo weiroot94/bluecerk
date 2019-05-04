@@ -8,7 +8,7 @@ import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-
+import { ToastrModule } from 'ngx-toastr';
 import { HttpClientModule } from '@angular/common/http';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
@@ -33,6 +33,7 @@ import {
   AppHeaderModule,
   AppFooterModule,
   AppSidebarModule,
+ 
  } from '@coreui/angular';
 
 // Import routing module
@@ -61,6 +62,7 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
     ChartsModule,
+    ToastrModule.forRoot()
    
   ],
   declarations: [
