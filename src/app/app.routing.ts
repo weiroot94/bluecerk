@@ -37,6 +37,10 @@ export const routes: Routes = [
         path: 'user',
         loadChildren: './views/user/user.module#UserJSModule'
       },
+      {
+        path: 'home',
+        loadChildren: './views/home/home.module#HomeModule'
+      },
      
     ]
   }

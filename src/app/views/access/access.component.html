@@ -113,7 +113,20 @@
                                                     <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
                                                     <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
                                                 </div>
-                                    </div>      
+                                    </div> 
+                                    
+                                    <div class="col-md-6">
+                                        <div class="input-group mb-3">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-industry"></i></span>
+                                                </div>
+                                                <select class="form-control" id="industry" formControlName="industry">
+                                                    <option *ngFor="let industry of countries" [value]="industry.id">{{industry.name}}</option>
+                                                  </select>
+                                                  <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">This field is required</span>
+                                            </div>
+                                </div>    
+                                    
                                 </div> 
                                        
                                 <div style="margin-bottom: 16px;">
@@ -136,7 +149,7 @@
                   <div class="card-footer p-4">
                     <div class="row">
                       <div class="col-6">
-                            <button class="btn btn-block btn-success payment-btn" type="button" (click)="onSignUpNow()">Sign Up Now</button>
+                            <button class="btn btn-block btn-success payment-btn" type="button" (click)="checkValidation()">Sign Up Now</button>
                       </div>
                       <div class="col-6">
                             <button class="btn btn-block btn-success payment-btn" type="button" (click)="onFreeTrial()">Free Trial</button>
@@ -148,5 +161,83 @@
             </div>
           </div>
         </main>
+     
       </div>
-      
+      <toaster-container [toasterconfig]="toasterconfig"></toaster-container>
+
+      <label>
+        <div id="card-element" class="field is-empty"></div>
+        <span><span>Credit or debit card</span></span>
+    </label>
+    <div bsModal #myModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title">Modal title</h4>
+                  <button type="button" class="close" (click)="myModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <p>One fine body&hellip;</p>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" (click)="myModal.hide()">Close</button>
+                  <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+              </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+          </div><!-- /.modal -->
+          
+      <!-- <modal #paymentDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+        <modal-body style="text-align:center;">
+            
+
+            <form class="stripe-form">
+                    <label>
+                        <input name="address" type="text" [(ngModel)]="addressForPayment" class="field is-empty" placeholder="Address" />
+                        <span><span>Address</span></span>
+                    </label>
+                    <div class="row">
+                        <div class="col-md-6" style="padding-right: 5px;">
+                            <label>
+                                <input name="city" type="text" [(ngModel)]="cityForPayment" class="field is-empty" placeholder="City" />
+                                <span><span>City</span></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3" style="padding-right: 5px;">
+                            <label>
+                                <input name="state" type="text" [(ngModel)]="stateForPayment" class="field is-empty" placeholder="State" />
+                                <span><span>State</span></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label>
+                                <input name="zip" type="text" [(ngModel)]="zipForPayment" class="field is-empty" placeholder="Zip" />
+                                <span><span>Zip</span></span>
+                            </label>
+                        </div>
+                    </div>
+                    <label>
+                        <input class="field is-empty" name="nameOnCard" type="text" [(ngModel)]="nameOnCard" placeholder="Name On Card" />
+                        <span><span>Name on card</span></span>
+                    </label>
+                    <label>
+                        <div id="card-element" class="field is-empty"></div>
+                        <span><span>Credit or debit card</span></span>
+                    </label>
+                    <div class="outcome">
+                        <div class="error" role="alert"></div>
+                        <div class="success">
+                            Success! Your Stripe token is <span class="token"></span>
+                        </div>
+                    </div>
+            </form>
+        </modal-body>
+        <modal-footer>
+                <img class="block-center img-rounded" src="assets/img/stripe_img/outd_powered_by_stripe.png" style="position: absolute; left:10px;" alt="Image" />
+            <button class="mb-sm btn btn-purple btn-outline" (click)="onPay()">Pay</button>
+            <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelPaymentDialog()">Cancel</button>
+        </modal-footer>
+</modal> -->
+

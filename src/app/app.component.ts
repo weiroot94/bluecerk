@@ -4,6 +4,11 @@ import { ToastrService,ToastrConfig } from 'ngx-toastr';
 import { UserService} from './shared/users/user.service';
 import { StorageService } from './shared/storage/storage.service';
 import { ColorsService } from '../app/shared/colors/colors.service';
+import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+
+
+import { ModalComponent } from './modal/modal.component';
 
 
 @Component({
@@ -13,6 +18,7 @@ import { ColorsService } from '../app/shared/colors/colors.service';
   template: '<router-outlet></router-outlet>'
 })
 export class AppComponent implements OnInit {
+ 
   constructor(private router: Router) { }
 
   ngOnInit() {

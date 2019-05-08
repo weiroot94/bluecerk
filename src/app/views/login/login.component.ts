@@ -8,8 +8,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
-import { ToasterConfig } from 'angular2-toaster';
+//import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
+import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
+//import { ToasterConfig } from 'angular2-toaster';
 import 'rxjs/add/operator/map';
 
 // import { ToasterConfig } from 'angular2-toaster';
@@ -23,10 +24,14 @@ export class LoginComponent implements OnInit {
     param = '';
     valForm: FormGroup;
     errText: String = "";
-    public config : ToastrConfig = new ToasterConfig({
-        positionClass: 'toast-bottom-right'
+    public toasterconfig: ToasterConfig =
+    new ToasterConfig({
+      tapToDismiss: true,
+      timeout: 5000
     });
+
     subscribe = 0;
+    y:any={};
 
     constructor(
         //public settings: SettingsService,
@@ -36,7 +41,7 @@ export class LoginComponent implements OnInit {
         private storage: StorageService,
         private router: Router,
         private route: ActivatedRoute,
-        private mdToast: ToastrService,
+        private mdToast: ToasterService,
     ) {
         this.valForm = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
@@ -89,58 +94,59 @@ export class LoginComponent implements OnInit {
             });
             //let options = new RequestOptions({headers:header});
             this.http.post(apiURL, body, options).subscribe(response => {
-                let y= response;
-                // let result = response.json();
-                // console.log("USER INFO", result);
-                // if(result.Success == true) {
-                //     this.errText = '';
-                //     let info = result.Data;
-                //     info.password = value.password;
-                //     this.userInfo.setUserInfo(info, value.remember);
-                //     console.log("Account Type", info.accountType);
-                //     if(info.accountType == 1) {
-                //         if(info.termAgreed == 0) {
-                //             this.router.navigate(['/confirm']);
-                //             return;
-                //         } else {
-                //             this.router.navigate(['/trainer']);
-                //         }
-                //     }
-                //     else if(info.accountType == 2) {
-                //         this.router.navigate(['/tech']);
-                //     }
-                //     else {
-                //         console.log("Admin Info", info);
-                //         if(info.type == 0) {
-                //             this.router.navigate(['/main']);
-                //         } else {
-                //             if(info.type == 2 && info.verified == 0) {
-                //                 this.errText = "You are not verified yet";
-                //                 return;
-                //             }
+                this.y.Success= response['Success'];
+                this.y.Data=response['Data'];
+                //let result = response.json();
+                console.log("USER INFO", this.y);
+                if(this.y.Success == true) {
+                    this.errText = '';
+                    let info = this.y.Data;
+                    info.password = value.password;
+                    this.userInfo.setUserInfo(info, value.remember);
+                    console.log("Account Type", info.accountType);
+                    if(info.accountType == 1) {
+                        if(info.termAgreed == 0) {
+                            this.router.navigate(['/dashboard']);
+                            return;
+                        } else {
+                            this.router.navigate(['/dashboard']);
+                        }
+                    }
+                    else if(info.accountType == 2) {
+                        this.router.navigate(['/dashboard']);
+                    }
+                    else {
+                        console.log("Admin Info", info);
+                        if(info.type == 0) {
+                            this.router.navigate(['/dashboard']);
+                        } else {
+                            if(info.type == 2 && info.verified == 0) {
+                                this.errText = "You are not verified yet";
+                                return;
+                            }
 
-                //             if(info.type == 1) {
-                //                 this.router.navigate(['/manufacture']);
-                //             } else if(info.type == 2 || info.type == 5) {
-                //                 this.router.navigate(['/gym']);
-                //             } else if(info.type == 3) {
-                //                 this.router.navigate(['/personal_trainer']);
-                //             } else if(info.type == 6) {
-                //                 if(this.subscribe == 1) {
-                //                     this.router.navigate(['/tech_manager/unsubscribe']);
-                //                 }
-                //                 else {
-                //                     this.router.navigate(['/tech_manager']);
-                //                 }
-                //             } else if(info.type == 7) {
-                //                 this.router.navigate(['/data_entry']);
-                //             }
-                //         }
-                //     }
+                            if(info.type == 1) {
+                                this.router.navigate(['/dashboard']);
+                            } else if(info.type == 2 || info.type == 5) {
+                                this.router.navigate(['/dashboard']);
+                            } else if(info.type == 3) {
+                                this.router.navigate(['/dashboard']);
+                            } else if(info.type == 6) {
+                                if(this.subscribe == 1) {
+                                    this.router.navigate(['/dashboard']);
+                                }
+                                else {
+                                    this.router.navigate(['/dashboard']);
+                                }
+                            } else if(info.type == 7) {
+                                this.router.navigate(['/dashboard']);
+                            }
+                        }
+                    }
                     
-                // } else {
-                //     this.errText = "Invalid credentials!";
-                // }
+                } else {
+                    this.errText = "Invalid credentials!";
+                }
             }, error => {
                 this.errText = 'Error occurred in network! Try again later!';
             });
@@ -155,6 +161,7 @@ export class LoginComponent implements OnInit {
     }
 
     onGetAccess() {
+        debugger;
         this.router.navigate(['/access']).then( (e) => {
             if (e) {
               console.log("Navigation is successful!");

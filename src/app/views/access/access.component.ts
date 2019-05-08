@@ -3,20 +3,24 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { HttpClient,HttpHeaders} from '@angular/common/http';
 import {Headers} from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
-import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
-
+// import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
+import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
+// import { ModalComponent } from 'ng2-bs3-modal';
+//import { MatButtonModule, MatCardModule,  MatFormFieldModule,MatDialogRef } from '@angular/material';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
-
+import { MatDialog } from '@angular/material';
+//import{ ConfirmationDialogComponent} from '../../components/shared/confirmation-dialog/confirmation-dialog.component';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
-import { ToasterConfig } from 'angular2-toaster';
+//import { ToastrService } from 'ngx-toastr';
+// import { ToasterConfig } from 'angular2-toaster';
 
 const swal = require('sweetalert');
 @Component({
@@ -26,21 +30,31 @@ const swal = require('sweetalert');
 })
 export class AccessComponent {
 
-    @ViewChild('equipmentDlg') equipmentDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('termDlg') termDlg: ModalComponent;
+   
+    // public largeModal;
+    // public smallModal;
+    // public primaryModal;
+    // public successModal;
+    // public warningModal;
+    // public dangerModal;
+    // public infoModal;
+
+    // @ViewChild('equipmentDlg') equipmentDlg: MatDialogRef;
+    // @ViewChild('confirmDlg') confirmDlg: MatDialogRef;
+    // @ViewChild('termDlg') termDlg: MatDialogRef;
     @ViewChild('fileInput') fileInput: ElementRef;
     @ViewChild('fileInput1') fileInput1: ElementRef;
     @ViewChild('productImg') productImg: ElementRef;
     @ViewChild('productImg1') productImg1: ElementRef;
-    @ViewChild('paymentDlg') paymentDlg: ModalComponent;
-
+    // @ViewChild('paymentDlg') paymentDlg: ModalComponent;
+    @ViewChild('myModal') public myModal:ModalDirective;
     searchOpt: any = {
         type: 'All',
         name: '',
         address: '',
     };
 
+    u:any={};
     valForm1: FormGroup;
     curMembership = 0;
     showLoadingSpinner = false;
@@ -63,10 +77,21 @@ export class AccessComponent {
     termAgreed = 0;
     agreeBtTitle = "Agree with terms of use and privacy";
 
-    public config : ToasterConfig = new ToasterConfig({
-        positionClass: 'toast-bottom-right'
+    countries = [{'id':1, 'name':'HVAC'}, 
+    {'id':2, 'name': 'Commercial Services'}, 
+    {'id':3, 'name': 'Roofing'},
+    {'id':4, 'name': 'Construction'},
+    {'id':5, 'name': 'Restaurants'}];
+
+    public toasterconfig: ToasterConfig =
+    new ToasterConfig({
+      positionClass: 'toast-top-center',
+        showCloseButton: true, 
+        tapToDismiss: false, 
+        timeout: 5000
     });
 
+    private toasterService: ToasterService;
     constructor(
         public colors: ColorsService,
         public http: HttpClient,
@@ -74,8 +99,10 @@ export class AccessComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToastrService,
+        private Toster: ToasterService,
         fb: FormBuilder,
+        public dialog: MatDialog,
+      
     ) {
         this.valForm1 = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
@@ -84,12 +111,17 @@ export class AccessComponent {
             'lastName': [null, Validators.required],
             'verified method': [],
             'phoneNumber': [],
+            'industry':[null, Validators.required],
         });
     }
 
     onAgreeTerm() {
         if(this.termAgreed == 0) {
-            this.termDlg.open();
+            //this.termDlg.close();
+            // this.dialog.open(ConfirmationDialogComponent, {
+            //     width: '350px',
+            //     data: "Do you confirm the deletion of this data?"
+            //   });;
         }
     }
 
@@ -106,29 +138,48 @@ export class AccessComponent {
     onAgree() {
         this.termAgreed = 1;
         this.agreeBtTitle = "You agreed with terms of use and privacy"
-        this.termDlg.close();
+       // this.dialog.c.close();
     }
 
     onCancelAgree() {
-        this.termDlg.close();
+        //this.termDlg.close();
+    }
+
+    checkValidation()
+    {
+        debugger;
+        //this.toasterService.pop('success', 'Success Toaster', 'This is toaster description');
+        this.Toster.pop("Please select user type!", "failed");
+        for (let controller in this.valForm1.controls) {
+            this.valForm1.get(controller).markAsTouched();
+          }
+
+          if(this.valForm1.invalid) {
+              return false;
+          }
+         else
+        {
+            this.onSignUpNow();
+        }
     }
 
     onSignUpNow() {
-        
+        debugger;
+     
         if(this.paymentType == -1) {
             //  this.toast.success("I'm a toast!", "Success!");
-            this.mdToast.success("Please select user type!", "failed");
-            return;
+            this.Toster.pop("Please select user type!", "failed");
+        
         }
 
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
-            this.mdToast.success("Please input your information", "failed");
-            return;
+            this.Toster.pop("Please input your information", "failed");
+           
         }
 
         if(!this.termAgreed) {
-            this.mdToast.success("Please agree with terms of use and privacy", "failed");
-            return;
+            this.Toster.pop("Please agree with terms of use and privacy", "failed");
+          
         }
 
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
@@ -197,6 +248,7 @@ export class AccessComponent {
                 errorElement.classList.add('visible');
             }
         }
+        
 
         card.addEventListener('change', function(event) {
             setOutcome(event);
@@ -210,24 +262,27 @@ export class AccessComponent {
             };
             stripe.createToken(card, extraDetails).then(setOutcome);
         });
-        
-        this.paymentDlg.open();
-    }
 
+        this.myModal.show();
+        
+        //this.paymentDlg.open();
+   
+}
     onFreeTrial() {
+        debugger;
         if(this.paymentType == -1) {
-            this.mdToast.success("Please select user type!", "failed");
-            return;
+            this.Toster.pop("Please select user type!", "failed");
+            
         }
         
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
-            this.mdToast.success("Please input your information", "failed");
-            return;
+            this.Toster.pop("Please input your information", "failed");
+         
         }
 
         if(!this.termAgreed) {
-            this.mdToast.success("Please agree with terms of use and privacy", "failed");
-            return;
+            this.Toster.pop("Please agree with terms of use and privacy", "failed");
+           
         }
 
         switch(this.paymentType) {
@@ -254,17 +309,17 @@ export class AccessComponent {
 
     onPay() {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
-            this.mdToast.success("Please input your information", "failed");
-            return;
+            this.Toster.pop("Please input your information", "failed");
+        
         }
 
-        var promise = this.stripeObj.createToken(this.card);
+        var promise = this.stripeObj;
         promise.then((result) => {
             console.log("Test card result", result);
 
             if(result.error) {
-                this.mdToast.success(result.error.message, "failed");
-                return;
+                this.Toster.pop(result.error.message, "failed");
+              
             }
             console.log("CARD RESULT", result.token);
             let params = {
@@ -277,33 +332,33 @@ export class AccessComponent {
                 NameOnCard: this.nameOnCard
             };
             console.log("Create Card PARAM", params);
-            this.paymentDlg.close();
+            //this.paymentDlg.close();
             this.showLoadingSpinner = true;
 
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
                 let g = response;
-                // let result = response.json();
-                // if(result.code == 201) {
-                //     this.userInfo.setStripeAccountId(result.customerID);
-                //     this.customerId = result.customerID;
-                //     this.paidAccount = 1;
-                //     this.registerAccount();
-                //     console.log("User Info", this.userInfo);
-                //     this.toast("Your membership is purchased successfully", "success");
-                // } else {
-                //     if(result.code == 199 || result.code == 200) {
-                //         this.toast(result.codeText, "failed");
-                //         this.showLoadingSpinner = false;
-                //         return;
-                //     }
-                // }
-                // console.log("STRIPE CUSTOMER RESULT", result);
-                // this.showLoadingSpinner = false;
-            }, error => {
-                this.mdToast.success("Error on http request!", "failed");
-                this.showLoadingSpinner = false;
-            });
+              //  let result = response.json();
+            //     if(result.code == 201) {
+            //         this.userInfo.setStripeAccountId(result.customerID);
+            //         this.customerId = result.customerID;
+            //         this.paidAccount = 1;
+            //         this.registerAccount();
+            //         console.log("User Info", this.userInfo);
+            //         this.mdToast.success("Your membership is purchased successfully", "success");
+            //     } else {
+            //         if(result.code == 199 || result.code == 200) {
+            //             this.mdToast.success(result.codeText, "failed");
+            //             this.showLoadingSpinner = false;
+            //             return;
+            //         }
+            //     }
+            //     console.log("STRIPE CUSTOMER RESULT", result);
+            //     this.showLoadingSpinner = false;
+            // }, error => {
+            //     this.mdToast.success("Error on http request!", "failed");
+            //     this.showLoadingSpinner = false;
+           });
         });
     }
 
@@ -329,24 +384,26 @@ export class AccessComponent {
         this.showLoadingSpinner = true;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
         this.http.post(url, params).subscribe(response => {
-            let u= response;
-            // let result = response.json();
-            // console.log("register result:", result);
-            // if(result.Success == true) {
-            //     this.sweetalertDemo3();
-            //     this.clearValues();
-            //     this.router.navigate(['/login']);
-            // } else {
-            //     console.log(result.code);
-            //     if(result.Code == 401) {
-            //         this.toast("This account is already registered", "failed");
-            //         return;
-            //     }
-            //     this.toast("Failed on registering with document!", "failed");
-            // }
-            // this.showLoadingSpinner = false;
+            debugger;
+            //let u = response;
+            this.u.success= response['Success'];
+            this.u.code= response['code'];
+            //let result = response.json();
+            //console.log("register result:", result);
+            if(this.u == true) {
+                this.sweetalertDemo3();
+                this.clearValues();
+                this.router.navigate(['/login']);
+            } else {
+                console.log(this.u.code);
+                if(this.u.Code == 401) {
+                    this.Toster.pop("This account is already registered", "failed");
+                    }
+                this.Toster.pop("Failed on registering with document!", "failed");
+            }
+            this.showLoadingSpinner = false;
         }, error => {
-            this.mdToast.success("Error on http request!", "failed");
+            this.Toster.pop("Error on http request!", "failed");
             this.showLoadingSpinner = false;
         });
     }
@@ -357,7 +414,7 @@ export class AccessComponent {
     }
 
     onCancelPaymentDialog() {
-        this.paymentDlg.close();
+       // this.paymentDlg.close();
     }
 
     goToLogin() {
@@ -384,13 +441,20 @@ export class AccessComponent {
         window.open("http://dasolgroup.freshdesk.com/", "_blank");
     }
 
+    // public toast: Toast = {
+    //     type: 'success',
+    //     title: 'close button',
+    //     showCloseButton: true
+    // };
+    
+
     // public toast(text, type) {
-    //     var toast: Toast = {
-    //         : type,
+    //     var toast: ToastrService = {
+    //         Type: type,
     //         title: text,
     //         showCloseButton: true
     //     };
         
-    //     this.mdToast.pop(toast);
+    //     this.to.pop(toast);
     // }
 }

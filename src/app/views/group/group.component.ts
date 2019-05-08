@@ -1,0 +1,195 @@
+import { validate } from 'codelyzer/walkerFactory/walkerFn';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Http } from '@angular/http';
+import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
+import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
+
+
+import { ColorsService } from '../../shared/colors/colors.service';
+import { UserService } from '../../shared/users/user.service';
+import { EnvVariables } from '../../service/env-variables';
+import { Router } from '@angular/router';
+import { StorageService } from '../../shared/storage/storage.service';
+import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
+
+@Component({
+    selector: 'app-group',
+    templateUrl: './group.component.html',
+    styleUrls: ['./group.component.scss']
+})
+export class GroupComponent {
+    @ViewChild('groupDlg') groupDlg: ModalComponent;
+    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+
+    actionType = 0;
+    groupInfo: any = {};
+
+    public groupList: Array<any> = [];
+    public selGroupIdx: any = null;
+
+    public config : ToasterConfig = new ToasterConfig({
+        positionClass: 'toast-bottom-right'
+    });
+
+    constructor(
+        public colors: ColorsService,
+        public http: Http,
+        private route: ActivatedRoute,
+        private router: Router,
+        private userInfo: UserService,
+        private storage: StorageService,
+        private mdToast: ToasterService
+    ) {
+        this.refreshInfo();
+    }
+
+    refreshInfo() {
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+        };
+
+        console.log("Param", params);
+        let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            console.log(result);
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((item, index) => {
+                    list[index]['No'] = index + 1;
+                });
+                this.groupList = list;
+            } else {
+                this.toast("Failed on loading groups!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+
+    onDetailGroup(item) {
+        this.storage.setValue('SEL_GROUP', item);
+        this.router.navigate(['/main/group-equipment']);
+    }
+    
+    onDeleteGroup(evt, item) {
+        evt.stopPropagation();
+        this.groupInfo.Id = item.id;
+        this.confirmDlg.open();
+    }
+
+    onMembers(evt, item) {
+        debugger;
+        evt.stopPropagation();
+        this.storage.setValue('SEL_GROUP', item);
+        this.router.navigate(['/main/group-manager']);
+    }
+
+    onCreateGroup() {
+        this.actionType = 0;
+        this.groupInfo.Name = "";
+
+        this.groupDlg.open();
+    }
+
+    onEditGroup(evt, item) {
+        evt.stopPropagation();
+        this.actionType = 1;
+        this.groupInfo.Id = item.id;
+        this.groupInfo.Name = item.group_name;
+        this.groupDlg.open();
+    }
+
+    onConfirmAdd() {
+        this.groupDlg.close();
+
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Name: this.groupInfo.Name
+        };
+
+        let url;
+        if(this.actionType == 0) {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP;
+        } else {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_GROUP;            
+            params['GroupId'] = this.groupInfo.Id;
+        }
+        console.log(params);
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                if(this.actionType == 0) {
+                    this.toast("Success on add group!", "success");
+                } else {
+                    this.toast("Success on update group!", "success");
+                }
+                this.refreshInfo();
+            } else {
+                if(this.actionType == 0) {
+                    this.toast("Failed on add group!", "danger");
+                } else {
+                    this.toast("Failed on update group!", "danger");
+                }
+            }
+            console.log(result);
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+
+    onCancelAdd() {
+        this.groupDlg.close();
+    }
+
+    onConfirmDelete() {
+        this.confirmDlg.close();
+
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            GroupId: this.groupInfo.Id,
+        };
+
+        console.log(params);
+
+        let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_GROUP;
+
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                this.toast("Success on delete group!", "success");
+                this.refreshInfo();
+            } else {
+                this.toast("Failed on add delete!", "danger");
+            }
+            console.log(result);
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+
+    onCancelDelete() {
+        this.confirmDlg.close();        
+    }
+
+    onReportGroup(item) {
+        let group = item;
+        this.storage.setValue('REPORT_ID', group.id);
+        this.storage.setValue('REPORT_FLAG', 'GROUP');
+        this.storage.setValue('REPORT_NAME', group.name);
+        this.router.navigate(['/main/report']);
+    }
+
+    public toast(text, type) {
+        var toast: Toast = {
+            type: type,
+            title: text,
+            showCloseButton: true
+        };
+        
+        this.mdToast.pop(toast);
+    }
+}
