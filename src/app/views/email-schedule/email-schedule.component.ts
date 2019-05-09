@@ -100,7 +100,6 @@ export class EmailScheduleComponent {
     }
 
     onConfirmEmailTemplate() {
-    //  debugger;
         if(this.mail.Name == '') {
             this.toast("Input valid Name", "danger");
             return;

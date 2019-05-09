@@ -1,68 +1,3 @@
-<!-- 
-        <div class="col-lg-4">
-            <div class="panel panel-light panel-flat mt-xl" style="padding: 20px 30px;">
-                <div class="section-header" >
-                    <h2 class="sign-up-plans" style="text-align: center;">Create An Account</h2>
-                    <p style="text-align: center;">Please fill in below form to create an account with us</p>
-                </div>
-                <div class="panel-body">
-                    <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm1.value)">
-                        <div class="row text-bottom">
-                            <div class="col-md-6">
-                                <div class="form-group has-feedback">
-                                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                                    <span class="fa fa-user form-control-feedback text-muted"></span>
-                                    <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">This field is required</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group has-feedback">
-                                    <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                                    <span class="fa fa-user form-control-feedback text-muted"></span>
-                                    <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">This field is required</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row text-bottom">
-                            <div class="col-md-6">
-                                <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
-                                <div class="form-group has-feedback">
-                                    <input class="form-control" id="exampleInputEmail1" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                                    <span class="fa fa-envelope form-control-feedback text-muted"></span>
-                                    <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field is required</span>
-                                    <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('email') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field must be a valid email address</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group has-feedback">
-                                    <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
-                                    <span class="fa fa-lock form-control-feedback text-muted"></span>
-                                    <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div style="margin-bottom: 16px;">
-                            <div style="margin-left: 15px; margin-right: 15px;">
-                                <input type="checkbox" (change)="AgreecheckboxChange($event)"> &nbsp;<a (click)="onAgreeTerm()">{{agreeBtTitle}}</a>
-                               
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="col-sm-6">
-                                <button class="btn btn-block btn-success payment-btn" type="button" (click)="onSignUpNow()">Sign Up Now</button>
-                            </div>
-                            <div class="col-sm-6">
-                                <button class="btn btn-block btn-success payment-btn" type="button" (click)="onFreeTrial()">Free Trial</button>
-                            </div>
-                        </div>
-                    </form>      
-                        
-                   </div>
-</div> -->
-
-
 <div class="app-body">
         <main class="main d-flex align-items-center">
           <div class="container">
@@ -70,81 +5,69 @@
               <div class="col-md-6 mx-auto">
                 <div class="card mx-4">
                   <div class="card-body p-4">
-                             <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm1.value)">
-                                    <h1 class="sign-up-plans" style="text-align: center;">Create An Account</h1>
-                                    <p class="text-muted" style="text-align: center;">Please fill in below form to create an account with us</p>
-                                <div class="row text-bottom">
-                                        <div class="col-md-6">
-                                        <div class="input-group mb-3">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-user"></i></span>
-                                                </div>
-                                                <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                                                <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">This field is required</span>
-                                        </div>
-                                        </div>
-
-                                    <div class="col-md-6">
-                                            <div class="input-group mb-3">
-                                                    <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i class="fa fa-user"></i></span>
-                                                    </div>
-                                                    <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                                                    <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">This field is required</span>
-                                            </div>
+                    <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm1.value)">
+                        <h1 class="sign-up-plans" style="text-align: center;">Create An Account</h1>
+                        <p class="text-muted" style="text-align: center;">Please fill in below form to create an account with us</p>
+                         <div class="row text-bottom">
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-user"></i></span>
                                     </div>
-
-                                    <div class="col-md-6">
-                                            <div class="input-group mb-3">
-                                                    <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                                                    </div>
-                                                    <input class="form-control" id="exampleInputEmail1" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                                                    <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field is required</span>
-                                                    <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('email') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field must be a valid email address</span>
-                                                </div>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                            <div class="input-group mb-3">
-                                                    <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                                                    </div>
-                                                    <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
-                                                    <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
-                                                </div>
-                                    </div> 
-                                    
-                                    <div class="col-md-6">
-                                        <div class="input-group mb-3">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-industry"></i></span>
-                                                </div>
-                                                <select class="form-control" id="industry" formControlName="industry">
-                                                    <option *ngFor="let industry of countries" [value]="industry.id">{{industry.name}}</option>
-                                                  </select>
-                                                  <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">This field is required</span>
-                                            </div>
-                                </div>    
-                                    
-                                </div> 
-                                       
-                                <div style="margin-bottom: 16px;">
-                                    <div style="margin-left: 15px; margin-right: 15px;">
-                                        <input type="checkbox" (change)="AgreecheckboxChange($event)"> &nbsp;<a (click)="onAgreeTerm()">{{agreeBtTitle}}</a>
-                                        <!-- <button class="btn btn-block btn-primary payment-btn" type="button" (click)="onAgreeTerm()">{{agreeBtTitle}}</button> -->
-                                    </div>
+                                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
+                                    <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">This field is required</span>
                                 </div>
-        
-                                <!-- <div>
-                                    <div class="col-sm-6">
-                                        <button class="btn btn-block btn-success payment-btn" type="button" (click)="onSignUpNow()">Sign Up Now</button>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                        </div>
+                                        <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
+                                        <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">This field is required</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                        </div>
+                                        <input class="form-control" id="exampleInputEmail1" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                                        <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('email') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field must be a valid email address</span>
                                     </div>
-                                    <div class="col-sm-6">
-                                        <button class="btn btn-block btn-success payment-btn" type="button" (click)="onFreeTrial()">Free Trial</button>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                        </div>
+                                        <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
+                                        <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
                                     </div>
-                                </div> -->
-                            </form>      
+                            </div> 
+                        
+                        <div class="col-md-6">
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-industry"></i></span>
+                                </div>
+                                <select class="form-control" id="industry" formControlName="industry" [(ngModel)]="industry">
+                                    <option *ngFor="let industry of countries" [value]="industry.id">{{industry.name}}</option>
+                                    </select>
+                                    <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">This field is required</span>
+                            </div>
+                        </div>    
+                        
+                    </div> 
+                            
+                    <div style="margin-bottom: 16px;">
+                        <div style="margin-left: 15px; margin-right: 15px;">
+                            <input type="checkbox" (change)="AgreecheckboxChange($event)"> &nbsp;<a (click)="onAgreeTerm()">{{agreeBtTitle}}</a>
+                        </div>
+                    </div>
+                </form>      
                   </div>
                   <div class="card-footer p-4">
                     <div class="row">
@@ -161,29 +84,123 @@
             </div>
           </div>
         </main>
-     
-      </div>
-      <toaster-container [toasterconfig]="toasterconfig"></toaster-container>
+        <toaster-container [toasterconfig]="toasterconfig"></toaster-container>
 
-      <label>
-        <div id="card-element" class="field is-empty"></div>
-        <span><span>Credit or debit card</span></span>
-    </label>
+      </div>
+     
+      
     <div bsModal #myModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
-                  <h4 class="modal-title">Modal title</h4>
+                  <h4 class="modal-title">Payment Details</h4>
                   <button type="button" class="close" (click)="myModal.hide()" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                   </button>
                 </div>
                 <div class="modal-body">
-                  <p>One fine body&hellip;</p>
+                        <div class="card-body">
+                        <form class="stripe-form">
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-address-card"></i></span>
+                                        </div>
+                                        <input type="text" id="input1-group1" name="address" [(ngModel)]="addressForPayment" class="form-control" placeholder="Address">
+                                        </div>
+                                    </div>
+                                 </div>
+
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-building-o"></i></span>
+                                        </div>
+                                        <input type="text" id="input1-group1" name="city" [(ngModel)]="cityForPayment" class="form-control" placeholder="City">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-flag"></i></span>
+                                        </div>
+                                        <input type="text" id="state" name="city" [(ngModel)]="stateForPayment" class="form-control" placeholder="State">
+                                        </div>
+                                    </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-md-12">
+                                            <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fa fa-file-archive-o"></i></span>
+                                            </div>
+                                            <input type="text" id="zip" name="zip" [(ngModel)]="zipForPayment" class="form-control" placeholder="Zip">
+                                            </div>
+                                        </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-12">
+                                                <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-credit-card"></i></span>
+                                                </div>
+                                                <input type="text" id="nameOnCard" name="nameOnCard" [(ngModel)]="nameOnCard" class="form-control" placeholder="Name On Card">
+                                                </div>
+                                            </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label>Credit or debit card </label>
+                                                    <div class="col-md-12">
+                                                         <div id="card-element" class="field is-empty"></div>
+                                                        </div>
+
+                                                        <div class="outcome">
+                                                                <div class="error" role="alert"></div>
+                                                                <!-- <div class="success" style="dispaly:none">
+                                                                    Success! Your Stripe token is <span class="token"></span>
+                                                                </div> -->
+                                                            </div>
+                                                    </div>
+                                                    
+
+                                          
+                                                
+
+                                            <!-- <div class="form-group row">
+                                                <div class="col-md-12">
+                                                    <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                            <span><span>Credit or debit card</span></span>
+                                                            <div id="card-element" class="field is-empty"></div>                                                                </div>
+                                                    </div>
+                                                </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <div class="col-md-12">
+                                                            <div class="outcome">
+                                                                    <div class="error" role="alert"></div>
+                                                                    <div class="success">
+                                                                        Success! Your Stripe token is <span class="token"></span>
+                                                                    </div>
+                                                                </div>
+                                                    </div>
+                                                </div>                                                           -->
+                        </form>
+                        </div>
                 </div>
                 <div class="modal-footer">
+                        <img class="block-center img-rounded" src="assets/img/stripe_img/outd_powered_by_stripe.png" style="position: absolute; left:10px;" alt="Image" />
                   <button type="button" class="btn btn-secondary" (click)="myModal.hide()">Close</button>
-                  <button type="button" class="btn btn-primary">Save changes</button>
+                  <button type="button" class="btn btn-primary" (click)="onPay()" >Pay</button>
                 </div>
               </div><!-- /.modal-content -->
             </div><!-- /.modal-dialog -->

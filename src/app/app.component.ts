@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { ToastrService,ToastrConfig } from 'ngx-toastr';
 import { UserService} from './shared/users/user.service';
 import { StorageService } from './shared/storage/storage.service';
 import { ColorsService } from '../app/shared/colors/colors.service';
@@ -13,7 +12,7 @@ import { ModalComponent } from './modal/modal.component';
 
 @Component({
   // tslint:disable-next-line
-  providers: [UserService,StorageService,ToastrService,ColorsService],
+  providers: [UserService,StorageService,ColorsService],
   selector: 'body',
   template: '<router-outlet></router-outlet>'
 })

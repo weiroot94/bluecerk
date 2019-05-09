@@ -7,12 +7,11 @@ import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-// import { ToastrModule } from 'ngx-toastr';
-import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
+import { ToasterModule, ToasterService} from 'angular2-toaster/angular2-toaster';
+import { ToastrComponent } from './toastr.component';
 import { HttpClientModule } from '@angular/common/http';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
-//import { ConfirmationDialogComponent  } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
@@ -64,7 +63,7 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
     ChartsModule,
-    ToasterModule.forRoot(),
+    ToasterModule,
     MatDialogModule,
     MatButtonModule,
     ModalModule.forRoot(),
@@ -77,9 +76,9 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     CalendarComponent,
     ModalComponent,
     ModalsComponent,
-    
+    ToastrComponent,
   ],
-  providers: [{ 
+  providers: [ToasterService,{ 
     provide: LocationStrategy,
     useClass: HashLocationStrategy
   }],

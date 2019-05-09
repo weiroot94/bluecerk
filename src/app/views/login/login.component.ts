@@ -24,11 +24,14 @@ export class LoginComponent implements OnInit {
     param = '';
     valForm: FormGroup;
     errText: String = "";
+   
+    private toasterService: ToasterService;
+
     public toasterconfig: ToasterConfig =
-    new ToasterConfig({
-      tapToDismiss: true,
-      timeout: 5000
-    });
+      new ToasterConfig({
+        tapToDismiss: true,
+        timeout: 5000
+      });
 
     subscribe = 0;
     y:any={};
@@ -41,8 +44,9 @@ export class LoginComponent implements OnInit {
         private storage: StorageService,
         private router: Router,
         private route: ActivatedRoute,
-        private mdToast: ToasterService,
+        toasterService: ToasterService,
     ) {
+        this.toasterService = toasterService;
         this.valForm = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
             'password': [null, Validators.required],
@@ -71,7 +75,6 @@ export class LoginComponent implements OnInit {
     }
 
     submitForm($ev, value: any) {
-        debugger;
         $ev.preventDefault();
         for (let c in this.valForm.controls) {
             this.valForm.controls[c].markAsTouched();
@@ -161,7 +164,6 @@ export class LoginComponent implements OnInit {
     }
 
     onGetAccess() {
-        debugger;
         this.router.navigate(['/access']).then( (e) => {
             if (e) {
               console.log("Navigation is successful!");
@@ -173,7 +175,6 @@ export class LoginComponent implements OnInit {
     }
 
     checkLogin() {
-        debugger;
         let apiURL = EnvVariables.CHECK_LOGIN;
         let body = {
             Id: this.userInfo.getUserInfo('id'),
@@ -193,7 +194,6 @@ export class LoginComponent implements OnInit {
        // let header = new Headers({'Content-Type':'application/json'});
        // let options = new RequestOptions({headers:header});
         this.http.post(apiURL, body, options).subscribe(response => {
-            debugger;
             let result = response;
             // .map((response: any) => response.json())
             // .subscribe(response => console.log(response));
@@ -208,13 +208,4 @@ export class LoginComponent implements OnInit {
         this.router.navigate(['/access']);
     }
 
-    // public toast(text, type) {
-    //     var toast: Toast = {
-    //         type: type,
-    //         title: text,
-    //         showCloseButton: true
-    //     };
-        
-    //     this.mdToast.pop(toast);
-    // }
 }

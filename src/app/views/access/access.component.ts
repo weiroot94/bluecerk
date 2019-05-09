@@ -10,19 +10,15 @@ import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
-// import { ModalComponent } from 'ng2-bs3-modal';
-//import { MatButtonModule, MatCardModule,  MatFormFieldModule,MatDialogRef } from '@angular/material';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
 import { MatDialog } from '@angular/material';
-//import{ ConfirmationDialogComponent} from '../../components/shared/confirmation-dialog/confirmation-dialog.component';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
-//import { ToastrService } from 'ngx-toastr';
-// import { ToasterConfig } from 'angular2-toaster';
+import swal from 'sweetalert';
 
-const swal = require('sweetalert');
+//const swal = require('sweetalert');
 @Component({
     selector: 'access',
     templateUrl: './access.component.html',
@@ -30,23 +26,18 @@ const swal = require('sweetalert');
 })
 export class AccessComponent {
 
-   
-    // public largeModal;
-    // public smallModal;
-    // public primaryModal;
-    // public successModal;
-    // public warningModal;
-    // public dangerModal;
-    // public infoModal;
+    private toasterService: ToasterService;
 
-    // @ViewChild('equipmentDlg') equipmentDlg: MatDialogRef;
-    // @ViewChild('confirmDlg') confirmDlg: MatDialogRef;
-    // @ViewChild('termDlg') termDlg: MatDialogRef;
+    public toasterconfig: ToasterConfig =
+      new ToasterConfig({
+        tapToDismiss: true,
+        timeout: 5000
+      });
+
     @ViewChild('fileInput') fileInput: ElementRef;
     @ViewChild('fileInput1') fileInput1: ElementRef;
     @ViewChild('productImg') productImg: ElementRef;
     @ViewChild('productImg1') productImg1: ElementRef;
-    // @ViewChild('paymentDlg') paymentDlg: ModalComponent;
     @ViewChild('myModal') public myModal:ModalDirective;
     searchOpt: any = {
         type: 'All',
@@ -62,6 +53,7 @@ export class AccessComponent {
     card: any;
     firstName = "";
     lastName = "";
+    industry= -1;
     email = "";
     password = "";
     addressForPayment = "";
@@ -83,15 +75,7 @@ export class AccessComponent {
     {'id':4, 'name': 'Construction'},
     {'id':5, 'name': 'Restaurants'}];
 
-    public toasterconfig: ToasterConfig =
-    new ToasterConfig({
-      positionClass: 'toast-top-center',
-        showCloseButton: true, 
-        tapToDismiss: false, 
-        timeout: 5000
-    });
-
-    private toasterService: ToasterService;
+       
     constructor(
         public colors: ColorsService,
         public http: HttpClient,
@@ -99,11 +83,12 @@ export class AccessComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private Toster: ToasterService,
+       // private Toster: ToasterService,
         fb: FormBuilder,
         public dialog: MatDialog,
-      
+        toasterService: ToasterService,
     ) {
+        this.toasterService = toasterService;
         this.valForm1 = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
             'password': [null, Validators.required],
@@ -147,13 +132,9 @@ export class AccessComponent {
 
     checkValidation()
     {
-        debugger;
-        //this.toasterService.pop('success', 'Success Toaster', 'This is toaster description');
-        this.Toster.pop("Please select user type!", "failed");
         for (let controller in this.valForm1.controls) {
             this.valForm1.get(controller).markAsTouched();
           }
-
           if(this.valForm1.invalid) {
               return false;
           }
@@ -164,22 +145,22 @@ export class AccessComponent {
     }
 
     onSignUpNow() {
-        debugger;
-     
+        this.paymentType = this.industry;
         if(this.paymentType == -1) {
             //  this.toast.success("I'm a toast!", "Success!");
-            this.Toster.pop("Please select user type!", "failed");
+            this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');
+            //this.Toster.pop("Please select user type!", "failed");
         
         }
 
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
-            this.Toster.pop("Please input your information", "failed");
+            this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
            
         }
 
         if(!this.termAgreed) {
-            this.Toster.pop("Please agree with terms of use and privacy", "failed");
-          
+            this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
+          return;
         }
 
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
@@ -245,10 +226,9 @@ export class AccessComponent {
                 successElement.classList.add('visible');
             } else if (result.error) {
                 errorElement.textContent = result.error.message;
-                errorElement.classList.add('visible');
+                //errorElement.classList.add('visible');
             }
         }
-        
 
         card.addEventListener('change', function(event) {
             setOutcome(event);
@@ -264,25 +244,20 @@ export class AccessComponent {
         });
 
         this.myModal.show();
-        
-        //this.paymentDlg.open();
    
 }
     onFreeTrial() {
-        debugger;
+        this.paymentType = this.industry;
         if(this.paymentType == -1) {
-            this.Toster.pop("Please select user type!", "failed");
-            
+            this.toasterService.pop('Failed', 'Failed Toaster','Please select user type!');
         }
         
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
-            this.Toster.pop("Please input your information", "failed");
-         
+            this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
 
         if(!this.termAgreed) {
-            this.Toster.pop("Please agree with terms of use and privacy", "failed");
-           
+            this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
         }
 
         switch(this.paymentType) {
@@ -309,17 +284,14 @@ export class AccessComponent {
 
     onPay() {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
-            this.Toster.pop("Please input your information", "failed");
-        
+            this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
-
         var promise = this.stripeObj;
         promise.then((result) => {
             console.log("Test card result", result);
 
             if(result.error) {
-                this.Toster.pop(result.error.message, "failed");
-              
+                this.toasterService.pop('Failed', 'Failed Toaster',result.error.message);
             }
             console.log("CARD RESULT", result.token);
             let params = {
@@ -332,7 +304,6 @@ export class AccessComponent {
                 NameOnCard: this.nameOnCard
             };
             console.log("Create Card PARAM", params);
-            //this.paymentDlg.close();
             this.showLoadingSpinner = true;
 
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
@@ -384,33 +355,32 @@ export class AccessComponent {
         this.showLoadingSpinner = true;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             //let u = response;
             this.u.success= response['Success'];
-            this.u.code= response['code'];
+            this.u.code= response['Code'];
             //let result = response.json();
             //console.log("register result:", result);
-            if(this.u == true) {
+            if(this.u.success == true) {
                 this.sweetalertDemo3();
                 this.clearValues();
                 this.router.navigate(['/login']);
             } else {
                 console.log(this.u.code);
-                if(this.u.Code == 401) {
-                    this.Toster.pop("This account is already registered", "failed");
-                    }
-                this.Toster.pop("Failed on registering with document!", "failed");
+                if(this.u.code == 401) {
+                    this.toasterService.pop('Failed', 'Failed Toaster','This account is already registered');
+                }
+                this.toasterService.pop('Failed', 'Failed Toaster','Failed on registering with document!');
             }
             this.showLoadingSpinner = false;
         }, error => {
-            this.Toster.pop("Error on http request!", "failed");
+            this.toasterService.pop('Failed', 'Failed Toaster','Error on http request!');
             this.showLoadingSpinner = false;
         });
     }
 
     sweetalertDemo3() {
         console.log("sweatalert");
-        swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
+         swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
     }
 
     onCancelPaymentDialog() {
@@ -441,20 +411,4 @@ export class AccessComponent {
         window.open("http://dasolgroup.freshdesk.com/", "_blank");
     }
 
-    // public toast: Toast = {
-    //     type: 'success',
-    //     title: 'close button',
-    //     showCloseButton: true
-    // };
-    
-
-    // public toast(text, type) {
-    //     var toast: ToastrService = {
-    //         Type: type,
-    //         title: text,
-    //         showCloseButton: true
-    //     };
-        
-    //     this.to.pop(toast);
-    // }
 }

@@ -80,7 +80,6 @@ export class GroupComponent {
     }
 
     onMembers(evt, item) {
-        debugger;
         evt.stopPropagation();
         this.storage.setValue('SEL_GROUP', item);
         this.router.navigate(['/main/group-manager']);
