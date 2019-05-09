@@ -15,10 +15,37 @@
   <meta name="description" content="CoreUI Pro Angular Admin Template">
   <meta name="author" content="Łukasz Holeczek">
   <meta name="keyword" content="Bootstrap,Admin,Template,Free,Angular,Dashboard,Typescript">
-	<link rel="shortcut icon" href="assets/favicon.ico">
-	<title>CoreUI Pro Angular Admin Template</title>
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <!-- <link rel="stylesheet" type="text/css" href="https://npmcdn.com/angular2-toaster@3.0.1/toaster.css" /> -->
+  <title>CoreUI Pro Angular Admin Template</title>
+  <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body class="app">
   <!-- App Loading... -->
+  <div class="preloader">
+    <div class="preloader-progress">
+        <div class="preloader-progress-bar"></div>
+    </div>
+</div>
+<script>
+    window.fcWidget.init({
+        token: "5c965594-cb3d-4e5e-9dc2-8f0f19a3a2cd",
+        host: "https://wchat.freshchat.com"
+    });
+</script>
+<script>
+CKEDITOR.replace( 'editor1' );
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-125718121-4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'UA-125718121-4');
+</script>
 </body>
 </html>

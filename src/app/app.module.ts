@@ -2,22 +2,23 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
-import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
+import { ModalComponent } from 'ng2-bs3-modal';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
-
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ToastrModule } from 'ngx-toastr';
+import { ToasterModule, ToasterService} from 'angular2-toaster/angular2-toaster';
+import { ToastrComponent } from './toastr.component';
 import { HttpClientModule } from '@angular/common/http';
-
+import {MatDialogModule} from '@angular/material/dialog';
+import {MatButtonModule} from '@angular/material/button';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
 
 import { AppComponent } from './app.component';
-
-
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { ModalsComponent } from './modals.component';
 // Import containers
 import { DefaultLayoutComponent } from './containers';
 
@@ -33,7 +34,6 @@ import {
   AppHeaderModule,
   AppFooterModule,
   AppSidebarModule,
- 
  } from '@coreui/angular';
 
 // Import routing module
@@ -44,6 +44,7 @@ import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChartsModule } from 'ng2-charts';
 import { CalendarComponent } from './components/calendar/calendar.component';
+//import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 
 @NgModule({
   imports: [
@@ -62,8 +63,10 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
     ChartsModule,
-    ToastrModule.forRoot()
-   
+    ToasterModule,
+    MatDialogModule,
+    MatButtonModule,
+    ModalModule.forRoot(),
   ],
   declarations: [
     AppComponent,
@@ -72,12 +75,14 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     AccessComponent,
     CalendarComponent,
     ModalComponent,
-    
+    ModalsComponent,
+    ToastrComponent,
   ],
-  providers: [{ 
+  providers: [ToasterService,{ 
     provide: LocationStrategy,
     useClass: HashLocationStrategy
   }],
-  bootstrap: [ AppComponent ]
+  bootstrap: [ AppComponent ],
+  entryComponents:[],
 })
 export class AppModule { }
