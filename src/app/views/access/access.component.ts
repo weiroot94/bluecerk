@@ -16,9 +16,8 @@ import { MatDialog } from '@angular/material';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
-import swal from 'sweetalert';
-
-//const swal = require('sweetalert');
+import Swal from 'sweetalert2/dist/sweetalert2.js'
+import 'sweetalert2/src/sweetalert2.scss'
 @Component({
     selector: 'access',
     templateUrl: './access.component.html',
@@ -147,22 +146,14 @@ export class AccessComponent {
     onSignUpNow() {
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
-            //  this.toast.success("I'm a toast!", "Success!");
-            this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');
-            //this.Toster.pop("Please select user type!", "failed");
-        
+            this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');        
         }
-
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
-           
         }
-
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
-          return;
         }
-
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
         this.stripeObj = stripe;
         var elements = stripe.elements();
@@ -226,7 +217,7 @@ export class AccessComponent {
                 successElement.classList.add('visible');
             } else if (result.error) {
                 errorElement.textContent = result.error.message;
-                //errorElement.classList.add('visible');
+                errorElement.classList.add('visible');
             }
         }
 
@@ -286,7 +277,10 @@ export class AccessComponent {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
-        var promise = this.stripeObj;
+        var promise = this.stripeObj.createToken(this.card);
+        //this.stripeObj.then
+
+        
         promise.then((result) => {
             console.log("Test card result", result);
 
@@ -308,27 +302,32 @@ export class AccessComponent {
 
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
-                let g = response;
-              //  let result = response.json();
-            //     if(result.code == 201) {
-            //         this.userInfo.setStripeAccountId(result.customerID);
-            //         this.customerId = result.customerID;
-            //         this.paidAccount = 1;
-            //         this.registerAccount();
-            //         console.log("User Info", this.userInfo);
-            //         this.mdToast.success("Your membership is purchased successfully", "success");
-            //     } else {
-            //         if(result.code == 199 || result.code == 200) {
-            //             this.mdToast.success(result.codeText, "failed");
-            //             this.showLoadingSpinner = false;
-            //             return;
-            //         }
-            //     }
-            //     console.log("STRIPE CUSTOMER RESULT", result);
-            //     this.showLoadingSpinner = false;
-            // }, error => {
-            //     this.mdToast.success("Error on http request!", "failed");
-            //     this.showLoadingSpinner = false;
+               // let g = response;
+               // this.u.success= response['Success'];
+                this.u.code= response['code'];
+               //let result = response.json();
+                if(this.u.code == 201) {
+                    this.userInfo.setStripeAccountId(result.customerID);
+                    this.customerId = result.customerID;
+                    this.paidAccount = 1;
+                    this.registerAccount();
+                    console.log("User Info", this.userInfo);
+                    this.toasterService.pop('success', 'Success Toaster','Your membership is purchased successfully');
+                    //this.toasterService.success("Your membership is purchased successfully", "success");
+                } else {
+                    if(this.u.code == 199 || result.code == 200) {
+                        this.toasterService.pop('success', 'Success Toaster',result.codeText);
+                       // this.mdToast.success(result.codeText, "failed");
+                        this.showLoadingSpinner = false;
+                        return;
+                    }
+                }
+                console.log("STRIPE CUSTOMER RESULT", result);
+                this.showLoadingSpinner = false;
+            }, error => {
+                this.toasterService.pop('failed', 'Failed Toaster','Error on http request!');
+          // this.mdToast.success("Error on http request!", "failed");
+                this.showLoadingSpinner = false;
            });
         });
     }
@@ -380,7 +379,14 @@ export class AccessComponent {
 
     sweetalertDemo3() {
         console.log("sweatalert");
-         swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
+       
+        Swal.fire({
+            type: 'success',
+            title: 'Your account is registered successfully!',
+            text: 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!!',
+            // footer: '<a href>Why do I have this issue?</a>'
+          })
+        //  swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
     }
 
     onCancelPaymentDialog() {
