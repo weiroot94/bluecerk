@@ -8,8 +8,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
-import { ToasterConfig } from 'angular2-toaster';
+//import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
+import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
+//import { ToasterConfig } from 'angular2-toaster';
 import 'rxjs/add/operator/map';
 
 // import { ToasterConfig } from 'angular2-toaster';
@@ -23,10 +24,17 @@ export class LoginComponent implements OnInit {
     param = '';
     valForm: FormGroup;
     errText: String = "";
-    public config : ToastrConfig = new ToasterConfig({
-        positionClass: 'toast-bottom-right'
-    });
+   
+    private toasterService: ToasterService;
+
+    public toasterconfig: ToasterConfig =
+      new ToasterConfig({
+        tapToDismiss: true,
+        timeout: 5000
+      });
+
     subscribe = 0;
+    y:any={};
 
     constructor(
         //public settings: SettingsService,
@@ -36,8 +44,9 @@ export class LoginComponent implements OnInit {
         private storage: StorageService,
         private router: Router,
         private route: ActivatedRoute,
-        private mdToast: ToastrService,
+        toasterService: ToasterService,
     ) {
+        this.toasterService = toasterService;
         this.valForm = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
             'password': [null, Validators.required],
@@ -66,7 +75,6 @@ export class LoginComponent implements OnInit {
     }
 
     submitForm($ev, value: any) {
-        debugger;
         $ev.preventDefault();
         for (let c in this.valForm.controls) {
             this.valForm.controls[c].markAsTouched();
@@ -89,58 +97,59 @@ export class LoginComponent implements OnInit {
             });
             //let options = new RequestOptions({headers:header});
             this.http.post(apiURL, body, options).subscribe(response => {
-                let y= response;
-                // let result = response.json();
-                // console.log("USER INFO", result);
-                // if(result.Success == true) {
-                //     this.errText = '';
-                //     let info = result.Data;
-                //     info.password = value.password;
-                //     this.userInfo.setUserInfo(info, value.remember);
-                //     console.log("Account Type", info.accountType);
-                //     if(info.accountType == 1) {
-                //         if(info.termAgreed == 0) {
-                //             this.router.navigate(['/confirm']);
-                //             return;
-                //         } else {
-                //             this.router.navigate(['/trainer']);
-                //         }
-                //     }
-                //     else if(info.accountType == 2) {
-                //         this.router.navigate(['/tech']);
-                //     }
-                //     else {
-                //         console.log("Admin Info", info);
-                //         if(info.type == 0) {
-                //             this.router.navigate(['/main']);
-                //         } else {
-                //             if(info.type == 2 && info.verified == 0) {
-                //                 this.errText = "You are not verified yet";
-                //                 return;
-                //             }
+                this.y.Success= response['Success'];
+                this.y.Data=response['Data'];
+                //let result = response.json();
+                console.log("USER INFO", this.y);
+                if(this.y.Success == true) {
+                    this.errText = '';
+                    let info = this.y.Data;
+                    info.password = value.password;
+                    this.userInfo.setUserInfo(info, value.remember);
+                    console.log("Account Type", info.accountType);
+                    if(info.accountType == 1) {
+                        if(info.termAgreed == 0) {
+                            this.router.navigate(['/dashboard']);
+                            return;
+                        } else {
+                            this.router.navigate(['/dashboard']);
+                        }
+                    }
+                    else if(info.accountType == 2) {
+                        this.router.navigate(['/dashboard']);
+                    }
+                    else {
+                        console.log("Admin Info", info);
+                        if(info.type == 0) {
+                            this.router.navigate(['/dashboard']);
+                        } else {
+                            if(info.type == 2 && info.verified == 0) {
+                                this.errText = "You are not verified yet";
+                                return;
+                            }
 
-                //             if(info.type == 1) {
-                //                 this.router.navigate(['/manufacture']);
-                //             } else if(info.type == 2 || info.type == 5) {
-                //                 this.router.navigate(['/gym']);
-                //             } else if(info.type == 3) {
-                //                 this.router.navigate(['/personal_trainer']);
-                //             } else if(info.type == 6) {
-                //                 if(this.subscribe == 1) {
-                //                     this.router.navigate(['/tech_manager/unsubscribe']);
-                //                 }
-                //                 else {
-                //                     this.router.navigate(['/tech_manager']);
-                //                 }
-                //             } else if(info.type == 7) {
-                //                 this.router.navigate(['/data_entry']);
-                //             }
-                //         }
-                //     }
+                            if(info.type == 1) {
+                                this.router.navigate(['/dashboard']);
+                            } else if(info.type == 2 || info.type == 5) {
+                                this.router.navigate(['/dashboard']);
+                            } else if(info.type == 3) {
+                                this.router.navigate(['/dashboard']);
+                            } else if(info.type == 6) {
+                                if(this.subscribe == 1) {
+                                    this.router.navigate(['/dashboard']);
+                                }
+                                else {
+                                    this.router.navigate(['/dashboard']);
+                                }
+                            } else if(info.type == 7) {
+                                this.router.navigate(['/dashboard']);
+                            }
+                        }
+                    }
                     
-                // } else {
-                //     this.errText = "Invalid credentials!";
-                // }
+                } else {
+                    this.errText = "Invalid credentials!";
+                }
             }, error => {
                 this.errText = 'Error occurred in network! Try again later!';
             });
@@ -166,7 +175,6 @@ export class LoginComponent implements OnInit {
     }
 
     checkLogin() {
-        debugger;
         let apiURL = EnvVariables.CHECK_LOGIN;
         let body = {
             Id: this.userInfo.getUserInfo('id'),
@@ -186,7 +194,6 @@ export class LoginComponent implements OnInit {
        // let header = new Headers({'Content-Type':'application/json'});
        // let options = new RequestOptions({headers:header});
         this.http.post(apiURL, body, options).subscribe(response => {
-            debugger;
             let result = response;
             // .map((response: any) => response.json())
             // .subscribe(response => console.log(response));
@@ -201,13 +208,4 @@ export class LoginComponent implements OnInit {
         this.router.navigate(['/access']);
     }
 
-    // public toast(text, type) {
-    //     var toast: Toast = {
-    //         type: type,
-    //         title: text,
-    //         showCloseButton: true
-    //     };
-        
-    //     this.mdToast.pop(toast);
-    // }
 }

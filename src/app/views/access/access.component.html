@@ -47,7 +47,26 @@
                                         <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
                                     </div>
                             </div> 
-                        
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                        </div>
+                                        <!-- <input type="text" [(ngModel)]="phoneNumber" name="field" formControlName="phoneNumber" phone="CN"/> -->
+                                        <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="phoneNumber" type="text" [textMask]="{mask: phoneMask}" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
+                                        <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('required') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('phoneNumber') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field must be a valid phoneNumber </span>
+                                </div>
+                            </div>
+                          <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-building-o"></i></span>
+                                        </div>
+                                        <input class="form-control" id="examplecompanyName" [(ngModel)]="companyName" type="text" name="companyName" placeholder="Company Name" formControlName="companyName" required="" />
+                                        <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">This field is required</span>
+                                </div>
+                            </div>                        
                         <div class="col-md-6">
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
@@ -107,7 +126,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fa fa-address-card"></i></span>
                                         </div>
-                                        <input type="text" id="input1-group1" name="address" [(ngModel)]="addressForPayment" class="form-control" placeholder="Address">
+                                        <input type="text" id="input1-group1" name="address" [(ngModel)]="addressForPayment" class="form-control field is-empty" placeholder="Address">
                                         </div>
                                     </div>
                                  </div>
@@ -118,7 +137,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fa fa-building-o"></i></span>
                                         </div>
-                                        <input type="text" id="input1-group1" name="city" [(ngModel)]="cityForPayment" class="form-control" placeholder="City">
+                                        <input type="text" id="city" name="city" [(ngModel)]="cityForPayment" class="form-control field is-empty"  placeholder="City">
                                         </div>
                                     </div>
                                 </div>
@@ -129,7 +148,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fa fa-flag"></i></span>
                                         </div>
-                                        <input type="text" id="state" name="city" [(ngModel)]="stateForPayment" class="form-control" placeholder="State">
+                                        <input type="text" id="state" name="state" [(ngModel)]="stateForPayment" class="form-control field is-empty" placeholder="State">
                                         </div>
                                     </div>
                                     </div>
@@ -140,7 +159,7 @@
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fa fa-file-archive-o"></i></span>
                                             </div>
-                                            <input type="text" id="zip" name="zip" [(ngModel)]="zipForPayment" class="form-control" placeholder="Zip">
+                                            <input type="text" id="zip" name="zip" [(ngModel)]="zipForPayment" class="form-control field is-empty" placeholder="Zip">
                                             </div>
                                         </div>
                                         </div>
@@ -151,7 +170,7 @@
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i class="fa fa-credit-card"></i></span>
                                                 </div>
-                                                <input type="text" id="nameOnCard" name="nameOnCard" [(ngModel)]="nameOnCard" class="form-control" placeholder="Name On Card">
+                                                <input type="text" id="nameOnCard" name="nameOnCard" [(ngModel)]="nameOnCard" class="form-control field is-empty" placeholder="Name On Card">
                                                 </div>
                                             </div>
                                             </div>
@@ -164,9 +183,9 @@
 
                                                         <div class="outcome">
                                                                 <div class="error" role="alert"></div>
-                                                                <!-- <div class="success" style="dispaly:none">
+                                                                 <div class="success" >
                                                                     Success! Your Stripe token is <span class="token"></span>
-                                                                </div> -->
+                                                                </div>
                                                             </div>
                                                     </div>
                                                     

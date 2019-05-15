@@ -41,88 +41,128 @@ export const navItems: NavData[] = [
   },
   {
     title: true,
-    name: 'Schedule'
+    name: 'People'
   },
   {
-    name: 'Equipment',
+    name: 'Technician List',
+    //url: '/user',
+    url: '/tech',
+    icon: 'icon-user',
+  },
+  {
+    name: 'Manager List',
+    //url: '/theme/typography',
+    url:'/manager',
+    icon: 'icon-user-follow'
+  },
+  {
+    name: 'Groups',
     url: '/user',
-    icon: 'icon-printer'
+    icon: 'icon-organization'
   },
   {
-    name: 'Equipment Type',
+    name: 'Scheduler',
     url: '/theme/typography',
     icon: 'icon-wrench'
   },
   {
-    title: true,
-    name: 'Components'
-  },
-  {
-    name: 'Brand/Manufacturer',
-    url: '/user',
+    name: 'Add',
+    url: '/theme/typography',
     icon: 'icon-note'
   },
   {
-    name: 'EquiBuy Blue Tagpment',
-    url: '/user',
-    icon: 'icon-drop'
+    title: true,
+    name: 'Equipment'
   },
   {
-    name: 'Subscription Manager',
+    name: 'Equipment List',
+    url: '/user',
+    icon: 'icon-wrench'
+  },
+  {
+    name: 'Equipment Type',
+    url: '/user',
+    icon: 'icon-wrench'
+  },
+  {
+    name: 'Brad/Manufacturer',
     url: '/theme/typography',
     icon: 'icon-pencil'
   },
   {
     title: true,
-    name: 'Components'
+    name: 'Customers'
   },
   {
-    name: 'Data Entry',
+    name: 'Customer List',
     url: '/user',
-    icon: 'icon-list'
+    icon: 'icon-user'
   },
   
   {
-    name: 'Email Schedule',
+    name: 'Create Work Order',
     url: '/google-maps',
     icon: 'icon-envelope',
   
   }, 
   {
-    name: 'Subscribe',
+    name: 'Invoicing (for a later date)',
     url: '/google-maps',
     icon: 'icon-map',
   
   }, 
   {
-    name: 'Group',
+    title: true,
+    name: 'Tags'
+  },
+  {
+    name: 'Purchased Tags',
+    url: '/user',
+    icon: 'icon-list'
+  },
+  
+  {
+    name: 'Buy Tags',
     url: '/google-maps',
-    icon: 'icon-map',
+    icon: 'icon-envelope',
   
   }, 
   {
-    name: 'Technician Manager',
-    url: '/google-maps',
-    icon: 'icon-user-follow',
-   
-  }, 
+    title: true,
+    name: 'Profile'
+  },
   {
-    name: 'Technician',
+    name: 'Company Profile (company logo, address, etc)',
+    url: '/user',
+    icon: 'icon-list'
+  },
+  {
+    name: 'Edit Profile',
     url: '/google-maps',
-    icon: 'icon-user',
+    icon: 'icon-envelope',
   
   }, 
   {
-    name: 'Technician List',
+    name: 'Unsubscribe from Emails',
     url: '/google-maps',
-    icon: 'icon-map',
-   
+    icon: 'icon-envelope',
   }, 
   {
-    name: 'Company',
-    url: '/tech_manager/customer',
-    icon:'',
-},
+    title: true,
+    name: 'Billing'
+  },
+  {
+    name: 'Subscription Manager',
+    url: '/user',
+    icon: 'icon-list'
+  },
+  {
+    name: 'Update Payment Methods',
+    url: '/google-maps',
+    icon: 'icon-envelope',
+  
+  }, 
+  
   {
     name: 'Pages',
     url: '/pages',
@@ -138,89 +178,7 @@ export const navItems: NavData[] = [
         url: '/access',
         icon: 'icon-star'
       },
-      {
-        name: 'Register',
-        url: '/register',
-        icon: 'icon-star'
-      },
-      {
-        name: 'Error 404',
-        url: '/404',
-        icon: 'icon-star'
-      },
-      {
-        name: 'Error 500',
-        url: '/500',
-        icon: 'icon-star'
-      }
     ]
   },
-  {
-    name: 'Disabled',
-    url: '/dashboard',
-    icon: 'icon-ban',
-    badge: {
-      variant: 'secondary',
-      text: 'NEW'
-    },
-    attributes: {disabled: true},
-  },
-  {
-    name: 'Apps',
-    url: '/apps',
-    icon: 'icon-layers',
-    children: [
-      {
-        name: 'Invoicing',
-        url: '/apps/invoicing',
-        icon: 'icon-speech',
-        children: [
-          {
-            name: 'Invoice',
-            url: '/apps/invoicing/invoice',
-            icon: 'icon-speech',
-            badge: {
-              variant: 'danger',
-              text: 'PRO'
-            }
-          }
-        ]
-      },
-      {
-        name: 'Email',
-        url: '/apps/email',
-        icon: 'icon-speech',
-        children: [
-          {
-            name: 'Inbox',
-            url: '/apps/email/inbox',
-            icon: 'icon-speech',
-            badge: {
-              variant: 'danger',
-              text: 'PRO'
-            }
-          },
-          {
-            name: 'Message',
-            url: '/apps/email/message',
-            icon: 'icon-speech',
-            badge: {
-              variant: 'danger',
-              text: 'PRO'
-            }
-          },
-          {
-            name: 'Compose',
-            url: '/apps/email/compose',
-            icon: 'icon-speech',
-            badge: {
-              variant: 'danger',
-              text: 'PRO'
-            }
-          }
-        ]
-      }
-    ]
-  }
 ];
 

@@ -1,5 +1,5 @@
 import { validate } from 'codelyzer/walkerFactory/walkerFn';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef ,ViewEncapsulation} from '@angular/core';
 import { HttpClient,HttpHeaders} from '@angular/common/http';
 import {Headers} from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
@@ -16,13 +16,13 @@ import { MatDialog } from '@angular/material';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
-import swal from 'sweetalert';
-
-//const swal = require('sweetalert');
+import Swal from 'sweetalert2/dist/sweetalert2.js'
+import 'sweetalert2/src/sweetalert2.scss'
 @Component({
     selector: 'access',
     templateUrl: './access.component.html',
-    styleUrls: ['./access.component.scss']
+    styleUrls: ['./access.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class AccessComponent {
 
@@ -44,7 +44,6 @@ export class AccessComponent {
         name: '',
         address: '',
     };
-
     u:any={};
     valForm1: FormGroup;
     curMembership = 0;
@@ -53,9 +52,11 @@ export class AccessComponent {
     card: any;
     firstName = "";
     lastName = "";
+    companyName = "";
     industry= -1;
     email = "";
     password = "";
+    phoneNumber="";
     addressForPayment = "";
     cityForPayment = "";
     stateForPayment = "";
@@ -68,6 +69,7 @@ export class AccessComponent {
     paidAccount = 0;
     termAgreed = 0;
     agreeBtTitle = "Agree with terms of use and privacy";
+    phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
 
     countries = [{'id':1, 'name':'HVAC'}, 
     {'id':2, 'name': 'Commercial Services'}, 
@@ -87,6 +89,7 @@ export class AccessComponent {
         fb: FormBuilder,
         public dialog: MatDialog,
         toasterService: ToasterService,
+
     ) {
         this.toasterService = toasterService;
         this.valForm1 = fb.group({
@@ -94,8 +97,9 @@ export class AccessComponent {
             'password': [null, Validators.required],
             'firstName': [null, Validators.required],
             'lastName': [null, Validators.required],
+            'companyName': [null, Validators.required], 
             'verified method': [],
-            'phoneNumber': [],
+            'phoneNumber': [null, Validators.required],
             'industry':[null, Validators.required],
         });
     }
@@ -147,22 +151,15 @@ export class AccessComponent {
     onSignUpNow() {
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
-            //  this.toast.success("I'm a toast!", "Success!");
-            this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');
-            //this.Toster.pop("Please select user type!", "failed");
-        
+            this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');        
         }
-
-        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
+        if(this.email == "" || this.firstName == "" || this.lastName == "" ||this.companyName == ""|| this.password == "" ||this.phoneNumber=="") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
-           
         }
-
+        
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
-          return;
         }
-
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
         this.stripeObj = stripe;
         var elements = stripe.elements();
@@ -226,7 +223,7 @@ export class AccessComponent {
                 successElement.classList.add('visible');
             } else if (result.error) {
                 errorElement.textContent = result.error.message;
-                //errorElement.classList.add('visible');
+                errorElement.classList.add('visible');
             }
         }
 
@@ -247,12 +244,13 @@ export class AccessComponent {
    
 }
     onFreeTrial() {
+        debugger;
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please select user type!');
         }
         
-        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
+        if(this.email == "" || this.firstName == "" || this.lastName == ""||this.companyName == "" || this.password == "" ||this.phoneNumber=="") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
 
@@ -279,14 +277,27 @@ export class AccessComponent {
         }
         
         this.paidAccount = 0;
-        this.registerAccount();
+        for (let controller in this.valForm1.controls) {
+            this.valForm1.get(controller).markAsTouched();
+          }
+          if(this.valForm1.invalid) {
+              return false;
+          }
+         else
+        {
+            this.registerAccount();
+        }
+        
     }
 
     onPay() {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
-        var promise = this.stripeObj;
+        var promise = this.stripeObj.createToken(this.card);
+        //this.stripeObj.then
+
+        
         promise.then((result) => {
             console.log("Test card result", result);
 
@@ -308,27 +319,32 @@ export class AccessComponent {
 
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
-                let g = response;
-              //  let result = response.json();
-            //     if(result.code == 201) {
-            //         this.userInfo.setStripeAccountId(result.customerID);
-            //         this.customerId = result.customerID;
-            //         this.paidAccount = 1;
-            //         this.registerAccount();
-            //         console.log("User Info", this.userInfo);
-            //         this.mdToast.success("Your membership is purchased successfully", "success");
-            //     } else {
-            //         if(result.code == 199 || result.code == 200) {
-            //             this.mdToast.success(result.codeText, "failed");
-            //             this.showLoadingSpinner = false;
-            //             return;
-            //         }
-            //     }
-            //     console.log("STRIPE CUSTOMER RESULT", result);
-            //     this.showLoadingSpinner = false;
-            // }, error => {
-            //     this.mdToast.success("Error on http request!", "failed");
-            //     this.showLoadingSpinner = false;
+               // let g = response;
+               // this.u.success= response['Success'];
+                this.u.code= response['code'];
+               //let result = response.json();
+                if(this.u.code == 201) {
+                    this.userInfo.setStripeAccountId(result.customerID);
+                    this.customerId = result.customerID;
+                    this.paidAccount = 1;
+                    this.registerAccount();
+                    console.log("User Info", this.userInfo);
+                    this.toasterService.pop('success', 'Success Toaster','Your membership is purchased successfully');
+                    //this.toasterService.success("Your membership is purchased successfully", "success");
+                } else {
+                    if(this.u.code == 199 || result.code == 200) {
+                        this.toasterService.pop('success', 'Success Toaster',result.codeText);
+                       // this.mdToast.success(result.codeText, "failed");
+                        this.showLoadingSpinner = false;
+                        return;
+                    }
+                }
+                console.log("STRIPE CUSTOMER RESULT", result);
+                this.showLoadingSpinner = false;
+            }, error => {
+                this.toasterService.pop('failed', 'Failed Toaster','Error on http request!');
+          // this.mdToast.success("Error on http request!", "failed");
+                this.showLoadingSpinner = false;
            });
         });
     }
@@ -342,7 +358,8 @@ export class AccessComponent {
             LastName: this.lastName,
             GymId: 0, 
             VerifyType: this.verifyType,
-            PhoneNumber: "",
+            PhoneNumber: this.phoneNumber,
+            companyName:this.companyName,
             DocumentUrl: "",
             AccountId: this.customerId,
             Address: this.addressForPayment,
@@ -351,10 +368,11 @@ export class AccessComponent {
 
         }
         console.log("payment params:", params);
-
+debugger;
         this.showLoadingSpinner = true;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             //let u = response;
             this.u.success= response['Success'];
             this.u.code= response['Code'];
@@ -373,6 +391,7 @@ export class AccessComponent {
             }
             this.showLoadingSpinner = false;
         }, error => {
+            debugger;
             this.toasterService.pop('Failed', 'Failed Toaster','Error on http request!');
             this.showLoadingSpinner = false;
         });
@@ -380,7 +399,14 @@ export class AccessComponent {
 
     sweetalertDemo3() {
         console.log("sweatalert");
-         swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
+       
+        Swal.fire({
+            type: 'success',
+            title: 'Your account is registered successfully!',
+            text: 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!!',
+            // footer: '<a href>Why do I have this issue?</a>'
+          })
+        //  swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
     }
 
     onCancelPaymentDialog() {
@@ -397,6 +423,8 @@ export class AccessComponent {
         this.email = "";
         this.password = "";
         this.userType = "";
+        this.phoneNumber="";
+        this.companyName == "";
     }
 
     onSelectTd(id) {
