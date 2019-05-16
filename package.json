@@ -48,7 +48,6 @@
     "@fullcalendar/daygrid": "^4.1.0",
     "@ngx-translate/core": "8.0.0",
     "@ngx-translate/http-loader": "0.0.3",
-    "@types/xlsx": "0.0.36",
     "Flot": "github:flot/flot#v0.8.3",
     "angular-calendar": "^0.26.6",
     "angular2-datatable": "^0.6.0",

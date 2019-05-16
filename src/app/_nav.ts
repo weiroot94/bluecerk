@@ -31,154 +31,148 @@ export interface NavData {
 
 export const navItems: NavData[] = [
   {
-    name: 'Dashboard',
-    url: '/dashboard',
-    icon: 'icon-speedometer',
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
     badge: {
-      variant: 'info',
-      text: 'NEW'
+      variant: "info",
+      text: "NEW"
     }
   },
   {
     title: true,
-    name: 'People'
+    name: "People"
   },
   {
-    name: 'Technician List',
+    name: "Technician List",
     //url: '/user',
-    url: '/tech',
-    icon: 'icon-user',
+    url: "/tech",
+    icon: "icon-user"
   },
   {
-    name: 'Manager List',
+    name: "Manager List",
     //url: '/theme/typography',
-    url:'/manager',
-    icon: 'icon-user-follow'
+    url: "/manager",
+    icon: "icon-user-follow"
   },
   {
-    name: 'Groups',
-    url: '/user',
-    icon: 'icon-organization'
+    name: "Groups",
+    url: "/user",
+    icon: "icon-organization"
   },
   {
-    name: 'Scheduler',
-    url: '/theme/typography',
-    icon: 'icon-wrench'
+    name: "Scheduler",
+    url: "/theme/typography",
+    icon: "icon-wrench"
   },
   {
-    name: 'Add',
-    url: '/theme/typography',
-    icon: 'icon-note'
-  },
-  {
-    title: true,
-    name: 'Equipment'
-  },
-  {
-    name: 'Equipment List',
-    url: '/user',
-    icon: 'icon-wrench'
-  },
-  {
-    name: 'Equipment Type',
-    url: '/user',
-    icon: 'icon-wrench'
-  },
-  {
-    name: 'Brad/Manufacturer',
-    url: '/theme/typography',
-    icon: 'icon-pencil'
+    name: "Add",
+    url: "/theme/typography",
+    icon: "icon-note"
   },
   {
     title: true,
-    name: 'Customers'
+    name: "Equipment"
   },
   {
-    name: 'Customer List',
-    url: '/user',
-    icon: 'icon-user'
+    name: "Equipment List",
+    url: "/user",
+    icon: "icon-wrench"
   },
-  
   {
-    name: 'Create Work Order',
-    url: '/google-maps',
-    icon: 'icon-envelope',
-  
-  }, 
+    name: "Equipment Type",
+    url: "/user",
+    icon: "icon-wrench"
+  },
   {
-    name: 'Invoicing (for a later date)',
-    url: '/google-maps',
-    icon: 'icon-map',
-  
-  }, 
+    name: "Brand/Manufacturer",
+    url: "/theme/typography",
+    icon: "icon-pencil"
+  },
   {
     title: true,
-    name: 'Tags'
+    name: "Customers"
   },
   {
-    name: 'Purchased Tags',
-    url: '/user',
-    icon: 'icon-list'
+    name: "Customer List",
+    url: "/user",
+    icon: "icon-user"
   },
-  
+
   {
-    name: 'Buy Tags',
-    url: '/google-maps',
-    icon: 'icon-envelope',
-  
-  }, 
+    name: "Create Work Order",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
+  {
+    name: "Invoicing (for a later date)",
+    url: "/google-maps",
+    icon: "icon-map"
+  },
   {
     title: true,
-    name: 'Profile'
+    name: "Tags"
   },
   {
-    name: 'Company Profile (company logo, address, etc)',
-    url: '/user',
-    icon: 'icon-list'
+    name: "Purchased Tags",
+    url: "/user",
+    icon: "icon-list"
   },
+
   {
-    name: 'Edit Profile',
-    url: '/google-maps',
-    icon: 'icon-envelope',
-  
-  }, 
-  {
-    name: 'Unsubscribe from Emails',
-    url: '/google-maps',
-    icon: 'icon-envelope',
-  }, 
+    name: "Buy Tags",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
   {
     title: true,
-    name: 'Billing'
+    name: "Profile"
   },
   {
-    name: 'Subscription Manager',
-    url: '/user',
-    icon: 'icon-list'
+    name: "Company Profile (company logo, address, etc)",
+    url: "/user",
+    icon: "icon-list"
   },
   {
-    name: 'Update Payment Methods',
-    url: '/google-maps',
-    icon: 'icon-envelope',
-  
-  }, 
-  
+    name: "Edit Profile",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
   {
-    name: 'Pages',
-    url: '/pages',
-    icon: 'icon-star',
+    name: "Unsubscribe from Emails",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
+  {
+    title: true,
+    name: "Billing"
+  },
+  {
+    name: "Subscription Manager",
+    url: "/user",
+    icon: "icon-list"
+  },
+  {
+    name: "Update Payment Methods",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
+
+  {
+    name: "Pages",
+    url: "/pages",
+    icon: "icon-star",
     children: [
       {
-        name: 'Login',
-        url: '/login',
-        icon: 'icon-star'
+        name: "Login",
+        url: "/login",
+        icon: "icon-star"
       },
       {
-        name: 'Access',
-        url: '/access',
-        icon: 'icon-star'
-      },
+        name: "Access",
+        url: "/access",
+        icon: "icon-star"
+      }
     ]
-  },
+  }
 ];
-
