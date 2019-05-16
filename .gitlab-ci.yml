@@ -1,7 +1,7 @@
 before_script:
     # Install ssh-agent if not already installed, it is required by Docker.
     # (change apt-get to yum if you use a CentOS-based image)
-  - 'which ssh-agent || ( yum update -y && yum install openssh-client -y )'
+  - 'which ssh-agent || ( apk update -y && apk add openssh-client -y )'
     # Run ssh-agent (inside the build environment)
   - eval $(ssh-agent -s)
   - mkdir -p ~/.ssh
