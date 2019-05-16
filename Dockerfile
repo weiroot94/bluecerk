@@ -9,5 +9,5 @@ WORKDIR /usr/src/app
 COPY ["package.json", "package-lock.json*", "npm-shrinkwrap.json*", "./"]
 RUN npm install
 COPY . .
-EXPOSE 4200
+EXPOSE 4201
 CMD npm start
