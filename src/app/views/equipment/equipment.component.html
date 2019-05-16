@@ -1,7 +1,7 @@
 <div class="content-heading">
     <button class="btn btn-success" style="float: right;" (click)="onCreateEquipment()">Add</button>
     Equipment
-    <small>{{ 'dashboard.WELCOME' | translate }} !</small>
+    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default">
@@ -55,7 +55,7 @@
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="5">
+                <td colspan="8">
                     <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
                 </td>
             </tr>

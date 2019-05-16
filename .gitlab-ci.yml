@@ -15,4 +15,4 @@ stages:
 deploy_to_dokku:
   stage: deploy
   script:
-    - git push -f dokku@deploy.blueclerk.com:new-vaib-dev HEAD:refs/heads/master
+    - git push -f dokku@deploy.blueclerk.com:vaib-dev HEAD:refs/heads/master

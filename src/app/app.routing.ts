@@ -53,6 +53,22 @@ export const routes: Routes = [
         path: 'manager',
         loadChildren: './views/manager/manager.module#ManagerModule'
       },
+      {
+        path: 'equipment',
+        loadChildren: './views/equipment/equipment.module#EquipmentModule'
+      },
+      {
+        path: 'type',
+        loadChildren: './views/type/type.module#TypeModule'
+      },
+      {
+        path: 'brand',
+        loadChildren: './views/brand/brand.module#BrandModule' 
+      },
+      {
+        path: 'profile',
+        loadChildren: './views/profile/profile.module#ProfileModule'
+      },
     ]
   }
 ];
