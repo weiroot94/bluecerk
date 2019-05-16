@@ -76,17 +76,20 @@ export const navItems: NavData[] = [
   },
   {
     name: 'Equipment List',
-    url: '/user',
+    //url: '/user',
+    url:'/equipment',
     icon: 'icon-wrench'
   },
   {
     name: 'Equipment Type',
-    url: '/user',
+    //url: '/user',
+    url: '/type',
     icon: 'icon-wrench'
   },
   {
     name: 'Brad/Manufacturer',
-    url: '/theme/typography',
+    //url: '/theme/typography',
+    url:'/brand',
     icon: 'icon-pencil'
   },
   {
@@ -138,7 +141,8 @@ export const navItems: NavData[] = [
   },
   {
     name: 'Edit Profile',
-    url: '/google-maps',
+    //url: '/google-maps',
+    url: '/profile',
     icon: 'icon-envelope',
   
   }, 
