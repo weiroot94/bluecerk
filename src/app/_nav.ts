@@ -75,38 +75,22 @@ export const navItems: NavData[] = [
     name: "Equipment"
   },
   {
-<<<<<<< HEAD
     name: "Equipment List",
-    url: "/user",
+    //url: '/user',
+    url: "/equipment",
     icon: "icon-wrench"
   },
   {
     name: "Equipment Type",
-    url: "/user",
+    //url: '/user',
+    url: "/type",
     icon: "icon-wrench"
   },
   {
     name: "Brand/Manufacturer",
-    url: "/theme/typography",
-    icon: "icon-pencil"
-=======
-    name: 'Equipment List',
-    //url: '/user',
-    url:'/equipment',
-    icon: 'icon-wrench'
-  },
-  {
-    name: 'Equipment Type',
-    //url: '/user',
-    url: '/type',
-    icon: 'icon-wrench'
-  },
-  {
-    name: 'Brad/Manufacturer',
     //url: '/theme/typography',
-    url:'/brand',
-    icon: 'icon-pencil'
->>>>>>> 2d3643804b947ee85a33be9ba47a427711683462
+    url: "/brand",
+    icon: "icon-pencil"
   },
   {
     title: true,
@@ -153,19 +137,11 @@ export const navItems: NavData[] = [
     icon: "icon-list"
   },
   {
-<<<<<<< HEAD
     name: "Edit Profile",
-    url: "/google-maps",
+    //url: '/google-maps',
+    url: "/profile",
     icon: "icon-envelope"
   },
-=======
-    name: 'Edit Profile',
-    //url: '/google-maps',
-    url: '/profile',
-    icon: 'icon-envelope',
-  
-  }, 
->>>>>>> 2d3643804b947ee85a33be9ba47a427711683462
   {
     name: "Unsubscribe from Emails",
     url: "/google-maps",
