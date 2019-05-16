@@ -1,5 +1,5 @@
 import { validate } from 'codelyzer/walkerFactory/walkerFn';
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef ,ViewEncapsulation} from '@angular/core';
 import { HttpClient,HttpHeaders} from '@angular/common/http';
 import {Headers} from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
@@ -21,7 +21,8 @@ import 'sweetalert2/src/sweetalert2.scss'
 @Component({
     selector: 'access',
     templateUrl: './access.component.html',
-    styleUrls: ['./access.component.scss']
+    styleUrls: ['./access.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class AccessComponent {
 
@@ -43,7 +44,6 @@ export class AccessComponent {
         name: '',
         address: '',
     };
-
     u:any={};
     valForm1: FormGroup;
     curMembership = 0;
@@ -52,9 +52,11 @@ export class AccessComponent {
     card: any;
     firstName = "";
     lastName = "";
+    companyName = "";
     industry= -1;
     email = "";
     password = "";
+    phoneNumber="";
     addressForPayment = "";
     cityForPayment = "";
     stateForPayment = "";
@@ -67,6 +69,7 @@ export class AccessComponent {
     paidAccount = 0;
     termAgreed = 0;
     agreeBtTitle = "Agree with terms of use and privacy";
+    phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
 
     countries = [{'id':1, 'name':'HVAC'}, 
     {'id':2, 'name': 'Commercial Services'}, 
@@ -93,8 +96,9 @@ export class AccessComponent {
             'password': [null, Validators.required],
             'firstName': [null, Validators.required],
             'lastName': [null, Validators.required],
+            'companyName': [null, Validators.required], 
             'verified method': [],
-            'phoneNumber': [],
+            'phoneNumber': [null, Validators.required],
             'industry':[null, Validators.required],
         });
     }
@@ -148,9 +152,10 @@ export class AccessComponent {
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');        
         }
-        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
+        if(this.email == "" || this.firstName == "" || this.lastName == "" ||this.companyName == ""|| this.password == "" ||this.phoneNumber=="") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
+        
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
         }
@@ -238,12 +243,13 @@ export class AccessComponent {
    
 }
     onFreeTrial() {
+        debugger;
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please select user type!');
         }
         
-        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "") {
+        if(this.email == "" || this.firstName == "" || this.lastName == ""||this.companyName == "" || this.password == "" ||this.phoneNumber=="") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
         }
 
@@ -270,7 +276,17 @@ export class AccessComponent {
         }
         
         this.paidAccount = 0;
-        this.registerAccount();
+        for (let controller in this.valForm1.controls) {
+            this.valForm1.get(controller).markAsTouched();
+          }
+          if(this.valForm1.invalid) {
+              return false;
+          }
+         else
+        {
+            this.registerAccount();
+        }
+        
     }
 
     onPay() {
@@ -341,7 +357,8 @@ export class AccessComponent {
             LastName: this.lastName,
             GymId: 0, 
             VerifyType: this.verifyType,
-            PhoneNumber: "",
+            PhoneNumber: this.phoneNumber,
+            companyName:this.companyName,
             DocumentUrl: "",
             AccountId: this.customerId,
             Address: this.addressForPayment,
@@ -350,10 +367,11 @@ export class AccessComponent {
 
         }
         console.log("payment params:", params);
-
+debugger;
         this.showLoadingSpinner = true;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             //let u = response;
             this.u.success= response['Success'];
             this.u.code= response['Code'];
@@ -372,6 +390,7 @@ export class AccessComponent {
             }
             this.showLoadingSpinner = false;
         }, error => {
+            debugger;
             this.toasterService.pop('Failed', 'Failed Toaster','Error on http request!');
             this.showLoadingSpinner = false;
         });
@@ -403,6 +422,8 @@ export class AccessComponent {
         this.email = "";
         this.password = "";
         this.userType = "";
+        this.phoneNumber="";
+        this.companyName == "";
     }
 
     onSelectTd(id) {

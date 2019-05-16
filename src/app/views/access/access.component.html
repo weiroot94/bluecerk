@@ -47,7 +47,26 @@
                                         <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
                                     </div>
                             </div> 
-                        
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                        </div>
+                                        <!-- <input type="text" [(ngModel)]="phoneNumber" name="field" formControlName="phoneNumber" phone="CN"/> -->
+                                        <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="phoneNumber" type="text" [textMask]="{mask: phoneMask}" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
+                                        <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('required') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('phoneNumber') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field must be a valid phoneNumber </span>
+                                </div>
+                            </div>
+                          <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-building-o"></i></span>
+                                        </div>
+                                        <input class="form-control" id="examplecompanyName" [(ngModel)]="companyName" type="text" name="companyName" placeholder="Company Name" formControlName="companyName" required="" />
+                                        <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">This field is required</span>
+                                </div>
+                            </div>                        
                         <div class="col-md-6">
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
@@ -118,7 +137,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fa fa-building-o"></i></span>
                                         </div>
-                                        <input type="text" id="input1-group1" name="city" [(ngModel)]="cityForPayment" class="form-control field is-empty"  placeholder="City">
+                                        <input type="text" id="city" name="city" [(ngModel)]="cityForPayment" class="form-control field is-empty"  placeholder="City">
                                         </div>
                                     </div>
                                 </div>
@@ -129,7 +148,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fa fa-flag"></i></span>
                                         </div>
-                                        <input type="text" id="state" name="city" [(ngModel)]="stateForPayment" class="form-control field is-empty" placeholder="State">
+                                        <input type="text" id="state" name="state" [(ngModel)]="stateForPayment" class="form-control field is-empty" placeholder="State">
                                         </div>
                                     </div>
                                     </div>

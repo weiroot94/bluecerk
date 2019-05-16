@@ -55,8 +55,8 @@ export class ManagerComponent {
         private mdToast: ToasterService
     ) {
         this.refreshInfo();
-        this.refreshGymList();
-        this.refreshBrandList();
+        //this.refreshGymList();
+        //this.refreshBrandList();
     }
 
     refreshInfo() {

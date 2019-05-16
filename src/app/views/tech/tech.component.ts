@@ -77,7 +77,7 @@ export class TechComponent {
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.techList = list;
-                console.log(list);
+                console.log(this.techList);
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }

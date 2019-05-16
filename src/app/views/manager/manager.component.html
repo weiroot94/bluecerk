@@ -1,7 +1,7 @@
 <div class="content-heading">
     <button class="btn btn-success" style="float: right;" (click)="onCreateManager()">Add Manager</button>
     Manager
-    <small>{{ 'dashboard.WELCOME' | translate }} !</small>
+    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default">
@@ -67,7 +67,7 @@
         <div class="control-caption">Email</div>        
         <input class="form-control" style="width: 100%" type="text" [(ngModel)]="manager.Email">
 
-        <div class="control-caption">Select Manager Type</div>
+        <!-- <div class="control-caption">Select Manager Type</div>
         <div class="btn-group" dropdown style="width: 100%;">
             <button class="btn btn-default" dropdownToggle>{{manager.Type == 1 ? 'Manufacturer' : 'Gym Owner'}}
                 <b class="caret" style="float: right; margin: 7px;"></b></button>
@@ -83,7 +83,7 @@
             [items]="manager.Type == 1 ? brandList : gymList" 
             (data)="refreshList($event)" 
             placeholder="No selection">
-        </ng-select>
+        </ng-select> -->
 
     </modal-body>
 

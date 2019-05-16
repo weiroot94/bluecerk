@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
-import { ModalComponent } from 'ng2-bs3-modal';
+//import { ModalComponent } from 'ng2-bs3-modal';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
@@ -12,6 +12,7 @@ import { ToastrComponent } from './toastr.component';
 import { HttpClientModule } from '@angular/common/http';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
+import { TextMaskModule } from 'angular2-text-mask';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
@@ -44,6 +45,7 @@ import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChartsModule } from 'ng2-charts';
 import { CalendarComponent } from './components/calendar/calendar.component';
+import { HttpModule } from '@angular/http';
 //import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 
 @NgModule({
@@ -51,7 +53,9 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     BrowserModule,
     FormsModule,
      ReactiveFormsModule,
+     HttpModule,
      HttpClientModule,
+     TextMaskModule,
     BrowserAnimationsModule,
     AppRoutingModule,
     AppAsideModule,
@@ -74,7 +78,7 @@ import { CalendarComponent } from './components/calendar/calendar.component';
     LoginComponent,
     AccessComponent,
     CalendarComponent,
-    ModalComponent,
+    //ModalComponent,
     ModalsComponent,
     ToastrComponent,
   ],

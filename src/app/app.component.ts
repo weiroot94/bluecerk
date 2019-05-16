@@ -7,7 +7,7 @@ import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 
-import { ModalComponent } from './modal/modal.component';
+//import { ModalComponent } from './modal/modal.component';
 
 
 @Component({

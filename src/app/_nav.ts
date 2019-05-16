@@ -45,12 +45,14 @@ export const navItems: NavData[] = [
   },
   {
     name: 'Technician List',
-    url: '/user',
+    //url: '/user',
+    url: '/tech',
     icon: 'icon-user',
   },
   {
     name: 'Manager List',
-    url: '/theme/typography',
+    //url: '/theme/typography',
+    url:'/manager',
     icon: 'icon-user-follow'
   },
   {
