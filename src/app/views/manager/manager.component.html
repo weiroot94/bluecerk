@@ -54,18 +54,55 @@
         <h3>Add Manager</h3>
     </modal-header>
     <modal-body style="text-align:center;">
-        <div class="control-caption">Name</div>
+
+        <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="" (submit)="submitForm($event, managerFrom.value)">
+            <div class="control-caption">Name</div>
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
+                    <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span>
+                </div>
+                <div class="col-sm-6">
+                    <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
+                    <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span>
+                </div>
+            </div>
+
+            <div class="control-caption">Phone</div>
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
+                </div>
+                <div class="col-sm-6"></div>
+            </div>
+
+            <div class="control-caption">Email</div>
+            <div class="col-sm-12">
+                <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span>
+                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
+            </div>
+        </form>
+
+        <!-- <div class="control-caption">Name</div>
         <div style="display: inline-block; width: 100%;">
             <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="First Name" [(ngModel)]="manager.FirstName">
+                <input class="form-control" style="width: 100%" type="text" placeholder="First Name" [(ngModel)]="manager.FirstName"> 
             </div>
             <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Last Name" [(ngModel)]="manager.LastName">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Last Name" [(ngModel)]="manager.LastName"> 
             </div>
-        </div>
+        </div> -->
 
-        <div class="control-caption">Email</div>        
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="manager.Email">
+        <!-- <div class="control-caption">Phone</div>
+        <div style="display: inline-block; width: 100%;">   
+            <div class="col-sm-6">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Phone Name" [(ngModel)]="manager.Phone">
+            </div>
+        </div> -->
+
+        <!-- <div class="control-caption">Email</div>        
+        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="manager.Email"> -->
 
         <!-- <div class="control-caption">Select Manager Type</div>
         <div class="btn-group" dropdown style="width: 100%;">
@@ -88,7 +125,7 @@
     </modal-body>
 
     <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmManager()">OK</button>
+        <button class="btn btn-success" (click)="checkValidation()">OK</button>
         <button class="btn btn-danger" (click)="onCancelManager()">Cancel</button>
     </modal-footer>
 </modal>

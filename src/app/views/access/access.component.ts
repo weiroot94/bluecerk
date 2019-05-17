@@ -16,8 +16,9 @@ import { MatDialog } from '@angular/material';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
-import Swal from 'sweetalert2/dist/sweetalert2.js'
-import 'sweetalert2/src/sweetalert2.scss'
+import Swal from 'sweetalert2/dist/sweetalert2.js';
+import 'sweetalert2/src/sweetalert2.scss';
+
 @Component({
     selector: 'access',
     templateUrl: './access.component.html',
@@ -39,6 +40,7 @@ export class AccessComponent {
     @ViewChild('productImg') productImg: ElementRef;
     @ViewChild('productImg1') productImg1: ElementRef;
     @ViewChild('myModal') public myModal:ModalDirective;
+    @ViewChild('termDlg') termDlg: ModalDirective;
     searchOpt: any = {
         type: 'All',
         name: '',
@@ -104,6 +106,8 @@ export class AccessComponent {
     }
 
     onAgreeTerm() {
+
+        this.termDlg.show();
         if(this.termAgreed == 0) {
             //this.termDlg.close();
             // this.dialog.open(ConfirmationDialogComponent, {

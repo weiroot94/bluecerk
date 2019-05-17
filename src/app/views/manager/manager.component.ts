@@ -11,7 +11,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
+import { CustomValidators } from 'ng2-validation';
 @Component({
     selector: 'app-manager',
     templateUrl: './manager.component.html',
@@ -32,6 +32,7 @@ export class ManagerComponent {
     public manager: any = {
         FirstName: '',
         LastName: '',
+        PhoneNumber: '',
         Email: '',
         Type: 1,
         list: [],
@@ -43,7 +44,8 @@ export class ManagerComponent {
 
     public gymList = [];
     public brandList = [];
-
+    managerFrom: FormGroup;
+    phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
 
     constructor(
         public colors: ColorsService,
@@ -52,11 +54,19 @@ export class ManagerComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        fb: FormBuilder,
     ) {
         this.refreshInfo();
         //this.refreshGymList();
         //this.refreshBrandList();
+
+        this.managerFrom = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'firstName': [null, Validators.required],
+            'lastName': [null, Validators.required],
+            'phoneNumber': [null],
+        });
     }
 
     refreshInfo() {
@@ -161,24 +171,26 @@ export class ManagerComponent {
     }
 
     onCancelManager() {
+
+        this.managerFrom.reset();
         this.addDlg.close();
     }
 
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
-            this.toast("Input valid first name!", "danger");
-            return;
-        }
+        // if(this.manager.FirstName == '') {
+        //     this.toast("Input valid first name!", "danger");
+        //     return;
+        // }
 
-        if(this.manager.LastName == '') {
-            this.toast("Input valid last name!", "danger");
-            return;
-        }
+        // if(this.manager.LastName == '') {
+        //     this.toast("Input valid last name!", "danger");
+        //     return;
+        // }
 
-        if(!this.validateEmail(this.manager.Email)) {
-            this.toast("Input valid email!", "danger");
-            return;
-        }
+        // if(!this.validateEmail(this.manager.Email)) {
+        //     this.toast("Input valid email!", "danger");
+        //     return;
+        // }
 
         let data = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -186,6 +198,7 @@ export class ManagerComponent {
             Email: this.manager.Email,
             FirstName: this.manager.FirstName,
             LastName: this.manager.LastName,
+            PhoneNumber: this.manager.PhoneNumber,
             Type: this.manager.Type,
         };
 
@@ -286,5 +299,20 @@ export class ManagerComponent {
         };
         
         this.mdToast.pop(toast);
+    }
+    
+    checkValidation()
+    {
+        for (let controller in this.managerFrom.controls) {
+            this.managerFrom.get(controller).markAsTouched();
+          }
+          if(this.managerFrom.invalid) {
+              return false;
+          }
+         else
+        {
+            //this.onSignUpNow();
+            this.onConfirmManager();
+        }
     }
 }

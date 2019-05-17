@@ -1,7 +1,8 @@
 import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { navItems } from '../../_nav';
-
+import Swal from 'sweetalert2';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,7 +13,7 @@ export class DefaultLayoutComponent implements OnDestroy {
   public sidebarMinimized = true;
   private changes: MutationObserver;
   public element: HTMLElement;
-  constructor(@Inject(DOCUMENT) _document?: any) {
+  constructor(public router:Router, @Inject(DOCUMENT) _document?: any) {
 
     this.changes = new MutationObserver((mutations) => {
       this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');
@@ -22,6 +23,25 @@ export class DefaultLayoutComponent implements OnDestroy {
       attributes: true,
       attributeFilter: ['class']
     });
+  }
+
+  logOut(){
+    Swal.fire({
+      title: '<strong>Log Out</strong>',
+      type: 'info',
+      html:
+        '<h5>Are you sure you want to log out?</h5>',
+      showCloseButton: false,
+      showCancelButton: true,
+      focusConfirm: false,
+      confirmButtonAriaLabel: 'Yes',
+      cancelButtonAriaLabel: 'No',
+    }).then((result) => {
+      if (result.value) {
+        console.log("I am logout.");
+          this.router.navigate(['/login']);
+      }
+    })
   }
 
   ngOnDestroy(): void {

@@ -18,7 +18,8 @@
 }
 .card-group
 {
-    margin-top: 20%;
+    //margin-top: 20%;
+    margin-top: 0%;
 }
 
 .app-body{
@@ -27,4 +28,12 @@
     background-size: cover;
     display: flex;
     align-items: center;
+}
+
+.free-msg{
+    padding-top: 20px;
+}
+
+.custom-height{
+    height: calc(100vh - 22px) !important;
 }
