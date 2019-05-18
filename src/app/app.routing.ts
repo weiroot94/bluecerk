@@ -11,11 +11,18 @@ export const routes: Routes = [
   
   {    
     path: '',    
-    redirectTo: 'login',    
+    redirectTo: 'login/',    
     pathMatch: 'full',    
-  },    
+  },  
   {
     path: 'login',
+    component: LoginComponent,
+    data: {
+      title: 'Login Page'
+    }
+  },  
+  {
+    path: 'login/:from',
     component: LoginComponent,
     data: {
       title: 'Login Page'

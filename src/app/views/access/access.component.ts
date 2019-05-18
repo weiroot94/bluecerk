@@ -79,6 +79,7 @@ export class AccessComponent {
     {'id':4, 'name': 'Construction'},
     {'id':5, 'name': 'Restaurants'}];
 
+    from ="";
        
     constructor(
         public colors: ColorsService,
@@ -248,6 +249,9 @@ export class AccessComponent {
 }
     onFreeTrial() {
         debugger;
+
+        this.from = "trial";
+
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please select user type!');
@@ -288,6 +292,7 @@ export class AccessComponent {
           }
          else
         {
+            console.log(this.from+" success");
             this.registerAccount();
         }
         
@@ -384,7 +389,10 @@ debugger;
             if(this.u.success == true) {
                 this.sweetalertDemo3();
                 this.clearValues();
-                this.router.navigate(['/login']);
+                if(this.from == "trial")
+                    this.router.navigate(['/login',this.from]);
+                else
+                    this.router.navigate(['/login']);
             } else {
                 console.log(this.u.code);
                 if(this.u.code == 401) {
@@ -405,8 +413,9 @@ debugger;
        
         Swal.fire({
             type: 'success',
-            title: 'Your account is registered successfully!',
-            text: 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!!',
+            title: 'Account registered successfully. Please check your email.'
+            //title: 'Your account is registered successfully!',
+            //text: 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!!',
             // footer: '<a href>Why do I have this issue?</a>'
           })
         //  swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');

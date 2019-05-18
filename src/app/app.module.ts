@@ -82,10 +82,10 @@ import { HttpModule } from '@angular/http';
     ModalsComponent,
     ToastrComponent,
   ],
-  providers: [ToasterService,{ 
+  providers: [ToasterService/*,{ 
     provide: LocationStrategy,
     useClass: HashLocationStrategy
-  }],
+  }*/],
   bootstrap: [ AppComponent ],
   entryComponents:[],
 })
