@@ -109,19 +109,20 @@ export class LoginComponent implements OnInit {
                     console.log("Account Type", info.accountType);
                     if(info.accountType == 1) {
                         if(info.termAgreed == 0) {
-                            this.router.navigate(['/dashboard']);
+                            this.router.navigate(['/confirm']);
                             return;
                         } else {
-                            this.router.navigate(['/dashboard']);
+                            this.router.navigate(['/trainer']);
                         }
                     }
                     else if(info.accountType == 2) {
-                        this.router.navigate(['/dashboard']);
+                        this.router.navigate(['/tech']);
                     }
                     else {
+                        debugger;
                         console.log("Admin Info", info);
                         if(info.type == 0) {
-                            this.router.navigate(['/dashboard']);
+                            this.router.navigate(['/main']);
                         } else {
                             if(info.type == 2 && info.verified == 0) {
                                 this.errText = "You are not verified yet";
@@ -129,20 +130,20 @@ export class LoginComponent implements OnInit {
                             }
 
                             if(info.type == 1) {
-                                this.router.navigate(['/dashboard']);
+                                this.router.navigate(['/manufacture']);
                             } else if(info.type == 2 || info.type == 5) {
-                                this.router.navigate(['/dashboard']);
+                                this.router.navigate(['/gym']);
                             } else if(info.type == 3) {
-                                this.router.navigate(['/dashboard']);
+                                this.router.navigate(['/personal_trainer']);
                             } else if(info.type == 6) {
                                 if(this.subscribe == 1) {
-                                    this.router.navigate(['/dashboard']);
+                                    this.router.navigate(['/tech_manager/unsubscribe']);
                                 }
                                 else {
-                                    this.router.navigate(['/dashboard']);
+                                    this.router.navigate(['/tech_manager']);
                                 }
                             } else if(info.type == 7) {
-                                this.router.navigate(['/dashboard']);
+                                this.router.navigate(['/data_entry']);
                             }
                         }
                     }

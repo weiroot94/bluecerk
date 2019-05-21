@@ -41,6 +41,18 @@ export const routes: Routes = [
         loadChildren: './views/dashboard/dashboard.module#DashboardModule'
       },
       {
+        path: 'main',
+        loadChildren: './views/home/home.module#HomeModule'
+      },
+      {
+        path: 'gym',
+        loadChildren: './views/gym_owner/gym.module#GymModule'
+      },
+      {
+        path: 'manufacture',
+        loadChildren: './views/manufacture/manufacture.module#ManufactureModule'
+      },
+      {
         path: 'user',
         loadChildren: './views/user/user.module#UserJSModule'
       },

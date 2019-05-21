@@ -2,7 +2,9 @@ import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { navItems } from '../../_nav';
 import Swal from 'sweetalert2';
+import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
+import { userInfo } from 'os';
 
 @Component({
   selector: 'app-dashboard',
@@ -13,7 +15,7 @@ export class DefaultLayoutComponent implements OnDestroy {
   public sidebarMinimized = true;
   private changes: MutationObserver;
   public element: HTMLElement;
-  constructor(public router:Router, @Inject(DOCUMENT) _document?: any) {
+  constructor(public router:Router,private user:UserService , @Inject(DOCUMENT) _document?: any) {
 
     this.changes = new MutationObserver((mutations) => {
       this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');
@@ -37,9 +39,13 @@ export class DefaultLayoutComponent implements OnDestroy {
       confirmButtonAriaLabel: 'Yes',
       cancelButtonAriaLabel: 'No',
     }).then((result) => {
+      debugger;
       if (result.value) {
         console.log("I am logout.");
+        this.user.clearUserInfo();
+        //this.location.replaceState('/');
           this.router.navigate(['/login']);
+         
       }
     })
   }

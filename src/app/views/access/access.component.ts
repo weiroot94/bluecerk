@@ -99,7 +99,6 @@ export class AccessComponent {
             'password': [null, Validators.required],
             'firstName': [null, Validators.required],
             'lastName': [null, Validators.required],
-            'companyName': [null, Validators.required], 
             'verified method': [],
             'phoneNumber': [null, Validators.required],
             'industry':[null, Validators.required],
@@ -157,12 +156,14 @@ export class AccessComponent {
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');        
         }
-        if(this.email == "" || this.firstName == "" || this.lastName == "" ||this.companyName == ""|| this.password == "" ||this.phoneNumber=="") {
+        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "" ||this.phoneNumber=="") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
+            return false;
         }
         
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
+            return false;
         }
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
         this.stripeObj = stripe;
@@ -255,14 +256,17 @@ export class AccessComponent {
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please select user type!');
+            return false;
         }
         
-        if(this.email == "" || this.firstName == "" || this.lastName == ""||this.companyName == "" || this.password == "" ||this.phoneNumber=="") {
+        if(this.email == "" || this.firstName == "" || this.lastName == ""|| this.password == "" ||this.phoneNumber=="") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
+            return false;
         }
 
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
+            return false;
         }
 
         switch(this.paymentType) {
@@ -301,6 +305,7 @@ export class AccessComponent {
     onPay() {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
             this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
+            return false;
         }
         var promise = this.stripeObj.createToken(this.card);
         //this.stripeObj.then
@@ -311,6 +316,7 @@ export class AccessComponent {
 
             if(result.error) {
                 this.toasterService.pop('Failed', 'Failed Toaster',result.error.message);
+                return false;
             }
             console.log("CARD RESULT", result.token);
             let params = {
@@ -367,7 +373,6 @@ export class AccessComponent {
             GymId: 0, 
             VerifyType: this.verifyType,
             PhoneNumber: this.phoneNumber,
-            companyName:this.companyName,
             DocumentUrl: "",
             AccountId: this.customerId,
             Address: this.addressForPayment,
@@ -436,7 +441,6 @@ debugger;
         this.password = "";
         this.userType = "";
         this.phoneNumber="";
-        this.companyName == "";
     }
 
     onSelectTd(id) {
