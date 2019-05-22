@@ -181,3 +181,133 @@ export const navItems: NavData[] = [
   //   ]
   // }
 ];
+
+
+
+export const navTech: NavData[] = [
+
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "People"
+  },
+  {
+    name: "Technician List",
+    //url: '/user',
+    url: "/tech",
+    icon: "icon-user"
+  },
+  {
+    name: "Manager List",
+    //url: '/theme/typography',
+    url: "/manager",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Add",
+    url: "/manager",
+    icon: "icon-note"
+  },
+  {
+    title: true,
+    name: "Equipment"
+  },
+  {
+    name: "Customer Equipment List",
+    //url: '/user',
+    url: "/equipment",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Equipment Type",
+    //url: '/user',
+    url: "/type",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Brand",
+    //url: '/theme/typography',
+    url: "/brand",
+    icon: "icon-pencil"
+  },
+  {
+    title: true,
+    name: "Customers"
+  },
+  {
+    name: "Customer List",
+    url: "/user",
+    icon: "icon-user"
+  },
+  // {
+  //   name: "Invoicing (for a later date)",
+  //   url: "/google-maps",
+  //   icon: "icon-map"
+  // },
+  {
+    title: true,
+    name: "Tags"
+  },
+  {
+    name: "Purchased Tags",
+    url: "/manager",
+    icon: "icon-list"
+  },
+  {
+    title: true,
+    name: "Profile"
+  },
+  // {
+  //   name: "Company Profile (company logo, address, etc)",
+  //   url: "/user",
+  //   icon: "icon-list"
+  // },
+  {
+    name: "Profile",
+    //url: '/google-maps',
+    url: "/profile",
+    icon: "icon-envelope"
+  },
+  // {
+  //   name: "Unsubscribe from Emails",
+  //   url: "/google-maps",
+  //   icon: "icon-envelope"
+  // },
+  {
+    title: true,
+    name: "Billing"
+  },
+  {
+    name: "Subscription Manager",
+    url: "/manager",
+    icon: "icon-list"
+  },
+ 
+
+  
+  //   name: "Pages",
+  //   url: "/pages",
+  //   icon: "icon-star",
+  //   children: [
+  //     {
+  //       name: "Login",
+  //       url: "/login",
+  //       icon: "icon-star"
+  //     },
+  //     {
+  //       name: "Access",
+  //       url: "/access",
+  //       icon: "icon-star"
+  //     }
+  //   ]
+  // }
+
+];
