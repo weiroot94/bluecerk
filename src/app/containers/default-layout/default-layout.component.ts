@@ -1,6 +1,6 @@
 import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { navItems, navTech } from '../../_nav';
+import { navItems, navTech ,navItemsTechManager,navItemsGym,navItemsManufacture} from '../../_nav';
 import Swal from 'sweetalert2';
 import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
@@ -16,13 +16,27 @@ export class DefaultLayoutComponent implements OnDestroy {
   private changes: MutationObserver;
   public element: HTMLElement;
   constructor(public router:Router,private user:UserService , @Inject(DOCUMENT) _document?: any) {
-
+debugger;
     console.log("======>");
     console.log(this.user.getUserInfo('type'))
-    if(this.user.getUserInfo('type') != 0)
+    if(this.user.getUserInfo('type')== 6)
+    {
+      this.navItems= navItemsTechManager;
+    }
+    else if(this.user.getUserInfo('type') == 1)
+    {
+      this.navItems = navItemsManufacture;
+    }
+    else if(this.user.getUserInfo('type') == 2 ||this.user.getUserInfo('type') == 5)
+    {
+      this.navItems = navItemsGym;
+    }
+    else if(this.user.getUserInfo('type') == 0){
     this.navItems = navTech;
-    else
+    }
+    else{
     this.navItems = navItems;
+    }
 
     this.changes = new MutationObserver((mutations) => {
       this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');

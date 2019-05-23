@@ -1,15 +1,15 @@
 <div class="content-heading">
     <button class="btn btn-success" style="float: right;" (click)="onCreateManager()">Add Manager</button>
     Technician Manager
-    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
+    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small>  -->
 </div>
 <br/>
-<!-- <div class="panel panel-default">
+ <div class="panel panel-default">
     <div class="panel-heading">
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{userList?.length}}</strong> Managers</div>
         Technician Manager List
     </div>
-    <table class="table table-striped" [mfData]="userList" #mf="mfDataTable" [mfRowsOnPage]="10">
+     <table class="table table-striped" [mfData]="userList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 5%"></th>
@@ -45,11 +45,11 @@
         </tfoot>
     </table>
 
-    <toaster-container [toasterconfig]="config"></toaster-container>
+    <toaster-container [toasterconfig]="config"></toaster-container> 
 
 </div>
 
-<modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+<!-- <modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header>
         <h3>Add Manager</h3>
     </modal-header>

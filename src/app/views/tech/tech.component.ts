@@ -4,6 +4,7 @@ import { Http, Headers } from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
+import { CustomValidators } from 'ng2-validation';
 
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
@@ -28,12 +29,13 @@ export class TechComponent {
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-
+    managerFrom: FormGroup;
     public items: any = [];
     public manager: any = {
         FirstName: '',
         LastName: '',
         Email: '',
+        PhoneNumber: '',
         Type: 1,
         list: [],
     };
@@ -51,10 +53,17 @@ export class TechComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        fb: FormBuilder,
     ) {
         this.equipmentType = 'HVAC';
         this.refreshInfo();
+        this.managerFrom = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'firstName': [null, Validators.required],
+            'lastName': [null, Validators.required],
+            'phoneNumber': [null],
+        });
         this.refreshTechManager();
     }
 
@@ -138,6 +147,22 @@ export class TechComponent {
 
     onCancelManager() {
         this.addDlg.close();
+    }
+
+    checkValidation()
+    {
+        debugger;
+        for (let controller in this.managerFrom.controls) {
+            this.managerFrom.get(controller).markAsTouched();
+          }
+          if(this.managerFrom.invalid) {
+              return false;
+          }
+         else
+        {
+            //this.onSignUpNow();
+            this.onConfirmManager();
+        }
     }
 
     onConfirmManager() {

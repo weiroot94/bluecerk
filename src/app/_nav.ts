@@ -45,13 +45,11 @@ export const navItems: NavData[] = [
   },
   {
     name: "Technician List",
-    //url: '/user',
     url: "/tech",
     icon: "icon-user"
   },
   {
     name: "Manager List",
-    //url: '/theme/typography',
     url: "/manager",
     icon: "icon-user-follow"
   },
@@ -76,19 +74,16 @@ export const navItems: NavData[] = [
   },
   {
     name: "Customer Equipment List",
-    //url: '/user',
     url: "/equipment",
     icon: "icon-wrench"
   },
   {
     name: "Equipment Type",
-    //url: '/user',
     url: "/type",
     icon: "icon-wrench"
   },
   {
     name: "Brand",
-    //url: '/theme/typography',
     url: "/brand",
     icon: "icon-pencil"
   },
@@ -101,17 +96,11 @@ export const navItems: NavData[] = [
     url: "/user",
     icon: "icon-user"
   },
-
   {
     name: "Create Work Order",
     url: "/google-maps",
     icon: "icon-envelope"
   },
-  // {
-  //   name: "Invoicing (for a later date)",
-  //   url: "/google-maps",
-  //   icon: "icon-map"
-  // },
   {
     title: true,
     name: "Tags"
@@ -131,22 +120,11 @@ export const navItems: NavData[] = [
     title: true,
     name: "Profile"
   },
-  // {
-  //   name: "Company Profile (company logo, address, etc)",
-  //   url: "/user",
-  //   icon: "icon-list"
-  // },
   {
     name: "Profile",
-    //url: '/google-maps',
     url: "/profile",
     icon: "icon-envelope"
   },
-  // {
-  //   name: "Unsubscribe from Emails",
-  //   url: "/google-maps",
-  //   icon: "icon-envelope"
-  // },
   {
     title: true,
     name: "Billing"
@@ -161,31 +139,180 @@ export const navItems: NavData[] = [
     url: "/google-maps",
     icon: "icon-envelope"
   },
- 
-
-  
-  //   name: "Pages",
-  //   url: "/pages",
-  //   icon: "icon-star",
-  //   children: [
-  //     {
-  //       name: "Login",
-  //       url: "/login",
-  //       icon: "icon-star"
-  //     },
-  //     {
-  //       name: "Access",
-  //       url: "/access",
-  //       icon: "icon-star"
-  //     }
-  //   ]
-  // }
 ];
 
+export const navItemsManufacture: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "Welcome"
+  },
+  {
+    name: "Welcome",
+    url: "/manufacture/welcome",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Equipment",
+    url: "/manufacture/main",
+    icon: "icon-printer"
+  },
+  {
+    name: "Profile",
+    url: "/manufacture/profile",
+    icon: "icon-organization"
+  },
+];
+
+export const navItemsGym: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "Welcome"
+  },
+  {
+    name: "Welcome",
+    url: "/gym/welcome",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Gym",
+    url: "/gym/main",
+    icon: "icon-printer"
+  },
+  {
+    name: "Profile",
+    url: "/gym/profile",
+    icon: "icon-organization"
+  },
+  {
+    name: "Fitness Manager",
+    url: "/gym/fitness_manager",
+    icon: "icon-organization"
+  },
+  {
+    name: 'Personal Trainer', 
+    url: '/gym/gym_personal_trainer',
+    icon:"",
+}
+];
+const Gym = {
+  text: 'Dashboard',
+  link: '/gym/dashboard',
+  icon: 'icon-home',
+  submenu: [
+      {
+          text: 'Welcome',
+          translate: 'sidebar.content.WELCOME',
+          link: '/gym/welcome',
+      },
+      {
+          text: 'Gym',
+          translate: 'sidebar.content.GYM',
+          link: '/gym/main',
+      },
+      {
+          text: 'Profile',
+          translate: 'sidebar.content.PROFILE',
+          link: '/gym/profile',
+      },
+      {
+          text: 'Fitness Manager', 
+          translate: 'sidebar.content.FitnessManager',
+          link: '/gym/fitness_manager',
+      },
+      {
+          text: 'Personal Trainer', 
+          translate: 'sidebar.content.GYMPERSONALTRAINER',
+          link: '/gym/gym_personal_trainer',
+      }
+  ]
+};
+
+export const navItemsTechManager: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "Technician List"
+  },
+  {
+    name: "Technician List",
+    url: "/tech_manager",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Equipment",
+    url: "/tech_manager/equipment",
+    icon: "icon-printer"
+  },
+  {
+    name: "Company",
+    url: "/tech_manager/customer",
+    icon: "icon-organization"
+  },
+  {
+    name: "Schedule",
+    url: "/tech_manager/schedule",
+    icon: "icon-user"
+  },
+  {
+    name: "Subscription Manager",
+    url: "/tech_manager/subscription",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Buy Blue Tag",
+    url: "/tech_manager/buytag",
+    icon: "icon-organization"
+  },
+  {
+    name: "Equipment Type",
+    url: "/tech_manager/type",
+    icon: "icon-user"
+  },
+  {
+    name: "Brand/Manufacturer",
+    url: "/tech_manager/brand",
+    icon: "icon-note"
+  },
+  {
+    name: "Subscribe",
+    url: "/tech_manager/unsubscribe",
+    icon: "icon-organization"
+  },
+  {
+    name: "Profile",
+    url: "/tech_manager/profile",
+    icon: "icon-organization"
+  },
+  ];
 
 
 export const navTech: NavData[] = [
-
   {
     name: "Dashboard",
     url: "/dashboard",
@@ -201,13 +328,11 @@ export const navTech: NavData[] = [
   },
   {
     name: "Technician List",
-    //url: '/user',
     url: "/tech",
     icon: "icon-user"
   },
   {
     name: "Manager List",
-    //url: '/theme/typography',
     url: "/manager",
     icon: "icon-user-follow"
   },
@@ -222,19 +347,16 @@ export const navTech: NavData[] = [
   },
   {
     name: "Customer Equipment List",
-    //url: '/user',
     url: "/equipment",
     icon: "icon-wrench"
   },
   {
     name: "Equipment Type",
-    //url: '/user',
     url: "/type",
     icon: "icon-wrench"
   },
   {
     name: "Brand",
-    //url: '/theme/typography',
     url: "/brand",
     icon: "icon-pencil"
   },
@@ -247,11 +369,6 @@ export const navTech: NavData[] = [
     url: "/user",
     icon: "icon-user"
   },
-  // {
-  //   name: "Invoicing (for a later date)",
-  //   url: "/google-maps",
-  //   icon: "icon-map"
-  // },
   {
     title: true,
     name: "Tags"
@@ -265,22 +382,11 @@ export const navTech: NavData[] = [
     title: true,
     name: "Profile"
   },
-  // {
-  //   name: "Company Profile (company logo, address, etc)",
-  //   url: "/user",
-  //   icon: "icon-list"
-  // },
   {
     name: "Profile",
-    //url: '/google-maps',
     url: "/profile",
     icon: "icon-envelope"
   },
-  // {
-  //   name: "Unsubscribe from Emails",
-  //   url: "/google-maps",
-  //   icon: "icon-envelope"
-  // },
   {
     title: true,
     name: "Billing"
@@ -290,24 +396,4 @@ export const navTech: NavData[] = [
     url: "/manager",
     icon: "icon-list"
   },
- 
-
-  
-  //   name: "Pages",
-  //   url: "/pages",
-  //   icon: "icon-star",
-  //   children: [
-  //     {
-  //       name: "Login",
-  //       url: "/login",
-  //       icon: "icon-star"
-  //     },
-  //     {
-  //       name: "Access",
-  //       url: "/access",
-  //       icon: "icon-star"
-  //     }
-  //   ]
-  // }
-
 ];

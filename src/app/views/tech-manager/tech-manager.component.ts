@@ -62,6 +62,7 @@ export class TechManagerComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
