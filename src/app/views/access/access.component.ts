@@ -154,15 +154,15 @@ export class AccessComponent {
     onSignUpNow() {
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
-            this.toasterService.pop('Failed', 'Failed Toaster', 'Please select user type!');        
+            this.toasterService.pop('Failed', 'Please select user type!');        
         }
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "" ||this.phoneNumber=="") {
-            this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
+            this.toasterService.pop('Failed', 'Please input your information');
             return false;
         }
         
         if(!this.termAgreed) {
-            this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
+            this.toasterService.pop('Failed', 'Please agree with terms of use and privacy');
             return false;
         }
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
@@ -255,17 +255,17 @@ export class AccessComponent {
 
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
-            this.toasterService.pop('Failed', 'Failed Toaster','Please select user type!');
+            this.toasterService.pop('Failed', 'Please select user type!');
             return false;
         }
         
         if(this.email == "" || this.firstName == "" || this.lastName == ""|| this.password == "" ||this.phoneNumber=="") {
-            this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
+            this.toasterService.pop('Failed', 'Please input your information');
             return false;
         }
 
         if(!this.termAgreed) {
-            this.toasterService.pop('Failed', 'Failed Toaster','Please agree with terms of use and privacy');
+            this.toasterService.pop('Failed', 'Please agree with terms of use and privacy');
             return false;
         }
 
@@ -304,7 +304,7 @@ export class AccessComponent {
 
     onPay() {
         if(this.addressForPayment == "" ||this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
-            this.toasterService.pop('Failed', 'Failed Toaster','Please input your information');
+            this.toasterService.pop('Failed', 'Please input your information');
             return false;
         }
         var promise = this.stripeObj.createToken(this.card);
@@ -315,7 +315,7 @@ export class AccessComponent {
             console.log("Test card result", result);
 
             if(result.error) {
-                this.toasterService.pop('Failed', 'Failed Toaster',result.error.message);
+                this.toasterService.pop('Failed', result.error.message);
                 return false;
             }
             console.log("CARD RESULT", result.token);
@@ -356,7 +356,7 @@ export class AccessComponent {
                 console.log("STRIPE CUSTOMER RESULT", result);
                 this.showLoadingSpinner = false;
             }, error => {
-                this.toasterService.pop('failed', 'Failed Toaster','Error on http request!');
+                this.toasterService.pop('failed', 'Error on http request!');
           // this.mdToast.success("Error on http request!", "failed");
                 this.showLoadingSpinner = false;
            });
@@ -401,14 +401,14 @@ debugger;
             } else {
                 console.log(this.u.code);
                 if(this.u.code == 401) {
-                    this.toasterService.pop('Failed', 'Failed Toaster','This account is already registered');
+                    this.toasterService.pop('Failed', 'This account is already registered');
                 }
-                this.toasterService.pop('Failed', 'Failed Toaster','Failed on registering with document!');
+                this.toasterService.pop('Failed', 'Failed on registering with document!');
             }
             this.showLoadingSpinner = false;
         }, error => {
             debugger;
-            this.toasterService.pop('Failed', 'Failed Toaster','Error on http request!');
+            this.toasterService.pop('Failed', 'Error on http request!');
             this.showLoadingSpinner = false;
         });
     }

@@ -50,21 +50,23 @@
 </div>
 
 <modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header>
+    <modal-header class="modelHeader">
         <h3>Add Manager</h3>
     </modal-header>
     <modal-body style="text-align:center;">
 
         <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="" (submit)="submitForm($event, managerFrom.value)">
-            <div class="control-caption">Name</div>
+            <div class="control-caption">Name <span style="color:red">*</span></div>
             <div style="display: inline-block; width: 100%;">
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                    <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span>
+                    <span class="valmsg">*Field Required</span>
+                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
                 </div>
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span>
+                    <span class="valmsg">*Field Required</span>
+                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
                 </div>
             </div>
 
@@ -76,10 +78,11 @@
                 <div class="col-sm-6"></div>
             </div>
 
-            <div class="control-caption">Email</div>
+            <div class="control-caption">Email <span style="color:red">*</span></div>
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span>
+                <span class="valmsg">*Field Required</span>
+                <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </form>
@@ -131,8 +134,11 @@
 </modal>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-body style="text-align:center;">
-        Do you really delete it?
+        <modal-header class="modelHeader">
+                <h4>Delete Manager</h4>
+        </modal-header>
+    <modal-body style="text-align:center;padding: 15px;">
+       Are you sure you want to delete this record?
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>

@@ -152,17 +152,17 @@ export class TechComponent {
     checkValidation()
     {
         debugger;
-        for (let controller in this.managerFrom.controls) {
-            this.managerFrom.get(controller).markAsTouched();
-          }
-          if(this.managerFrom.invalid) {
-              return false;
-          }
-         else
-        {
+        // for (let controller in this.managerFrom.controls) {
+        //     this.managerFrom.get(controller).markAsTouched();
+        //   }
+        //   if(this.managerFrom.invalid) {
+        //       return false;
+        //   }
+        //  else
+        // {
             //this.onSignUpNow();
             this.onConfirmManager();
-        }
+        // }
     }
 
     onConfirmManager() {

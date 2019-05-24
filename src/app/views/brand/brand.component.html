@@ -53,8 +53,11 @@
 </div>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-body style="text-align:center;">
-        Do you really delete it?
+        <modal-header class="modelHeader">
+                <h4>Delete Brand</h4>
+        </modal-header>
+    <modal-body style="text-align:center;padding: 15px;">
+        Are you sure you want to delete brand?
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
@@ -63,13 +66,16 @@
 </modal>
 
 <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <div class="modal-header" class="text-center">
-        <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Brand' : 'Update Brand'}}</h2>
-    </div>
+    <modal-header class="modelHeader">         
+            <div class="modal-header" class="text-center">
+                <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Brand' : 'Update Brand'}}</h2>
+            </div>
+    </modal-header>
 
     <modal-body style="text-align:center;">
-        <div class="control-caption">Brand Name</div>
+        <div class="control-caption">Brand Name <span style="color:red">*</span></div>
         <input class="form-control" style="width: 100%" type="text" [(ngModel)]="name">
+        <span class="valmsg">*Field Required</span>
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmBrand()">OK</button>

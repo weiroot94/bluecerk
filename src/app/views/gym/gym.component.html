@@ -83,6 +83,8 @@
 </div>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+        <modal-header class="modelHeader">
+            </modal-header>
     <modal-body style="text-align:center;">
         Do you really delete it?
     </modal-body>
@@ -93,23 +95,25 @@
 </modal>
 
 <modal #gymDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header>
-        <h3 style="margin-top: 20px;">{{actionType == 0 ? 'Add Location' : 'Update Location'}}</h3>
+    <modal-header class="modelHeader">
+        <h3 style="margin-top: 20px;color: #ffff;">{{actionType == 0 ? 'Add Location' : 'Update Location'}}</h3>
     </modal-header>
     <modal-body style="text-align:center;">
-        <div class="control-caption">Name  
+        <div class="control-caption">Name  <span style="color:red">*</span>
             <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
                 <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="customer.Name">
+                <span class="valmsg">*Field Required</span>
             </div>
         </div>
 
-        <div class="control-caption">Email  
+        <div class="control-caption">Email  <span style="color:red">*</span>
             <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
                 <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="customer.Email">
+                <span class="valmsg">*Field Required</span>
             </div>
         </div>
 
-        <div class="control-caption">Other Information
+        <div class="control-caption">Other Information <span style="color:red">*</span>
             <div style="display: inline-block; width: 100%;">
                 <div class="col-sm-6">
                     <div class="control-caption">Contact Name</div>
@@ -117,7 +121,8 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="control-caption">Phone Number</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Phone Number" [(ngModel)]="customer.PhoneNumber">
+                    <input class="form-control" style="width: 100%" type="tel"  ng-pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required placeholder="Phone Number"  [(ngModel)]="customer.PhoneNumber">
+                    <span class="valmsg">Format: 123-456-7890</span>
                 </div>
             </div>
 
@@ -157,11 +162,12 @@
                     <input class="form-control" style="width: 100%" type="text" placeholder="Longitude" [(ngModel)]="customer.Lng">
                 </div>
             </div>
+            <span class="valmsg">*Field Required</span>
         </div>
 
     </modal-body>
 
-    <modal-footer>
+    <modal-footer >
         <button class="btn btn-success" (click)="onConfirmAdd()">OK</button>
         <button class="btn btn-danger" (click)="onCancelAdd()">Cancel</button>
     </modal-footer>

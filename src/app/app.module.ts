@@ -13,6 +13,10 @@ import { HttpClientModule } from '@angular/common/http';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
 import { TextMaskModule } from 'angular2-text-mask';
+import { TranslatePipe } from "@ngx-translate/core";
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { Http } from '@angular/http';
+import { TranslateService, TranslateModule, TranslateLoader } from '@ngx-translate/core';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
@@ -47,7 +51,10 @@ import { ChartsModule } from 'ng2-charts';
 import { CalendarComponent } from './components/calendar/calendar.component';
 import { HttpModule } from '@angular/http';
 //import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
-
+// https://github.com/ocombe/ng2-translate/issues/218
+export function createTranslateLoader(http: Http) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 @NgModule({
   imports: [
     BrowserModule,
@@ -71,6 +78,13 @@ import { HttpModule } from '@angular/http';
     MatDialogModule,
     MatButtonModule,
     ModalModule.forRoot(),
+    TranslateModule.forRoot({
+      loader: {
+          provide: TranslateLoader,
+          useFactory: (createTranslateLoader),
+          deps: [Http]
+      }
+  }),
   ],
   declarations: [
     AppComponent,
@@ -82,7 +96,7 @@ import { HttpModule } from '@angular/http';
     ModalsComponent,
     ToastrComponent,
   ],
-  providers: [ToasterService/*,{ 
+  providers: [ToasterService,TranslatePipe/*,{ 
     provide: LocationStrategy,
     useClass: HashLocationStrategy
   }*/],

@@ -60,8 +60,11 @@
 </div>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-body style="text-align:center;">
-        Do you really delete it?
+        <modal-header class="modelHeader">
+                <h4>Delete Equipment Type</h4>
+        </modal-header>
+    <modal-body style="text-align:center;padding: 15px;">
+        Are you sure you want to delete equipment type?
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
@@ -70,9 +73,12 @@
 </modal>
 
 <modal #typeDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <div class="modal-header" class="text-center">
+
+    <modal-header class="modelHeader">         
+    <!-- <div class="modal-header" class="text-center"> -->
         <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment Type' : 'Update Equipment Type'}}</h2>
-    </div>
+    <!-- </div> -->
+</modal-header>
 
     <modal-body style="text-align:center;">
         <div class="control-caption">Equipment Type Name</div>

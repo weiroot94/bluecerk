@@ -28,6 +28,8 @@ export class GymComponent {
     actionType = 0;
     gymInfo: any = {};
     itemName = '';
+    phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
+
     public customer: any = {
         Name: '',
         ContactName: '',
