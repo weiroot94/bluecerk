@@ -68,7 +68,7 @@ export class LoginComponent implements OnInit {
                 } else if(type == 2) {
                     alert(gymId);
                     this.storage.setValue('SEL_GYM_ID', gymId);
-                    this.router.navigate(['/gym']);
+                    this.router.navigate(['/location']);
                 }
             }
         }
@@ -132,7 +132,7 @@ export class LoginComponent implements OnInit {
                             if(info.type == 1) {
                                 this.router.navigate(['/manufacture']);
                             } else if(info.type == 2 || info.type == 5) {
-                                this.router.navigate(['/gym']);
+                                this.router.navigate(['/location']);
                             } else if(info.type == 3) {
                                 this.router.navigate(['/personal_trainer']);
                             } else if(info.type == 6) {

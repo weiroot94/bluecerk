@@ -36,8 +36,10 @@ import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
 import { GroupManagerComponent } from "../group-manager/group-manager.component";
 
 const routes: Routes = [
-  { path: "", redirectTo: "gym", pathMatch: "full" },
-  { path: "gym", component: GymComponent },
+  // { path: "", redirectTo: "gym", pathMatch: "full" },
+  // { path: "gym", component: GymComponent },
+  { path: "", redirectTo: "location", pathMatch: "full" },
+  { path: "location", component: GymComponent },
   { path: "gym-equipment", component: GymEquipmentComponent },
   { path: "group", component: GroupComponent },
   { path: "group-equipment", component: GroupEquipmentComponent },

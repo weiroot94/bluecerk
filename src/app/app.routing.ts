@@ -6,6 +6,7 @@ import { DefaultLayoutComponent } from './containers';
 
 import { LoginComponent } from './views/login/login.component';
 import { AccessComponent } from './views/access/access.component';
+import { RecoverComponent } from './views/recover/recover.component';
 
 export const routes: Routes = [
   
@@ -29,6 +30,7 @@ export const routes: Routes = [
     }
   },
   { path: 'access', pathMatch: 'full', component: AccessComponent} ,
+  { path: 'recover', pathMatch: 'full', component: RecoverComponent} ,
   {
     path: '',
     component: DefaultLayoutComponent,
@@ -45,7 +47,7 @@ export const routes: Routes = [
         loadChildren: './views/home/home.module#HomeModule'
       },
       {
-        path: 'gym',
+        path: 'location',
         loadChildren: './views/gym_owner/gym.module#GymModule'
       },
       {

@@ -29,6 +29,7 @@ import { DefaultLayoutComponent } from './containers';
 
 import { LoginComponent } from './views/login/login.component';
 import { AccessComponent} from './views/access/access.component';
+import { RecoverComponent } from './views/recover/recover.component';
 const APP_CONTAINERS = [
   DefaultLayoutComponent
 ];
@@ -95,6 +96,7 @@ export function createTranslateLoader(http: Http) {
     //ModalComponent,
     ModalsComponent,
     ToastrComponent,
+    RecoverComponent,
   ],
   providers: [ToasterService,TranslatePipe/*,{ 
     provide: LocationStrategy,

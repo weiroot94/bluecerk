@@ -57,7 +57,7 @@ export class ManufactureModule {
             router.navigate(['/main']);
             return;
         } else if(type == 2) {
-            router.navigate(['/gym']);
+            router.navigate(['/location']);
             return;
         }
     }
