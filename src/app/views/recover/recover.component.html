@@ -47,12 +47,12 @@
                         <p class="text-center pv">PASSWORD RESET</p>
                         <form [formGroup]="valForm" class="form-validate" role="form" name="recoverForm" novalidate="" (submit)="submitForm($event, valForm.value)">
                             <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
-                            <p class="text-center">Please enter your email to receive a link on how to reset your password. Please click button only once.</p>
+                            <p class="text-center">Please enter login email to receive a password reset link.</p>
                             <div class="form-group has-feedback">
                                 <label class="text-muted">Email address</label>
                                 <input class="form-control" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email"/>
                                 <span class="fa fa-envelope form-control-feedback text-muted"></span>
-                                <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field is required</span>
+                                <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">*This field is required</span>
                                 <span class="text-danger" *ngIf="valForm.controls['email'].hasError('email') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field must be a valid email address</span>
                             </div>
                             <button class="btn btn-danger btn-block" type="submit">Reset</button>

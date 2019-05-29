@@ -69,7 +69,14 @@
                                     </select>
                                     <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">This field is required</span>
                             </div>
-                        </div>    
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="input-group mb-3">
+                                <input class="form-control" id="exampleInputCompanyName" [(ngModel)]="companyName" type="text" name="companyName" placeholder="Company Name" formControlName="companyName" required="" />
+                                <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">This field is required</span>
+                            </div>
+                        </div>
                         
                     </div> 
                             

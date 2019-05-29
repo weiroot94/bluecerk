@@ -64,7 +64,7 @@ export class AccessComponent {
     stateForPayment = "";
     zipForPayment = "";
     nameOnCard = "";
-    verifyType;
+    verifyType="";
     customerId = "";
     paymentType = -1;
     userType = "";
@@ -80,6 +80,10 @@ export class AccessComponent {
     {'id':5, 'name': 'Restaurants'}];
 
     from ="";
+    street = "";
+    city = "";
+    state = "";
+    zipCode = "";
        
     constructor(
         public colors: ColorsService,
@@ -102,6 +106,7 @@ export class AccessComponent {
             'verified method': [],
             'phoneNumber': [null, Validators.required],
             'industry':[null, Validators.required],
+            'companyName': [null, Validators.required],
         });
     }
 
@@ -156,7 +161,7 @@ export class AccessComponent {
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Please select user type!');        
         }
-        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "" ||this.phoneNumber=="") {
+        if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "" ||this.phoneNumber=="" || this.companyName == "") {
             this.toasterService.pop('Failed', 'Please input your information');
             return false;
         }
@@ -259,7 +264,7 @@ export class AccessComponent {
             return false;
         }
         
-        if(this.email == "" || this.firstName == "" || this.lastName == ""|| this.password == "" ||this.phoneNumber=="") {
+        if(this.email == "" || this.firstName == "" || this.lastName == ""|| this.password == "" ||this.phoneNumber=="" || this.companyName == "") {
             this.toasterService.pop('Failed', 'Please input your information');
             return false;
         }
@@ -378,7 +383,12 @@ export class AccessComponent {
             Address: this.addressForPayment,
             NameOnCard: this.nameOnCard, 
             UserType: this.userType,
-
+            CompanyName: this.companyName,
+            Street: this.street,
+            City: this.city,
+            State: this.state,
+            ZipCode: this.zipCode,
+            PaidAccount:this.paidAccount,
         }
         console.log("payment params:", params);
 debugger;

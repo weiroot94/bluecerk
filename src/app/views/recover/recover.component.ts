@@ -6,6 +6,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Http, RequestOptions, Headers } from '@angular/http';
 import { Router } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 @Component({
     selector: 'app-recover',
@@ -58,7 +59,11 @@ export class RecoverComponent implements OnInit {
             let result = response.json();
             console.log(result);
             if(result.Success) {
-                this.toast("Reset link sent successfully! Please check your email!", "success");
+
+                Swal.fire({
+                    type: 'success',
+                    title: 'Link sent successfully.  Please check your email.'
+                })
             } else {
                 this.errText = "Failed on send reset link!";                
             }
