@@ -129,13 +129,13 @@ export class LoginComponent implements OnInit {
                                 return;
                             }
 
-                            if(info.type == 1) {
+                            if(info.type == 6) {
                                 this.router.navigate(['/manufacture']);
                             } else if(info.type == 2 || info.type == 5) {
                                 this.router.navigate(['/location']);
                             } else if(info.type == 3) {
                                 this.router.navigate(['/personal_trainer']);
-                            } else if(info.type == 6) {
+                            } else if(info.type == 1) {
                                 if(this.subscribe == 1) {
                                     this.router.navigate(['/tech_manager/unsubscribe']);
                                 }

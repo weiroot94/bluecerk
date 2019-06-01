@@ -19,11 +19,11 @@ export class DefaultLayoutComponent implements OnDestroy {
 debugger;
     console.log("======>");
     console.log(this.user.getUserInfo('type'))
-    if(this.user.getUserInfo('type')== 6)
+    if(this.user.getUserInfo('type')== 1)
     {
       this.navItems= navItemsTechManager;
     }
-    else if(this.user.getUserInfo('type') == 1)
+    else if(this.user.getUserInfo('type') == 6)
     {
       this.navItems = navItemsManufacture;
     }
