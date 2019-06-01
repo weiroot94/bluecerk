@@ -1,0 +1,105 @@
+<div class="content-heading">
+    <button class="btn btn-success" style="float: right;" (click)="onCreateType()">Add</button>
+    Equipment Type
+    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
+</div>
+<br/>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{typeList?.length}}</strong></div>
+        Equipment Type List
+    </div>
+    <table class="table table-striped" [mfData]="typeList" #mf="mfDataTable" [mfRowsOnPage]="10">
+        <thead>
+            <tr>
+                <th style="width: 5%"></th>
+                <th style="width: 5%"></th>
+                <th style="width: 5%" class="text-right">
+                    <mfDefaultSorter by="No">No.</mfDefaultSorter>
+                </th>
+                <th style="width: 15%">
+                    <mfDefaultSorter by="name">Equipment Type</mfDefaultSorter>
+                </th>
+                <!-- <th style="width: 20%">
+                    <mfDefaultSorter by="equipmentType">User Type</mfDefaultSorter>
+                </th> -->
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="width: 5%"></td>
+                <td style="width: 5%"></td>
+                <td style="width: 5%"></td>
+                <td style="width: 10%"><input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type')"></td>
+                <td style="width: 20%"></td>
+                <td></td>
+            </tr>
+
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
+                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteType(item)" title="Delete Type"></span></td>
+                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditType(item)" title="Edit Type"></span></td>
+                <td class="text-right">{{item.No}}</td>
+                <td>{{item.name}}</td>
+                <!-- <td>{{item.userType}}</td> -->
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6">
+                    <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <toaster-container [toasterconfig]="config"></toaster-container>
+
+</div>
+
+<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+        <modal-header class="modelHeader">
+                <h4>Delete Equipment Type</h4>
+        </modal-header>
+    <modal-body style="text-align:center;padding: 15px;">
+        Are you sure you want to delete equipment type?
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
+    </modal-footer>
+</modal>
+
+<modal #typeDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+
+    <modal-header class="modelHeader">         
+    <!-- <div class="modal-header" class="text-center"> -->
+        <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment Type' : 'Update Equipment Type'}}</h2>
+    <!-- </div> -->
+</modal-header>
+
+    <modal-body style="text-align:center;">
+        <div class="control-caption">Equipment Type Name</div>
+        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="name">
+
+        <div class="control-caption">User Type</div>
+        <div class="btn-group" dropdown style="width: 100%;">
+            <button class="btn btn-default" dropdownToggle>{{userType}}
+                <b class="caret" style="float: right; margin: 7px;"></b></button>
+            <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
+                <li><a href="#" (click)="onChangeValue('HVAC')">HVAC</a></li>
+                <li><a href="#" (click)="onChangeValue('Commercial Services')">Commercial Services</a></li>
+                <li><a href="#" (click)="onChangeValue('Roofing')">Roofing</a></li>
+                <li><a href="#" (click)="onChangeValue('Construction')">Construction</a></li>
+                <li><a href="#" (click)="onChangeValue('Restaurants')">Restaurants</a></li>
+            </ul>
+        </div>
+
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmType()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelType()">Cancel</button>
+    </modal-footer>
+</modal>

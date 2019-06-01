@@ -1,0 +1,115 @@
+import { NgModule } from "@angular/core";
+import { Routes, RouterModule, Router } from "@angular/router";
+import { DataTableModule } from "angular2-datatable";
+import { Ng2TableModule } from "ng2-table/ng2-table";
+// import { AgGridModule } from 'ag-grid-angular/main';
+import { ToasterModule } from "angular2-toaster";
+import { SelectModule } from "ng-select";
+
+import { SharedModule } from "../../shared/shared.module";
+import { Ng2Bs3ModalModule } from "ng2-bs3-modal/ng2-bs3-modal";
+import { FullCalendarModule } from "@fullcalendar/angular";
+
+import { UserService } from "../../shared/users/user.service";
+import { StorageService } from "../../shared/storage/storage.service";
+
+import { CKEditorModule } from "ng2-ckeditor";
+import { GymComponent } from "../gym/gym.component";
+import { GroupComponent } from "../group/group.component";
+//import { UserComponent } from "../user/user.component";
+//import { EquipmentComponent } from "../equipment/equipment.component";
+//import { BrandComponent } from "../brand/brand.component";
+//import { TypeComponent } from "../type/type.component";
+import { GymEquipmentComponent } from "../gym-equipment/gym-equipment.component";
+import { GroupEquipmentComponent } from "../group-equipment/group-equipment.component";
+import { ReportComponent } from "../report/report.component";
+import { AgmCoreModule } from "@agm/core";
+//import { ManagerComponent } from "../manager/manager.component";
+import { EquipmentExerciseComponent } from "../equipment-exercise/equipment-exercise.component";
+//import { TechComponent } from "../tech/tech.component";
+//import { TechManagerComponent } from "../tech-manager/tech-manager.component";
+import { TechstuffComponent } from "../techstuff/techstuff.component";
+import { ActionStuffComponent } from "../action-stuff/action-stuff.component";
+import { DataEntryComponent } from "../data-entry/data-entry.component";
+import { EmailScheduleComponent } from "../email-schedule/email-schedule.component";
+import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
+import { GroupManagerComponent } from "../group-manager/group-manager.component";
+
+const routes: Routes = [
+  // { path: "", redirectTo: "gym", pathMatch: "full" },
+  // { path: "gym", component: GymComponent },
+  { path: "", redirectTo: "location", pathMatch: "full" },
+  { path: "location", component: GymComponent },
+  { path: "gym-equipment", component: GymEquipmentComponent },
+  { path: "group", component: GroupComponent },
+  { path: "group-equipment", component: GroupEquipmentComponent },
+  { path: "group-manager", component: GroupManagerComponent },
+  //{ path: "user", component: UserComponent },
+  //{ path: "equipment", component: EquipmentComponent },
+ // { path: "brand", component: BrandComponent },
+ // { path: "type", component: TypeComponent },
+  { path: "report", component: ReportComponent },
+  //{ path: "manager", component: ManagerComponent },
+  { path: "equipment-exercise", component: EquipmentExerciseComponent },
+  //{ path: "tech", component: TechComponent },
+ // { path: "tech-manager", component: TechManagerComponent },
+  { path: "techstuff", component: TechstuffComponent },
+  { path: "action-stuff", component: ActionStuffComponent },
+  { path: "data-entry", component: DataEntryComponent },
+  { path: "email-schedule", component: EmailScheduleComponent }
+];
+
+@NgModule({
+  imports: [
+    SharedModule,
+    RouterModule.forChild(routes),
+    SelectModule,
+    DataTableModule,
+    CKEditorModule,
+    Ng2TableModule,
+    ToasterModule,
+    Ng2Bs3ModalModule,
+    FullCalendarModule,
+    AgmCoreModule.forRoot({
+      apiKey: "AIzaSyDVpFdNVfFFFLgzn_V7Zch_ZzkUiyxdxuw"
+    }),
+    OwlDateTimeModule
+  ],
+  declarations: [
+    GymComponent,
+    GymEquipmentComponent,
+    GroupComponent,
+    GroupEquipmentComponent,
+    GroupManagerComponent,
+    //UserComponent,
+    //EquipmentComponent,
+    ReportComponent,
+  //  BrandComponent,
+    //TypeComponent,
+    //ManagerComponent,
+    EquipmentExerciseComponent,
+    //TechManagerComponent,
+    //TechComponent,
+    TechstuffComponent,
+    ActionStuffComponent,
+    DataEntryComponent,
+    EmailScheduleComponent
+  ],
+  providers: [UserService, StorageService],
+  exports: [RouterModule]
+})
+export class HomeModule {
+  constructor(private userInfo: UserService, private router: Router) {
+    debugger;
+    let type = this.userInfo.getUserInfo("type");
+    if (type == 1) {
+    //  router.navigate(["/dashboard"]);
+      router.navigate(["/manufacture"]);
+      return;
+    } else if (type == 2) {
+    // router.navigate(["/dashboard"]);
+      router.navigate(["/gym"]);
+      return;
+    }
+  }
+}

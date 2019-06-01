@@ -31,12 +31,369 @@ export interface NavData {
 
 export const navItems: NavData[] = [
   {
-    name: 'Dashboard',
-    url: '/dashboard',
-    icon: 'icon-speedometer',
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
     badge: {
-      variant: 'info',
-      text: 'NEW'
+      variant: "info",
+      text: "NEW"
     }
-  }
+  },
+  {
+    title: true,
+    name: "People"
+  },
+  {
+    name: "Technician List",
+    url: "/tech",
+    icon: "icon-user"
+  },
+  {
+    name: "Manager List",
+    url: "/manager",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Groups",
+    url: "/user",
+    icon: "icon-organization"
+  },
+  {
+    name: "Scheduler",
+    url: "/theme/typography",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Add",
+    url: "/theme/typography",
+    icon: "icon-note"
+  },
+  {
+    title: true,
+    name: "Equipment"
+  },
+  {
+    name: "Customer Equipment List",
+    url: "/equipment",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Equipment Type",
+    url: "/type",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Brand",
+    url: "/brand",
+    icon: "icon-pencil"
+  },
+  {
+    title: true,
+    name: "Customers"
+  },
+  {
+    name: "Customer List",
+    url: "/user",
+    icon: "icon-user"
+  },
+  {
+    name: "Create Work Order",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
+  {
+    title: true,
+    name: "Tags"
+  },
+  {
+    name: "Purchased Tags",
+    url: "/user",
+    icon: "icon-list"
+  },
+
+  {
+    name: "Buy Tags",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
+  {
+    title: true,
+    name: "Profile"
+  },
+  {
+    name: "Profile",
+    url: "/profile",
+    icon: "icon-envelope"
+  },
+  {
+    title: true,
+    name: "Billing"
+  },
+  {
+    name: "Subscription Manager",
+    url: "/user",
+    icon: "icon-list"
+  },
+  {
+    name: "Update Payment Methods",
+    url: "/google-maps",
+    icon: "icon-envelope"
+  },
+];
+
+export const navItemsManufacture: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "Welcome"
+  },
+  {
+    name: "Welcome",
+    url: "/manufacture/welcome",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Equipment",
+    url: "/manufacture/main",
+    icon: "icon-printer"
+  },
+  {
+    name: "Profile",
+    url: "/manufacture/profile",
+    icon: "icon-organization"
+  },
+];
+
+export const navItemsGym: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "Welcome"
+  },
+  {
+    name: "Welcome",
+    url: "/gym/welcome",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Gym",
+    url: "/gym/main",
+    icon: "icon-printer"
+  },
+  {
+    name: "Profile",
+    url: "/gym/profile",
+    icon: "icon-organization"
+  },
+  {
+    name: "Fitness Manager",
+    url: "/gym/fitness_manager",
+    icon: "icon-organization"
+  },
+  {
+    name: 'Personal Trainer', 
+    url: '/gym/gym_personal_trainer',
+    icon:"",
+}
+];
+const Gym = {
+  text: 'Dashboard',
+  link: '/gym/dashboard',
+  icon: 'icon-home',
+  submenu: [
+      {
+          text: 'Welcome',
+          translate: 'sidebar.content.WELCOME',
+          link: '/gym/welcome',
+      },
+      {
+          text: 'Gym',
+          translate: 'sidebar.content.GYM',
+          link: '/gym/main',
+      },
+      {
+          text: 'Profile',
+          translate: 'sidebar.content.PROFILE',
+          link: '/gym/profile',
+      },
+      {
+          text: 'Fitness Manager', 
+          translate: 'sidebar.content.FitnessManager',
+          link: '/gym/fitness_manager',
+      },
+      {
+          text: 'Personal Trainer', 
+          translate: 'sidebar.content.GYMPERSONALTRAINER',
+          link: '/gym/gym_personal_trainer',
+      }
+  ]
+};
+
+export const navItemsTechManager: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "Technician List"
+  },
+  {
+    name: "Technician List",
+    url: "/tech_manager",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Equipment",
+    url: "/tech_manager/equipment",
+    icon: "icon-printer"
+  },
+  {
+    name: "Company",
+    url: "/tech_manager/customer",
+    icon: "icon-organization"
+  },
+  {
+    name: "Schedule",
+    url: "/tech_manager/schedule",
+    icon: "icon-user"
+  },
+  {
+    name: "Subscription Manager",
+    url: "/tech_manager/subscription",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Buy Blue Tag",
+    url: "/tech_manager/buytag",
+    icon: "icon-organization"
+  },
+  {
+    name: "Equipment Type",
+    url: "/tech_manager/type",
+    icon: "icon-user"
+  },
+  {
+    name: "Brand/Manufacturer",
+    url: "/tech_manager/brand",
+    icon: "icon-note"
+  },
+  {
+    name: "Subscribe",
+    url: "/tech_manager/unsubscribe",
+    icon: "icon-organization"
+  },
+  {
+    name: "Profile",
+    url: "/tech_manager/profile",
+    icon: "icon-organization"
+  },
+  ];
+
+
+export const navTech: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+    badge: {
+      variant: "info",
+      text: "NEW"
+    }
+  },
+  {
+    title: true,
+    name: "People"
+  },
+  {
+    name: "Technician List",
+    url: "/tech",
+    icon: "icon-user"
+  },
+  {
+    name: "Manager List",
+    url: "/manager",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Add",
+    url: "/manager",
+    icon: "icon-note"
+  },
+  {
+    title: true,
+    name: "Equipment"
+  },
+  {
+    name: "Customer Equipment List",
+    url: "/equipment",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Equipment Type",
+    url: "/type",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Brand",
+    url: "/brand",
+    icon: "icon-pencil"
+  },
+  {
+    title: true,
+    name: "Customers"
+  },
+  {
+    name: "Customer List",
+    url: "/user",
+    icon: "icon-user"
+  },
+  {
+    title: true,
+    name: "Tags"
+  },
+  {
+    name: "Purchased Tags",
+    url: "/manager",
+    icon: "icon-list"
+  },
+  {
+    title: true,
+    name: "Profile"
+  },
+  {
+    name: "Profile",
+    url: "/profile",
+    icon: "icon-envelope"
+  },
+  {
+    title: true,
+    name: "Billing"
+  },
+  {
+    name: "Subscription Manager",
+    url: "/manager",
+    icon: "icon-list"
+  },
 ];

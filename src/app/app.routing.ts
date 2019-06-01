@@ -4,12 +4,33 @@ import { Routes, RouterModule } from '@angular/router';
 // Import Containers
 import { DefaultLayoutComponent } from './containers';
 
+import { LoginComponent } from './views/login/login.component';
+import { AccessComponent } from './views/access/access.component';
+import { RecoverComponent } from './views/recover/recover.component';
+
 export const routes: Routes = [
+  
+  {    
+    path: '',    
+    redirectTo: 'login/',    
+    pathMatch: 'full',    
+  },  
   {
-    path: '',
-    redirectTo: 'dashboard',
-    pathMatch: 'full',
+    path: 'login',
+    component: LoginComponent,
+    data: {
+      title: 'Login Page'
+    }
+  },  
+  {
+    path: 'login/:from',
+    component: LoginComponent,
+    data: {
+      title: 'Login Page'
+    }
   },
+  { path: 'access', pathMatch: 'full', component: AccessComponent} ,
+  { path: 'recover', pathMatch: 'full', component: RecoverComponent} ,
   {
     path: '',
     component: DefaultLayoutComponent,
@@ -20,7 +41,55 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadChildren: './views/dashboard/dashboard.module#DashboardModule'
-      }
+      },
+      {
+        path: 'main',
+        loadChildren: './views/home/home.module#HomeModule'
+      },
+      {
+        path: 'location',
+        loadChildren: './views/gym_owner/gym.module#GymModule'
+      },
+      {
+        path: 'manufacture',
+        loadChildren: './views/manufacture/manufacture.module#ManufactureModule'
+      },
+      {
+        path: 'user',
+        loadChildren: './views/user/user.module#UserJSModule'
+      },
+      {
+        path: 'home',
+        loadChildren: './views/home/home.module#HomeModule'
+      },
+      {
+        path: 'tech_manager',
+        loadChildren: './views/tech-manager/tech-manager.module#TechManagerModule'
+      },
+      {
+        path: 'tech',
+        loadChildren: './views/tech/tech.module#TechModule'
+      },
+      {
+        path: 'manager',
+        loadChildren: './views/manager/manager.module#ManagerModule'
+      },
+      {
+        path: 'equipment',
+        loadChildren: './views/equipment/equipment.module#EquipmentModule'
+      },
+      {
+        path: 'type',
+        loadChildren: './views/type/type.module#TypeModule'
+      },
+      {
+        path: 'brand',
+        loadChildren: './views/brand/brand.module#BrandModule' 
+      },
+      {
+        path: 'profile',
+        loadChildren: './views/profile/profile.module#ProfileModule'
+      },
     ]
   }
 ];
