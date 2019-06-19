@@ -1,6 +1,6 @@
 export const EnvVariables = {
     ///SERVER_ADDR: "http://localhost:8771/fieldservice/webapi",
-    SERVER_ADDR: "34.222.124.137/fieldservice/webapi",
+    SERVER_ADDR: "http://34.222.124.137/fieldservice/webapi",
     //SERVER_ADDR: "https://app.blueclerk.com/fieldservice/webapi",
     CHECK_LOGIN: "/login/check_user.php",
     ADMIN_LOGIN: "/login/authenticate_admin.php",
