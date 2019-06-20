@@ -9,6 +9,7 @@ import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToasterModule, ToasterService} from 'angular2-toaster/angular2-toaster';
 import { ToastrComponent } from './toastr.component';
+import{ToasterContainerComponent} from "angular2-toaster";
 import { HttpClientModule } from '@angular/common/http';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
@@ -17,6 +18,7 @@ import { TranslatePipe } from "@ngx-translate/core";
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { Http } from '@angular/http';
 import { TranslateService, TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import{CKEditorModule} from "ng2-ckeditor"; 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
@@ -51,6 +53,8 @@ import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChartsModule } from 'ng2-charts';
 import { CalendarComponent } from './components/calendar/calendar.component';
 import { HttpModule } from '@angular/http';
+import { CustomerComponent } from './views/customer/customer.component';
+import {EmailScheduleComponent} from "./views/email-schedule/email-schedule.component";
 //import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 // https://github.com/ocombe/ng2-translate/issues/218
 export function createTranslateLoader(http: Http) {
@@ -78,6 +82,7 @@ export function createTranslateLoader(http: Http) {
     ToasterModule,
     MatDialogModule,
     MatButtonModule,
+    CKEditorModule,
     ModalModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
@@ -90,6 +95,7 @@ export function createTranslateLoader(http: Http) {
   declarations: [
     AppComponent,
     ...APP_CONTAINERS,
+    //CustomerComponent,
     LoginComponent,
     AccessComponent,
     CalendarComponent,

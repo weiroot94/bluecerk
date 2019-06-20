@@ -87,9 +87,26 @@ export const routes: Routes = [
         loadChildren: './views/brand/brand.module#BrandModule' 
       },
       {
+        path: 'assignbrand',
+        loadChildren: './views/assignbrand/assignbrand.module#AssignBrandModule' 
+      },
+      {
         path: 'profile',
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
+      {
+        path: 'customer',
+        loadChildren: './views/customer/customer.module#CustomerModule'
+      },
+      {
+        path: 'email-schedule',
+        loadChildren: './views/email-schedule/email-schedule.module#EmailScheduleModule'
+      },
+      {
+        path: 'roles',
+        loadChildren: './views/roles/roles.module#RolesModule'
+      },
+     
     ]
   }
 ];

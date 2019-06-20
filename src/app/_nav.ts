@@ -88,8 +88,9 @@ export const navItems: NavData[] = [
     icon: "icon-pencil"
   },
   {
-    title: true,
-    name: "Customers"
+    name: "Customer List",
+    url: "/customer",
+    icon: "icon-user"
   },
   {
     name: "Customer List",
@@ -207,41 +208,41 @@ export const navItemsGym: NavData[] = [
     icon: "icon-organization"
   },
   {
-    name: 'Personal Trainer', 
+    name: 'Personal Trainer',
     url: '/gym/gym_personal_trainer',
-    icon:"",
-}
+    icon: "",
+  }
 ];
 const Gym = {
   text: 'Dashboard',
   link: '/gym/dashboard',
   icon: 'icon-home',
   submenu: [
-      {
-          text: 'Welcome',
-          translate: 'sidebar.content.WELCOME',
-          link: '/gym/welcome',
-      },
-      {
-          text: 'Gym',
-          translate: 'sidebar.content.GYM',
-          link: '/gym/main',
-      },
-      {
-          text: 'Profile',
-          translate: 'sidebar.content.PROFILE',
-          link: '/gym/profile',
-      },
-      {
-          text: 'Fitness Manager', 
-          translate: 'sidebar.content.FitnessManager',
-          link: '/gym/fitness_manager',
-      },
-      {
-          text: 'Personal Trainer', 
-          translate: 'sidebar.content.GYMPERSONALTRAINER',
-          link: '/gym/gym_personal_trainer',
-      }
+    {
+      text: 'Welcome',
+      translate: 'sidebar.content.WELCOME',
+      link: '/gym/welcome',
+    },
+    {
+      text: 'Gym',
+      translate: 'sidebar.content.GYM',
+      link: '/gym/main',
+    },
+    {
+      text: 'Profile',
+      translate: 'sidebar.content.PROFILE',
+      link: '/gym/profile',
+    },
+    {
+      text: 'Fitness Manager',
+      translate: 'sidebar.content.FitnessManager',
+      link: '/gym/fitness_manager',
+    },
+    {
+      text: 'Personal Trainer',
+      translate: 'sidebar.content.GYMPERSONALTRAINER',
+      link: '/gym/gym_personal_trainer',
+    }
   ]
 };
 
@@ -309,7 +310,7 @@ export const navItemsTechManager: NavData[] = [
     url: "/tech_manager/profile",
     icon: "icon-organization"
   },
-  ];
+];
 
 
 export const navTech: NavData[] = [
@@ -321,6 +322,15 @@ export const navTech: NavData[] = [
       variant: "info",
       text: "NEW"
     }
+  },
+  {
+    title: true,
+    name: "Admin"
+  },
+  {
+    name: "Roles",
+    url: "/roles",
+    icon: "icon-user"
   },
   {
     title: true,
@@ -359,14 +369,26 @@ export const navTech: NavData[] = [
     name: "Brand",
     url: "/brand",
     icon: "icon-pencil"
+
   },
+  // {
+  //   name: "Assign Brand",
+  //   url: "/assignbrand",
+  //   icon: "icon-pencil"
+
+  // },
   {
     title: true,
     name: "Customers"
   },
   {
+    name: "Email Shedule",
+    url: "/email-schedule",
+    icon: "icon-user"
+  },
+  {
     name: "Customer List",
-    url: "/user",
+    url: "/customer",
     icon: "icon-user"
   },
   {
@@ -396,4 +418,5 @@ export const navTech: NavData[] = [
     url: "/manager",
     icon: "icon-list"
   },
+
 ];

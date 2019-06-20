@@ -74,7 +74,10 @@
 
     <modal-body style="text-align:center;">
         <div class="control-caption">Brand Name <span style="color:red">*</span></div>
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="name">
+        <input class="form-control" style="width: 100%" type="text"   [(ngModel)]="name" (keyup)="addBrand($event)" list="dynmicUserIds" id="autocomplete">
+        <datalist id="dynmicUserIds">
+            <option *ngFor="let k of brandList">  {{k.name}} </option>
+         </datalist>
         <span class="valmsg">*Field Required</span>
     </modal-body>
     <modal-footer>

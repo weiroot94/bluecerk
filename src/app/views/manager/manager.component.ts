@@ -83,9 +83,11 @@ export class ManagerComponent {
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
+                console.log("Manager =========>");
+                console.log(list);
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
-                    list[index]['name'] = item.first_name + ' ' + item.last_name;
+                    list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
                 console.log(list);

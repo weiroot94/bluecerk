@@ -218,4 +218,8 @@ export class BrandComponent {
         
         this.mdToast.pop(toast);
     }
+
+    addBrand(event:any){
+        this.brandList = this.filterSearch();
+    }
 }

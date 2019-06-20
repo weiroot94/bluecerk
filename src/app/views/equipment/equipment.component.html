@@ -108,7 +108,7 @@
             <button class="btn btn-default" dropdownToggle>{{selType.name}}
                 <b class="caret" style="float: right; margin: 7px;"></b></button>
             <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li *ngFor="let item of typeList"><a href="#" (click)="onChangeType(item.id)">{{item.name}}</a></li>
+                <li *ngFor="let item of typeList"><a  (click)="onChangeType(item.id)">{{item.name}}</a></li>
             </ul>
         </div>
 
@@ -117,7 +117,7 @@
             <button class="btn btn-default" dropdownToggle>{{selBrand.name}}
                 <b class="caret" style="float: right; margin: 7px;"></b></button>
             <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li *ngFor="let item of brandList"><a href="#" (click)="onChangeBrand(item.id)">{{item.name}}</a></li>
+                <li *ngFor="let item of brandList"><a  (click)="onChangeBrand(item.id)">{{item.name}}</a></li>
             </ul>
         </div>
 

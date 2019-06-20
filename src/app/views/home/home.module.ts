@@ -9,7 +9,6 @@ import { SelectModule } from "ng-select";
 import { SharedModule } from "../../shared/shared.module";
 import { Ng2Bs3ModalModule } from "ng2-bs3-modal/ng2-bs3-modal";
 import { FullCalendarModule } from "@fullcalendar/angular";
-
 import { UserService } from "../../shared/users/user.service";
 import { StorageService } from "../../shared/storage/storage.service";
 
@@ -31,7 +30,7 @@ import { EquipmentExerciseComponent } from "../equipment-exercise/equipment-exer
 import { TechstuffComponent } from "../techstuff/techstuff.component";
 import { ActionStuffComponent } from "../action-stuff/action-stuff.component";
 import { DataEntryComponent } from "../data-entry/data-entry.component";
-import { EmailScheduleComponent } from "../email-schedule/email-schedule.component";
+//import { EmailScheduleComponent } from "../email-schedule/email-schedule.component";
 import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
 import { GroupManagerComponent } from "../group-manager/group-manager.component";
 
@@ -56,7 +55,7 @@ const routes: Routes = [
   { path: "techstuff", component: TechstuffComponent },
   { path: "action-stuff", component: ActionStuffComponent },
   { path: "data-entry", component: DataEntryComponent },
-  { path: "email-schedule", component: EmailScheduleComponent }
+ // { path: "email-schedule", component: EmailScheduleComponent }
 ];
 
 @NgModule({
@@ -93,7 +92,7 @@ const routes: Routes = [
     TechstuffComponent,
     ActionStuffComponent,
     DataEntryComponent,
-    EmailScheduleComponent
+    //EmailScheduleComponent
   ],
   providers: [UserService, StorageService],
   exports: [RouterModule]
