@@ -152,5 +152,6 @@ export const EnvVariables = {
     UNSUBSCRIBE_EMAIL: "/email_schedule/unsubscribe_email.php",
 
     ALL_USERS_LIST: "/role/get_all_user.php",
+    UPDATE_ROLE: "/role/update_role.php",
 
 };

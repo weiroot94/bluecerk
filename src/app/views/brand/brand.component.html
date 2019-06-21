@@ -1,18 +1,18 @@
 <div class="content-heading">
-    <button class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
+    <button *ngIf=" isAdmin == -1? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
     Brand
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{brandList?.length}}</strong> brands</div>
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{brandList?.length}}</strong></div>
         Brand List
     </div>
     <table class="table table-striped" [mfData]="brandList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th style="width: 5%"></th>
+                <th *ngIf=" isAdmin == -1? true: false" style="width: 5%"></th>
                 <th style="width: 5%"></th>
                 <th style="width: 5%" class="text-right">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
@@ -24,7 +24,7 @@
         </thead>
         <tbody>
             <tr>
-                <td style="width: 5%"></td>
+                <td *ngIf=" isAdmin == -1? true: false" style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 20%"><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand')"></td>
@@ -32,7 +32,7 @@
             </tr>
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteBrand(item)" title="Delete Brand"></span></td>
+                <td *ngIf=" isAdmin == -1? true: false" class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteBrand(item)" title="Delete Brand"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditBrand(item)" title="Edit Brand"></span></td>
                 <td class="text-right">{{item.No}}</td>
                 <td>{{item.name}}</td>

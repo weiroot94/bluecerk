@@ -31,6 +31,7 @@ export class BrandComponent {
     actionType = 0;
     info: any = {};
     name: any = '';
+    isAdmin = 0;
 
     searchOpt: any = {
         brand: '',
@@ -52,6 +53,9 @@ export class BrandComponent {
         private storage: StorageService,
         private mdToast: ToasterService
     ) {
+        console.log("Brand ======>")
+        console.log(this.userInfo.getUserInfo('type'));
+        this.isAdmin = this.userInfo.getUserInfo('type');
         this.refreshBrand();
     }
 

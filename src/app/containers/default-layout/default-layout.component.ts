@@ -1,6 +1,6 @@
 import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { navItems, navTech ,navItemsTechManager,navItemsGym,navItemsManufacture} from '../../_nav';
+import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture } from '../../_nav';
 import Swal from 'sweetalert2';
 import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
@@ -33,6 +33,8 @@ debugger;
     }
     else if(this.user.getUserInfo('type') == 0){
     this.navItems = navTech;
+    }else if(this.user.getUserInfo('type') == -1){
+      this.navItems = navTech;
     }
     else{
     this.navItems = navItems;
