@@ -95,8 +95,8 @@
                         <td class="text-right"></td>
                         <td></td>
                         <td></td>
-                        <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand')"></td>
-                        <td><input class="form-control" [(ngModel)]="searchOpt.model" (input)="onChangeValue('model')"></td>
+                        <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand',searchOpt.brand)"></td>
+                        <td><input class="form-control" [(ngModel)]="searchOpt.model" (input)="onChangeValue('model',searchOpt.model)"></td>
                         <td></td>
                     </tr>
                     <tr class="line-hover" *ngFor="let item of mfData.data; let idx=index;" (click)="onSelectEquipment(item)"

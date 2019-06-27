@@ -32,8 +32,8 @@
                 <td></td>
                 <td></td>
                 <td></td>
-                <td><input class="form-control" [(ngModel)]="searchOpt.machineType" (input)="onChangeValue('machineType')"></td>
-                <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand')"></td>
+                <td><input class="form-control" [(ngModel)]="searchOpt.machineType" (input)="onChangeValue('machineType',searchOpt.machineType)"></td>
+                <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand',searchOpt.brand)"></td>
             </tr>
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">

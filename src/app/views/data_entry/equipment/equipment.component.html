@@ -56,8 +56,8 @@
                     </div>
                 </td>
                 <td></td>
-                <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand')"></td>
-                <td><input class="form-control" [(ngModel)]="searchOpt.machineType" (input)="onChangeValue('machineType')"></td>
+                <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand',searchOpt.brand)"></td>
+                <td><input class="form-control" [(ngModel)]="searchOpt.machineType" (input)="onChangeValue('machineType',searchOpt.machineType)"></td>
                 <td></td>
                 <td></td>
             </tr>
@@ -174,13 +174,13 @@
         </div>
 
         <div class="control-caption">Select body parts</div>
-        <ng-select 
+        <!-- <ng-select 
             [active]="equipmentInfo.exercises"
             [multiple]="true" 
             [items]="bodyPartList" 
             (data)="refreshList($event)" 
             placeholder="No selection">
-        </ng-select>
+        </ng-select> -->
 
         <div class="control-caption">Brand</div>
         <div class="btn-group" dropdown style="width: 100%;">

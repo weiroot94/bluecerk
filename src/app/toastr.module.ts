@@ -14,7 +14,7 @@ import { ToastrComponent } from './toastr.component';
     ToasterModule,
   ],
   declarations: [
-    ToastrComponent
+  ToastrComponent
   ]
 })
 export class ToastrModule { }

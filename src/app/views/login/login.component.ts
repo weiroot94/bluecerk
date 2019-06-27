@@ -122,7 +122,10 @@ export class LoginComponent implements OnInit {
                     else {
                         debugger;
                         console.log("Admin Info", info);
-                        if(info.type == 0 || info.type == -1){
+                        /*if(info.type == -1) {
+                            console.log("I am MAIN ADMIN");
+                            this.router.navigate(['/brand']);
+                        }else */ if(info.type == 0 || info.type == -1){
                             this.router.navigate(['/main']);
                         } else {
                             if(info.type == 2 && info.verified == 0) {

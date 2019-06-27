@@ -101,7 +101,7 @@ export function createTranslateLoader(http: Http) {
     CalendarComponent,
     //ModalComponent,
     ModalsComponent,
-    ToastrComponent,
+    //ToastrComponent,
     RecoverComponent,
   ],
   providers: [ToasterService,TranslatePipe/*,{ 

@@ -420,3 +420,25 @@ export const navTech: NavData[] = [
   },
 
 ];
+
+// export const navMainItems: NavData[] = [
+//   {
+//     name: "Dashboard",
+//     url: "/dashboard",
+//     icon: "icon-speedometer",
+//     badge: {
+//       variant: "info",
+//       text: "NEW"
+//     }
+//   },
+//   {
+//     title: true,
+//     name: "Equipment"
+//   },
+//   {
+//     name: "Brand",
+//     url: "/brand",
+//     icon: "icon-pencil"
+//   },
+
+// ];

@@ -19,7 +19,7 @@ import { GroupComponent } from "../group/group.component";
 //import { EquipmentComponent } from "../equipment/equipment.component";
 //import { BrandComponent } from "../brand/brand.component";
 //import { TypeComponent } from "../type/type.component";
-import { GymEquipmentComponent } from "../gym-equipment/gym-equipment.component";
+
 import { GroupEquipmentComponent } from "../group-equipment/group-equipment.component";
 import { ReportComponent } from "../report/report.component";
 import { AgmCoreModule } from "@agm/core";
@@ -39,7 +39,7 @@ const routes: Routes = [
   // { path: "gym", component: GymComponent },
   { path: "", redirectTo: "location", pathMatch: "full" },
   { path: "location", component: GymComponent },
-  { path: "gym-equipment", component: GymEquipmentComponent },
+ // { path: "gym-equipment", component: GymEquipmentComponent },
   { path: "group", component: GroupComponent },
   { path: "group-equipment", component: GroupEquipmentComponent },
   { path: "group-manager", component: GroupManagerComponent },
@@ -76,7 +76,7 @@ const routes: Routes = [
   ],
   declarations: [
     GymComponent,
-    GymEquipmentComponent,
+   // GymEquipmentComponent,
     GroupComponent,
     GroupEquipmentComponent,
     GroupManagerComponent,
