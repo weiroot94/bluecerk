@@ -162,7 +162,7 @@ export class AccessComponent {
             this.toasterService.pop('Failed', 'Please select user type!');        
         }
         if(this.email == "" || this.firstName == "" || this.lastName == "" || this.password == "" ||this.phoneNumber=="" || this.companyName == "") {
-            this.toasterService.pop('Failed', 'Please input your information');
+            this.toasterService.pop('Failed', 'Please input your missing information');
             return false;
         }
         
@@ -265,7 +265,7 @@ export class AccessComponent {
         }
         
         if(this.email == "" || this.firstName == "" || this.lastName == ""|| this.password == "" ||this.phoneNumber=="" || this.companyName == "") {
-            this.toasterService.pop('Failed', 'Please input your information');
+            this.toasterService.pop('Failed', 'Please input your missing information');
             return false;
         }
 

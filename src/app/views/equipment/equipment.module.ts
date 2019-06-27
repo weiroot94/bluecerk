@@ -9,7 +9,7 @@ import { Ng2Bs3ModalModule } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { EquipmentComponent } from './equipment.component';
 import { EquipmentRoutingModule } from './equipment-routing.module';
 import { SharedModule } from '../../shared/shared.module';
-
+import { SelectModule} from 'ng-select';
 @NgModule({
   imports: [
     FormsModule,
@@ -20,6 +20,7 @@ import { SharedModule } from '../../shared/shared.module';
     ToasterModule,
     Ng2Bs3ModalModule,
     SharedModule,
+    SelectModule,
     BsDropdownModule,
     ButtonsModule.forRoot()
   ],

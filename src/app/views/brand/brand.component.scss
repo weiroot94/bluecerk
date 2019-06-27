@@ -11,6 +11,9 @@
 .line-hover:hover {
     background: #fdffe0;
 }
+#autocomplete -ms-expand {
+    display: none;
+}
 
 .edit-icon {
     color: rgb(88, 106, 146);

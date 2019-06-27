@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import {CKEditorComponent}  from 'ng2-ckeditor';
 
 import { validate } from 'codelyzer/walkerFactory/walkerFn';
 import { Http, Headers } from '@angular/http';
@@ -7,19 +6,25 @@ import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } 
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { TranslatePipe } from "@ngx-translate/core";
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
+import { ElementRef } from "@angular/core";
+
+import { ApplicationRef, Injectable } from '@angular/core';
+import { Observable, ReplaySubject } from "rxjs/Rx";
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
+import * as AWS from 'aws-sdk/global';
+import * as S3 from 'aws-sdk/clients/s3';
 @Component({
   selector: 'app-email-schedule',
   templateUrl: './email-schedule.component.html',
   styleUrls: ['./email-schedule.component.scss']
 })
 export class EmailScheduleComponent {
-    // @ViewChild('addDlg') addDlg: ModalComponent;
+     @ViewChild('addDlg') addDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     settings: any;
 
@@ -47,7 +52,8 @@ export class EmailScheduleComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        private datePipe: DatePipe
+        private datePipe: TranslatePipe,
+        private test:ElementRef
     ) {
         this.refreshInfo();
     }
@@ -116,7 +122,7 @@ export class EmailScheduleComponent {
         }
       
 //var dateFormat = require('dateformat');
-        var scheduleDateTime = this.datePipe.transform(this.dateTimeLocal,"yyyy-mm-dd");
+        var scheduleDateTime = this.datePipe.transform(this.dateTimeLocal.toDateString(),"yyyy-mm-dd");
         //var scheduleDateTime = dateFormat(this.dateTimeLocal, "yyyy-mm-dd");
         var fireDate = scheduleDateTime;
         let data = {

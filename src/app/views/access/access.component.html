@@ -5,7 +5,7 @@
               <div class="col-md-6 mx-auto">
                 <div class="card mx-4">
                   <div class="card-body p-4">
-                    <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm1.value)">
+                    <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="">
                         <h1 class="sign-up-plans" style="text-align: center;">Create An Account</h1>
                         <p class="text-muted" style="text-align: center;">Please fill in below form to create an account with us</p>
                          <div class="row text-bottom">
@@ -15,7 +15,7 @@
                                         <span class="input-group-text"><i class="fa fa-user"></i></span>
                                     </div>
                                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                                    <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">This field is required</span>
+                                    <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">*This field is required</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -24,7 +24,7 @@
                                             <span class="input-group-text"><i class="fa fa-user"></i></span>
                                         </div>
                                         <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                                        <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">*This field is required</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -33,7 +33,7 @@
                                             <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                                         </div>
                                         <input class="form-control" id="exampleInputEmail1" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                                        <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">*This field is required</span>
                                         <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('email') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field must be a valid email address</span>
                                     </div>
                             </div>
@@ -44,7 +44,7 @@
                                             <span class="input-group-text"><i class="fa fa-lock"></i></span>
                                         </div>
                                         <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
-                                        <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">*This field is required</span>
                                     </div>
                             </div> 
                             <div class="col-md-6">
@@ -54,7 +54,7 @@
                                         </div>
                                         <!-- <input type="text" [(ngModel)]="phoneNumber" name="field" formControlName="phoneNumber" phone="CN"/> -->
                                         <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="phoneNumber" type="text" [textMask]="{mask: phoneMask}" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-                                        <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('required') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field is required</span>
+                                        <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('required') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">*This field is required</span>
                                         <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('phoneNumber') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field must be a valid phoneNumber </span>
                                 </div>
                             </div>
@@ -65,16 +65,16 @@
                                     <span class="input-group-text"><i class="fa fa-industry"></i></span>
                                 </div>
                                 <select class="form-control" id="industry" formControlName="industry" [(ngModel)]="industry">
-                                    <option *ngFor="let industry of countries" [value]="industry.id">{{industry.name}}</option>
-                                    </select>
-                                    <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">This field is required</span>
+                                    <option *ngFor="let industry of countries; let i=index;" [value]="industry.id" selected>{{industry.name}}</option>
+                                </select>
+                                <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">*This field is required</span>
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="input-group mb-3">
                                 <input class="form-control" id="exampleInputCompanyName" [(ngModel)]="companyName" type="text" name="companyName" placeholder="Company Name" formControlName="companyName" required="" />
-                                <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">This field is required</span>
+                                <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">*This field is required</span>
                             </div>
                         </div>
                         

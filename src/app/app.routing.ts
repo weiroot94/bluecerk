@@ -90,6 +90,19 @@ export const routes: Routes = [
         path: 'profile',
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
+      {
+        path: 'customer',
+        loadChildren: './views/customer/customer.module#CustomerModule'
+      },
+      {
+        path: 'email-schedule',
+        loadChildren: './views/email-schedule/email-schedule.module#EmailScheduleModule'
+      },
+      {
+        path: 'roles',
+        loadChildren: './views/roles/roles.module#RolesModule'
+      },
+     
     ]
   }
 ];

@@ -74,8 +74,8 @@
                 <tbody>
                     <tr>
                         <td class="text-right"></td>
-                        <td><input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeValue('name')"></td>
-                        <td><input class="form-control" [(ngModel)]="searchOpt.email" (input)="onChangeValue('email')"></td>
+                        <td><input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeValue('name',searchOpt.name)"></td>
+                        <td><input class="form-control" [(ngModel)]="searchOpt.email" (input)="onChangeValue('email',searchOpt.email)"></td>
                         <td></td>
                     </tr>
                     <tr class="line-hover" *ngFor="let item of mfData.data; let idx=index;" (click)="onSelectManager(item)"
@@ -129,8 +129,8 @@
                     <tbody>
                         <tr>
                             <td class="text-right"></td>
-                            <td><input class="form-control" [(ngModel)]="searchOptTech.name" (input)="onChangeValueTech('name')"></td>
-                            <td><input class="form-control" [(ngModel)]="searchOptTech.email" (input)="onChangeValueTech('email')"></td>
+                            <td><input class="form-control" [(ngModel)]="searchOptTech.name" (input)="onChangeValueTech('name',searchOptTech.name)"></td>
+                            <td><input class="form-control" [(ngModel)]="searchOptTech.email" (input)="onChangeValueTech('email',searchOptTech.email)"></td>
                             <td></td>
                         </tr>
                         <tr class="line-hover" *ngFor="let i of mfDataTech.data; let idx=index;" (click)="onSelectTech(i)"

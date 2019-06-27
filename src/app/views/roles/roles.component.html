@@ -1,0 +1,107 @@
+<div class="content-heading">
+    <!-- <button class="btn btn-success" style="float: right;" (click)="onCreateManager()">Add Technician</button> -->
+    All Users  
+    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
+</div>
+<br/> 
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{techList?.length}}</strong></div>
+        User's List
+    </div>
+    <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
+        <thead>
+            <tr>
+                <th style="width: 5%" class="text-right">
+                    <mfDefaultSorter by="No">No.</mfDefaultSorter>
+                </th>
+                <th style="width: 20%" class="text-left">
+                    <mfDefaultSorter by="name">Name</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                    <mfDefaultSorter by="email">Email</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                    <mfDefaultSorter by="accountType">Role</mfDefaultSorter>
+                </th>
+                <th style="width: 5%"></th>
+                <th style="width: 5%;"></th>
+                <th style="width: 30%">
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
+                <td class="text-right">{{item.No}}</td>
+                <td>{{item.name}}</td>
+                <td>{{item.email}}</td>
+                <td>{{item.accountType == 1 ? 'Manager' : 'Technician'}}</td>
+                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEdit(item)" title="Edit"></span></td>
+                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete User"></span></td>
+                <td></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5">
+                    <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <toaster-container [toasterconfig]="config"></toaster-container>
+
+</div>
+
+<modal #updateDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">
+            <h4>Update Role</h4>
+    </modal-header>
+    <modal-body style="text-align:center;padding: 15px;">
+            <div class="control-caption">Name</div>
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.firstName" type="text" name="firstName" placeholder="First Name" disabled/>
+                    
+                </div>
+                <div class="col-sm-6">
+                    <input class="form-control" id="exampleLastName" [(ngModel)]="manager.lastName" type="text" name="lastName" placeholder="Last Name" disabled/>
+                    
+                </div>
+            </div>
+
+            <div class="control-caption">Email</div>            
+            <div class="col-sm-12">
+                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.email" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" disabled/>
+            </div>
+
+            <div class="control-caption">Select Role</div>            
+            <div class="col-sm-12">
+                <select class="form-control" [(ngModel)]="manager.accountType">
+                    <option value="1">Manager</option>
+                    <option value="2">Technician</option>
+                </select>
+            </div>
+
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onUpdate()">Update</button>
+        <button class="btn btn-danger" (click)="onCancel()">Cancel</button>
+    </modal-footer>
+</modal>
+
+
+<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">
+            <h4>Delete Technician</h4>
+    </modal-header>
+    <modal-body style="text-align:center;padding: 15px;">
+        Are you sure you want to delete this record?
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
+    </modal-footer>
+</modal>
+    

@@ -31,7 +31,7 @@
                 <td style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 5%"></td>
-                <td style="width: 10%"><input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type')"></td>
+                <td style="width: 10%"><input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type',searchOpt.type)"></td>
                 <td style="width: 20%"></td>
                 <td></td>
             </tr>
@@ -84,7 +84,7 @@
         <div class="control-caption">Equipment Type Name</div>
         <input class="form-control" style="width: 100%" type="text" [(ngModel)]="name">
 
-        <div class="control-caption">User Type</div>
+        <!-- <div class="control-caption">User Type</div>
         <div class="btn-group" dropdown style="width: 100%;">
             <button class="btn btn-default" dropdownToggle>{{userType}}
                 <b class="caret" style="float: right; margin: 7px;"></b></button>
@@ -95,7 +95,7 @@
                 <li><a href="#" (click)="onChangeValue('Construction')">Construction</a></li>
                 <li><a href="#" (click)="onChangeValue('Restaurants')">Restaurants</a></li>
             </ul>
-        </div>
+        </div> -->
 
     </modal-body>
     <modal-footer>

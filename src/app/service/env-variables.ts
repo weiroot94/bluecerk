@@ -1,6 +1,6 @@
 export const EnvVariables = {
-    ///SERVER_ADDR: "http://localhost:8771/fieldservice/webapi",
-    SERVER_ADDR: "https://app.blueclerk.com/fieldservice/webapi",
+    SERVER_ADDR: "http://localhost:8771/blueclerk_backend_php/webapi",
+    ///SERVER_ADDR: "https://app.blueclerk.com/fieldservice/webapi",
     CHECK_LOGIN: "/login/check_user.php",
     ADMIN_LOGIN: "/login/authenticate_admin.php",
     GET_GYM: "/login/get_gym.php",
@@ -122,6 +122,10 @@ export const EnvVariables = {
     GET_LOCATION: "/tech_manager/get_location.php",
     GET_LOGINS: "/tech_manager/get_logins.php",
 
+    ADD_CUSTOMER:"/customer/add_customer.php",
+    GET_CUSTOMER:"/customer/get_customer.php",
+    DELETE_CUSTOMER:"/customer/delete_customer.php",
+
     ADD_SCHEDULE: "/tech_manager/add_schedule.php",
     UPDATE_SCHEDULE: "/tech_manager/update_schedule.php",
     DELETE_SCHEDULE: "/tech_manager/delete_schedule.php",
@@ -146,4 +150,8 @@ export const EnvVariables = {
     DELETE_EMAIL_SCHEDULE: "/email_schedule/delete_email_schedule.php",
 
     UNSUBSCRIBE_EMAIL: "/email_schedule/unsubscribe_email.php",
+
+    ALL_USERS_LIST: "/role/get_all_user.php",
+    UPDATE_ROLE: "/role/update_role.php",
+
 };

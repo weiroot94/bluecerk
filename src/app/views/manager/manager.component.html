@@ -23,7 +23,7 @@
                     <mfDefaultSorter by="email">Email</mfDefaultSorter>
                 </th>
                 <th style="width: 5%">
-                    <mfDefaultSorter by="type">Type</mfDefaultSorter>
+                    <mfDefaultSorter by="userType">Type</mfDefaultSorter>
                 </th>
             </tr>
         </thead>
@@ -33,7 +33,8 @@
                 <td class="text-right">{{item.No}}</td>
                 <td>{{item.name}}</td>
                 <td>{{item.email}}</td>
-                <td>{{item.type == 0 ? 'Admin User' : item.type == 1 ? 'Manufacturer' : 'Gym Owner'}}</td>
+                <!-- <td>{{item.type == 0 ? 'Admin User' : item.type == 1 ? 'Manufacturer' : 'Gym Owner'}}</td> -->
+                <td>{{item.userType}}</td>
             </tr>
         </tbody>
         <tfoot>
@@ -55,7 +56,7 @@
     </modal-header>
     <modal-body style="text-align:center;">
 
-        <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="" (submit)="submitForm($event, managerFrom.value)">
+        <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
             <div class="control-caption">Name <span style="color:red">*</span></div>
             <div style="display: inline-block; width: 100%;">
                 <div class="col-sm-6">
