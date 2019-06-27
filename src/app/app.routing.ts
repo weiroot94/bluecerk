@@ -87,6 +87,10 @@ export const routes: Routes = [
         loadChildren: './views/brand/brand.module#BrandModule' 
       },
       {
+        path: 'assignbrand',
+        loadChildren: './views/assignbrand/assignbrand.module#AssignBrandModule' 
+      },
+      {
         path: 'profile',
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
