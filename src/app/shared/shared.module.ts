@@ -32,6 +32,7 @@ import { NowDirective } from './directives/now/now.directive';
 import { ScrollableDirective } from './directives/scrollable/scrollable.directive';
 import { JqcloudDirective } from './directives/jqcloud/jqcloud.directive';
 import { StorageService } from '../shared/storage/storage.service';
+import {  ngxZendeskWebwidgetModule } from 'ngx-zendesk-webwidget';
 
 // https://angular.io/styleguide#!#04-10
 @NgModule({
@@ -99,7 +100,8 @@ import { StorageService } from '../shared/storage/storage.service';
         VectormapDirective,
         NowDirective,
         ScrollableDirective,
-        JqcloudDirective
+        JqcloudDirective,
+       ngxZendeskWebwidgetModule
     ]
 })
 

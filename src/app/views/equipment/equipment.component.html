@@ -42,7 +42,7 @@
                 <td></td>
             </tr>
 
-            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
                 <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteEquipment(item)" title="Delete Equipment"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditEquipment(item)" title="Edit Equipment"></span></td>
                 <td class="text-right">{{item.No}}</td>
@@ -100,7 +100,7 @@
                     (change)="chooseFile($event)"
                     accept="image/x-png,image/gif,image/jpeg"
                     style="display: none;">
-            </label>
+            </label>          
         </div>
 
         <div class="control-caption">Select Equipment Type Below</div>

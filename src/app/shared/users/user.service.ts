@@ -71,6 +71,8 @@ export class UserService {
     getUserInfo(key) {
         this.loadUserInfo();
 
+        console.log("USerIInfo",this.info);
+        
         if(this.info) {
             return this.info[key];
         } else {

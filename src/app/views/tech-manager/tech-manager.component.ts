@@ -162,6 +162,7 @@ export class TechManagerComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {

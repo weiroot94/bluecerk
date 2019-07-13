@@ -41,9 +41,11 @@ export class RecoverComponent implements OnInit {
             this.valForm.controls[c].markAsTouched();
         }
         if (this.valForm.valid) {
-            console.log('Valid!');
+            console.log('Valid!',this.valForm.valid);
 
+            
             this.sendLink(value.email);
+            console.log("value.email",this.sendLink(value.email))
         }
     }
 
@@ -56,6 +58,7 @@ export class RecoverComponent implements OnInit {
         let header = new Headers({'Content-Type':'application/json'});
         let options = new RequestOptions({headers:header});
         this.http.post(apiURL, body, options).subscribe(response => {
+            debugger
             let result = response.json();
             console.log(result);
             if(result.Success) {

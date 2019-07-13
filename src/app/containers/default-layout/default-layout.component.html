@@ -12,33 +12,98 @@
     <li class="nav-item px-3">
       <a class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
     </li>
-    <li class="nav-item px-3">
+    <!-- <li class="nav-item px-3">
       <a class="nav-link" href="javascript:void(0);" (click)="logOut()">Logout</a>
-    </li>
+    </li> -->
+   
   </ul>
-</app-header>
+  
+    <div class="search-container">
+      <form action="/action_page.php">
+        <input type="text" placeholder="Search.." name="search">
+        <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
+      </form>
+    </div>
+   <div class="btn-group" dropdown > 
+  <!-- <ngx-avatar   dropdownToggle type="button"    value="ABC" ></ngx-avatar> -->
+  <!-- <ngx-avatar name="John Doe" dropdownToggle type="button"></ngx-avatar>  -->
+     <button dropdownToggle type="button" class="btn btn-primary dropdown-toggle">
+       Profile
+      </button> 
+       <!-- <img src="assets/img/user_avatar.png" alt="Avatar" class="avatar" dropdownToggle type="button"   style="vertical-align: middle;width: 50px;height: 50px;border-radius: 50%;" > --> 
+      <!-- <ul *dropdownMenu class="dropdown-menu drop-down" role="menu" > -->
+          <ul *dropdownMenu class="dropdown-menu" role="menu" >
+        <!-- <li role="menuitem"><a class="dropdown-item" href="#" data-target="basicExampleModal" >Change Password</a></li> -->
+        <li role="menuitem"><span data-toggle="modal" class="dropdown-item" data-target="#basicExampleModal" >Change Password</span></li>
+        <li role="menuitem"><a class="dropdown-item" href="javascript:void(0);" (click)="logOut()">Logout</a></li>
+      </ul> 
+  </div>  
+ 
+
+</app-header>    
 <div class="app-body">
+    <div class="modal fade" id="basicExampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content"> 
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"> Change Password</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- <div>
+          Change Password
+        </div> -->
+        <div style="display: inline-block; width: 100%; margin-top: 8px;">
+            <div class="col-sm-12">
+              <div class="control-caption">Current Password (At Least 8 Characters)</div>
+              <input class="form-control" style="width: 100%" type="password" [(ngModel)]="password">
+           
+            </div>
+            <div class="col-sm-12">
+              <div class="control-caption"> New Password</div>
+              <input class="form-control" style="width: 100%" type="password" [(ngModel)]="passwordC">
+              <span *ngIf="err" class="err">{{err}}</span>   
+            </div>
+
+            <div class="col-sm-12">
+              <div class="control-caption"> Confirm Password</div>
+              <input class="form-control" style="width: 100%" type="password" [(ngModel)]="confirmPassword">
+              <span *ngIf="err" class="err">{{err}}</span>
+            </div>
+    </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button class="btn btn-success"  type="button"  (click)="onUpdatePassword()">Change Password</button>
+      </div>
+    </div>
+  </div>
+</div>
   <app-sidebar [fixed]="true" [display]="'lg'">
     <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized" ></app-sidebar-nav>
     <app-sidebar-minimizer></app-sidebar-minimizer>
   </app-sidebar>
   <!-- Main content -->
   <main class="main">
-    <!-- Breadcrumb -->
+   <!-- Breadcrumb -->
     <cui-breadcrumb></cui-breadcrumb>
     <div class="container-fluid">
       <router-outlet></router-outlet>
-    </div><!-- /.container-fluid -->
+    </div>
   </main>
   <app-aside [fixed]="true" [display]="false">
 
   </app-aside>
-</div>
+</div>   
 <!-- <app-footer>
   <span><a href="https://coreui.io/pro/angular/">CoreUI Pro</a> &copy; 2018 creativeLabs.</span>
   <span class="ml-auto">Powered by <a href="https://coreui.io/pro/angular">CoreUI Pro for Angular</a></span>
 </app-footer> -->
 <app-footer>
-  <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2018 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
+ 
+  <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
   <span class="ml-auto">Phone: 512-519-9691 | help@dasolgroup.com</span>
 </app-footer>

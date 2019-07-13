@@ -78,6 +78,7 @@ export class TechComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -233,14 +234,17 @@ export class TechComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
 
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
+                debugger;
                 this.toast("Success on delete technician!", "success");
                 this.refreshInfo();
             } else {
                 this.toast("Failed on add delete technician!", "danger");
             }
+            console.log("tech result",result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
