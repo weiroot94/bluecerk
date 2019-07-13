@@ -194,14 +194,16 @@ export class TypeComponent {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             TypeId: this.info.id,
-        };
+        };   
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TYPE;
 
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
+                debugger;
                 this.toast("Success on delete brand!", "success");
                 this.refreshType();
             } else {

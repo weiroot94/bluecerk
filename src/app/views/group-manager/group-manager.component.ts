@@ -11,7 +11,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
+import { CustomValidators } from 'ng2-validation';
 @Component({
     selector: 'app-group-manager',
     templateUrl: './group-manager.component.html',
@@ -27,7 +27,7 @@ export class GroupManagerComponent {
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-
+ 
     group: any;
     searchOpt: any = {
         name: '',
@@ -37,6 +37,14 @@ export class GroupManagerComponent {
         name: '',
         email: '',
     };
+    public manager: any = {
+        FirstName: '',
+        LastName: '',
+        PhoneNumber: '',
+        Email: '',
+        Type: 1,
+        list: [],
+    };
     public allManagerList: Array<any> = [];
     public managerList: Array<any> = [];
     public allTechList: Array<any> = [];
@@ -44,7 +52,7 @@ export class GroupManagerComponent {
     selManager: any = '';
     seltech: any = '';
     selGroupMember: any = '';
-
+    managerFrom: FormGroup;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -52,7 +60,8 @@ export class GroupManagerComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        fb: FormBuilder,
     ) {
         this.group = this.storage.getValue('SEL_GROUP');
         if(this.group) {
@@ -60,15 +69,23 @@ export class GroupManagerComponent {
             this.getTechManagerList();
             this.getTechList();
         } else {
-            this.router.navigate(['/main/group']);
+            this.router.navigate(['/manager-group']);
         }
+        this.managerFrom = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'firstName': [null, Validators.required],
+            'lastName': [null, Validators.required],
+            'phoneNumber': [null],
+        });
     }
 
     refreshInfo() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
-            GroupId: this.group.id
+            GroupId: this.group.id,
+            LastId: 0,
+            Count: -1,
         };
 
         let url;
@@ -79,6 +96,7 @@ export class GroupManagerComponent {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
+                    list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
                 console.log(list);
@@ -96,6 +114,8 @@ export class GroupManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             AdminId: this.userInfo.getUserInfo('id'),
             GroupId: this.group.id,
+            LastId: 0,
+            Count: -1,
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.COMPANY_MANAGER_LIST;
@@ -125,6 +145,8 @@ export class GroupManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             AdminId: this.userInfo.getUserInfo('id'),
             GroupId: this.group.id,
+            LastId: 0,
+            Count: -1,
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.COMPANY_TECH_LIST;
@@ -213,6 +235,7 @@ export class GroupManagerComponent {
 
     onCancelManager() {
         this.addDlg.close();
+        this.managerFrom.reset();
     }
 
     onCancelTech() {
@@ -220,21 +243,33 @@ export class GroupManagerComponent {
     }
 
     onConfirmManager() {
-        if(this.selManager == '') {
-            this.toast("Input select manager!", "danger");
-            return;
-        }
+        // if(this.selManager == '') {
+        //     this.toast("Input select manager!", "danger");
+        //     return;
+        // }
+        // if(!this.selManager.id) {
+        //     this.toast("Input select manager!", "danger");
+        //     return;
+        // }
 
         let data = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
-            ManagerId: this.selManager.id,
+            // ManagerId: this.manager.id,
+            Email: this.manager.Email,
+            FirstName: this.manager.FirstName,
+            LastName: this.manager.LastName,
+            PhoneNumber: this.manager.PhoneNumber,
+            Type: this.manager.Type,
+            
         };
+        console.log(data);
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
+            debugger;
             let t= response.text();
             console.log(t);
             // let result = response.json();
@@ -254,7 +289,7 @@ export class GroupManagerComponent {
     }
 
     onConfirmTech() {
-        if(this.seltech == '') {
+        if(!this.seltech.id) {
             this.toast("Input select technicion!", "danger");
             return;
         }
@@ -269,6 +304,7 @@ export class GroupManagerComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
+            debugger;
             // let result = response.json();
             // console.log(result);
             // if(result.Success == true) {
@@ -349,5 +385,19 @@ export class GroupManagerComponent {
         };
         
         this.mdToast.pop(toast);
+    }
+    checkValidation()
+    {
+        for (let controller in this.managerFrom.controls) {
+            this.managerFrom.get(controller).markAsTouched();
+          }
+          if(this.managerFrom.invalid) {
+              return false;
+          }
+         else
+        {
+            //this.onSignUpNow();
+            this.onConfirmManager();
+        }
     }
 }

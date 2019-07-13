@@ -32,6 +32,8 @@ import { DefaultLayoutComponent } from './containers';
 import { LoginComponent } from './views/login/login.component';
 import { AccessComponent} from './views/access/access.component';
 import { RecoverComponent } from './views/recover/recover.component';
+import { ngxZendeskWebwidgetModule,ngxZendeskWebwidgetConfig } from 'ngx-zendesk-webwidget';
+
 const APP_CONTAINERS = [
   DefaultLayoutComponent
 ];
@@ -51,6 +53,7 @@ import { AppRoutingModule } from './app.routing';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChartsModule } from 'ng2-charts';
+// import {AvatarModule} from 'ngx-avatar'
 import { CalendarComponent } from './components/calendar/calendar.component';
 import { HttpModule } from '@angular/http';
 import { CustomerComponent } from './views/customer/customer.component';
@@ -60,13 +63,21 @@ import {EmailScheduleComponent} from "./views/email-schedule/email-schedule.comp
 export function createTranslateLoader(http: Http) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
+export class ZendeskConfig extends ngxZendeskWebwidgetConfig {
+  accountUrl = 'app.blueclerk.zendesk.com';
+  beforePageLoad(zE) {
+    zE.setLocale('en');
+    zE.hide();
+  }
+}
 @NgModule({
   imports: [
     BrowserModule,
+  ngxZendeskWebwidgetModule.forRoot(ZendeskConfig),
     FormsModule,
      ReactiveFormsModule,
      HttpModule,
-     HttpClientModule,
+     HttpClientModule,    
      TextMaskModule,
     BrowserAnimationsModule,
     AppRoutingModule,
@@ -79,10 +90,12 @@ export function createTranslateLoader(http: Http) {
     BsDropdownModule.forRoot(),
     TabsModule.forRoot(),
     ChartsModule,
-    ToasterModule,
+    ToasterModule,   
+    // AvatarModule,
     MatDialogModule,
     MatButtonModule,
     CKEditorModule,
+   
     ModalModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
@@ -91,6 +104,8 @@ export function createTranslateLoader(http: Http) {
           deps: [Http]
       }
   }),
+
+
   ],
   declarations: [
     AppComponent,
@@ -112,3 +127,5 @@ export function createTranslateLoader(http: Http) {
   entryComponents:[],
 })
 export class AppModule { }
+
+

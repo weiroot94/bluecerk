@@ -44,14 +44,17 @@ export class GroupComponent {
     }
 
     refreshInfo() {
+        debugger;
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
         };
 
         console.log("Param", params);
+        
         let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
@@ -70,6 +73,7 @@ export class GroupComponent {
 
     onDetailGroup(item) {
         this.storage.setValue('SEL_GROUP', item);
+        console.log("item",item)
         this.router.navigate(['/main/group-equipment']);
     }
     
@@ -86,6 +90,7 @@ export class GroupComponent {
     }
 
     onCreateGroup() {
+        debugger;
         this.actionType = 0;
         this.groupInfo.Name = "";
 
@@ -101,6 +106,7 @@ export class GroupComponent {
     }
 
     onConfirmAdd() {
+        debugger;
         this.groupDlg.close();
 
         let params = {
@@ -118,6 +124,7 @@ export class GroupComponent {
         }
         console.log(params);
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
                 if(this.actionType == 0) {
