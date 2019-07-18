@@ -8,8 +8,10 @@
 //     margin-right: 20px;
 // }
 .search-container {
-    float: right;
-    margin-right: 20px;
+    float: left;
+    margin: 0 auto;
+    width: 500px;
+ 
   }
   
    input[type=text] {
@@ -20,7 +22,7 @@
   }
   
    .search-container button {
-    float: right;
+    // float: right;
     padding: 6px 10px;
     margin-top: 8px;
     margin-right: 16px;
@@ -33,6 +35,16 @@
 .search-container button:hover {
     background: #ccc;
   }
+  button.navbar-toggler.d-md-down-none.ng-star-inserted {
+    display: none !important;
+}
+// .custom_header{
+//   background: red;
+// }
+  .navbar-toggler{
+    display: none !important;
+  }
+
   
   @media screen and (max-width: 600px) {
   .search-container {

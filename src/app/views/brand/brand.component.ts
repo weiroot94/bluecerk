@@ -56,13 +56,18 @@ export class BrandComponent {
         console.log("Brand ======>")
         console.log(this.userInfo.getUserInfo('type'));
         this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin)
         this.refreshBrand();
+        console.log(this.userInfo.getUserInfo('mainadmin_id'))
+
     }
 
     refreshBrand() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
+            Type :this.userInfo.getUserInfo('type'),
+            Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
             LastId: 0,
             Count: -1,
         };
@@ -70,6 +75,7 @@ export class BrandComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -78,7 +84,7 @@ export class BrandComponent {
                 });
                 this.allBrandList = list;
                 console.log("BRAND LIST", this.allBrandList);
-                this.brandList = this.filterSearch();
+                this.brandList=list;
             } else {
                 this.toast("Failed on loading brands!", "failed");
             }
@@ -99,11 +105,12 @@ export class BrandComponent {
         });
 
         return list;
-    }
+    } 
 
     addBrandToServer() {
   
         let params = {
+            
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             Name: this.name,
@@ -113,6 +120,7 @@ export class BrandComponent {
 
         let url;
         if(this.actionType == 0) {
+            debugger;
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
@@ -120,14 +128,19 @@ export class BrandComponent {
         }
 
         this.http.post(url, params).subscribe(response => {
+            debugger;
+                  
             let result = response.json();
+           console.log(result);
             if(result.Success == true) {
-                if(this.actionType == 0) {
+                if(this.actionType == 0 ) {
                     this.toast("Success on add brand!", "success");
+                    
                 } else {
                     this.toast("Success on update brand!", "success");
                 }
                 this.refreshBrand();
+                
             } else {
                 if(this.actionType == 0) {
                     this.toast("Failed on add brand!", "danger");

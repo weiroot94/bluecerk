@@ -197,8 +197,8 @@ Group Manager
                 </th>
             </tr>
         </thead>
-        <tbody>
-            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  (click)="onDetailGroup(item)">
+        <tbody>            
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  (click)="onMembers($event, item)">
                 <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteGroup($event, item)" title="Delete Customer"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditGroup($event, item)" title="Edit Customer"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" title="Group Members"></span></td>

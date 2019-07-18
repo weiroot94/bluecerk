@@ -22,6 +22,7 @@ export class GroupManagerComponent {
     @ViewChild('addDlg') addDlg: ModalComponent;
     @ViewChild('addTechDlg') addTechDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    
 
     public userList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
@@ -63,6 +64,7 @@ export class GroupManagerComponent {
         private mdToast: ToasterService,
         fb: FormBuilder,
     ) {
+    console.log("selfManager",this.selManager);
         this.group = this.storage.getValue('SEL_GROUP');
         if(this.group) {
             this.refreshInfo();
@@ -80,24 +82,35 @@ export class GroupManagerComponent {
     }
 
     refreshInfo() {
+        //debugger;
+        //console.log("group manage params here ===================================================>");
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
+            Email:this.selManager.email,
+            Name:this.selManager.name,
+            MemberId:this.selManager.id,
+            ManagerId:this.userInfo.getUserInfo('id'),
             LastId: 0,
             Count: -1,
         };
+        console.log("group manage params here ===================================================>");
+        console.log("Param", params);
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
+            console.log("result of detail member group is here====================",result);
             if(result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
+                //this.groupList = list;
                 this.userList = list;
                 console.log(list);
             } else {
@@ -114,22 +127,32 @@ export class GroupManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             AdminId: this.userInfo.getUserInfo('id'),
             GroupId: this.group.id,
+            Email:this.selManager.email,
+            Name:this.selManager.name,
+            // MemberId:this.userInfo.getUserInfo('id'),
+            ManagerId:this.userInfo.getUserInfo('id'),
+            MemberId:this.selManager.id,
+            
             LastId: 0,
             Count: -1,
         };
 
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.COMPANY_MANAGER_LIST;
+        let url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
+           debugger;
+            console.log("12222manager================================");
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
+                console.log("12222manager================================",list);
                 list.map((item, index) => {
+                    debugger;
                     list[index]['No'] = index + 1;
-                    list[index]['name'] = item.first_name + ' ' + item.last_name;
+                    list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.allManagerList = list;
                 this.managerList = this.filterSearch();
-                console.log(list);
+                console.log("manager================================",list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -160,7 +183,7 @@ export class GroupManagerComponent {
                 });
                 this.allTechList = list;
                 this.techList = this.filterSearchTech();
-                console.log(list);
+                console.log("tech================================",list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -207,7 +230,7 @@ export class GroupManagerComponent {
         if(value) {
             this.searchOpt[type] = value;
         }
-        this.managerList = this.filterSearch();
+        this.allManagerList = this.filterSearch();
     }
 
     onChangeValueTech(type, value) {
@@ -243,42 +266,49 @@ export class GroupManagerComponent {
     }
 
     onConfirmManager() {
+        debugger;
+        console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+
         // if(this.selManager == '') {
         //     this.toast("Input select manager!", "danger");
         //     return;
         // }
-        // if(!this.selManager.id) {
-        //     this.toast("Input select manager!", "danger");
-        //     return;
-        // }
+        if(!this.selManager.id) {
+            this.toast("Input select manager!", "danger");
+            return;
+        }
+
+        console.log("checking for the manager group details section===============================");
 
         let data = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
-            // ManagerId: this.manager.id,
-            Email: this.manager.Email,
-            FirstName: this.manager.FirstName,
-            LastName: this.manager.LastName,
-            PhoneNumber: this.manager.PhoneNumber,
-            Type: this.manager.Type,
+            Email :this.selManager.email,
+            MemberId:this.selManager.id,
+            Name:this.selManager.name,
+            // MemberId:this.userInfo.getUserInfo('id')
+             ManagerId: this.userInfo.getUserInfo('id'),
+            
             
         };
-        console.log(data);
+        console.log("the manager group details are here=======================", data);
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
             debugger;
+            // let result = response.json();
+            // console.log("result================================", result);
             let t= response.text();
-            console.log(t);
+            console.log("ttttttttttttttttttttttttttttttttttt===================",t);
             // let result = response.json();
             // console.log(result);
             if(response.statusText== "OK") {
                 this.toast("Success on creating manager!", "success");
                 this.refreshInfo();
                 this.getTechManagerList();
-                this.getTechList();
+                // this.getTechList();
             } else {
                 this.toast("Failed on creating manager!", "danger");
             }
@@ -298,7 +328,7 @@ export class GroupManagerComponent {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
-            ManagerId: this.seltech.id,
+            ManagerId: this.userInfo.getUserInfo('id'),
         };  
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
@@ -309,12 +339,12 @@ export class GroupManagerComponent {
             // console.log(result);
             // if(result.Success == true) {
             if(response.statusText== "OK") {
-                this.toast("Success on creating manager!", "success");
+                this.toast("Success on creating technician!", "success");
                 this.refreshInfo();
-                this.getTechManagerList();
+                // this.getTechManagerList();
                 this.getTechList();
             } else {
-                this.toast("Failed on creating manager!", "danger");
+                this.toast("Failed on creating technician!", "danger");
             }
         }, error => {
             this.toast("Error on http request!", "danger");

@@ -376,25 +376,28 @@ constructor(
 }
 
 refreshInfo() {
-    debugger;
+    //debugger;
+    //console.log("group manage params here ===================================================>");
     let params = {
         UserId: this.userInfo.getUserInfo('id'),
         Token: this.userInfo.getUserInfo('token'),
     };
 
-    console.log("Param", params);
+    //console.log("group manage params here ===================================================>");
+    //console.log("Param", params);
     
     let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
     this.http.post(url, params).subscribe(response => {
-        debugger;
+        //debugger;
         let result = response.json();
-        console.log(result);
+        //console.log(result);
         if(result.Success == true) {
             let list = result.Data;
             list.map((item, index) => {
                 list[index]['No'] = index + 1;
             });
             this.groupList = list;
+            //console.log("groupList===================", this.groupList);
         } else {
             this.toast("Failed on loading groups!", "failed");
         }
@@ -438,7 +441,6 @@ onEditGroup(evt, item) {
 }
 
 onConfirmAdd() {
-    debugger;
     this.groupDlg.close();
 
     let params = {

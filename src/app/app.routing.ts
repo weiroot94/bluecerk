@@ -111,10 +111,10 @@ export const routes: Routes = [
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
 
-      // {
-      //   path: 'changepassword',
-      //   loadChildren: './views/changepassword/changepassword.module#ChangepasswordModule'
-      // },
+      {
+        path: 'changepassword',
+        loadChildren: './views/changepassword/changepassword.module#ChangepasswordModule'
+      },
       // {
       //   path: 'group',
       //   loadChildren: './views/group/group.module#GroupModule'
@@ -139,10 +139,20 @@ export const routes: Routes = [
 
       {
         path: 'roles',
-        loadChildren: './views/roles/roles.module#RolesModule'
+        loadChildren: './views/roles/roles.module#RolesModule'   
       },
+      {
+        path: 'company-profile',
+        loadChildren: './views/company-profile/company-profile.module#CompanyProfileModule'   
+      },
+      {
+        path: 'setting',
+        loadChildren: './views/setting/setting.module#SettingModule'   
+      },
+  
+  
      
-    ]
+    ]       
   }
 ];
 

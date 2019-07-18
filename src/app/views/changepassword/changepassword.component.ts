@@ -7,6 +7,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import * as AWS from 'aws-sdk/global';
+import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import * as S3 from 'aws-sdk/clients/s3';
 @Component({
   selector: 'app-change-password',
@@ -14,6 +15,7 @@ import * as S3 from 'aws-sdk/clients/s3';
   styleUrls: ['./changepassword.component.scss']
 })
 export class ChangePasswordComponent implements OnInit {
+  @ViewChild('confirmDlg') confirmDlg: ModalComponent;
   public passwordC = '';
   public password = '';
   public confirmPassword = '';
@@ -32,8 +34,8 @@ export class ChangePasswordComponent implements OnInit {
     private mdToast: ToasterService) 
     { 
       this.password = userInfo.getUserInfo('password');
-      this.passwordC = userInfo.getUserInfo('password');
-      this.confirmPassword=userInfo.getUserInfo('password');
+      // this.passwordC = userInfo.getUserInfo('password');
+      // this.confirmPassword=userInfo.getUserInfo('password');
     }
 
   ngOnInit() {
@@ -43,7 +45,7 @@ export class ChangePasswordComponent implements OnInit {
   onUpdatePassword() {
     this.err = '';
 
-    if(this.password != this.passwordC) {
+    if(this.password == this.passwordC) {
         this.err = 'Confirm password failed!';
         return;
     }
@@ -74,12 +76,12 @@ export class ChangePasswordComponent implements OnInit {
 
     let url = EnvVariables.SERVER_ADDR + EnvVariables.CHANGE_PASSWORD;
     this.http.post(url, params).subscribe(response => {
-      debugger;
         let result = response.json();
         console.log(result);
         if(result.Success == true) {
           this.userInfo.updateUserInfo('password', this.passwordC);
             this.toast("Password Changed Successfully !", "success");
+            this.confirmDlg.close();
 
             let url1=EnvVariables.SERVER_ADDR+EnvVariables.CHANGE_PASSWORD_MAIL;
             this.http.post(url1,params).subscribe(data=>{

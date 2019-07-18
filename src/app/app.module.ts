@@ -34,6 +34,10 @@ import { AccessComponent} from './views/access/access.component';
 import { RecoverComponent } from './views/recover/recover.component';
 import { ngxZendeskWebwidgetModule,ngxZendeskWebwidgetConfig } from 'ngx-zendesk-webwidget';
 
+<<<<<<< HEAD
+import { DragDropModule } from '@angular/cdk/drag-drop';
+=======
+>>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
 const APP_CONTAINERS = [
   DefaultLayoutComponent
 ];
@@ -58,6 +62,8 @@ import { CalendarComponent } from './components/calendar/calendar.component';
 import { HttpModule } from '@angular/http';
 import { CustomerComponent } from './views/customer/customer.component';
 import {EmailScheduleComponent} from "./views/email-schedule/email-schedule.component";
+
+import { DragulaModule } from 'ng2-dragula';
 //import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 // https://github.com/ocombe/ng2-translate/issues/218
 export function createTranslateLoader(http: Http) {
@@ -95,7 +101,8 @@ export class ZendeskConfig extends ngxZendeskWebwidgetConfig {
     MatDialogModule,
     MatButtonModule,
     CKEditorModule,
-   
+    DragDropModule,
+    DragulaModule,
     ModalModule.forRoot(),
     TranslateModule.forRoot({
       loader: {

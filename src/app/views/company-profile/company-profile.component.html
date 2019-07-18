@@ -1,0 +1,69 @@
+<div style="width: 100%; display: grid;">
+    <div class="panel panel-default col-xs-6 col-sm-4" style="margin: auto; padding: 0;">
+        <div class="panel-heading " style="background-color:#0885c5 !important;color: #ffff !important;">
+            Company Profile
+        </div>
+
+        <div class="panel-body">
+            <div class="control-caption">Company Logo</div>
+            <div style="display: inline-block; width: 100%; text-align: left;">
+                <div style="width: 100%; text-align: left;">
+                    <img #productImg src="{{imgUrl}}" 
+                        style="min-height: 100px; max-height: 100px; min-width: 100px; max-width: 300px; border: 1px solid #CCC;">
+                </div>
+                <label id="#bb" class="btn btn-primary" style="margin: 10px;"> Select File
+                    <input #fileInput 
+                        type="file"
+                        size="60"
+                        (change)="chooseFile($event)"
+                        accept="image/x-png,image/gif,image/jpeg"
+                        style="display: none;">
+                </label>
+            </div>
+            <div class="control-caption">Company Information
+                <div style="display: inline-block; width: 100%; margin-top: 8px;">
+                    <div class="col-sm-12">
+                        <div class="control-caption">Name</div>
+                        <input class="form-control" style="width: 100%; margin-bottom: 8px;" type="text" placeholder="Name" [(ngModel)]="companyName">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="control-caption">Street</div>
+                        <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="companyStreet">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="control-caption">City</div>
+                        <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="companyCity">
+                    </div>
+                </div>
+    
+                <div style="display: inline-block; width: 100%;">
+                    <div class="col-sm-6">
+                        <div class="control-caption">State</div>
+                        <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="companyState">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="control-caption">Zip Code</div>
+                        <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="companyZipCode">
+                    </div>
+                </div>
+
+                <div style="display: inline-block; width: 100%;">
+                        <div class="col-sm-6">
+                            <div class="control-caption">Phone Number</div>                
+                            <input class="form-control" style="width: 100%" type="text" placeholder="Phone" [(ngModel)]="companyPhone">
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="control-caption">Fax</div>                
+                            <input class="form-control" style="width: 100%" type="text" placeholder="Fax" [(ngModel)]="companyFax">
+                        </div>
+                    </div>
+            </div>
+          
+      
+          
+            <button class="btn btn-success" style="margin-top: 10px; float: right;" (click)="onUpdateProfile()">Update Profile</button>
+        </div>
+
+        <toaster-container [toasterconfig]="config"></toaster-container>
+
+    </div>

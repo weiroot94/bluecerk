@@ -80,6 +80,7 @@ export class LoginComponent implements OnInit {
             this.valForm.controls[c].markAsTouched();
         }
         if (this.valForm.valid) {
+            debugger;
             let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
             let body = {
                 Email: value.email,
@@ -97,6 +98,7 @@ export class LoginComponent implements OnInit {
             });
             //let options = new RequestOptions({headers:header});
             this.http.post(apiURL, body, options).subscribe(response => {
+                debugger;
                 this.y.Success= response['Success'];
                 this.y.Data=response['Data'];
                 //let result = response.json();
@@ -105,6 +107,8 @@ export class LoginComponent implements OnInit {
                     this.errText = '';
                     let info = this.y.Data;
                     info.password = value.password;
+                    console.log("log")
+                    console.log( info)
                     this.userInfo.setUserInfo(info, value.remember);
                     console.log("Account Type", info.accountType);
                     if(info.accountType == 1) {
@@ -122,10 +126,10 @@ export class LoginComponent implements OnInit {
                     else {
                         debugger;
                         console.log("Admin Info", info);
-                        /*if(info.type == -1) {
+                        if(info.type == -1) {
                             console.log("I am MAIN ADMIN");
                             this.router.navigate(['/brand']);
-                        }else */ if(info.type == 0 || info.type == -1){
+                        }else  if(info.type == 0 ){
                             this.router.navigate(['/main']);
                         } else {
                             if(info.type == 2 && info.verified == 0) {

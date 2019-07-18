@@ -85,9 +85,11 @@ export class TechComponent {
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
+                    list[index]['phonenumber'] = item.phoneNumber ;
                 });
                 this.techList = list;
-                console.log(this.techList);
+                // console.log(this.techList);
+                console.log("techManagerList========", this.techList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -113,8 +115,10 @@ export class TechComponent {
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
+                    list[index]['phonenumber'] = item.phone_number ;
                 });
                 this.techManagerList = list;
+                console.log("techManagerList========", this.techManagerList)
                 this.techManagerList.map(type => {
                     this.techManagerDict[type.id] = type;
                 });
@@ -188,6 +192,7 @@ export class TechComponent {
             Email: this.manager.Email,
             FirstName: this.manager.FirstName,
             LastName: this.manager.LastName,
+            PhoneNumber:this.manager.PhoneNumber,
             EquipmentType: this.equipmentType,
             TechManagerId: this.selTechManager.id,
             UserType: this.selTechManager.userType,

@@ -34,6 +34,7 @@ import { DataEntryComponent } from "../data-entry/data-entry.component";
 import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
 
  import { GroupManagerComponent } from "../group-manager/group-manager.component";
+import { RoleTechinicianListComponent } from '../role-techinician-list/role-techinician-list.component';
 
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
@@ -57,7 +58,8 @@ const routes: Routes = [
   { path: "techstuff", component: TechstuffComponent },
   { path: "action-stuff", component: ActionStuffComponent },
   { path: "data-entry", component: DataEntryComponent },
- // { path: "email-schedule", component: EmailScheduleComponent }
+ // { path: "email-schedule", component: EmailScheduleComponent },
+ {path:"roletechinicianlist",component:RoleTechinicianListComponent},
 ];
 
 @NgModule({
@@ -94,7 +96,8 @@ const routes: Routes = [
     TechstuffComponent,
     ActionStuffComponent,
     DataEntryComponent,
-    //EmailScheduleComponent
+    //EmailScheduleComponent,
+    RoleTechinicianListComponent
   ],
   providers: [UserService, StorageService],
   exports: [RouterModule]
