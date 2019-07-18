@@ -441,7 +441,6 @@ onEditGroup(evt, item) {
 }
 
 onConfirmAdd() {
-    debugger;
     this.groupDlg.close();
 
     let params = {

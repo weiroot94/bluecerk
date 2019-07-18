@@ -346,7 +346,19 @@ export const navTech: NavData[] = [
     title: true,
     name: "People"
   },
+  // {
+  //   name: "Roles",
+  //   url: "/roles",
+  //   icon: "icon-user"
+  // },
   {
+<<<<<<< HEAD
+=======
+    title: true,
+    name: "People"
+  },
+  {
+>>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
     name: "Groups",
     url: "/group",
     icon: "icon-user"
@@ -440,6 +452,7 @@ export const navTech: NavData[] = [
     url: '/buytag',
     icon: "icon-list"
   },
+<<<<<<< HEAD
   // {
   //   title: true,
   //   name: "Profile"
@@ -463,13 +476,29 @@ export const navTech: NavData[] = [
   //   title: true,
   //   name: "Billing"
   // },
+=======
+  {
+    title: true,
+    name: "Profile"
+  },     
+>>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
   {
     title: true,
     name: "Admin"
   },
   // {
+<<<<<<< HEAD
   //   name: "Roles",
   //   url: "/roles",
+=======
+  //   name: "Change password",
+  //   url: "/changepassword",
+  //   icon: "icon-envelope"
+  // },
+  // {
+  //   name: "Groups",
+  //   url: "/group",
+>>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
   //   icon: "icon-user"
   // },
   {
@@ -483,6 +512,7 @@ export const navTech: NavData[] = [
     icon: "icon-list"
   },
   {
+<<<<<<< HEAD
     name: "Roles",
     url: "/roles",
     icon: "icon-user"
@@ -494,6 +524,15 @@ export const navTech: NavData[] = [
   {
     name: "Setting",
     url: "/setting",
+=======
+    name: 'Inventory',
+    url: '/inventory',
+    icon: "icon-list"
+  },
+  {
+    name: "Roles",
+    url: "/roles",
+>>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
     icon: "icon-user"
   }
 
