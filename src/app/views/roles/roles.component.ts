@@ -21,82 +21,84 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 export class RolesComponent {
 
     // @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('updateDlg') updateDlg: ModalComponent;
+    // @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    // @ViewChild('updateDlg') updateDlg: ModalComponent;
 
-    equipmentType: any = '';
-    public techList: Array<any> = [];
-    public techManagerList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
-        positionClass: 'toast-bottom-right'
-    });
-    managerFrom: FormGroup;
-    public items: any = [];
-    public manager: any = {
-        // FirstName: '',
+    // equipmentType: any = '';
+    // public techList: Array<any> = [];
+    // public techManagerList: Array<any> = [];
+    // public config : ToasterConfig = new ToasterConfig({
+    //     positionClass: 'toast-bottom-right'
+    // });
+    // managerFrom: FormGroup;
+    // public items: any = [];
+    // public manager: any = {
+        /*// FirstName: '',   
         // LastName: '',
         // Email: '',
         // PhoneNumber: '',
         // Type: 1,
-        // list: [],
-    };
-    public managerTypes = [
-        "Manufacturer",
-        "Gym Owner"
-    ];
-    techManagerDict: any = {};
-    selTechManager: any = {"first_name":""};
+        // list: [],*/
+    // };
+    // public managerTypes = [
+    //     "Manufacturer",
+    //     "Gym Owner"
+    // ];
+    // techManagerDict: any = {};
+    // selTechManager: any = {"first_name":""};
 
     constructor(
-        public colors: ColorsService,
-        public http: Http,
-        private route: ActivatedRoute,
+        // public colors: ColorsService,
+        // public http: Http,
+        // private route: ActivatedRoute,
         private router: Router,
-        private userInfo: UserService,
-        private storage: StorageService,
-        private mdToast: ToasterService,
-        fb: FormBuilder,
+        // private userInfo: UserService,
+        // private storage: StorageService,
+        // private mdToast: ToasterService,
+        // fb: FormBuilder,
     ) {
-        this.equipmentType = 'HVAC';
-        this.refreshInfo();
-        this.managerFrom = fb.group({
-            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
-            'firstName': [null, Validators.required],
-            'lastName': [null, Validators.required],
-            'phoneNumber': [null],
-        });
+        // this.equipmentType = 'HVAC';
+        // this.refreshInfo();
+        // this.managerFrom = fb.group({
+        //     'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+        //     'firstName': [null, Validators.required],
+        //     'lastName': [null, Validators.required],
+        //     'phoneNumber': [null],
+        // });
         //this.refreshTechManager();
     }
-
-    refreshInfo() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            LastId: 0,
-            Count: -1,
-        };
-
-        let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.ALL_USERS_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if(result.Success == true) {
-                let list = result.Data;
-                list.map((item, index) => {
-                    list[index]['No'] = index + 1;
-                    list[index]['name'] = item.firstName + ' ' + item.lastName;
-                });
-                this.techList = list;
-                console.log(this.techList);
-            } else {
-                this.toast("Failed on loading techs!", "failed");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+    navigate(){
+        this.router.navigate(['/main/roletechinicianlist']);
     }
+    // refreshInfo() {
+    //     let params = {
+    //         UserId: this.userInfo.getUserInfo('id'),
+    //         Token: this.userInfo.getUserInfo('token'),
+    //         LastId: 0,
+    //         Count: -1,
+    //     };
 
-    // refreshTechManager() {
+    //     let url;
+    //     url = EnvVariables.SERVER_ADDR + EnvVariables.ALL_USERS_LIST;
+    //     this.http.post(url, params).subscribe(response => {
+    //         let result = response.json();
+    //         if(result.Success == true) {
+    //             let list = result.Data;
+    //             list.map((item, index) => {
+    //                 list[index]['No'] = index + 1;
+    //                 list[index]['name'] = item.firstName + ' ' + item.lastName;
+    //             });
+    //             this.techList = list;
+    //             console.log(this.techList);
+    //         } else {
+    //             this.toast("Failed on loading techs!", "failed");
+    //         }
+    //     }, error => {
+    //         this.toast("Error on http request!", "failed");
+    //     });
+    // }
+
+    /*// refreshTechManager() {
     //     let params = {
     //         UserId: this.userInfo.getUserInfo('id'),
     //         Token: this.userInfo.getUserInfo('token'),
@@ -131,22 +133,22 @@ export class RolesComponent {
     // onCreateManager() {
     //     this.equipmentType = "HVAC";
     //     this.addDlg.open();
+    // }*/
+
+    // onChangeType(id) {
+    //     this.selTechManager = this.techManagerDict[id];
+    //     console.log("SELECTED TECH MANAGER", this.selTechManager);
     // }
 
-    onChangeType(id) {
-        this.selTechManager = this.techManagerDict[id];
-        console.log("SELECTED TECH MANAGER", this.selTechManager);
-    }
+    // onChangeValue(value) {
+    //     this.equipmentType = value;
+    // }
 
-    onChangeValue(value) {
-        this.equipmentType = value;
-    }
+    // public refreshList(value: any): void {
+    //     this.manager.list = value;
+    // }
 
-    public refreshList(value: any): void {
-        this.manager.list = value;
-    }
-
-    // onCancelManager() {
+    /*// onCancelManager() {
     //     this.addDlg.close();
     // }
 
@@ -208,96 +210,96 @@ export class RolesComponent {
     //         this.toast("Error on http request!", "danger");
     //     });
     //     this.addDlg.close();
+    // }*/
+
+    // validateEmail(email) {
+    //     var re = /^(?:[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
+    //     return re.test(email);
     // }
 
-    validateEmail(email) {
-        var re = /^(?:[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
-        return re.test(email);
-    }
+    // onDelete(item) {
+    //     this.manager = item;
+    //     this.confirmDlg.open();
+    // }
 
-    onDelete(item) {
-        this.manager = item;
-        this.confirmDlg.open();
-    }
+    // onConfirmDelete() {
+    //     this.confirmDlg.close();
 
-    onConfirmDelete() {
-        this.confirmDlg.close();
+    //     let params = {
+    //         UserId: this.userInfo.getUserInfo('id'),
+    //         Token: this.userInfo.getUserInfo('token'),
+    //         TechId: this.manager.id,
+    //     };
 
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            TechId: this.manager.id,
-        };
+    //     console.log(params);
 
-        console.log(params);
+    //     let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
 
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
+    //     this.http.post(url, params).subscribe(response => {
+    //         let result = response.json();
+    //         console.log(result);
+    //         if(result.Success == true) {
+    //             this.toast("Success on delete technician!", "success");
+    //             this.refreshInfo();
+    //         } else {
+    //             this.toast("Failed on add delete technician!", "danger");
+    //         }
+    //     }, error => {
+    //         this.toast("Error on http request!", "failed");
+    //     });
+    // }
 
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
-                this.toast("Success on delete technician!", "success");
-                this.refreshInfo();
-            } else {
-                this.toast("Failed on add delete technician!", "danger");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
+    // onCancelDelete() {
+    //     this.confirmDlg.close();        
+    // }
 
-    onCancelDelete() {
-        this.confirmDlg.close();        
-    }
-
-    public toast(text, type) {
-        var toast: Toast = {
-            type: type,
-            title: text,
-            showCloseButton: true
-        };
+    // public toast(text, type) {
+    //     var toast: Toast = {
+    //         type: type,
+    //         title: text,
+    //         showCloseButton: true
+    //     };
         
-        this.mdToast.pop(toast);
-    }
+    //     this.mdToast.pop(toast);
+    // }
 
-    onEdit(item){
-        this.manager = item;
-        console.log(this.manager);
-        this.updateDlg.open();
-    }
+    // onEdit(item){
+    //     this.manager = item;
+    //     console.log(this.manager);
+    //     this.updateDlg.open();
+    // }
 
-    onCancel(){
-        this.updateDlg.close();
-    }
+    // onCancel(){
+    //     this.updateDlg.close();
+    // }
 
-    onUpdate(){
-        console.log(this.manager);
+    // onUpdate(){
+    //     console.log(this.manager);
 
-        let data = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            AccountType: this.manager.accountType,
-            id: this.manager.id,
-        };
+    //     let data = {
+    //         UserId: this.userInfo.getUserInfo('id'),
+    //         Token: this.userInfo.getUserInfo('token'),
+    //         AccountType: this.manager.accountType,
+    //         id: this.manager.id,
+    //     };
 
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_ROLE;
-        console.log(data);
-        this.http.post(url, data).subscribe(response => {
-            let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
-                this.toast("Role updated successfully", "success");
-                this.refreshInfo();
-            } else {
-                this.toast("Failed on updating role!", "danger");
-            }
-        }, error => {
-            this.toast("Error on http request!", "danger");
-        });
-        this.updateDlg.close();
+    //     let url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_ROLE;
+    //     console.log(data);
+    //     this.http.post(url, data).subscribe(response => {
+    //         let result = response.json();
+    //         console.log(result);
+    //         if(result.Success == true) {
+    //             this.toast("Role updated successfully", "success");
+    //             this.refreshInfo();
+    //         } else {
+    //             this.toast("Failed on updating role!", "danger");
+    //         }
+    //     }, error => {
+    //         this.toast("Error on http request!", "danger");
+    //     });
+    //     this.updateDlg.close();
 
 
-    }
+    // }
 
 }

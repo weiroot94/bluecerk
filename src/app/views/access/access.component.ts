@@ -393,15 +393,18 @@ export class AccessComponent {
         console.log("payment params:", params);
 debugger;
         this.showLoadingSpinner = true;
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
+  
+    let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
+    console.log("URL",url)
         this.http.post(url, params).subscribe(response => {
             debugger;
             //let u = response;
-            this.u.success= response['Success'];
+            this.u.Success= response['Success'];
+            console.log("this.u",this.u.Success)
             this.u.code= response['Code'];
             //let result = response.json();
             //console.log("register result:", result);
-            if(this.u.success == true) {
+            if(this.u.Success == true) {
                 this.sweetalertDemo3();
                 this.clearValues();
                 if(this.from == "trial")

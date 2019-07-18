@@ -78,15 +78,18 @@ export class TechComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
+                    list[index]['phonenumber'] = item.phoneNumber ;
                 });
                 this.techList = list;
-                console.log(this.techList);
+                // console.log(this.techList);
+                console.log("techManagerList========", this.techList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -112,8 +115,10 @@ export class TechComponent {
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
+                    list[index]['phonenumber'] = item.phone_number ;
                 });
                 this.techManagerList = list;
+                console.log("techManagerList========", this.techManagerList)
                 this.techManagerList.map(type => {
                     this.techManagerDict[type.id] = type;
                 });
@@ -187,6 +192,7 @@ export class TechComponent {
             Email: this.manager.Email,
             FirstName: this.manager.FirstName,
             LastName: this.manager.LastName,
+            PhoneNumber:this.manager.PhoneNumber,
             EquipmentType: this.equipmentType,
             TechManagerId: this.selTechManager.id,
             UserType: this.selTechManager.userType,
@@ -233,14 +239,17 @@ export class TechComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
 
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
+                debugger;
                 this.toast("Success on delete technician!", "success");
                 this.refreshInfo();
             } else {
                 this.toast("Failed on add delete technician!", "danger");
             }
+            console.log("tech result",result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });

@@ -6,16 +6,37 @@ import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
 import { userInfo } from 'os';
 
+import { EnvVariables } from '../../service/env-variables';
+import { Http } from '@angular/http';
+import { StorageService } from '../../shared/storage/storage.service';
+import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
+
 @Component({
   selector: 'app-dashboard',
-  templateUrl: './default-layout.component.html'
+  templateUrl: './default-layout.component.html',
+  styleUrls: ['./default-layout.component.scss'],
 })
 export class DefaultLayoutComponent implements OnDestroy {
   public navItems :any;
   public sidebarMinimized = true;
   private changes: MutationObserver;
   public element: HTMLElement;
-  constructor(public router:Router,private user:UserService , @Inject(DOCUMENT) _document?: any) {
+
+  public passwordC = '';
+  public password = '';
+  public confirmPassword = '';
+    public err = "";
+    public company :any;
+    public config : ToasterConfig = new ToasterConfig({
+      positionClass: 'toast-bottom-right'
+  });
+  constructor(public router:Router,private storage: StorageService,public http: Http,private mdToast: ToasterService,private user:UserService , @Inject(DOCUMENT) _document?: any,
+  ) {
+  
+      this.password = user.getUserInfo('password');
+      this.passwordC = user.getUserInfo('password');
+      this.confirmPassword=user.getUserInfo('password');
+    
 debugger;
     console.log("======>");
     console.log(this.user.getUserInfo('type'))
@@ -72,7 +93,72 @@ debugger;
       }
     })
   }
+ 
+  onUpdatePassword() {
+    this.err = '';
+  if(this.password == this.passwordC){
+       this.err = 'Current password and New password!';
+        return;
+  }
+  else if(this.passwordC!=this.confirmPassword){
+    this.err='NewPassword and Confirm password not match'
+  
+  }
 
+    var strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+    let check = strongRegex.test(this.passwordC);
+      if(!check) {
+          this.err = 'Password must contains at least one uppercase, lowercase, number and special character, must be at least eight (8) characters.';
+          return;
+      }
+
+      else {
+          this.updatePassword();
+      }
+}
+  updatePassword() {         
+    let params = {
+        UserId: this.user.getUserInfo('id'),
+        Token: this.user.getUserInfo('token'),
+        Password: this.passwordC,
+    };
+    console.log("UPDATE PARAM", params);
+
+    let url = EnvVariables.SERVER_ADDR + EnvVariables.CHANGE_PASSWORD;
+    this.http.post(url, params).subscribe(response => {
+      debugger;
+        let result = response.json();
+        console.log(result);
+        if(result.Success == true) {
+          this.user.updateUserInfo('password', this.passwordC);
+            this.toast("Password Changed Successfully !", "success");
+            let url1=EnvVariables.SERVER_ADDR+EnvVariables.CHANGE_PASSWORD_MAIL;
+            this.http.post(url1,params).subscribe(data=>{
+              debugger;
+              let result1=data.json();
+              console.log("Mail Check",result1);
+              if(result1.Success==true)
+              {
+                this.toast("Mail Sent to you !", "success");   
+              }
+            })
+
+        } else {
+            this.toast("Failed to Update Password!", "failed");
+        }
+    }, error => {
+        this.toast("Error on http request!", "failed");
+    });
+  }
+    public toast(text, type) {
+    var toast: Toast = {
+        type: type,
+        title: text,
+        showCloseButton: true
+    };
+    
+    this.mdToast.pop(toast);
+  }
   ngOnDestroy(): void {
     this.changes.disconnect();
   }

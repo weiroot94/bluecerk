@@ -1,0 +1,64 @@
+// .drop-down{
+//     position: inherit; 
+//     top: 50px !important; 
+//     left: 95px;
+
+// }
+// .searchButton{
+//     margin-right: 20px;
+// }
+.search-container {
+    float: left;
+    margin: 0 auto;
+    width: 500px;
+ 
+  }
+  
+   input[type=text] {
+    padding: 6px;
+    margin-top: 8px;
+    font-size: 17px;
+    border: none;
+  }
+  
+   .search-container button {
+    // float: right;
+    padding: 6px 10px;
+    margin-top: 8px;
+    margin-right: 16px;
+    background: #ddd;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+  }
+  
+.search-container button:hover {
+    background: #ccc;
+  }
+  button.navbar-toggler.d-md-down-none.ng-star-inserted {
+    display: none !important;
+}
+// .custom_header{
+//   background: red;
+// }
+  .navbar-toggler{
+    display: none !important;
+  }
+
+  
+  @media screen and (max-width: 600px) {
+  .search-container {
+      float: none;
+    }
+   .search-container input[type=text], .topnav .search-container button {
+      float: none;
+      display: block;
+      text-align: left;
+      width: 100%;
+      margin: 0;
+      padding: 14px;
+    }
+    .search-container input[type=text] {
+      border: 1px solid #ccc;  
+    }
+}

@@ -14,7 +14,7 @@ import { StorageService } from "../../shared/storage/storage.service";
 
 import { CKEditorModule } from "ng2-ckeditor";
 import { GymComponent } from "../gym/gym.component";
-import { GroupComponent } from "../group/group.component";
+//import { GroupComponent } from "../group/group.component";
 //import { UserComponent } from "../user/user.component";
 //import { EquipmentComponent } from "../equipment/equipment.component";
 //import { BrandComponent } from "../brand/brand.component";
@@ -32,7 +32,9 @@ import { ActionStuffComponent } from "../action-stuff/action-stuff.component";
 import { DataEntryComponent } from "../data-entry/data-entry.component";
 //import { EmailScheduleComponent } from "../email-schedule/email-schedule.component";
 import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
-import { GroupManagerComponent } from "../group-manager/group-manager.component";
+
+ import { GroupManagerComponent } from "../group-manager/group-manager.component";
+import { RoleTechinicianListComponent } from '../role-techinician-list/role-techinician-list.component';
 
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
@@ -40,8 +42,9 @@ const routes: Routes = [
   { path: "", redirectTo: "location", pathMatch: "full" },
   { path: "location", component: GymComponent },
  // { path: "gym-equipment", component: GymEquipmentComponent },
-  { path: "group", component: GroupComponent },
+ // { path: "group", component: GroupComponent },
   { path: "group-equipment", component: GroupEquipmentComponent },
+ 
   { path: "group-manager", component: GroupManagerComponent },
   //{ path: "user", component: UserComponent },
   //{ path: "equipment", component: EquipmentComponent },
@@ -55,7 +58,8 @@ const routes: Routes = [
   { path: "techstuff", component: TechstuffComponent },
   { path: "action-stuff", component: ActionStuffComponent },
   { path: "data-entry", component: DataEntryComponent },
- // { path: "email-schedule", component: EmailScheduleComponent }
+ // { path: "email-schedule", component: EmailScheduleComponent },
+ {path:"roletechinicianlist",component:RoleTechinicianListComponent},
 ];
 
 @NgModule({
@@ -77,9 +81,9 @@ const routes: Routes = [
   declarations: [
     GymComponent,
    // GymEquipmentComponent,
-    GroupComponent,
+    //GroupComponent,
     GroupEquipmentComponent,
-    GroupManagerComponent,
+  GroupManagerComponent,
     //UserComponent,
     //EquipmentComponent,
     ReportComponent,
@@ -92,7 +96,8 @@ const routes: Routes = [
     TechstuffComponent,
     ActionStuffComponent,
     DataEntryComponent,
-    //EmailScheduleComponent
+    //EmailScheduleComponent,
+    RoleTechinicianListComponent
   ],
   providers: [UserService, StorageService],
   exports: [RouterModule]

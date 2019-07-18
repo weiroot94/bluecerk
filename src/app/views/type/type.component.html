@@ -1,5 +1,5 @@
 <div class="content-heading">
-    <button class="btn btn-success" style="float: right;" (click)="onCreateType()">Add</button>
+    <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1 || isAdmin == 0? true: false" (click)="onCreateType()">Add</button>
     Equipment Type
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
@@ -12,7 +12,7 @@
     <table class="table table-striped" [mfData]="typeList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th style="width: 5%"></th>
+                <th *ngIf=" isAdmin == -1? true: false" style="width: 5%"></th>
                 <th style="width: 5%"></th>
                 <th style="width: 5%" class="text-right">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
@@ -28,7 +28,7 @@
         </thead>
         <tbody>
             <tr>
-                <td style="width: 5%"></td>
+                <td *ngIf=" isAdmin == -1? true: false" style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 10%"><input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type',searchOpt.type)"></td>
@@ -37,7 +37,7 @@
             </tr>
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteType(item)" title="Delete Type"></span></td>
+                <td  *ngIf=" isAdmin == -1 || isAdmin == 0? true: false" class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteType(item)" title="Delete Type"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditType(item)" title="Edit Type"></span></td>
                 <td class="text-right">{{item.No}}</td>
                 <td>{{item.name}}</td>

@@ -6,6 +6,12 @@ import { ButtonsModule } from 'ngx-bootstrap/buttons';
 
 import { DashboardComponent } from './dashboard.component';
 import { DashboardRoutingModule } from './dashboard-routing.module';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { DragulaModule } from 'ng2-dragula';
+
+
 
 @NgModule({
   imports: [
@@ -14,6 +20,9 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
     DashboardRoutingModule,
     ChartsModule,
     BsDropdownModule,
+    DragDropModule,
+    DragulaModule,
+   CommonModule,
     ButtonsModule.forRoot()
   ],
   declarations: [ DashboardComponent ]

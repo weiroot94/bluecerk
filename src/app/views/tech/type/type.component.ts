@@ -27,7 +27,7 @@ export class TypeComponent {
 
     @ViewChild('typeDlg') typeDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-
+    isAdmin:any;
     actionType = 0;
     info: any = {};
     name: any = '';
@@ -35,7 +35,7 @@ export class TypeComponent {
     searchOpt: any = {
         type: '',
     };
-
+    
     public allTypeList: Array<any> = [];
     public typeList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
@@ -52,17 +52,19 @@ export class TypeComponent {
         private storage: StorageService,
         private mdToast: ToasterService
     ) {
+    
         this.userType = 'HVAC';
+       
         this.refreshType();
     }
 
-    refreshType() {
+    refreshType() {    
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             UserType: this.userInfo.getUserInfo('userType'),
             LastId: 0,
-            Count: -1,
+            Count: -1,   
         };
 
         let url;
@@ -194,14 +196,16 @@ export class TypeComponent {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             TypeId: this.info.id,
-        };
+        };   
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TYPE;
 
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
+                debugger;
                 this.toast("Success on delete brand!", "success");
                 this.refreshType();
             } else {

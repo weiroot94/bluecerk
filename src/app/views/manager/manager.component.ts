@@ -90,7 +90,7 @@ export class ManagerComponent {
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log(list);
+                console.log(this.userList);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -257,7 +257,8 @@ export class ManagerComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
-            let result = response.json();
+            debugger;
+            let result = response.json();  
             console.log(result);
             if(result.Success == true) {
                 this.toast("Success on delete manager!", "success");

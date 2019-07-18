@@ -14,7 +14,6 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { threadId } from 'worker_threads';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 
-
 @Component({
     selector: 'app-customer',
     templateUrl: './customer.component.html',
@@ -79,16 +78,20 @@ export class CustomerComponent {
         let url;
       
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_CUSTOMER;
-        
+            
             this.http.post(url, params).subscribe(response => {
+                debugger;
+                console.log("response",response)
             let result = response.json();
-           if(result.Success==true)
+        //   if(result.Success==true)
+        if(response.status== 200)
            {
-            this.toast("Success on adding of User!", "success");
+            // this.toast("Success on adding of User!", "success");        
+            this.toast("Customer Added Successfully", "success");
             this.onCancelCustomer();
             this.refreshInfo();
            }
-            console.log(result);
+            // console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
@@ -109,9 +112,11 @@ export class CustomerComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.GET_CUSTOMER;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             console.log("Customer Data", response.json());
             let result = response.json();
-            if(result.Success == true) {
+            // if(result.Success == true) {
+                if(response.status== 200){
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -199,6 +204,10 @@ export class CustomerComponent {
     onCancelDelete() {
         this.confirmDlg.close();        
     }
-
+    // onDetailGroup(item) {
+    //     this.storage.setValue('SEL_GROUP', item);
+    //     console.log("item",item)
+    //      this.router.navigate(['/equipment']);
+    // }
 
 }

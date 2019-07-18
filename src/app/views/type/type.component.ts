@@ -35,7 +35,7 @@ export class TypeComponent {
     searchOpt: any = {
         type: '',
     };
-
+isAdmin=0;
     public allTypeList: Array<any> = [];
     public typeList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
@@ -52,14 +52,20 @@ export class TypeComponent {
         private storage: StorageService,
         private mdToast: ToasterService
     ) {
+        this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin);
+        console.log(this.userInfo.getUserInfo('mainadmin_id'))
+
         this.userType = 'HVAC';
         this.refreshType();
     }
-
+    
     refreshType() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
+            Type :this.userInfo.getUserInfo('type'),
+            Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
             LastId: 0,
             Count: -1,
         };

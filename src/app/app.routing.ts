@@ -60,11 +60,23 @@ export const routes: Routes = [
       },
       {
         path: 'home',
-        loadChildren: './views/home/home.module#HomeModule'
+        loadChildren: './views/home/home.module#HomeModule'    
       },
       {
         path: 'tech_manager',
         loadChildren: './views/tech-manager/tech-manager.module#TechManagerModule'
+      },
+      {
+        path: 'group',
+        loadChildren: './views/group/group.module#GroupModule'
+      },
+      //    {
+      //   path: 'manager-group',
+      //   loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
+      // },
+      {
+        path: 'manager-group',
+        loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
       },
       {
         path: 'tech',
@@ -73,6 +85,10 @@ export const routes: Routes = [
       {
         path: 'manager',
         loadChildren: './views/manager/manager.module#ManagerModule'
+      },
+      {
+        path: 'buytag',
+        loadChildren: './views/buytag/buytag.module#BuytagModule'
       },
       {
         path: 'equipment',
@@ -94,20 +110,49 @@ export const routes: Routes = [
         path: 'profile',
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
+
+      {
+        path: 'changepassword',
+        loadChildren: './views/changepassword/changepassword.module#ChangepasswordModule'
+      },
+      // {
+      //   path: 'group',
+      //   loadChildren: './views/group/group.module#GroupModule'
+      // },
       {
         path: 'customer',
         loadChildren: './views/customer/customer.module#CustomerModule'
       },
+      // {
+      //   path: 'group',
+      //   loadChildren: './views/group/group.module#GroupModule'
+      // },
+      // {
+      //   path: 'email-schedule',
+      //   loadChildren: './views/email-schedule/email-schedule.module#EmailScheduleModule'
+      // },
       {
-        path: 'email-schedule',
-        loadChildren: './views/email-schedule/email-schedule.module#EmailScheduleModule'
+        path: 'inventory',
+        loadChildren: './views/inventory/inventory.module#InventoryModule'
       },
+      
+
       {
         path: 'roles',
-        loadChildren: './views/roles/roles.module#RolesModule'
+        loadChildren: './views/roles/roles.module#RolesModule'   
       },
+      {
+        path: 'company-profile',
+        loadChildren: './views/company-profile/company-profile.module#CompanyProfileModule'   
+      },
+      {
+        path: 'setting',
+        loadChildren: './views/setting/setting.module#SettingModule'   
+      },
+  
+  
      
-    ]
+    ]       
   }
 ];
 
