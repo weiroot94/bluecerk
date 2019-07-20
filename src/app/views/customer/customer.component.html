@@ -13,24 +13,26 @@
         <thead>
             <tr>
                 <th style="width: 5%"></th>
-                <th style="width: 5%" class="text-right">
+                <th style="width: 5%"></th>
+                <th style="width: 10%;text-align: center;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 20%" class="text-left">
-                    <mfDefaultSorter by="name">Name</mfDefaultSorter>
+                <!-- <th style="width: 30%" class="text-left"> -->
+                        <th style="width: 20% ;text-align: center;">
+                    <mfDefaultSorter by="name ">Name</mfDefaultSorter>
                 </th>
-                <th style="width: 20%">
+                <th style="width: 20% ;text-align: center;">
                     <mfDefaultSorter by="email">Email</mfDefaultSorter>
                 </th>
-                <th style="width: 30%">
+                <th style="width: 20% ;text-align: center;">
                     <mfDefaultSorter by="phoneNumber">Phone Number </mfDefaultSorter>
                 </th>
-                <th style="width: 40%">
+                <!-- <th style="width: 40%">
                     <mfDefaultSorter by="street">Street </mfDefaultSorter>
                 </th>
                 <th style="width: 50%">
                     <mfDefaultSorter by="city">City </mfDefaultSorter>
-                </th>
+                </th> -->
                 <!-- <th style="width: 10%">
                     <mfDefaultSorter by="userType">User Type</mfDefaultSorter>
                 </th> -->
@@ -38,15 +40,16 @@
                 </th>
             </tr>
         </thead>
-        <tbody>
-            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
+        <tbody >
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  >
                 <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td>
-                <td class="text-right">{{item.No}}</td>
-                <td>{{item.name}}</td>
-                <td>{{item.email}}</td>
-                <td>{{item.phoneNumber}}</td>
-                <td>{{item.street}}</td>
-                <td>{{item.city}}</td>
+                <td class="text-right"><span  class="fa fa-info" style="color: brown;font-size: 16px;" (click)="Editinfo(item)"></span></td>
+                <td style="text-align: center;">{{item.No}}</td>
+                <td style="text-align: center;">{{item.name}}</td>
+                <td style="text-align: center;">{{item.email}}</td>
+                <td style="text-align: center;">{{item.phoneNumber}}</td>
+                <!-- <td>{{item.street}}</td>
+                <td>{{item.city}}</td> -->
                 <!-- <td>{{item.userType}}</td> -->
                 <td></td>
             </tr>
@@ -60,7 +63,7 @@
         </tfoot>
     </table> 
 
-   <toaster-container [toasterconfig]="config"></toaster-container>
+   <toaster-container [toasterconfig]="config" class="customtoast icon-success"></toaster-container>
 
 </div>
 
@@ -163,3 +166,16 @@
         <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
     </modal-footer>
 </modal>
+
+<modal #viewDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+        <!-- <modal-header class="modelHeader">
+                <h4>Edit customer info</h4>
+        </modal-header> -->
+        <modal-body style="text-align:center;padding: 15px;">
+          Edit customer info
+        </modal-body>
+        <modal-footer>
+            <button class="btn btn-success" (click)="onConfirmView()">OK</button>
+            <button class="btn btn-danger" (click)="onCancelView()">Cancel</button>
+        </modal-footer>
+    </modal>

@@ -430,4 +430,9 @@ export class GroupManagerComponent {
             this.onConfirmManager();
         }
     }
+    onDetailGroup(item) {
+        this.storage.setValue('SEL_GROUP', item);
+        console.log("item",item)
+        this.router.navigate(['/main/group-manager']);
+    }
 }

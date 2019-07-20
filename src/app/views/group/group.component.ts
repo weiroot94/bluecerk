@@ -71,11 +71,11 @@ export class GroupComponent {
         });
     }
 
-    onDetailGroup(item) {
-        this.storage.setValue('SEL_GROUP', item);
-        console.log("item",item)
-        this.router.navigate(['/main/group-equipment']);
-    }
+    // onDetailGroup(item) {
+    //     this.storage.setValue('SEL_GROUP', item);
+    //     console.log("item",item)
+    //     this.router.navigate(['/main/group-equipment']);
+    // }
     
     onDeleteGroup(evt, item) {
         evt.stopPropagation();
@@ -86,7 +86,7 @@ export class GroupComponent {
     onMembers(evt, item) {
         evt.stopPropagation();
         this.storage.setValue('SEL_GROUP', item);
-        this.router.navigate(['/main/group-manager']);
+        this.router.navigate(['/main/group-equipment']);
     }
 
     onCreateGroup() {

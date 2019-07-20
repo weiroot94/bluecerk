@@ -34,10 +34,10 @@ export const navItems: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    badge: {
-      variant: "info",
-      text: "NEW"
-    }
+    // badge: {
+    //   variant: "info",
+    //   text: "NEW"
+    // }
   },
   {
     title: true,
@@ -152,10 +152,10 @@ export const navItemsManufacture: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    badge: {
-      variant: "info",
-      text: "NEW"
-    }
+    // badge: {
+    //   variant: "info",
+    //   text: "NEW"
+    // }
   },
   {
     title: true,
@@ -183,10 +183,10 @@ export const navItemsGym: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    badge: {
-      variant: "info",
-      text: "NEW"
-    }
+    // badge: {
+    //   variant: "info",
+    //   text: "NEW"
+    // }
   },
   {
     title: true,
@@ -256,10 +256,10 @@ export const navItemsTechManager: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    badge: {
-      variant: "info",
-      text: "NEW"
-    }
+    // badge: {
+    //   variant: "info",
+    //   text: "NEW"
+    // }
   },
   {
     title: true,
@@ -328,10 +328,10 @@ export const navTech: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    badge: {
-      variant: "info",
-      text: "NEW"
-    }
+    // badge: {
+    //   variant: "info",
+    //   text: "NEW"
+    // }
   },
   // {
   //   title: true,
@@ -342,23 +342,20 @@ export const navTech: NavData[] = [
   //   url: "/roles",
   //   icon: "icon-user"
   // },
-  {
-    title: true,
-    name: "People"
-  },
+
   // {
   //   name: "Roles",
   //   url: "/roles",
   //   icon: "icon-user"
   // },
   {
-<<<<<<< HEAD
-=======
+// <<<<<<< HEAD
+// =======
     title: true,
     name: "People"
   },
   {
->>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
+// >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
     name: "Groups",
     url: "/group",
     icon: "icon-user"
@@ -452,7 +449,7 @@ export const navTech: NavData[] = [
     url: '/buytag',
     icon: "icon-list"
   },
-<<<<<<< HEAD
+
   // {
   //   title: true,
   //   name: "Profile"
@@ -476,21 +473,21 @@ export const navTech: NavData[] = [
   //   title: true,
   //   name: "Billing"
   // },
-=======
-  {
-    title: true,
-    name: "Profile"
-  },     
->>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
+
+  // {
+  //   title: true,
+  //   name: "Profile"
+  // },     
+//  f545aec7c828cca1c5bbf390e9f5db75b928f1b6
   {
     title: true,
     name: "Admin"
   },
   // {
-<<<<<<< HEAD
+// <<<<<<< HEAD
   //   name: "Roles",
   //   url: "/roles",
-=======
+// =======
   //   name: "Change password",
   //   url: "/changepassword",
   //   icon: "icon-envelope"
@@ -498,7 +495,7 @@ export const navTech: NavData[] = [
   // {
   //   name: "Groups",
   //   url: "/group",
->>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
+// >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
   //   icon: "icon-user"
   // },
   {
@@ -512,7 +509,7 @@ export const navTech: NavData[] = [
     icon: "icon-list"
   },
   {
-<<<<<<< HEAD
+// <<<<<<< HEAD
     name: "Roles",
     url: "/roles",
     icon: "icon-user"
@@ -522,19 +519,21 @@ export const navTech: NavData[] = [
     name: "Settings"
   },
   {
-    name: "Setting",
+    name: "Settings",
     url: "/setting",
-=======
-    name: 'Inventory',
-    url: '/inventory',
-    icon: "icon-list"
   },
-  {
-    name: "Roles",
-    url: "/roles",
->>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
-    icon: "icon-user"
-  }
+// =======
+// {
+//     name: 'Inventory',
+//     url: '/inventory',
+//     icon: "icon-list"
+//   },
+//   {
+//     name: "Roles",
+//     url: "/roles",
+// // >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
+//     icon: "icon-user"
+//   }
 
 ];
 

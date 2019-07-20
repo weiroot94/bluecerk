@@ -98,9 +98,11 @@ export class LoginComponent implements OnInit {
             });
             //let options = new RequestOptions({headers:header});
             this.http.post(apiURL, body, options).subscribe(response => {
+                console.log("response",response)
                 debugger;
                 this.y.Success= response['Success'];
                 this.y.Data=response['Data'];
+                
                 //let result = response.json();
                 console.log("USER INFO", this.y);
                 if(this.y.Success == true) {
@@ -130,7 +132,8 @@ export class LoginComponent implements OnInit {
                             console.log("I am MAIN ADMIN");
                             this.router.navigate(['/brand']);
                         }else  if(info.type == 0 ){
-                            this.router.navigate(['/main']);
+                            // this.router.navigate(['/main']);
+                            this.router.navigate(['/dashboard']);
                         } else {
                             if(info.type == 2 && info.verified == 0) {
                                 this.errText = "You are not verified yet";
@@ -141,6 +144,7 @@ export class LoginComponent implements OnInit {
                                 this.router.navigate(['/manufacture']);
                             } else if(info.type == 2 || info.type == 5) {
                                 this.router.navigate(['/location']);
+                                // this.router.navigate(['/location']);
                             } else if(info.type == 3) {
                                 this.router.navigate(['/personal_trainer']);
                             } else if(info.type == 1) {

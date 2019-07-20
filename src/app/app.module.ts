@@ -34,10 +34,10 @@ import { AccessComponent} from './views/access/access.component';
 import { RecoverComponent } from './views/recover/recover.component';
 import { ngxZendeskWebwidgetModule,ngxZendeskWebwidgetConfig } from 'ngx-zendesk-webwidget';
 
-<<<<<<< HEAD
+// <<<<<<< HEAD
 import { DragDropModule } from '@angular/cdk/drag-drop';
-=======
->>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
+// =======
+// >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
 const APP_CONTAINERS = [
   DefaultLayoutComponent
 ];

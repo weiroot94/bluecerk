@@ -1,5 +1,5 @@
 <app-header class="custom_header"
-  [navbarBrandRouterLink]="['/abcd']"
+  [navbarBrandRouterLink]="['/dashboard']"
   [fixed]="true"
   [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '100%', alt: 'BlueClerk Logo'}"
   [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo'}"
@@ -13,7 +13,7 @@
     <li class="nav-item px-3">
       <a class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
     </li>
-    <!-- <li class="nav-item px-3">
+    <li class="nav-item px-3">
       <a class="nav-link" href="javascript:void(0);" (click)="logOut()">Logout</a>
     </li>
    
@@ -27,7 +27,7 @@
         <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
       </form>
     </div>
-    <div class="btn-group" dropdown > 
+    <!-- <div class="btn-group" dropdown > 
 
      <button dropdownToggle type="button" class="btn btn-primary dropdown-toggle">
        Profile
@@ -36,9 +36,9 @@
         <li role="menuitem"><span data-toggle="modal" class="dropdown-item" data-target="#basicExampleModal" >Change Password</span></li>
         <li role="menuitem"><a class="dropdown-item" href="javascript:void(0);" (click)="logOut()">Logout</a></li>
       </ul> 
-  </div>   -->
+  </div>  -->
   <div>
-      <i class="icon-settings"></i>
+      <i class="icon-settings" style="font-size: 22px;"></i>
   </div>
  
 
@@ -85,7 +85,7 @@
   </div>
 </div> -->
   <app-sidebar [fixed]="true" [display]="'lg'">
-    <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized" ></app-sidebar-nav>
+    <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;"></app-sidebar-nav>
     <app-sidebar-minimizer></app-sidebar-minimizer>
   </app-sidebar>
   <!-- Main content -->
