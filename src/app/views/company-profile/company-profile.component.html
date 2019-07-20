@@ -1,11 +1,11 @@
 <div style="width: 100%; display: grid;">
     <div class="panel panel-default col-xs-6 col-sm-4" style="margin: auto; padding: 0;">
-        <div class="panel-heading " style="background-color:#0885c5 !important;color: #ffff !important;">
+        <div class="panel-heading " style="background-color:#0885c5 !important;color: #ffff !important;font-size: 20px">
             Company Profile
         </div>
 
         <div class="panel-body">
-            <div class="control-caption">Company Logo</div>
+            <div class="control-caption" style="font-size: 15px;font-weight: bold;">Company Logo</div>
             <div style="display: inline-block; width: 100%; text-align: left;">
                 <div style="width: 100%; text-align: left;">
                     <img #productImg src="{{imgUrl}}" 
@@ -20,7 +20,7 @@
                         style="display: none;">
                 </label>
             </div>
-            <div class="control-caption">Company Information
+            <!-- <div class="control-caption">Company Information
                 <div style="display: inline-block; width: 100%; margin-top: 8px;">
                     <div class="col-sm-12">
                         <div class="control-caption">Name</div>
@@ -59,9 +59,9 @@
                     </div>
             </div>
           
-      
+       -->
           
-            <button class="btn btn-success" style="margin-top: 10px; float: right;" (click)="onUpdateProfile()">Update Profile</button>
+            <button class="btn btn-success" style="margin-top: 10px; float: right;" (click)="updateProfile()">Update Profile</button>
         </div>
 
         <toaster-container [toasterconfig]="config"></toaster-container>

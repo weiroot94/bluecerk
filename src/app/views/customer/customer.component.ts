@@ -22,6 +22,7 @@ import { threadId } from 'worker_threads';
 export class CustomerComponent {
     @ViewChild('custDlg') custDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('viewDlg') viewDlg: ModalComponent;
     public customerList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
@@ -209,5 +210,19 @@ export class CustomerComponent {
     //     console.log("item",item)
     //      this.router.navigate(['/equipment']);
     // }
+    Editinfo(item){
+        this.customer = item;
+        this.viewDlg.open();
+
+    }
+    onConfirmView(){
+        // this.router.navigate(['/main/report']);
+        this.router.navigate(['/equipment']);
+       
+    }
+    onCancelView(){
+        this.viewDlg.close();
+
+    }
 
 }

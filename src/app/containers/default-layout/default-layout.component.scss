@@ -44,7 +44,9 @@
   .navbar-toggler{
     display: none !important;
   }
-
+  a{
+    font-size: 16px;
+  }
   
   @media screen and (max-width: 600px) {
   .search-container {
@@ -61,4 +63,5 @@
     .search-container input[type=text] {
       border: 1px solid #ccc;  
     }
+   
 }

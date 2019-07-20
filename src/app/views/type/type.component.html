@@ -37,8 +37,8 @@
             </tr>
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td  *ngIf=" isAdmin == -1 || isAdmin == 0? true: false" class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteType(item)" title="Delete Type"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditType(item)" title="Edit Type"></span></td>
+                <td  *ngIf=" isAdmin == -1 ? true: false" class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteType(item)" title="Delete Type"></span></td>
+                <td *ngIf=" isAdmin == -1 ? true: false" class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditType(item)" title="Edit Type"></span></td>
                 <td class="text-right">{{item.No}}</td>
                 <td>{{item.name}}</td>
                 <!-- <td>{{item.userType}}</td> -->
