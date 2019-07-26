@@ -6,26 +6,26 @@
 <br/>
 <div class="panel panel-default">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div>
+        <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div>
         Technician List
     </div>
     <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 5%"></th>
-                <th style="width: 5%" class="text-right">
+                <th style="width: 5%; font-size: 16px;text-align: center" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 20%" class="text-left">
+                <th style="width: 20%; font-size: 16px;text-align: center" >
                     <mfDefaultSorter by="name">Name</mfDefaultSorter>
                 </th>
-                <th style="width: 10%">
+                <th style="width: 10%; font-size: 16px;text-align: center">
                     <mfDefaultSorter by="email">Email</mfDefaultSorter>
                 </th>
                 <!-- <th style="width: 10%">
                     <mfDefaultSorter by="userType">User Type</mfDefaultSorter>
                 </th> -->
-                <th style="width: 10%">
+                <th style="width: 10%; font-size: 16px;text-align: center">
                     <mfDefaultSorter by="phonenumber">Phone Number</mfDefaultSorter>
                 </th>
                 <th style="width: 30%">
@@ -34,12 +34,13 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td>
-                <td class="text-right">{{item.No}}</td>
-                <td>{{item.name}}</td>
-                <td>{{item.email}}</td>
+                <td class="text-right"><span class="cui-account-logout"  aria-hidden="true" [title]="item.status==1 ? 'active customer':'inactive customer'" (click)="onDelete(item)"></span></td>
+                <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td> -->
+                <td style="text-align: center; font-size: 15px;">{{item.No}}</td>
+                <td style="text-align: center; font-size: 15px;">{{item.name}}</td>
+                <td style="text-align: center; font-size: 15px;">{{item.email}}</td>
                 <!-- <td>{{item.userType}}</td> -->
-                <td>{{item.phonenumber}}</td>
+                <td style="text-align: center;    font-size: 15px;">{{item.phonenumber}}</td>
                 <td></td>
             </tr>
         </tbody>
@@ -101,10 +102,10 @@
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
         <modal-header class="modelHeader">
-                <h4>Delete Technician</h4>
+                <h4>Update Technician</h4>
         </modal-header>
         <modal-body style="text-align:center;padding: 15px;">
-           Are you sure you want to delete this record?
+                Are you sure you want to update the status ?
         </modal-body>
         <modal-footer>
             <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>

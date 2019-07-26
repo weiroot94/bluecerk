@@ -10,7 +10,6 @@ import { EnvVariables } from '../../service/env-variables';
 import { Http } from '@angular/http';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
@@ -30,7 +29,7 @@ export class DefaultLayoutComponent implements OnDestroy {
     public config : ToasterConfig = new ToasterConfig({
       positionClass: 'toast-bottom-right'
   });
-  constructor(public router:Router,private storage: StorageService,public http: Http,private mdToast: ToasterService,private user:UserService , @Inject(DOCUMENT) _document?: any,
+  constructor(public router:Router,private storage: StorageService,public http: Http,private mdToast: ToasterService,private user:UserService, @Inject(DOCUMENT) _document?: any,
   ) {
   
       this.password = user.getUserInfo('password');
@@ -162,4 +161,5 @@ debugger;
   ngOnDestroy(): void {
     this.changes.disconnect();
   }
+
 }

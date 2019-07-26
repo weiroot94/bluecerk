@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { threadId } from 'worker_threads';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
+ import { Location } from '@angular/common';
 
 @Component({
     selector: 'app-customer',
@@ -35,6 +36,7 @@ export class CustomerComponent {
     City: any;
     State: any;
     ZipCode: any;
+    status=1;
 
     customer:any;
   
@@ -45,9 +47,10 @@ export class CustomerComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        private location: Location
     ) {
-        this.refreshInfo();
+        this.refreshInfo(1);
     }
 
     onCreateCustomer()
@@ -71,6 +74,7 @@ export class CustomerComponent {
             City:this.City,
             State:this.State,
             ZipCode:this.ZipCode,
+           Status:this.status
         }
        
 
@@ -81,7 +85,6 @@ export class CustomerComponent {
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_CUSTOMER;
             
             this.http.post(url, params).subscribe(response => {
-                debugger;
                 console.log("response",response)
             let result = response.json();
         //   if(result.Success==true)
@@ -90,7 +93,7 @@ export class CustomerComponent {
             // this.toast("Success on adding of User!", "success");        
             this.toast("Customer Added Successfully", "success");
             this.onCancelCustomer();
-            this.refreshInfo();
+            this.refreshInfo(1);
            }
             // console.log(result);
         }, error => {
@@ -102,18 +105,18 @@ export class CustomerComponent {
         this.addCustomerToServer();
         
     }
-    refreshInfo() {
+    refreshInfo(i) {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             LastId: 0,
             Count: -1,
+            Status:i
         };
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.GET_CUSTOMER;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             console.log("Customer Data", response.json());
             let result = response.json();
             // if(result.Success == true) {
@@ -175,27 +178,41 @@ export class CustomerComponent {
         this.confirmDlg.open();
     }
 
-    onConfirmDelete() {
+    onConfirmDelete() {                                          
         this.confirmDlg.close();
-
+        debugger;
+        console.log(this.customer.status);
+         if(this.customer.status==0){
+            debugger;
+            this.customer.status=1;
+         }
+         else{   
+            this.customer.status=0;
+         }   
+         console.log(this.customer.status);   
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             CustomerId: this.customer.id,
+            Status:this.customer.status,
         };
 
-        console.log(params);
+        console.log(params);    
+        console.log("status1",status)
+        console.log(this.customer.status);
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_CUSTOMER;
-
         this.http.post(url, params).subscribe(response => {
+            console.log(response.json());
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
-                this.toast("Success on delete customer!", "success");
-                this.refreshInfo();
+                this.toast("Cutomer Updated Sucessfully!", "success");
+                console.log("status2",this.customer.status)
+            this.refreshInfo(this.customer.status);
+           
             } else {
-                this.toast("Failed on add delete customer!", "danger");
+                this.toast("Failed to Update Cutomer !", "danger");
             }
         }, error => {
             this.toast("Error on http request!", "failed");
@@ -224,5 +241,7 @@ export class CustomerComponent {
         this.viewDlg.close();
 
     }
-
+    goBack() {
+        this.location.back();
+      }
 }

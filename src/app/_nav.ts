@@ -415,11 +415,11 @@ export const navTech: NavData[] = [
     title: true,
     name: "Customers"
   },
-  {
-    name: "Customer Equipment List",
-    url: "/equipment",
-    icon: "icon-wrench"
-  },
+  // {
+  //   name: "Customer Equipment List",
+  //   url: "/equipment",
+  //   icon: "icon-wrench"
+  // },
   // {
   //   name: "Email Shedule",
   //   url: "/email-schedule",
@@ -483,6 +483,11 @@ export const navTech: NavData[] = [
     title: true,
     name: "Admin"
   },
+  {
+        name: "Admin",
+        url: "/admin",
+        icon: "icon-user"
+      },
   // {
 // <<<<<<< HEAD
   //   name: "Roles",
@@ -498,22 +503,23 @@ export const navTech: NavData[] = [
 // >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
   //   icon: "icon-user"
   // },
-  {
-    name: "Company Profile",
-    url: "/company-profile",
-    icon: "icon-list"
-  },
-  {
-    name: 'Inventory',
-    url: '/inventory',
-    icon: "icon-list"
-  },
-  {
-// <<<<<<< HEAD
-    name: "Roles",
-    url: "/roles",
-    icon: "icon-user"
-  },
+
+  // {
+  //   name: "Company Profile",
+  //   url: "/company-profile",
+  //   icon: "icon-list"
+  // },
+  //  {
+  //   name: 'c',
+  //   url: '/inventory',
+  //   icon: "icon-list"
+  // },
+  // {
+
+  //   name: "Roles",
+  //   url: "/roles",
+  //   icon: "icon-user"
+  // },
   {
     title: true,
     name: "Settings"

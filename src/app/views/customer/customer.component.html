@@ -1,11 +1,19 @@
 <div class="content-heading">
+        <button mat-button  style="margin-right: 13px;" (click)="goBack()" >Back</button>
     <button class="btn btn-success" style="float: right;" (click)="onCreateCustomer()">Add Customer</button>
     Customer
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default">
+        <div>
+                <ul class="nav nav-tabs">
+                  <li  (click)="refreshInfo(1)" ><a>Active Customers</a></li>
+                  <li (click)="refreshInfo(0)"><a>Inactive Customers</a></li>
+                </ul> 
+            </div>
     <div class="panel-heading">
+      
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{customerList?.length}}</strong></div>
         Customer List
     </div>
@@ -13,18 +21,20 @@
         <thead>
             <tr>
                 <th style="width: 5%"></th>
-                <th style="width: 5%"></th>
-                <th style="width: 10%;text-align: center;" >
+                <th class="text-right" style="width: 5%;text-align: center; font-size: 16px;">
+                        <mfDefaultSorter by="View">View</mfDefaultSorter>
+                </th>
+                <th style="width: 10%;text-align: center; font-size: 16px;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
                 <!-- <th style="width: 30%" class="text-left"> -->
-                        <th style="width: 20% ;text-align: center;">
+                        <th style="width: 20% ;text-align: center; font-size: 16px;">
                     <mfDefaultSorter by="name ">Name</mfDefaultSorter>
                 </th>
-                <th style="width: 20% ;text-align: center;">
-                    <mfDefaultSorter by="email">Email</mfDefaultSorter>
+                <th style="width: 20% ;text-align: center; font-size: 16px;">
+                    <mfDefaultSorter by="email">Email</mfDefaultSorter> 
                 </th>
-                <th style="width: 20% ;text-align: center;">
+                <th style="width: 20% ;text-align: center; font-size: 16px;">
                     <mfDefaultSorter by="phoneNumber">Phone Number </mfDefaultSorter>
                 </th>
                 <!-- <th style="width: 40%">
@@ -42,12 +52,15 @@
         </thead>
         <tbody >
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  >
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td>
-                <td class="text-right"><span  class="fa fa-info" style="color: brown;font-size: 16px;" (click)="Editinfo(item)"></span></td>
-                <td style="text-align: center;">{{item.No}}</td>
-                <td style="text-align: center;">{{item.name}}</td>
-                <td style="text-align: center;">{{item.email}}</td>
-                <td style="text-align: center;">{{item.phoneNumber}}</td>
+                    <!-- <span class="cui-archive" aria-hidden="true"></span> -->
+
+                    <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip"   [title]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td>
+                <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td> -->
+                <td class="text-right"><span  class="fa fa-eye" style="color: brown;font-size: 16px;" (click)="Editinfo(item)"></span></td>
+                <td style="text-align: center;font-size: 15px;">{{item.No}}</td>
+                <td style="text-align: center;font-size: 15px;">{{item.name}}</td>
+                <td style="text-align: center;font-size: 15px;">{{item.email}}</td>
+                <td style="text-align: center;font-size: 15px;">{{item.phoneNumber}}</td>
                 <!-- <td>{{item.street}}</td>
                 <td>{{item.city}}</td> -->
                 <!-- <td>{{item.userType}}</td> -->
@@ -63,7 +76,7 @@
         </tfoot>
     </table> 
 
-   <toaster-container [toasterconfig]="config" class="customtoast icon-success"></toaster-container>
+   <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
 
 </div>
 
@@ -156,14 +169,14 @@
 </modal>
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">
-            <h4>Delete Customer</h4>
+            <h4>Update Customer</h4>
     </modal-header>
     <modal-body style="text-align:center;padding: 15px;">
-       Are you sure you want to delete this record?
+       Are you sure you want to update the status ?
     </modal-body>
     <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
+        <button class="btn btn-success" (click)="onConfirmDelete()">Yes</button>
+        <button class="btn btn-danger" (click)="onCancelDelete()">No</button>
     </modal-footer>
 </modal>
 
@@ -172,7 +185,7 @@
                 <h4>Edit customer info</h4>
         </modal-header> -->
         <modal-body style="text-align:center;padding: 15px;">
-          Edit customer info
+          Edit Customer Information
         </modal-body>
         <modal-footer>
             <button class="btn btn-success" (click)="onConfirmView()">OK</button>

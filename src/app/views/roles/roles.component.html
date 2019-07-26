@@ -1,33 +1,34 @@
 
 <div>
+    <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
     <div layout="row" flex style="display:flex;justify-content: center; margin: 20px 0px;" >
-        <div class="card" style="width: 18rem;margin:20px" (click)="navigate()" >
-            <div class="card-header">Manager</div>
-            <div class="card-body">
-            <p class="card-text">"Click the card if you would like to view or edit the role functionality".</p>
-            
-           
+    <div  *ngFor="let role of roles">
+        <div class="card"style="width: 18rem;margin:20px"(click)="navigate(role.href)"  >
+            <div class="card-header">{{role.name}}</div>
+            <div class="card-body"style=" min-height: 125px;">
+            <p class="card-text" style="color: cornflowerblue;font-size: 16px;">{{role.body}}</p>
             </div>
-            <div class="card-footer"> <a href="/group" class="card-link">Group link</a></div>
         </div>
-
-        <div class="card" style="width: 18rem;margin:20px"  >
+        </div>
+    </div>
+        
+        <!-- <div class="card" style="width: 18rem;margin:20px"  >
                 <div class="card-header">Technician</div>
             <div class="card-body">
         
-            <p class="card-text">Quick sample text to create the card title and make up the body of the card's content.</p>
+            <p class="card-text">Click the card if you would like to view or edit the technician role functionality.</p>
             </div>  
             <div class="card-footer"> <a href="/tech" class="card-link">Technician link</a></div>
         </div>
 
-        <div class="card" style="width: 18rem;margin:20px" (click)="navigate()" >
+        <div class="card" style="width: 18rem;margin:20px" >
                 <div class="card-body">
-                <p class="card-text card-link" style="padding: 10px;font-size: 16px;text-align: center;" href="/group">“Click Here To Edit The Permissions For An Individual User” </p>
+                <a class="card-link" style="padding: 10px;font-size: 16px;text-align: center;" href="/viewuser">Click Here To Edit The Permissions For An Individual User </a>
                 </div>
-                <!-- <div class="card-footer"><a href="/group" class="card-link">please click here</a></div> -->
+                 <div class="card-footer"><a href="/group" class="card-link">please click here</a></div>
             </div>
-    </div>
-</div>
+    </div> -->
+
 
 <!-- <div class="content-heading">
     <button class="btn btn-success" style="float: right;" (click)="onCreateManager()">Add Technician</button>

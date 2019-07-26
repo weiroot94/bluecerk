@@ -39,7 +39,7 @@ import { RoleTechinicianListComponent } from '../role-techinician-list/role-tech
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
   // { path: "gym", component: GymComponent },
-  { path: "", redirectTo: "location", pathMatch: "full" },
+  { path: "", redirectTo: "dashboard", pathMatch: "full" },
   { path: "location", component: GymComponent },
  // { path: "gym-equipment", component: GymEquipmentComponent },
  // { path: "group", component: GroupComponent },
@@ -107,8 +107,8 @@ export class HomeModule {
     debugger;
     let type = this.userInfo.getUserInfo("type");
     if (type == 1) {
-    //  router.navigate(["/dashboard"]);
-      router.navigate(["/manufacture"]);
+     router.navigate(["/dashboard"]);
+      // router.navigate(["/manufacture"]);
       return;
     } else if (type == 2) {
     // router.navigate(["/dashboard"]);

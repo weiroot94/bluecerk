@@ -132,7 +132,11 @@ button.toast-close-button {
   float: left;
   margin: 13px 0 0 -35px;
 }
+#toast-container .icon-success {
 
+  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR…0CWuABKgnRki9lLseS7g2AlqwHWQSKH4oKLrILpRGhEQCw2LiRUIa4lwAAAABJRU5ErkJggg==) !important;
+
+}
 #toast-container .toast-warning:before {
   content: "\e01c";
 }

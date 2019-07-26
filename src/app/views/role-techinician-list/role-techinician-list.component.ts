@@ -14,6 +14,7 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
 import { ThemeService } from 'ng2-charts';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-role-techinician-list',
   templateUrl: './role-techinician-list.component.html',
@@ -46,6 +47,7 @@ export class RoleTechinicianListComponent  {
       private storage: StorageService,
       private mdToast: ToasterService,
       fb: FormBuilder,
+      private location: Location
   ) {
       
         if(this.userInfo.getUserInfo('type')== 1)
@@ -100,7 +102,6 @@ export class RoleTechinicianListComponent  {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -132,5 +133,8 @@ export class RoleTechinicianListComponent  {
     onselectManager(id){
         console.log("id",id)
     }
+    goBack() {
+        this.location.back();
+      }
 
 }

@@ -43,6 +43,7 @@ export class TechComponent {
         "Manufacturer",
         "Gym Owner"
     ];
+    status=1;
     techManagerDict: any = {};
     selTechManager: any = {"first_name":""};
 
@@ -196,11 +197,14 @@ export class TechComponent {
             EquipmentType: this.equipmentType,
             TechManagerId: this.selTechManager.id,
             UserType: this.selTechManager.userType,
+            Status:1
+            
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
+            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
@@ -227,11 +231,22 @@ export class TechComponent {
 
     onConfirmDelete() {
         this.confirmDlg.close();
+        debugger;
+        console.log(this.manager.status);
+         if(this.manager.status==0){
+            debugger;
+            this.manager.status=1;
+         }
+         else{   
+            this.manager.status=0;
+         }   
+         console.log(this.manager.status);   
 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             TechId: this.manager.id,
+            Status:this.manager.status,
         };
 
         console.log(params);

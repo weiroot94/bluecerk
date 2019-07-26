@@ -8,7 +8,7 @@ const routes: Routes = [
     path: '',
     component: SettingComponent,
     data: {
-      title: 'Tech'
+      title: 'Settings'
     }
   }
 ];

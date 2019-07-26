@@ -41,7 +41,7 @@ export class ManagerComponent {
         "Manufacturer",
         "Gym Owner"
     ];
-
+    status=1;
     public gymList = [];
     public brandList = [];
     managerFrom: FormGroup;
@@ -202,6 +202,7 @@ export class ManagerComponent {
             LastName: this.manager.LastName,
             PhoneNumber: this.manager.PhoneNumber,
             Type: this.manager.Type,
+            Status:1
         };
 
         if(this.manager.Type == 1) {
@@ -245,11 +246,22 @@ export class ManagerComponent {
 
     onConfirmDelete() {
         this.confirmDlg.close();
+        debugger;
+        console.log(this.manager.status);
+         if(this.manager.status==0){
+            debugger;
+            this.manager.status=1;
+         }
+         else{   
+            this.manager.status=0;
+         }   
+         console.log(this.manager.status);   
 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             ManagerId: this.manager.id,
+            Status:1
         };
 
         console.log(params);
@@ -261,10 +273,10 @@ export class ManagerComponent {
             let result = response.json();  
             console.log(result);
             if(result.Success == true) {
-                this.toast("Success on delete manager!", "success");
+                this.toast("Manager Updated Sucessfully!", "success");
                 this.refreshInfo();
             } else {
-                this.toast("Failed on add delete manager!", "danger");
+                this.toast("Failed to Update Manager !", "danger");
             }
         }, error => {
             this.toast("Error on http request!", "failed");

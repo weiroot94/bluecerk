@@ -149,8 +149,15 @@ export const routes: Routes = [
         path: 'setting',
         loadChildren: './views/setting/setting.module#SettingModule'   
       },
-  
-  
+      {
+        path: 'viewuser',
+        loadChildren: './views/viewuser/viewuser.module#ViewuserModule'   
+      },
+      {
+        path: 'admin',
+        loadChildren: './views/admin/admin.module#AdminModule'   
+      },
+         
      
     ]       
   }

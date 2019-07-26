@@ -141,9 +141,10 @@ export class LoginComponent implements OnInit {
                             }
 
                             if(info.type == 6) {
-                                this.router.navigate(['/manufacture']);
+                                // this.router.navigate(['/manufacture']);
+                                this.router.navigate(['/dashboard']);
                             } else if(info.type == 2 || info.type == 5) {
-                                this.router.navigate(['/location']);
+                                this.router.navigate(['/dashboard']);
                                 // this.router.navigate(['/location']);
                             } else if(info.type == 3) {
                                 this.router.navigate(['/personal_trainer']);

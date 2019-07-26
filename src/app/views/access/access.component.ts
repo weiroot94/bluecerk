@@ -171,6 +171,7 @@ export class AccessComponent {
             return false;
         }
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
+        //var stripe = window['Stripe']('pk_test_c3llZfo2d1GqbMWwjAy24mBo00VCYUw9y7');
         this.stripeObj = stripe;
         var elements = stripe.elements();
 
@@ -317,6 +318,7 @@ export class AccessComponent {
 
         
         promise.then((result) => {
+            debugger;
             console.log("Test card result", result);
 
             if(result.error) {
@@ -338,11 +340,15 @@ export class AccessComponent {
 
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
+                console.log(response)
+                
+                debugger;
                // let g = response;
                // this.u.success= response['Success'];
                 this.u.code= response['code'];
                //let result = response.json();
                 if(this.u.code == 201) {
+                    debugger;
                     this.userInfo.setStripeAccountId(result.customerID);
                     this.customerId = result.customerID;
                     this.paidAccount = 1;
@@ -351,6 +357,7 @@ export class AccessComponent {
                     this.toasterService.pop('success', 'Success Toaster','Your membership is purchased successfully');
                     //this.toasterService.success("Your membership is purchased successfully", "success");
                 } else {
+                    debugger;
                     if(this.u.code == 199 || result.code == 200) {
                         this.toasterService.pop('success', 'Success Toaster',result.codeText);
                        // this.mdToast.success(result.codeText, "failed");
