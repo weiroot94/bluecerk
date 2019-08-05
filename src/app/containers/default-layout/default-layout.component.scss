@@ -122,6 +122,19 @@
   a{
     font-size: 16px;
   }
+  .dropdown-toggle::after{
+    border: none;
+  }
+  .custommenu{
+    left: auto;
+    right: 0px;
+    margin-right: 10px;
+    top: 100%;
+    transform: translateY(0px);
+    bottom: auto;
+    margin-right: 10px;
+  }
+
   
   @media screen and (max-width: 600px) {
   .search-container {

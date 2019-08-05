@@ -35,6 +35,8 @@ import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
 
  import { GroupManagerComponent } from "../group-manager/group-manager.component";
 import { RoleTechinicianListComponent } from '../role-techinician-list/role-techinician-list.component';
+import { InvoiceComponent } from '../invoice/invoice.component';
+import { BillingComponent } from '../billing/billing.component';
 
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
@@ -51,7 +53,9 @@ const routes: Routes = [
  // { path: "brand", component: BrandComponent },
  // { path: "type", component: TypeComponent },
   { path: "report", component: ReportComponent },
+  { path: "billing", component: BillingComponent },
   //{ path: "manager", component: ManagerComponent },
+  { path: "invoice", component: InvoiceComponent },
   { path: "equipment-exercise", component: EquipmentExerciseComponent },
   //{ path: "tech", component: TechComponent },
  // { path: "tech-manager", component: TechManagerComponent },
@@ -84,6 +88,8 @@ const routes: Routes = [
     //GroupComponent,
     GroupEquipmentComponent,
   GroupManagerComponent,
+  InvoiceComponent,
+  BillingComponent,
     //UserComponent,
     //EquipmentComponent,
     ReportComponent,

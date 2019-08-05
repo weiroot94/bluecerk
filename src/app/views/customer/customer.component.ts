@@ -233,15 +233,28 @@ export class CustomerComponent {
 
     }
     onConfirmView(){
+         this.viewDlg.close();
         // this.router.navigate(['/main/report']);
         this.router.navigate(['/equipment']);
        
     }
     onCancelView(){
         this.viewDlg.close();
-
     }
     goBack() {
         this.location.back();
+      }
+
+      genReport(){
+          console.log("Generate invoice")
+        //   this.router.navigate(['/report']);
+           this.router.navigate(['/generate-invoice']);
+      }
+      genScan(){
+          this.router.navigate(['/main/scan']);
+      }
+      goToVisitList(){
+          console.log("In visit list")
+        this.router.navigate(['/visitlist']);
       }
 }

@@ -95,6 +95,16 @@ export const routes: Routes = [
         loadChildren: './views/equipment/equipment.module#EquipmentModule'
       },
       {
+        path: 'generate-invoice',
+        loadChildren: './views/generate-invoice/generate-invoice.module#GenerateInvoiceModule'
+      },
+
+      {
+        path: 'visitlist',
+        loadChildren: './views/visit-list/visit-list.module#VisitListModule'
+      },
+      
+      {
         path: 'type',
         loadChildren: './views/type/type.module#TypeModule'
       },

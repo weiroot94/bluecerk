@@ -295,6 +295,11 @@ export const navItemsTechManager: NavData[] = [
     url: '/tech_manager/buytag',
     icon: "icon-list"
 },
+{
+  name: "Schedule",
+  url: "/tech_manager/schedule",
+  icon: "icon-user"
+},
   {
     name: "Equipment Type",
     url: "/tech_manager/type",
@@ -360,11 +365,11 @@ export const navTech: NavData[] = [
     url: "/group",
     icon: "icon-user"
   },
-  {
-    name: "Manager Groups",
-    url: "/manager-group",
-    icon: "icon-user"
-  },
+  // {
+  //   name: "Manager Groups",
+  //   url: "/manager-group",
+  //   icon: "icon-user"
+  // },
   // {
   //   name: "Manager Groups",
   //   url: "/group-manager",
@@ -380,6 +385,8 @@ export const navTech: NavData[] = [
     url: "/manager",
     icon: "icon-user-follow"
   },
+
+ 
   // {
   //   name: "Add",
   //   url: "/manager",
@@ -430,6 +437,11 @@ export const navTech: NavData[] = [
     url: "/customer",
     icon: "icon-user"
   },
+  {
+    name: "Schedule",
+    url: "/visitlist",
+     icon: "icon-user"
+},
   // {
   //   name: "Group",
   //   url: "/group",
