@@ -18,7 +18,7 @@ export class DashboardComponent{
   {name :"Customer Equipment List",link:"Customer Equipment Link",href:"/equipment",i:"fa fa-list"} ,
   {name :"Customer List",link:"Customer List Link",href:"/customer",i:"fa fa-list"},
   {name :"Purchased Tags",link:"Purchased Tags link",href:"/manager",i:"fa fa-tags"} ,
-  {name :"Bug Blue Tag",link:"Bug Blue Tag Link",href:"/buytag",i:"fa fa-tag"}    
+  {name :"Buy Blue Tag",link:"Bug Blue Tag Link",href:"/buytag",i:"fa fa-tag"}    
 ]
 
 

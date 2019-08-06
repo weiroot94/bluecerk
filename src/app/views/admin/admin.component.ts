@@ -14,7 +14,7 @@ export class AdminComponent implements OnInit {
   {name :"Roles",href:"/roles",i:"fa fa-user fa"} ,
   {name :"Add Brand",href:"/brand",i:"fa fa-tag"} ,
   {name :"Add Job",href:"/visitlist",i:"fa fa-user fa"} ,
-  {name :"Add Type",href:"/roles",i:"fa fa-wrench"} ,
+  {name :"Add Type",href:"/type",i:"fa fa-wrench"} ,
   {name :"",href:"",i:""} ,
  
 ]

@@ -45,7 +45,8 @@ export class VisitListComponent  {
     };
     items = [{'id':1, 'name':'Maintenance'}, 
     {'id':2, 'name': 'Repair'}, 
-    {'id':3, 'name': 'Roofing'},
+    {'id':3, 'name': 'Diagnosis'},
+    {'id':4, 'name': 'Installation'},
  ];
     selectcustomer:any='';
     selecttechnician:any='';
