@@ -37,6 +37,8 @@ export class CustomerComponent {
     State: any;
     ZipCode: any;
     status=1;
+    
+    
 
     customer:any;
   
@@ -122,11 +124,15 @@ export class CustomerComponent {
             // if(result.Success == true) {
                 if(response.status== 200){
                 let list = result.Data;
+                console.log("listt-----",list)
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.name;
                 });
+                
                 this.customerList = list;
+                console.log("customerList-----",this.customerList)
+                
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -178,7 +184,7 @@ export class CustomerComponent {
         this.confirmDlg.open();
     }
 
-    onConfirmDelete() {                                          
+    onConfirmDelete(item) {                                          
         this.confirmDlg.close();
         debugger;
         console.log(this.customer.status);
@@ -189,7 +195,7 @@ export class CustomerComponent {
          else{   
             this.customer.status=0;
          }   
-         console.log(this.customer.status);   
+         console.log("status cusomer",this.customer.status);   
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),

@@ -27,30 +27,42 @@ export class BillingComponent implements OnInit {
   valForm2: FormGroup;
     
   toasterService: ToasterService;
+  history=[
+    {name :"Billing Methods",href: "/main/billing" ,i:"fa fa-money"},
+    {name :"History",href: "/main/billinghistory", i:"cui-task"} ,
+ 
+]
 
-    constructor(
-        public http: Http,
-        private route: ActivatedRoute,
-        private router: Router,
-        private mdToast: ToasterService,
-        private location: Location,
-        fb: FormBuilder,
-        public dialog: MatDialog,
-        toasterService: ToasterService,
-    ) {
-        this.toasterService = toasterService;
-        this.valForm2 = fb.group({
-            'Unit': [null, Validators.required],
-            'Work_Performed': [null, Validators.required],
-            'note': [null, Validators.required],
-            'techname': [null, Validators.required],
-            'time': [null, Validators.required],
-        });
-    }
+  constructor() { }
+
   ngOnInit() {
   }
-  showReport(){
-    this.router.navigate(['/main/invoice']);
-}
+  navigate(url){
+    window.location.href=url;
+   }
+//     constructor(
+//         public http: Http,
+//         private route: ActivatedRoute,
+//         private router: Router,
+//         private mdToast: ToasterService,
+//         private location: Location,
+//         fb: FormBuilder,
+//         public dialog: MatDialog,
+//         toasterService: ToasterService,
+//     ) {
+//         this.toasterService = toasterService;
+//         this.valForm2 = fb.group({
+//             'Unit': [null, Validators.required],
+//             'Work_Performed': [null, Validators.required],
+//             'note': [null, Validators.required],
+//             'techname': [null, Validators.required],
+//             'time': [null, Validators.required],
+//         });
+//     }
+//   ngOnInit() {
+//   }
+//   showReport(){
+//     this.router.navigate(['/main/invoice']);
+// }
 
 }

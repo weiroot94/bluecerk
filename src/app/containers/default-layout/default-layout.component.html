@@ -30,6 +30,7 @@
 
     <div dropdown > 
      <a dropdownToggle role="button"  class=" dropdown-toggle">
+        <i class="cui-bell" aria-hidden="true"  style="font-size: 22px;margin-right: 20px;"> </i>
         <i class="icon-settings" style="font-size: 22px;margin-right: 20px;" ma></i>
      </a> 
       <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" style="min-width: 141px;margin: 0px 59px 0"  >
@@ -55,7 +56,7 @@
   </div> -->
   <div  >
     <!-- <a class="nav-link" href="#" role="button" aria-haspopup="true" aria-expanded="false"> -->
-        <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" />
+        <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
     <!-- </a> -->
   </div>
  
@@ -110,7 +111,7 @@
   <main class="main">
    <!-- Breadcrumb -->
    
-    <cui-breadcrumb></cui-breadcrumb>
+    <cui-breadcrumb  style="font-size: 17px;"></cui-breadcrumb>
     <div class="container-fluid">
       <router-outlet></router-outlet>
     </div>

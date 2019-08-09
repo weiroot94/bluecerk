@@ -207,10 +207,12 @@ isAdmin=0;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
             if(result.Success == true) {
+               
                 this.toast("Success on delete brand!", "success");
                 this.refreshType();
             } else {
-                this.toast("Failed on add delete brand!", "danger");
+               
+                 this.toast("Failed on add delete brand!", "danger");
             }
             console.log(result);
         }, error => {

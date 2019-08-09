@@ -42,6 +42,7 @@ export class ManagerComponent {
         "Gym Owner"
     ];
     status=1;
+    isAdmin=0;
     public gymList = [];
     public brandList = [];
     managerFrom: FormGroup;
@@ -57,7 +58,7 @@ export class ManagerComponent {
         private mdToast: ToasterService,
         fb: FormBuilder,
     ) {
-        this.refreshInfo();
+        this.refreshInfo(1);
         //this.refreshGymList();
         //this.refreshBrandList();
 
@@ -67,14 +68,17 @@ export class ManagerComponent {
             'lastName': [null, Validators.required],
             'phoneNumber': [null],
         });
+        this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin)
     }
 
-    refreshInfo() {
+    refreshInfo(i) {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             LastId: 0,
             Count: -1,
+            Status:i
         };
 
         let url;
@@ -90,7 +94,7 @@ export class ManagerComponent {
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log(this.userList);
+                console.log("userList",this.userList);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -202,7 +206,7 @@ export class ManagerComponent {
             LastName: this.manager.LastName,
             PhoneNumber: this.manager.PhoneNumber,
             Type: this.manager.Type,
-            Status:1
+            Status:this.status
         };
 
         if(this.manager.Type == 1) {
@@ -224,7 +228,7 @@ export class ManagerComponent {
             console.log(result);
             if(result.Success == true) {
                 this.toast("Success on creating manager!", "success");
-                this.refreshInfo();
+                this.refreshInfo(1);
             } else {
                 this.toast("Failed on creating manager!", "danger");
             }
@@ -274,7 +278,7 @@ export class ManagerComponent {
             console.log(result);
             if(result.Success == true) {
                 this.toast("Manager Updated Sucessfully!", "success");
-                this.refreshInfo();
+                this.refreshInfo(this.manager.status);
             } else {
                 this.toast("Failed to Update Manager !", "danger");
             }

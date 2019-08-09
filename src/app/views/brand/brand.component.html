@@ -1,10 +1,10 @@
 <div class="content-heading">
-    <button *ngIf=" isAdmin == -1 || isAdmin == 0? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
-    Brand
+    <button *ngIf=" isAdmin == -1 || isAdmin == 0 ? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
+    <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
-<div class="panel panel-default">
+<div class="panel panel-default custom-size">
     <div class="panel-heading">
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{brandList?.length}}</strong></div>
         Brand List
@@ -15,10 +15,10 @@
                 <th *ngIf=" isAdmin == -1? true: false" style="width: 5%"></th>
                 <th style="width: 5%"></th>
                 <th style="width: 5%"*ngIf=" isAdmin == 0? true: false"></th>
-                <th style="width: 5%;text-align: center;font-size: 16px">
+                <th style="width: 5%;text-align: center;">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 20% ;text-align: center;font-size: 16px" >
+                <th style="width: 20% ;text-align: center;" >
                     <mfDefaultSorter by="name">Brand</mfDefaultSorter>
                 </th>
             </tr>
@@ -38,8 +38,8 @@
                 <td *ngIf=" isAdmin == -1? true: false" class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditBrand(item)" title="Edit Brand"></span></td>
                 <td *ngIf=" isAdmin == 0? true: false"></td>
                 <td *ngIf=" isAdmin == 0? true: false"></td>
-                <td  style="width: 10%;text-align: center; font-size: 15px;">{{item.No}}</td>
-                <td  style="width: 10%;text-align: center; font-size: 15px;">{{item.name}}</td>
+                <td  style="width: 10%;text-align: center; ">{{item.No}}</td>
+                <td  style="width: 10%;text-align: center;">{{item.name}}</td>
                 <td></td>
             </tr>
         </tbody>

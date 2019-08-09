@@ -1,10 +1,10 @@
 <div class="content-heading">
-    <button class="btn btn-success" style="float: right;" (click)="onCreateManager()">Add Technician</button>
-    Technician
+    <button class="btn btn-success" style="float: right;"   (click)="onCreateManager()">Add Technician</button>
+    <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
-<div class="panel panel-default">
+<div class="panel panel-default custom-size">
     <div class="panel-heading">
         <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div>
         Technician List
@@ -13,35 +13,35 @@
         <thead>
             <tr>
                 <th style="width: 5%"></th>
-                <th style="width: 5%; font-size: 16px;text-align: center" >
+                <th style="width: 5%;text-align: center" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 20%; font-size: 16px;text-align: center" >
+                <th style="width: 20%;text-align: center" >
                     <mfDefaultSorter by="name">Name</mfDefaultSorter>
                 </th>
-                <th style="width: 10%; font-size: 16px;text-align: center">
+                <th style="width: 10%;text-align: center">
                     <mfDefaultSorter by="email">Email</mfDefaultSorter>
                 </th>
                 <!-- <th style="width: 10%">
                     <mfDefaultSorter by="userType">User Type</mfDefaultSorter>
                 </th> -->
-                <th style="width: 10%; font-size: 16px;text-align: center">
+                <th style="width: 10%;text-align: center">
                     <mfDefaultSorter by="phonenumber">Phone Number</mfDefaultSorter>
                 </th>
-                <th style="width: 30%">
-                </th>
+                <!-- <th style="width: 30%">
+                </th> -->
             </tr>
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="cui-account-logout"  aria-hidden="true" [title]="item.status==1 ? 'active customer':'inactive customer'" (click)="onDelete(item)"></span></td>
+                <td class="text-right"><span class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td>
                 <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td> -->
-                <td style="text-align: center; font-size: 15px;">{{item.No}}</td>
-                <td style="text-align: center; font-size: 15px;">{{item.name}}</td>
-                <td style="text-align: center; font-size: 15px;">{{item.email}}</td>
+                <td style="text-align: center; ">{{item.No}}</td>
+                <td style="text-align: center;">{{item.name}}</td>
+                <td style="text-align: center;">{{item.email}}</td>
                 <!-- <td>{{item.userType}}</td> -->
                 <td style="text-align: center;    font-size: 15px;">{{item.phonenumber}}</td>
-                <td></td>
+                <!-- <td></td> -->
             </tr>
         </tbody>
         <tfoot>
@@ -68,12 +68,12 @@
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
                     <span class="valmsg">*Field Required</span>
-                    <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span>
+                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
                 </div>
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
                     <span class="valmsg">*Field Required</span>
-                    <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span>
+                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
                 </div>
             </div>
 
@@ -87,7 +87,7 @@
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
                 <span class="valmsg">*Field Required</span>
-                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span>
+                <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </form>
@@ -104,12 +104,15 @@
         <modal-header class="modelHeader">
                 <h4>Update Technician</h4>
         </modal-header>
-        <modal-body style="text-align:center;padding: 15px;">
-                Are you sure you want to update the status ?
+        <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1 " >
+                Do you want to active technician ?
+        </modal-body>
+        <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
+                      Do you want to inactive technician ?
         </modal-body>
         <modal-footer>
             <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
             <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
         </modal-footer>
-    </modal>
+</modal>
     

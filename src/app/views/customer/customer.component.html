@@ -1,7 +1,7 @@
 <div class="content-heading">
-    <button mat-button  style="margin-right: 13px;" (click)="goBack()" >Back</button>
+    <!-- <button mat-button  style="margin-right: 13px;" (click)="goBack()" >Back</button> -->
 <button class="btn btn-success" style="float: right;" (click)="onCreateCustomer()">Add Customer</button>
-Customer
+<br/>
 <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
@@ -57,11 +57,11 @@ Customer
         <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"   >
                 <!-- <span class="cui-archive" aria-hidden="true"></span> -->
 
-                <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip"   [title]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td>
-                <td class="text-right"><span class="cui-file" aria-hidden="true" (click)="goToVisitList()" ></span> </td>
+                <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip" style="font-size: 20px;"   [tooltip]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td>
+                <td class="text-right"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
                 <!-- <td class="text-right"><span  class="fa fa-print icon" (click)="genScan()" tooltip="reports" data-toggle="tooltip" ></span></td> -->
             <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td> -->
-            <td class="text-right"><span  class="cui-wrench" style="color: brown;" (click)="Editinfo(item)"></span></td>
+            <td class="text-right"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Edit Information" (click)="Editinfo(item)"></span></td>
             <td style="text-align: center;">{{item.No}}</td>
             <td style="text-align: center;">{{item.name}}</td>
             <td style="text-align: center;">{{item.email}}</td>
@@ -173,13 +173,17 @@ Customer
 </modal-footer>
 </modal>
 
-<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false" *ngFor="let item of customerList;">
 <modal-header class="modelHeader">
         <h4>Update Customer</h4>
 </modal-header>
-<modal-body style="text-align:center;padding: 15px;">
-   Are you sure you want to update the status ?
+
+<modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==1" >
+  Do you want to active customer ?
 </modal-body>
+<modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==0" >
+        Do you want to inactive customer ?
+     </modal-body>
 <modal-footer>
     <button class="btn btn-success" (click)="onConfirmDelete()">Yes</button>
     <button class="btn btn-danger" (click)="onCancelDelete()">No</button>
@@ -190,7 +194,7 @@ Customer
     <!-- <modal-header class="modelHeader">
             <h4>Edit customer info</h4>
     </modal-header> -->
-    <modal-body style="text-align:center;padding: 15px;">
+    <modal-body style="text-align:center;padding: 15px;">        
       Edit Customer Information
     </modal-body>
     <modal-footer>

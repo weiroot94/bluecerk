@@ -44,6 +44,7 @@ export class TechComponent {
         "Gym Owner"
     ];
     status=1;
+    isAdmin=0;
     techManagerDict: any = {};
     selTechManager: any = {"first_name":""};
 
@@ -90,7 +91,7 @@ export class TechComponent {
                 });
                 this.techList = list;
                 // console.log(this.techList);
-                console.log("techManagerList========", this.techList)
+                console.log("techList========", this.techList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -259,10 +260,12 @@ export class TechComponent {
             console.log(result);
             if(result.Success == true) {
                 debugger;
-                this.toast("Success on delete technician!", "success");
+                this.toast("Technician Updated Sucessfully!", "success");
+                // this.toast("Success on delete technician!", "success");
                 this.refreshInfo();
             } else {
-                this.toast("Failed on add delete technician!", "danger");
+                this.toast("Failed to Update Technician !", "danger");
+                // this.toast("Failed on add delete technician!", "danger");
             }
             console.log("tech result",result);
         }, error => {

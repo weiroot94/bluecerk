@@ -92,11 +92,11 @@ export const navItems: NavData[] = [
     url: "/customer",
     icon: "icon-user"
   },
-  {
-    name: "Customer List",
-    url: "/user",
-    icon: "icon-user"
-  },
+  // {
+  //   name: "Customer List",
+  //   url: "/user",
+  //   icon: "icon-user"
+  // },
   {
     name: "Create Work Order",
     url: "/google-maps",
@@ -532,14 +532,14 @@ export const navTech: NavData[] = [
   //   url: "/roles",
   //   icon: "icon-user"
   // },
-  {
-    title: true,
-    name: "Settings"
-  },
-  {
-    name: "Settings",
-    url: "/setting",
-  },
+  // {
+  //   title: true,
+  //   name: "Settings"
+  // },
+  // {
+  //   name: "Settings",
+  //   url: "/setting",
+  // },
 // =======
 // {
 //     name: 'Inventory',

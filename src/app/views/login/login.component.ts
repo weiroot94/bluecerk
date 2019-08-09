@@ -61,7 +61,8 @@ export class LoginComponent implements OnInit {
         if(token != '' && token != undefined) {
             let type = userInfo.getUserInfo('type');
             if(type == 0) {
-                this.router.navigate(['/main']);
+                // this.router.navigate(['/main']);
+                this.router.navigate(['/dashboard']);
             } else {
                 if(type == 1) {
                     this.router.navigate(['/manufacture']);

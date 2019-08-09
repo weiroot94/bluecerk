@@ -1,11 +1,11 @@
 <div class="content-heading">
- 
+    <!-- <button mat-button  style="margin-right: 13px;" (click)="goBack()" >Back</button>  -->
 <button class="btn btn-success" style="float: right;" (click)=" goToVisitList()">Add Schedule Job</button>
-Schedule Job List
+<br/>
 <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
-<div class="panel panel-default">
+<div class="panel panel-default custom-size">
 <div class="panel-heading">
 
   <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{VisitorList?.length}}</strong></div>
@@ -18,26 +18,26 @@ Schedule Job List
           <!-- <th class="text-right" style="width: 5%;text-align: center; font-size: 16px;">
               <mfDefaultSorter by="View"> </mfDefaultSorter>
           </th> -->
-          <!-- <th class="text-right" style="width: 5%;text-align: center; font-size: 16px;">
+          <th class="text-right" style="width: 5%;text-align: center; ">
                   <mfDefaultSorter by="View">View</mfDefaultSorter>
-          </th> -->
-          <th style="width: 15%;text-align: center; font-size: 16px;" >
+          </th>
+          <th style="width: 15%;text-align: center;" >
               <mfDefaultSorter by="No">No.</mfDefaultSorter>
           </th>
           <!-- <th style="width: 30%" class="text-left"> -->
-                  <th style="width: 20% ;text-align: center; font-size: 16px;">
+                  <th style="width: 20% ;text-align: center;">
               <mfDefaultSorter by="name ">Technician</mfDefaultSorter>
           </th>
-          <th style="width: 20% ;text-align: center; font-size: 16px;">
+          <th style="width: 20% ;text-align: center;">
               <mfDefaultSorter by="Customer">Customer</mfDefaultSorter> 
           </th>
-          <th style="width: 20% ;text-align: center; font-size: 16px;">
+          <th style="width: 20% ;text-align: center;">
               <mfDefaultSorter by="Type">Type</mfDefaultSorter>
           </th>
-          <th style="width: 10% ;text-align: center; font-size: 16px;">
+          <th style="width: 10% ;text-align: center;">
                 <mfDefaultSorter by="Date">Date</mfDefaultSorter>
             </th>
-            <th style="width: 10% ;text-align: center; font-size: 16px;">
+            <th style="width: 10% ;text-align: center;">
                     <mfDefaultSorter by="Time">Time</mfDefaultSorter>
                 </th>
         
@@ -45,16 +45,16 @@ Schedule Job List
       </tr>
   </thead>
   <tbody >
-      <tr class="line-hover"   >
+      <tr class="line-hover" >
          
-              <!-- <td class="text-right"><span class="cui-file" style="font-size: 20px;"  aria-hidden="true" (click)="showReport()" ></span> </td> -->
+              <td class="text-right"><span class="cui-file" style="font-size: 20px;" tooltip="View Report"  aria-hidden="true" (click)="showReport()" ></span> </td>
              
-          <td style="text-align: center;font-size: 15px;">1</td>
-          <td style="text-align: center;font-size: 15px;">{{techname}}</td>
-          <td style="text-align: center;font-size: 15px;">{{customername}}</td>
-          <td style="text-align: center;font-size: 15px;">{{countries}}</td>
-          <td  style="text-align: center;font-size: 15px;">{{bsValue}}</td>
-          <td  style="text-align: center;font-size: 15px;">{{mytime}}</td>
+          <td style="text-align: center;">1</td>
+          <td style="text-align: center;">{{techname}}</td>
+          <td style="text-align: center;">{{customername}}</td>
+          <td style="text-align: center;">{{countries}}</td>
+          <td  style="text-align: center;">{{bsValue}}</td>
+          <td  style="text-align: center;">{{mytime}}</td>
           
       </tr>
   </tbody>

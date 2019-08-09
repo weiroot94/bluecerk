@@ -1,15 +1,23 @@
 <div class="container">
-    <div class="table-responsive-sm" >
+        <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
+        <div  class="col-md-3" *ngFor="let historys of history">
+            <div class="card" style="width: 18rem;margin:20px" (click)="navigate(historys.href)" >
+                <div class="card-header">{{historys.name}}</div>
+                <div class="card-body" style=" text-align: center;">
+                    <i class="{{historys.i}}" aria-hidden="true"></i> 
+                
+                </div>
+            </div>
+        </div>
+    <!-- 
+        <div class="container">
+            <div class="table-responsive-sm" >
       <div class="table-responsive-sm"  >
           <table class="table table-striped">
               <thead>
                   <tr>
                       <th class="center">#</th>
-                      <!-- <th>Item</th>
-                      <th>Description</th>
-                      <th class="center">Quantity</th>
-                      <th class="right">Unit Cost</th>
-                      <th class="right">Total</th> -->
+                     
                       <th>Unit (equipment info) </th>
                       <th>Work Performed</th>
                       <th class="center">Note</th>
@@ -41,5 +49,5 @@
   
               </table>
           </div>
-      </div>
-    </div>
+      </div> 
+    </div>-->

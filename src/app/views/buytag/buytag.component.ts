@@ -11,6 +11,7 @@ import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
+import { Location } from '@angular/common';
 declare var Stripe: any;
 
 @Component({
@@ -145,4 +146,8 @@ export class BuyTagComponent {
         
         this.mdToast.pop(toast);
     }
+    goToInvoice(){
+        this.router.navigate(['/main/taginvoice']);
+    }
+    
 }

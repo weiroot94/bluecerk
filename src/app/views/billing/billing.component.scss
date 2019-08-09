@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
   }
@@ -45,7 +46,14 @@
     width: 75%;
     margin-top: 6px;
   }
-  
+  .card-header{
+    font-size: 18px;
+    font-weight: bold;
+}
+i{
+    font-size: 40px;
+    color: black;
+}
   /* Clear floats after the columns */
   .row:after {
     content: "";

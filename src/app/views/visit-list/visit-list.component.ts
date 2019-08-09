@@ -15,6 +15,7 @@ import { threadId } from 'worker_threads';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
  import { Location } from '@angular/common';
  import {IOption} from 'ng-select';
+ 
 
 @Component({
   selector: 'app-visit-list',
@@ -285,5 +286,7 @@ showReport(){
     console.log("show report");
     this.router.navigate(['/main/invoice']);
 }     
-
+goBack() {
+    this.location.back();
+  }
 }

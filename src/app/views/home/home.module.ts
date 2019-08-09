@@ -37,6 +37,8 @@ import { OwlDateTimeModule, OwlNativeDateTimeModule } from "ng-pick-datetime";
 import { RoleTechinicianListComponent } from '../role-techinician-list/role-techinician-list.component';
 import { InvoiceComponent } from '../invoice/invoice.component';
 import { BillingComponent } from '../billing/billing.component';
+import { TaginvoiceComponent } from '../taginvoice/taginvoice.component';
+import { BillingHistoryComponent } from '../billing-history/billing-history.component';
 
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
@@ -48,12 +50,14 @@ const routes: Routes = [
   { path: "group-equipment", component: GroupEquipmentComponent },
  
   { path: "group-manager", component: GroupManagerComponent },
+  { path:"taginvoice", component: TaginvoiceComponent },
   //{ path: "user", component: UserComponent },
   //{ path: "equipment", component: EquipmentComponent },
  // { path: "brand", component: BrandComponent },
  // { path: "type", component: TypeComponent },
   { path: "report", component: ReportComponent },
   { path: "billing", component: BillingComponent },
+  { path: "billinghistory", component: BillingHistoryComponent },
   //{ path: "manager", component: ManagerComponent },
   { path: "invoice", component: InvoiceComponent },
   { path: "equipment-exercise", component: EquipmentExerciseComponent },
@@ -76,6 +80,7 @@ const routes: Routes = [
     Ng2TableModule,
     ToasterModule,
     Ng2Bs3ModalModule,
+ 
     FullCalendarModule,
     AgmCoreModule.forRoot({
       apiKey: "AIzaSyDVpFdNVfFFFLgzn_V7Zch_ZzkUiyxdxuw"
@@ -89,7 +94,9 @@ const routes: Routes = [
     GroupEquipmentComponent,
   GroupManagerComponent,
   InvoiceComponent,
+  TaginvoiceComponent,
   BillingComponent,
+  BillingHistoryComponent,
     //UserComponent,
     //EquipmentComponent,
     ReportComponent,

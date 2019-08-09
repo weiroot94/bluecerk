@@ -36,7 +36,7 @@ export class DefaultLayoutComponent implements OnDestroy {
       this.passwordC = user.getUserInfo('password');
       this.confirmPassword=user.getUserInfo('password');
     
-debugger;
+
     console.log("======>");
     console.log(this.user.getUserInfo('type'))
     if(this.user.getUserInfo('type')== 1)
@@ -160,6 +160,9 @@ debugger;
   }
   ngOnDestroy(): void {
     this.changes.disconnect();
+  }
+  goToProfile(){
+    this.router.navigate(['/profile']);
   }
 
 }
