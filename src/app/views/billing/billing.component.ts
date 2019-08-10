@@ -33,13 +33,16 @@ export class BillingComponent implements OnInit {
  
 ]
 
-  constructor() { }
+  constructor(private location: Location,) { }
 
   ngOnInit() {
   }
   navigate(url){
     window.location.href=url;
    }
+   goBack() {
+    this.location.back();
+  }
 //     constructor(
 //         public http: Http,
 //         private route: ActivatedRoute,

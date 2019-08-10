@@ -39,6 +39,7 @@ import { InvoiceComponent } from '../invoice/invoice.component';
 import { BillingComponent } from '../billing/billing.component';
 import { TaginvoiceComponent } from '../taginvoice/taginvoice.component';
 import { BillingHistoryComponent } from '../billing-history/billing-history.component';
+import { BillingInvoiceComponent } from '../billing-invoice/billing-invoice.component';
 
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
@@ -58,6 +59,7 @@ const routes: Routes = [
   { path: "report", component: ReportComponent },
   { path: "billing", component: BillingComponent },
   { path: "billinghistory", component: BillingHistoryComponent },
+  { path: "billinginvoice", component: BillingInvoiceComponent },
   //{ path: "manager", component: ManagerComponent },
   { path: "invoice", component: InvoiceComponent },
   { path: "equipment-exercise", component: EquipmentExerciseComponent },
@@ -97,6 +99,7 @@ const routes: Routes = [
   TaginvoiceComponent,
   BillingComponent,
   BillingHistoryComponent,
+  BillingInvoiceComponent,
     //UserComponent,
     //EquipmentComponent,
     ReportComponent,

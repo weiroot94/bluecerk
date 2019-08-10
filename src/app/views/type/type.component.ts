@@ -15,7 +15,7 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
 import { link } from 'fs';
-
+import { Location } from '@angular/common';
 
 
 @Component({
@@ -35,7 +35,7 @@ export class TypeComponent {
     searchOpt: any = {
         type: '',
     };
-isAdmin=0;
+    isAdmin=0;
     public allTypeList: Array<any> = [];
     public typeList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
@@ -50,7 +50,7 @@ isAdmin=0;
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,private location: Location
     ) {
         this.isAdmin = this.userInfo.getUserInfo('type');
         console.log("isAdmin",this.isAdmin);
@@ -233,4 +233,7 @@ isAdmin=0;
         
         this.mdToast.pop(toast);
     }
+    goBack() {
+        this.location.back();
+      }
 }

@@ -1,4 +1,5 @@
 <div class="content-heading">
+        <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
     <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1 || isAdmin == 0? true: false" (click)="onCreateType()">Add</button>
     <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->

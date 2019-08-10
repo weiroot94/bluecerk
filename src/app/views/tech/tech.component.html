@@ -1,4 +1,5 @@
 <div class="content-heading">
+        <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
     <button class="btn btn-success" style="float: right;"   (click)="onCreateManager()">Add Technician</button>
     <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
@@ -105,10 +106,10 @@
                 <h4>Update Technician</h4>
         </modal-header>
         <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1 " >
-                Do you want to active technician ?
+                Do you want to make this technician active ?
         </modal-body>
         <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
-                      Do you want to inactive technician ?
+                      Do you want to make this technician inactive ?
         </modal-body>
         <modal-footer>
             <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>

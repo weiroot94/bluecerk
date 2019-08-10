@@ -37,7 +37,10 @@ export class CustomerComponent {
     State: any;
     ZipCode: any;
     status=1;
-    
+    searchOpt: any = {
+        name: '',
+    };
+    public custList: Array<any> = [];
     
 
     customer:any;
@@ -132,6 +135,7 @@ export class CustomerComponent {
                 
                 this.customerList = list;
                 console.log("customerList-----",this.customerList)
+                this.custList = this.filterSearch();
                 
             } else {
                 this.toast("Failed on loading users!", "failed");
@@ -235,18 +239,18 @@ export class CustomerComponent {
     // }
     Editinfo(item){
         this.customer = item;
-        this.viewDlg.open();
+        this.router.navigate(['/equipment']);
 
     }
-    onConfirmView(){
-         this.viewDlg.close();
-        // this.router.navigate(['/main/report']);
-        this.router.navigate(['/equipment']);
+    // onConfirmView(){
+    //      this.viewDlg.close();
+    //     // this.router.navigate(['/main/report']);
+    //     this.router.navigate(['/equipment']);
        
-    }
-    onCancelView(){
-        this.viewDlg.close();
-    }
+    // }
+    // onCancelView(){
+    //     this.viewDlg.close();
+    // }
     goBack() {
         this.location.back();
       }
@@ -263,4 +267,34 @@ export class CustomerComponent {
           console.log("In visit list")
         this.router.navigate(['/visitlist']);
       }
+      goToEditCustomer(){
+       // this.router.navigate(['/main/report']);
+       this.router.navigate(['/equipment']);
+      
+   }
+   filterSearch() {
+       let list = [];
+       this.customerList.map(item => {
+
+           if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+               return;
+           }
+
+           list.push(item);
+       });
+
+       return list;
+   }
+   onChangeSearchValue(name, value) {
+    if(value) {
+        this.searchOpt[name] = value;
+    }
+
+    console.log("SEARCH OPT", this.searchOpt);
+
+    // Do Search function..
+    this.custList = this.filterSearch();
+}
+
+   
 }

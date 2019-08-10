@@ -15,7 +15,7 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
 import { link } from 'fs';
-
+import { Location } from '@angular/common';
 
 
 @Component({
@@ -51,7 +51,8 @@ export class BrandComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        private location: Location
     ) {
         console.log("Brand ======>")
         console.log(this.userInfo.getUserInfo('type'));
@@ -239,4 +240,7 @@ export class BrandComponent {
     addBrand(event:any){
         this.brandList = this.filterSearch();
     }
+    goBack() {
+        this.location.back();
+      }
 }

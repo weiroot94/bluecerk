@@ -42,7 +42,8 @@ export class BuyTagComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        private location: Location
     ) {
         this.getPurchasedTags();
     }
@@ -149,5 +150,8 @@ export class BuyTagComponent {
     goToInvoice(){
         this.router.navigate(['/main/taginvoice']);
     }
+    goBack() {
+        this.location.back();
+      }
     
 }

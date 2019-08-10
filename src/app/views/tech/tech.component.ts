@@ -12,7 +12,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
+import { Location } from '@angular/common';
 @Component({
     selector: 'app-tech',
     templateUrl: './tech.component.html',
@@ -56,7 +56,7 @@ export class TechComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,
+        fb: FormBuilder,private location: Location
     ) {
         this.equipmentType = 'HVAC';
         this.refreshInfo();
@@ -286,4 +286,7 @@ export class TechComponent {
         
         this.mdToast.pop(toast);
     }
+    goBack() {
+        this.location.back();
+      }
 }

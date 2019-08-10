@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { CustomValidators } from 'ng2-validation';
+import { Location } from '@angular/common';
 @Component({
     selector: 'app-manager',
     templateUrl: './manager.component.html',
@@ -24,9 +25,13 @@ export class ManagerComponent {
 
 
     public userList: Array<any> = [];
+    public managerList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
+    searchOpt: any = {
+        name: '',
+    };
 
     public items: any = [];
     public manager: any = {
@@ -56,7 +61,7 @@ export class ManagerComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,
+        fb: FormBuilder,private location: Location
     ) {
         this.refreshInfo(1);
         //this.refreshGymList();
@@ -95,6 +100,7 @@ export class ManagerComponent {
                 });
                 this.userList = list;
                 console.log("userList",this.userList);
+                this.managerList = this.filterSearch();
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -333,5 +339,31 @@ export class ManagerComponent {
             //this.onSignUpNow();
             this.onConfirmManager();
         }
+    }
+    goBack() {
+        this.location.back();
+      }
+      filterSearch() {
+        let list = [];
+        this.userList.map(item => {
+
+            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+                return;
+            }
+
+            list.push(item);
+        });
+
+        return list;
+    }
+    onChangeSearchValue(name, value) {
+        if(value) {
+            this.searchOpt[name] = value;
+        }
+
+        console.log("SEARCH OPT", this.searchOpt);
+
+        // Do Search function..
+        this.managerList = this.filterSearch();
     }
 }
