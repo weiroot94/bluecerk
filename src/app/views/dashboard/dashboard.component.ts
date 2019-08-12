@@ -20,7 +20,7 @@ export class DashboardComponent{
   {name :"Purchased Tags",link:"Purchased Tags link",href:"/manager",i:"fa fa-tags"} ,
   {name :"Buy Blue Tag",link:"Bug Blue Tag Link",href:"/buytag",i:"fa fa-tag"}    
 ]
-
+hovered: boolean;
 
   constructor(private dragulaService: DragulaService) {
   

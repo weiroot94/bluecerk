@@ -29,8 +29,9 @@ export class ManagerComponent {
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
+    name: any = '';
     searchOpt: any = {
-        name: '',
+        managername: '',
     };
 
     public items: any = [];
@@ -81,6 +82,7 @@ export class ManagerComponent {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
+            Type :this.userInfo.getUserInfo('type'),
             LastId: 0,
             Count: -1,
             Status:i
@@ -100,7 +102,8 @@ export class ManagerComponent {
                 });
                 this.userList = list;
                 console.log("userList",this.userList);
-                this.managerList = this.filterSearch();
+                this.managerList = list;
+                console.log("managerlist--1",this.managerList)
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -347,7 +350,7 @@ export class ManagerComponent {
         let list = [];
         this.userList.map(item => {
 
-            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+            if(this.searchOpt.managername.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.managername.toLowerCase()) == -1) {
                 return;
             }
 
@@ -356,14 +359,15 @@ export class ManagerComponent {
 
         return list;
     }
-    onChangeSearchValue(name, value) {
+    onChangeSearchValue(managername, value) {
         if(value) {
-            this.searchOpt[name] = value;
+            this.searchOpt[managername] = value;
         }
 
         console.log("SEARCH OPT", this.searchOpt);
 
         // Do Search function..
         this.managerList = this.filterSearch();
+        console.log("maangerlist",this.managerList)
     }
 }

@@ -76,7 +76,6 @@ export class BrandComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -121,7 +120,6 @@ export class BrandComponent {
 
         let url;
         if(this.actionType == 0) {
-            debugger;
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
@@ -129,7 +127,6 @@ export class BrandComponent {
         }
 
         this.http.post(url, params).subscribe(response => {
-            debugger;
                   
             let result = response.json();
            console.log(result);

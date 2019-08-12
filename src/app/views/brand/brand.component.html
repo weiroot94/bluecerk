@@ -1,6 +1,6 @@
 <div class="content-heading">
-        <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
-    <button *ngIf=" isAdmin == -1 || isAdmin == 0 ? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
+        <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
+    <button *ngIf=" isAdmin == -1 ? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
     <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>

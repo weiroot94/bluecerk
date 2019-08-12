@@ -18,6 +18,7 @@ export class AdminComponent implements OnInit {
   {name :"",href:"",i:""} ,
  
 ]
+hovered:boolean;
 
   constructor() { }
 

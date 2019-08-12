@@ -1,5 +1,5 @@
 <div class="content-heading">
-    <button class="btn btn-success" style="float: right;" (click)="onCreateGroup()">Add</button>
+    <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateGroup()">Add</button>
 
 <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
@@ -13,24 +13,27 @@
     <table class="table table-striped" [mfData]="groupList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
+                <!-- <th style="width: 5%"></th>
+                <th style="width: 5%"></th> -->
                 <th style="width: 5%"></th>
-                <th style="width: 5%"></th>
-                <th style="width: 5%"></th>
-                <th style="width: 5%" class="text-right">
+                <th style="width: 5%;text-align: center;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th class="text-left">
+                <th style="width: 20%;text-align: center;">
                     <mfDefaultSorter by="name">Name</mfDefaultSorter>
                 </th>
             </tr>
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  (click)="onDetailGroup(item)">
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteGroup($event, item)" title="Delete Customer"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditGroup($event, item)" title="Edit Customer"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" title="Group Members"></span></td>
-                <td class="text-right">{{item.No}}</td>
-                <td>{{item.group_name}}</td>
+                    <!-- <td ></td>
+                    <td ></td> -->
+                <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteGroup($event, item)" title="Delete Customer"></span></td>
+                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditGroup($event, item)" title="Edit Customer"></span></td> -->
+                <!-- <td class="text-right"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td> -->
+                <td style="text-align: center;"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td>
+                <td style="text-align: center;">{{item.No}}</td>
+                <td style="text-align: center;">{{item.group_name}}</td>
             </tr>
         </tbody>
         <tfoot>

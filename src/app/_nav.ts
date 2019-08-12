@@ -521,11 +521,11 @@ export const navTech: NavData[] = [
   //   url: "/company-profile",
   //   icon: "icon-list"
   // },
-  //  {
-  //   name: 'c',
-  //   url: '/inventory',
-  //   icon: "icon-list"
-  // },
+   {
+    name: "Company Inventory",
+    url: '/inventory',
+    icon: "icon-list"
+  },
   // {
 
   //   name: "Roles",

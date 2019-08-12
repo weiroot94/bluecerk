@@ -48,6 +48,11 @@ export class TechComponent {
     techManagerDict: any = {};
     selTechManager: any = {"first_name":""};
 
+    searchOpt: any = {
+        name: '',
+    };
+    public technicianList: Array<any> = [];
+
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -66,6 +71,8 @@ export class TechComponent {
             'lastName': [null, Validators.required],
             'phoneNumber': [null],
         });
+        this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin)
         this.refreshTechManager();
     }
 
@@ -80,7 +87,6 @@ export class TechComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -92,6 +98,7 @@ export class TechComponent {
                 this.techList = list;
                 // console.log(this.techList);
                 console.log("techList========", this.techList)
+                this.technicianList=list;
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -205,7 +212,6 @@ export class TechComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
-            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
@@ -231,11 +237,9 @@ export class TechComponent {
     }
 
     onConfirmDelete() {
-        this.confirmDlg.close();
-        debugger;
+        this.confirmDlg.close();;
         console.log(this.manager.status);
          if(this.manager.status==0){
-            debugger;
             this.manager.status=1;
          }
          else{   
@@ -255,11 +259,9 @@ export class TechComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
 
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
-                debugger;
                 this.toast("Technician Updated Sucessfully!", "success");
                 // this.toast("Success on delete technician!", "success");
                 this.refreshInfo();
@@ -289,4 +291,28 @@ export class TechComponent {
     goBack() {
         this.location.back();
       }
+      filterSearch() {
+        let list = [];
+        this.techList.map(item => {
+ 
+            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+                return;
+            }
+ 
+            list.push(item);
+        });
+ 
+        return list;
+    }
+    onChangeSearchValue(name, value) {
+     if(value) {
+         this.searchOpt[name] = value;
+     }
+ 
+     console.log("SEARCH OPT", this.searchOpt);
+ 
+     // Do Search function..
+     this.technicianList = this.filterSearch();
+     console.log("technician list-----2",this.technicianList)
+ }
 }

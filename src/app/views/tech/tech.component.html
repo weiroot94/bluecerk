@@ -1,16 +1,16 @@
 <div class="content-heading">
-        <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
-    <button class="btn btn-success" style="float: right;"   (click)="onCreateManager()">Add Technician</button>
+        <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
+    <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateManager()">Add Technician</button>
     <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div>
-        Technician List
+        <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{technicianList?.length}}</strong> Technicians</div>
+        Technicians
     </div>
-    <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="technicianList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 5%"></th>
@@ -34,8 +34,15 @@
             </tr>
         </thead>
         <tbody>
+                <tr>
+                        <td  style="width: 5% ;text-align: center"></td>
+                        <td style="width: 5%; ;text-align: center"  ></td>
+                        <td style="width: 20%;text-align: center"><input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)"></td>
+                        <td style="width: 20%;text-align: center" ></td>
+                        <td style="width: 20%;text-align: center"></td>
+                        </tr>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td>
+                <td class="text-right"><span *ngIf=" isAdmin == -1 ? true: false" class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td>
                 <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td> -->
                 <td style="text-align: center; ">{{item.No}}</td>
                 <td style="text-align: center;">{{item.name}}</td>

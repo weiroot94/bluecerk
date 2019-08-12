@@ -1,5 +1,5 @@
 <div class="content-heading">
-    <button class="btn btn-success" *ngIf=" isAdmin == -1 || isAdmin == 0? true: false" style="float: right;" (click)="onCreateType()">Add</button>
+    <button class="btn btn-success" *ngIf=" isAdmin == -1 ? true: false" style="float: right;" (click)="onCreateType()">Add</button>
     Equipment Type
     <small>{{ 'dashboard.WELCOME' | translate }} !</small>
 </div>

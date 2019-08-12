@@ -34,6 +34,7 @@ export class BuyTagComponent {
     zipForPayment = "";
     curTagCnt = 0;
     buyTagCnt = 0;
+    isAdmin=0;
 
     constructor(
         public colors: ColorsService,
@@ -46,6 +47,8 @@ export class BuyTagComponent {
         private location: Location
     ) {
         this.getPurchasedTags();
+        this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin)
     }
 
     ngOnInit() {

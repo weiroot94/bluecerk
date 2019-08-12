@@ -23,7 +23,7 @@ export class GroupComponent {
 
     actionType = 0;
     groupInfo: any = {};
-
+    isAdmin=0;
     public groupList: Array<any> = [];
     public selGroupIdx: any = null;
 
@@ -41,6 +41,8 @@ export class GroupComponent {
         private mdToast: ToasterService
     ) {
         this.refreshInfo();
+        this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin)
     }
 
     refreshInfo() {
@@ -86,7 +88,8 @@ export class GroupComponent {
     onMembers(evt, item) {
         evt.stopPropagation();
         this.storage.setValue('SEL_GROUP', item);
-        this.router.navigate(['/main/group-equipment']);
+        // this.router.navigate(['/main/group-equipment']);
+         this.router.navigate(['/main/groupmanagerlist']);
     }
 
     onCreateGroup() {
@@ -106,7 +109,6 @@ export class GroupComponent {
     }
 
     onConfirmAdd() {
-        debugger;
         this.groupDlg.close();
 
         let params = {
@@ -124,7 +126,6 @@ export class GroupComponent {
         }
         console.log(params);
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if(result.Success == true) {
                 if(this.actionType == 0) {

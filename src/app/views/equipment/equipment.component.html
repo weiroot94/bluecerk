@@ -1,11 +1,11 @@
 <div class="content-heading">
-        <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
+        <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
     <button class="btn btn-success" style="float: right;" (click)="onCreateEquipment()">Add</button>
    <br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
-<div class="panel panel-default">
+<div class="panel panel-default custom-size">
     <div class="panel-heading">
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipList?.length}}</strong> </div>
         Customer Equipment List
@@ -44,8 +44,10 @@
             </tr>
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteEquipment(item)" title="Delete Equipment"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditEquipment(item)" title="Edit Equipment"></span></td>
+                <td></td>
+                <td></td>
+                <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteEquipment(item)" title="Delete Equipment"></span></td>
+                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditEquipment(item)" title="Edit Equipment"></span></td> -->
                 <td class="text-right">{{item.No}}</td>
                 <td class="text-center"><img src="{{item.imgUrl}}" style="width: 40px;" (click)="onDetailImg(item.imgUrl)"></td>
                 <td>{{item.typeName}}</td>

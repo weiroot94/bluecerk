@@ -40,6 +40,8 @@ import { BillingComponent } from '../billing/billing.component';
 import { TaginvoiceComponent } from '../taginvoice/taginvoice.component';
 import { BillingHistoryComponent } from '../billing-history/billing-history.component';
 import { BillingInvoiceComponent } from '../billing-invoice/billing-invoice.component';
+import { GroupManagersListComponent } from '../group-managers-list/group-managers-list.component';
+import { CustomerEditComponent } from '../customer-edit/customer-edit.component';
 
 const routes: Routes = [
   // { path: "", redirectTo: "gym", pathMatch: "full" },
@@ -70,6 +72,8 @@ const routes: Routes = [
   { path: "data-entry", component: DataEntryComponent },
  // { path: "email-schedule", component: EmailScheduleComponent },
  {path:"roletechinicianlist",component:RoleTechinicianListComponent},
+ {path:"groupmanagerlist",component:GroupManagersListComponent},
+ {path:"customeredit",component:CustomerEditComponent},
 ];
 
 @NgModule({
@@ -95,11 +99,13 @@ const routes: Routes = [
     //GroupComponent,
     GroupEquipmentComponent,
   GroupManagerComponent,
+  GroupManagersListComponent,
   InvoiceComponent,
   TaginvoiceComponent,
   BillingComponent,
   BillingHistoryComponent,
   BillingInvoiceComponent,
+  CustomerEditComponent,
     //UserComponent,
     //EquipmentComponent,
     ReportComponent,

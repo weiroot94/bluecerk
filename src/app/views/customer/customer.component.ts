@@ -41,8 +41,8 @@ export class CustomerComponent {
         name: '',
     };
     public custList: Array<any> = [];
-    
-
+    isAdmin=0;
+   
     customer:any;
   
     constructor(
@@ -56,6 +56,8 @@ export class CustomerComponent {
         private location: Location
     ) {
         this.refreshInfo(1);
+        this.isAdmin = this.userInfo.getUserInfo('type');
+        console.log("isAdmin",this.isAdmin)
     }
 
     onCreateCustomer()
@@ -135,7 +137,8 @@ export class CustomerComponent {
                 
                 this.customerList = list;
                 console.log("customerList-----",this.customerList)
-                this.custList = this.filterSearch();
+                this.custList =list;
+                console.log("customerlist--------1",this.custList)
                 
             } else {
                 this.toast("Failed on loading users!", "failed");
@@ -294,7 +297,13 @@ export class CustomerComponent {
 
     // Do Search function..
     this.custList = this.filterSearch();
+    console.log("customerlist------2",this.custList)
 }
 
-   
+    onEditCustomer(item){
+        this.customer = item;
+        console.log("editcustomer",this.customer)
+        this.router.navigate(['main/customeredit']);
+        
+    }
 }

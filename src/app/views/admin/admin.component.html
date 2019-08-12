@@ -2,7 +2,7 @@
 
     <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
         <div  class="col-md-3" *ngFor="let role of roles">
-            <div class="card" *ngIf= "role.name != '' ? true : false "style="width: 18rem;margin:20px" (click)="navigate(role.href)" >
+            <div class="card"  (mouseenter)="role.hovered = true" (mouseleave)="role.hovered = false"  [style.background-color]="role.hovered ? '#fd5050' : 'white'" *ngIf= "role.name != '' ? true : false "style="width: 18rem;margin:20px" (click)="navigate(role.href)" >
                 <div class="card-header">{{role.name}}</div>
                 <div class="card-body" style=" text-align: center;">
                     <i class="{{role.i}}" aria-hidden="true"></i> 
