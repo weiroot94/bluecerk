@@ -44,12 +44,12 @@ export const navItems: NavData[] = [
     name: "People"
   },
   {
-    name: "Technician List",
+    name: "Technicians",
     url: "/tech",
     icon: "icon-user"
   },
   {
-    name: "Manager List",
+    name: "Managers",
     url: "/manager",
     icon: "icon-user-follow"
   },
@@ -376,12 +376,12 @@ export const navTech: NavData[] = [
   //   icon: "icon-user"
   // },
   {
-    name: "Technician List",
+    name: "Technicians",
     url: "/tech",
     icon: "icon-user"
   },
   {
-    name: "Manager List",
+    name: "Managers",
     url: "/manager",
     icon: "icon-user-follow"
   },
@@ -521,6 +521,10 @@ export const navTech: NavData[] = [
   //   url: "/company-profile",
   //   icon: "icon-list"
   // },
+  {
+    title: true,
+    name: "Inventory"
+  },
    {
     name: "Company Inventory",
     url: '/inventory',

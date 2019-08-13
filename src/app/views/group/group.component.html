@@ -20,7 +20,10 @@
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
                 <th style="width: 20%;text-align: center;">
-                    <mfDefaultSorter by="name">Name</mfDefaultSorter>
+                    <mfDefaultSorter by="name">Group Name</mfDefaultSorter>
+                </th>
+                <th style="width: 20%;text-align: center;">
+                    <mfDefaultSorter by="managername">Manager Name</mfDefaultSorter>
                 </th>
             </tr>
         </thead>
@@ -34,6 +37,7 @@
                 <td style="text-align: center;"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td>
                 <td style="text-align: center;">{{item.No}}</td>
                 <td style="text-align: center;">{{item.group_name}}</td>
+                <td style="text-align: center;">Tester</td>
             </tr>
         </tbody>
         <tfoot>

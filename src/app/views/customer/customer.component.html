@@ -76,7 +76,7 @@
         <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"   >
                 <!-- <span class="cui-archive" aria-hidden="true"></span> -->
 
-                <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip" style="font-size: 20px;"   [tooltip]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td>
+                <!-- <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip" style="font-size: 20px;"   [tooltip]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td> -->
                 <td class="text-right"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
                 <!-- <td class="text-right"><span  class="fa fa-print icon" (click)="genScan()" tooltip="reports" data-toggle="tooltip" ></span></td> -->
             <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td> -->
@@ -93,7 +93,7 @@
         </tr>
     </tbody>
     <tfoot>
-        <tr>
+        <tr>  
             <td colspan="5">
                 <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
             </td>
@@ -209,6 +209,79 @@
     <button class="btn btn-danger" (click)="onCancelDelete()">No</button>
 </modal-footer>
 </modal>
+
+<modal #custeditDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">         
+            <div class="modal-header" class="text-center">
+                <h2 style="margin-top: 20px;">Customer Profile</h2>
+            </div>
+    </modal-header>
+    
+    <modal-body style="text-align:center;">
+        <div class="control-caption">Name  
+            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="editName">
+            </div>
+        </div>
+    
+        <div class="control-caption">Email  
+            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="editEmail">
+            </div>
+        </div>
+    
+        <div class="control-caption">Other Information
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <div class="control-caption">Contact Name</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Contact Name" [(ngModel)]="editContactName">
+                </div>
+                <div class="col-sm-6">
+                    <div class="control-caption">Phone Number</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Phone Number" [(ngModel)]="editPhoneNumber">
+                </div>
+            </div>
+    
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <div class="control-caption">Street</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="editStreet">
+                </div>
+                <div class="col-sm-6">
+                    <div class="control-caption">City</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="editCity">
+                </div>
+            </div>
+    
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <div class="control-caption">State</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="editState">
+                </div>
+                <div class="col-sm-3">
+                    <div class="control-caption">ZipCode</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="editZipCode">
+                </div>  
+            </div>
+            <div class="control-caption">
+              Status Update
+              <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
+              
+                    <label class="switch"  >  
+                        <input type="checkbox"  [ngModel]="teststatus" [checked]="teststatus==1"  >
+                        <span class="slider round" (click) ="activestatus()"
+                      ></span>
+                    </label>
+                   </div>
+                
+                </div>
+        </div>
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmEditCustomer()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelEditCustomer()">Cancel</button>
+    </modal-footer>
+    </modal>
 <!-- 
 <modal #viewDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     

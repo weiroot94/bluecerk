@@ -24,10 +24,13 @@ export class CustomerComponent {
     @ViewChild('custDlg') custDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     @ViewChild('viewDlg') viewDlg: ModalComponent;
+    @ViewChild('custeditDlg') custeditDlg: ModalComponent;
+    
     public customerList: Array<any> = [];
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
+    public email="";
     Name:any;
     Email:any;
     ContactName: any;
@@ -42,9 +45,20 @@ export class CustomerComponent {
     };
     public custList: Array<any> = [];
     isAdmin=0;
-   
+   isActive:boolean;
+  buttonName = "Show";
     customer:any;
-  
+
+    editName:any;
+    editEmail:any;
+    editContactName: any;
+    editPhoneNumber: any;
+    editStreet: any;
+    editCity: any;
+    editState: any;
+    editZipCode: any;
+    teststatus:any;
+    check: boolean = true;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -75,7 +89,7 @@ export class CustomerComponent {
             Token: this.userInfo.getUserInfo('token'),
             Name: this.Name,
             Email:this.Email,
-            Contactname:this.ContactName,
+            ContactName:this.ContactName,
             PhoneNumber:this.PhoneNumber,
             Street:this.Street,
             City:this.City,
@@ -187,6 +201,7 @@ export class CustomerComponent {
 
     onDelete(item) {
         this.customer = item;
+        
         console.log(this.customer);
         this.confirmDlg.open();
     }
@@ -301,9 +316,65 @@ export class CustomerComponent {
 }
 
     onEditCustomer(item){
-        this.customer = item;
-        console.log("editcustomer",this.customer)
-        this.router.navigate(['main/customeredit']);
+        this.custeditDlg.open();
+        this.editName=item.name;
+        console.log("edit name",this.editName)
+        this.editEmail=item.email;
+        this.editPhoneNumber=item.phoneNumber;
+        this.editContactName=item.contactName;
+        this.editState=item.state;
+        this.editCity=item.city;
+        this.editStreet=item.street;
+        this.ZipCode=item.ZipCode;
+        this.teststatus=item.status;
+        console.log("teststatus",  this.teststatus)
+        
+        // this.customer = item;
+        // let email=item.email;
+        // let id =item.id;
+        // let name=item.name;
+        // let phoneNumber=item.phoneNumber;
+      
+       //  this.router.navigate(['main/customeredit',{'id':id,'email':email,'name':name,'phoneNumber':phoneNumber,'contactName':this.customer.contactName,'state':this.customer.state}]);
+        // this.router.navigate(['main/customeredit']);
         
     }
+
+    onCancelEditCustomer(){
+        this.custeditDlg.close();
+    }
+    onConfirmEditCustomer(){
+        
+    }
+    activestatus(){
+        // this.teststatus =! this.status;
+        // this.customer=item.status;
+        console.log("teststatus------",  this.teststatus)
+        if(this.teststatus==1)
+        {
+           this.teststatus==0
+            this.isActive=true;
+            console.log("status --------",this.teststatus)
+            console.log("isActve",this.isActive)
+        }
+        else if(this.teststatus==0){
+            this.teststatus==1
+            this.isActive=false;
+            console.log("status==0-------",this.status)
+            console.log("isActve",this.isActive)
+    
+        }
+            
+         
+        
+    }
+    // toggle(status) {
+    //     status = !status;
+    
+    //     // CHANGE THE NAME OF THE BUTTON.
+    //     if( status==0)  
+    //       this.buttonName = "Hide";
+    //     else
+    //       this.buttonName = "Show";
+    //   }
 }
