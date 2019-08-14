@@ -199,16 +199,21 @@ export class CustomerComponent {
         this.mdToast.pop(toast);
     }
 
-    onDelete(item) {
-        this.customer = item;
-        
-        console.log(this.customer);
+    onChangeStatus(status) {
+        this.customer = status;
+        console.log("teststatus====1", this.customer)
+        // console.log(this.customer);
+        this.custeditDlg.close();
         this.confirmDlg.open();
+       
+        
     }
 
-    onConfirmDelete(item) {                                          
-        this.confirmDlg.close();
-        debugger;
+    onConfirmStatus(item) { 
+        this.customer=item;        
+        console.log()                                 
+        // this.confirmDlg.close();
+        // console.log("teststatus====2",  teststatus)
         console.log(this.customer.status);
          if(this.customer.status==0){
             debugger;
@@ -217,17 +222,25 @@ export class CustomerComponent {
          else{   
             this.customer.status=0;
          }   
-         console.log("status cusomer",this.customer.status);   
+         console.log("teststatus====3",this.customer);   
+        // if(this.teststatus==0){
+        //    debugger;
+        //    this.teststatus=1;
+        // }
+        // else{   
+        //    this.teststatus=0;
+        // }   
+        // console.log("teststatus====3",this.teststatus); 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             CustomerId: this.customer.id,
             Status:this.customer.status,
+            // Status:this.customer,
+          
         };
 
-        console.log(params);    
-        console.log("status1",status)
-        console.log(this.customer.status);
+        console.log("params",params);    
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_CUSTOMER;
         this.http.post(url, params).subscribe(response => {
@@ -238,6 +251,7 @@ export class CustomerComponent {
                 this.toast("Cutomer Updated Sucessfully!", "success");
                 console.log("status2",this.customer.status)
             this.refreshInfo(this.customer.status);
+            // this.refreshInfo(this.customer);
            
             } else {
                 this.toast("Failed to Update Cutomer !", "danger");
@@ -247,7 +261,7 @@ export class CustomerComponent {
         });
     }
 
-    onCancelDelete() {
+    onCancelStatus() {
         this.confirmDlg.close();        
     }
     // onDetailGroup(item) {

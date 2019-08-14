@@ -26,8 +26,8 @@ export class InventoryComponent implements OnInit {
     name: '',
 };
 
-  inventoryName=[{name:"Asus 3090"},
-                  {name:"Pc Beta"}
+  inventoryName=[{name:"Asus 3090",type:"A1",group:"GroupA"},
+                  {name:"Pc Beta",type:"A3",group:"GroupB"}
                ]
 
   constructor(     public colors: ColorsService,
@@ -83,19 +83,16 @@ export class InventoryComponent implements OnInit {
   filterSearch() {
     let list = [];
     this.groupList.map(item => {
-
         if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
             return;
         }
-
         list.push(item);
     });
-
     return list;
 } 
-  addBrand(event:any){
+  addGroup(event:any){
     this.InventGroupList = this.filterSearch();
-}
+  }
 }
 
 

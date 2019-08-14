@@ -20,7 +20,7 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 export class GroupComponent {
     @ViewChild('groupDlg') groupDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-
+    groupId:any;
     actionType = 0;
     groupInfo: any = {};
     isAdmin=0;
@@ -88,8 +88,10 @@ export class GroupComponent {
     onMembers(evt, item) {
         evt.stopPropagation();
         this.storage.setValue('SEL_GROUP', item);
+        this.groupId=item.id
+        console.log("groupId",this.groupId)
         // this.router.navigate(['/main/group-equipment']);
-         this.router.navigate(['/main/groupmanagerlist']);
+         this.router.navigate(['/main/groupmanagerlist',{'id':this.groupId}]);
     }
 
     onCreateGroup() {

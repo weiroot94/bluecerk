@@ -491,6 +491,15 @@ export const navTech: NavData[] = [
   //   name: "Profile"
   // },     
 //  f545aec7c828cca1c5bbf390e9f5db75b928f1b6
+{
+  title: true,
+  name: "Inventory"
+},
+ {
+  name: "Company Inventory",
+  url: '/inventory',
+  icon: "icon-list"
+},
   {
     title: true,
     name: "Admin"
@@ -521,15 +530,7 @@ export const navTech: NavData[] = [
   //   url: "/company-profile",
   //   icon: "icon-list"
   // },
-  {
-    title: true,
-    name: "Inventory"
-  },
-   {
-    name: "Company Inventory",
-    url: '/inventory',
-    icon: "icon-list"
-  },
+
   // {
 
   //   name: "Roles",

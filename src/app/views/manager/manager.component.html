@@ -1,7 +1,11 @@
 <div class="content-heading">
         <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
-    <button class="btn btn-success"  *ngIf=" isAdmin == -1 ? true: false" style="float: right;"  (click)="onCreateManager()">Add Manager</button>
-    <br/>
+        <div style= "text-align: center;">
+                <button class="custom-search"> 
+                    <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)">
+                </button>
+                <button class="btn btn-success"  *ngIf=" isAdmin == -1 ? true: false" style="float: right;"  (click)="onCreateManager()">Add Manager</button>
+        </div>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
@@ -29,12 +33,12 @@
             </tr>
         </thead>
         <tbody>
-                <tr>
+                <!-- <tr>
                         <td  style="width: 5%"></td>
                         <td style="width: 5%; ;text-align: center"></td>
                         <td style="width: 20%"><input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)"></td>
                         <td style="width: 20%;text-align: center"  ></td>
-                    </tr>
+                    </tr> -->
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
                 <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Equipment"></span></td> -->
                 <td class="text-right">
@@ -66,37 +70,37 @@
     </modal-header>
     <modal-body style="text-align:center;">
 
-        <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-            <div class="control-caption">Name <span style="color:red">*</span></div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
-                </div>
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
-                </div>
-            </div>
-
-            <div class="control-caption">Phone</div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-                </div>
-                <div class="col-sm-6"></div>
-            </div>
-
-            <div class="control-caption">Email <span style="color:red">*</span></div>
-            <div class="col-sm-12">
-                <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+    <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
+        <div class="control-caption">Name <span style="color:red">*</span></div>
+        <div style="display: inline-block; width: 100%;">
+            <div class="col-sm-6">
+                <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
                 <span class="valmsg">*Field Required</span>
-                <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
-                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
+                <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
             </div>
-        </form>
+            <div class="col-sm-6">
+                <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
+                <span class="valmsg">*Field Required</span>
+                <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
+            </div>
+        </div>
+
+        <div class="control-caption">Phone</div>
+        <div style="display: inline-block; width: 100%;">
+            <div class="col-sm-6">
+            <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
+            </div>
+            <div class="col-sm-6"></div>
+        </div>
+
+        <div class="control-caption">Email <span style="color:red">*</span></div>
+        <div class="col-sm-12">
+            <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+            <span class="valmsg">*Field Required</span>
+            <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
+            <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
+        </div>
+    </form>
 
         <!-- <div class="control-caption">Name</div>
         <div style="display: inline-block; width: 100%;">

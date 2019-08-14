@@ -11,14 +11,17 @@ export class DashboardComponent{
 
   items=[
     {name :"Group",link:"Group Link",href: "/group" ,i:" fa fa-users"},
-  {name :"Technician List",link:"Technician List Link",href: "/tech", i:" fa fa-list"} ,
-  {name :"Manager List",link:"Manager List Link",href:"/manager",i:"fa fa-list"} ,
+  {name :"Technicians",link:"Technician List Link",href: "/tech", i:" fa fa-list"} ,
+  {name :"Managers",link:"Manager List Link",href:"/manager",i:"fa fa-list"} ,
   {name :"Equipment Type",link:"Equipment Type",href:"/type",i:"fa fa-wrench"} ,
   {name :"Brands",link:"Brands",href:"/brand",i:"fa fa-pencil"} ,
   {name :"Customer Equipment List",link:"Customer Equipment Link",href:"/equipment",i:"fa fa-list"} ,
   {name :"Customer List",link:"Customer List Link",href:"/customer",i:"fa fa-list"},
   {name :"Purchased Tags",link:"Purchased Tags link",href:"/manager",i:"fa fa-tags"} ,
-  {name :"Buy Blue Tag",link:"Bug Blue Tag Link",href:"/buytag",i:"fa fa-tag"}    
+  {name :"Buy Blue Tag",link:"Bug Blue Tag Link",href:"/buytag",i:"fa fa-tag"} ,   
+  {name :"Company Inventory",link:"Company Inventory",href:"/inventory",i:"fa fa-wrench"}, 
+  {name :"Admin",link:"Admin",href:"/admin",i:"fa fa-users"}, 
+
 ]
 hovered: boolean;
 

@@ -1,37 +1,51 @@
-<div class="content-heading">
+<div class="content-heading" >
     <!-- <button mat-button  style="margin-right: 13px;" (click)="goBack()" >Back</button> -->
-<button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1? true: false"  (click)="onCreateCustomer()">Add Customer</button>
-<br/>
+<div style= "text-align: center;">
+    <button class="custom-search"> 
+            <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)">
+    </button>
+    <button class="btn btn-success" style="float: right;"  (click)="onCreateCustomer()">Add Customer</button>
+</div>
+
+
 <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
-    <div style="padding: 10px;">
+    <!-- <div style="padding: 10px;">
             <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
             type="button" (click)="refreshInfo(1)">Active</button>
             <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
             type="button" (click)="refreshInfo(0)">Inactive</button>
-            <!-- <ul class="nav nav-tabs">
-              <li  (click)="refreshInfo(1)" ><a>Active Customers</a></li>
-              <li (click)="refreshInfo(0)"><a>Inactive Customers</a></li>
-            </ul>  -->
-        </div>
+        
+        </div> -->
 <div class="panel-heading">
-  
-    <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{custList?.length}}</strong></div>
-    Customer List
+        <div>
+                <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+                type="button" (click)="refreshInfo(1)">Active</button>
+                <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+                type="button" (click)="refreshInfo(0)">Inactive</button>
+                <!-- <ul class="nav nav-tabs">
+                  <li  (click)="refreshInfo(1)" ><a>Active Customers</a></li>
+                  <li (click)="refreshInfo(0)"><a>Inactive Customers</a></li>
+                </ul>  -->
+                <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{custList?.length}}</strong></div>
+            </div>
+   
+
 </div>
+<br/>
 <table class="table table-striped" [mfData]="custList" #mf="mfDataTable" [mfRowsOnPage]="10">
     <thead>
         <tr>
-            <th style="width: 5%"></th>
-            <th class="text-right" style="width: 5%;text-align: center;">
+            <!-- <th style="width: 5%"></th> -->
+            <th style="width: 5%;text-align: center;">
                 <mfDefaultSorter by="View"> </mfDefaultSorter>
             </th>
-            <th class="text-right" style="width: 5%;text-align: center;">
+            <th style="width: 5%;text-align: center;">
                     <mfDefaultSorter by="View"> </mfDefaultSorter>
                 </th>
-            <th class="text-right" style="width: 5%;text-align: center;">
+            <th  style="width: 5%;text-align: center;">
                     <mfDefaultSorter by="View">View</mfDefaultSorter>
             </th>
             <th style="width: 10%;text-align: center;" >
@@ -56,12 +70,12 @@
             <!-- <th style="width: 10%">
                 <mfDefaultSorter by="userType">User Type</mfDefaultSorter>
             </th> -->
-            <th style="width: 30%">
+            <th>
             </th>
         </tr>
     </thead>
     <tbody >
-        <tr>
+        <!-- <tr>
             <td  style="width: 5% ;text-align: center"></td>
             <td style="width: 5%; ;text-align: center"  ></td>
             <td style="width: 5%; text-align: center"  ></td>
@@ -72,16 +86,16 @@
             <td style="width: 20%;text-align: center" ></td>
             <td style="width: 20%;text-align: center"></td>
             <td style="width: 30%;text-align: center"></td>
-            </tr>
+            </tr> -->
         <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"   >
                 <!-- <span class="cui-archive" aria-hidden="true"></span> -->
 
                 <!-- <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip" style="font-size: 20px;"   [tooltip]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td> -->
-                <td class="text-right"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
+                <td style="text-align: center;"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
                 <!-- <td class="text-right"><span  class="fa fa-print icon" (click)="genScan()" tooltip="reports" data-toggle="tooltip" ></span></td> -->
             <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td> -->
-            <td class="text-right"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Edit Information" (click)="Editinfo(item)" ></span></td>
-            <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  style="font-size: 20px;"  tooltip="Edit Customer"></span></td>
+            <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Edit Information" (click)="Editinfo(item)" ></span></td>
+            <td style="text-align: center;"><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  style="font-size: 20px;"  tooltip="Edit Customer"></span></td>
             <td style="text-align: center;">{{item.No}}</td>
             <td style="text-align: center;">{{item.name}}</td>
             <td style="text-align: center;">{{item.email}}</td>
@@ -188,27 +202,13 @@
     </div>
 </modal-body>
 <modal-footer>
+        
     <button class="btn btn-success" (click)="onConfirmCustomer()">OK</button>
     <button class="btn btn-danger" (click)="onCancelCustomer()">Cancel</button>
 </modal-footer>
 </modal>
 
-<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false" *ngFor="let item of customerList;">
-<modal-header class="modelHeader">
-        <h4>Update Customer</h4>
-</modal-header>
 
-<modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==1" >
-  Do you want to make this customer inactive ?
-</modal-body>
-<modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==0" >
-        Do you want make this customer active  ?
-     </modal-body>
-<modal-footer>
-    <button class="btn btn-success" (click)="onConfirmDelete()">Yes</button>
-    <button class="btn btn-danger" (click)="onCancelDelete()">No</button>
-</modal-footer>
-</modal>
 
 <modal #custeditDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
@@ -263,7 +263,7 @@
                     <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="editZipCode">
                 </div>  
             </div>
-            <div class="control-caption">
+            <!-- <div class="control-caption">
               Status Update
               <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
               
@@ -274,13 +274,34 @@
                     </label>
                    </div>
                 
-                </div>
+                </div> -->
         </div>
     </modal-body>
     <modal-footer>
+        <div style="width: 70%">
+                <button   class="btn btn-danger cui-account-logout link" aria-hidden="true" style="font-size: 10px; float: left;"  data-toggle="tooltip"    
+                [tooltip]="status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onChangeStatus(status)"></button> 
+        </div>
+
         <button class="btn btn-success" (click)="onConfirmEditCustomer()">OK</button>
         <button class="btn btn-danger" (click)="onCancelEditCustomer()">Cancel</button>
     </modal-footer>
+    </modal>
+    <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false" *ngFor="let item of customerList;">
+            <modal-header class="modelHeader">
+                    <h4>Update Customer</h4>
+            </modal-header>
+            
+            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==1" >
+              Do you want to make this customer inactive ?
+            </modal-body>
+            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==0" >
+                    Do you want make this customer active  ?
+                 </modal-body>
+            <modal-footer>
+                <button class="btn btn-success" (click)="onConfirmStatus(item)">Yes</button>
+                <button class="btn btn-danger" (click)="onCancelStatus()">No</button>
+            </modal-footer>
     </modal>
 <!-- 
 <modal #viewDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
