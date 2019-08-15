@@ -2,9 +2,9 @@
         <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
         <div style= "text-align: center;">
             <button class="custom-search"> 
-                <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)">
+                <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;">
             </button>
-            <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateManager()">Add Technician</button>
+            <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateTechnician()">Add Technician</button>
         </div>
     
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
@@ -109,7 +109,7 @@
 
     <modal-footer>
         <button class="btn btn-success" (click)="checkValidation()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelManager()">Cancel</button>
+        <button class="btn btn-danger" (click)=" onCancelTechnician()">Cancel</button>
     </modal-footer>
 </modal>
 

@@ -19,6 +19,7 @@ export class AdminComponent implements OnInit {
   @ViewChild('brandDlg') brandDlg: ModalComponent;
   @ViewChild('typeDlg') typeDlg: ModalComponent;
   @ViewChild('managerDlg') managerDlg: ModalComponent;
+    @ViewChild('JobDlg') JobDlg: ModalComponent;
 
   roles=[
     {name :"Billing",href: "/main/billing" ,i:"fa fa-money"},
@@ -67,7 +68,13 @@ public manager: any = {
   Type: 1,
   list: [],
 };
-
+items = [{'id':1, 'name':'Maintenance'}, 
+{'id':2, 'name': 'Repair'}, 
+{'id':3, 'name': 'Diagnosis'},
+{'id':4, 'name': 'Installation'},
+{'id':5, 'name': 'Cleaning'},
+];
+countries:any='';
   constructor(    public colors: ColorsService,
     public http: Http,
     private route: ActivatedRoute,
@@ -362,6 +369,16 @@ addBrandToServer() {
   addBrand(event:any){
     this.brandList = this.filterSearch();
 }
+
+onCreateJobType(){
+this.JobDlg.open();
+}
+onConfirmJobType(){
+this.JobDlg.close();
+}
+onCancelJobType(){
+    this.JobDlg.close();
+}
 filterSearch() {
     let list = [];
     this.allBrandList.map(item => {
@@ -375,4 +392,13 @@ filterSearch() {
 
     return list;
 } 
+
+onCreateTechnician(){
+    console.log("onCreateTechnician");
+}
+
+onCancelTechnician(){
+    console.log("onCancelTechnician");
+}
+
 }

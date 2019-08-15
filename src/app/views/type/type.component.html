@@ -1,14 +1,18 @@
 <div class="content-heading">
         <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
-    <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1? true: false" (click)="onCreateType()">Add</button>
-    <br/>
+    <div style= "text-align: center;">
+        <button class="custom-search"> 
+                <input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type',searchOpt.type)" placeholder="Search" style="text-align: center;">
+        </button>
+        <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1? true: false" (click)="onCreateType()">Add</button>
+    </div>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{typeList?.length}}</strong></div>
-        Equipment Type List
+        <div class="pull-right text-muted"> Number In List: <strong>{{typeList?.length}}</strong></div>
+       <br/>
     </div>
     <table class="table table-striped" [mfData]="typeList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
@@ -28,14 +32,14 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
+            <!-- <tr>
                 <td *ngIf=" isAdmin == -1? true: false" style="width: 5%"></td>
                 <td style="width: 5%; ;text-align: center" *ngIf=" isAdmin == 0 ? true: false" ></td>
                 <td style="width: 5%; text-align: center"  ></td>
                 <td style="width: 10%;text-align: center"><input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type',searchOpt.type)"></td>
                 <td style="width: 20%;text-align: center" *ngIf=" isAdmin == 0 ? true: false" ></td>
                 <td *ngIf=" isAdmin == 0 ? true: false"></td>
-            </tr>
+            </tr> -->
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
                     <td *ngIf=" isAdmin ==0 ? true: false" ></td>

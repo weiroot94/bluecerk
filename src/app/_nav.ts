@@ -453,7 +453,7 @@ export const navTech: NavData[] = [
   },
   {
     name: "Purchased Tags",
-    url: "/manager",
+    url: "/purchasedtag",
     icon: "icon-list"
   },
   {

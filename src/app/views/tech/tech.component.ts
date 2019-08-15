@@ -141,7 +141,7 @@ export class TechComponent {
         });
     }
 
-    onCreateManager() {
+    onCreateTechnician() {
         this.equipmentType = "HVAC";
         this.addDlg.open();
     }
@@ -159,7 +159,7 @@ export class TechComponent {
         this.manager.list = value;
     }
 
-    onCancelManager() {
+    onCancelTechnician() {
         this.addDlg.close();
     }
 

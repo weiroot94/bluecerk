@@ -1,13 +1,17 @@
 <div class="content-heading">
+    <div style= "text-align: center;">
         <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
-    <button *ngIf=" isAdmin == -1 ? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
-    <br/>
+        <button class="custom-search"> 
+                <td style="width: 20% "><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand',searchOpt.brand)" placeholder="Search" style="text-align: center;"></td>
+        </button>
+        <button *ngIf=" isAdmin == -1 ? true: false" class="btn btn-success" style="float: right;" (click)="onCreateBrand()">Add</button>
+    </div>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{brandList?.length}}</strong></div>
+        <div class="pull-right text-muted"> Number In List: <strong>{{brandList?.length}}</strong></div>
     <br/>
     </div>
     <table class="table table-striped" [mfData]="brandList" #mf="mfDataTable" [mfRowsOnPage]="10" >
@@ -25,14 +29,14 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
+            <!-- <tr>
                 <td *ngIf=" isAdmin == -1? true: false" style="width: 5%"></td>
                 <td *ngIf=" isAdmin == 0? true: false" style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 5%"></td>
                 <td style="width: 20% "><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand',searchOpt.brand)"></td>
                 <td></td>
-            </tr>
+            </tr> -->
 
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
                 <td *ngIf=" isAdmin == -1? true: false" class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteBrand(item)" title="Delete Brand"></span></td>

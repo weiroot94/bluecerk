@@ -91,6 +91,10 @@ export const routes: Routes = [
         loadChildren: './views/buytag/buytag.module#BuytagModule'
       },
       {
+        path: 'purchasedtag',
+        loadChildren: './views/purchased-tag/purchased-tag.module#PurchasedTagModule'
+      },
+      {
         path: 'equipment',
         loadChildren: './views/equipment/equipment.module#EquipmentModule'
       },
@@ -167,6 +171,7 @@ export const routes: Routes = [
         path: 'admin',
         loadChildren: './views/admin/admin.module#AdminModule'   
       },
+      
          
      
     ]       
