@@ -19,33 +19,50 @@ export class AdminComponent implements OnInit {
   @ViewChild('brandDlg') brandDlg: ModalComponent;
   @ViewChild('typeDlg') typeDlg: ModalComponent;
   @ViewChild('managerDlg') managerDlg: ModalComponent;
-    @ViewChild('JobDlg') JobDlg: ModalComponent;
-
+ @ViewChild('JobDlg') JobDlg: ModalComponent;
+ @ViewChild('techDlg') techDlg: ModalComponent;
+ public config : ToasterConfig = new ToasterConfig({
+    positionClass: 'toast-bottom-right'
+});
+  custom_add:any;
   roles=[
     {name :"Billing",href: "/main/billing" ,i:"fa fa-money"},
-  {name :"Company Profile",href: "/company-profile", i:"fa fa-user fa fa-user-circle"} ,
-  // {name :"Inventory",href:"/inventory",i:"fa fa-list"} ,
-  {name :"Roles",href:"/roles",i:"fa fa-user fa"} ,
-  // {name :"Add Brand",href:" this.brandDlg.open()",i:"fa fa-tag"} ,
-  // {name :"Add Job",href:"/visitlist",i:"fa fa-user fa"} ,
-  // {name :"Add Type",href:"/type",i:"fa fa-wrench"} ,
-  {name :"",href:"",i:""} ,
- 
-]
-add=[
-{name :"Add Brand",click:"this.brandDlg.open()",i:"fa fa-tag"} ,
-{name :"Add Job",click:"this.brandDlg.open()",i:"fa fa-user fa"} ,
-{name :"Add Type",click:"this.brandDlg.open()",i:"fa fa-wrench"} ,
-{name :"",href:"",i:""} ,
+    {name :"Company Profile",href: "/company-profile", i:"fa fa-user fa fa-user-circle"} ,
+    // {name :"Inventory",href:"/inventory",i:"fa fa-list"} ,
+    {name :"Roles",href:"/roles",i:"fa fa-user fa"} ,
+    // {name :"Add Brand",href:" this.brandDlg.open()",i:"fa fa-tag"} ,
+    // {name :"Add Job",href:"/visitlist",i:"fa fa-user fa"} ,
+    // {name :"Add Type",href:"/type",i:"fa fa-wrench"} ,
+    // {name :"",href:"",i:""} ,
+    ]
+    add=[
+        {name :"Add Brand",click:1,i:"fa fa-tag"} ,
+        {name :"Add Job",click:2,i:"fa fa-user fa"} ,
+        {name :"Add Equipment Type",click:3,i:"fa fa-wrench"} ,
+        {name :"Add Manager",click:4,i:"fa fa-user fa"} ,
+        {name :"Add Technician",click:5,i:"fa fa-wrench"} ,
+        {name :"",click:"",i:""} ,
+        // {name :"",click:"",i:""} ,
+      
+        
+    ]
 
-]
+
+// add=[
+//     {name :"Add Brand",click:"onCreateBrand()",i:"fa fa-tag"} ,
+//     {name :"Add Job",click:"onCreateJobType()",i:"fa fa-user fa"} ,
+//     {name :"Add Type",click:"onCreateType()",i:"fa fa-wrench"} ,
+//     {name :"",href:"",i:""} ,
+// ]
 actionType = 0;
-brandhovered:boolean;
-typehovered:boolean;
-grouphovered:boolean;
-managerhovered:boolean;
-technicianhovered:boolean;
-customerhovered:boolean;
+// brandhovered:boolean;
+// typehovered:boolean;
+// grouphovered:boolean;
+// managerhovered:boolean;
+// technicianhovered:boolean;
+// customerhovered:boolean;
+
+equipmentType: any = '';
 info: any = {};
 name: any = '';
 isAdmin = 0;
@@ -53,13 +70,22 @@ userType: any = '';
 status=1;
 searchOpt: any = {
     brand: '',
+    type:'',
+    jobtype:''
 };
-
+selTechManager: any = {"first_name":""};
 managerFrom: FormGroup;
+techFrom:FormGroup;
 public allBrandList: Array<any> = [];
 public allTypeList: Array<any> = [];
 public userList: Array<any> = [];
 public brandList: Array<any> = [];
+public typeList: Array<any> = [];
+public jobList : Array<any> = [];
+public techList : Array<any> = [];
+public technicianList : Array<any> = [];
+public techManagerList: Array<any> = [];
+
 public manager: any = {
   FirstName: '',
   LastName: '',
@@ -68,6 +94,16 @@ public manager: any = {
   Type: 1,
   list: [],
 };
+techManagerDict: any = {};
+public tech: any = {
+    FirstName: '',
+    LastName: '',
+    PhoneNumber: '',
+    Email: '',
+    Type: 1,
+    list: [],
+  };
+
 items = [{'id':1, 'name':'Maintenance'}, 
 {'id':2, 'name': 'Repair'}, 
 {'id':3, 'name': 'Diagnosis'},
@@ -75,6 +111,7 @@ items = [{'id':1, 'name':'Maintenance'},
 {'id':5, 'name': 'Cleaning'},
 ];
 countries:any='';
+typename:any='';
   constructor(    public colors: ColorsService,
     public http: Http,
     private route: ActivatedRoute,
@@ -83,224 +120,284 @@ countries:any='';
     private storage: StorageService,
     private mdToast: ToasterService, fb: FormBuilder,) 
     {
-
-      this.managerFrom = fb.group({
-        'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
-        'firstName': [null, Validators.required],
-        'lastName': [null, Validators.required],
-        'phoneNumber': [null],
-    });
+        this.equipmentType = 'HVAC';
+        this.managerFrom = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'firstName': [null, Validators.required],
+            'lastName': [null, Validators.required],
+            'phoneNumber': [null],
+        });
+        this.techFrom = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'firstName': [null, Validators.required],
+            'lastName': [null, Validators.required],
+            'phoneNumber': [null],
+        });
      }
 
-  ngOnInit() {
-  }
-  navigate(url){
-    window.location.href=url;
-   }
+    ngOnInit() {
+        this.refreshBrand() ;
+        this.refreshType();
+        this.items;
+        this.jobList =this.items;
+    }
+    navigate(url){
+        window.location.href=url;
+    }
    refreshBrand() {
-    let params = {
-        UserId: this.userInfo.getUserInfo('id'),
-        Token: this.userInfo.getUserInfo('token'),
-        Type :this.userInfo.getUserInfo('type'),
-        Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
-        LastId: 0,
-        Count: -1,
-    };
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Type :this.userInfo.getUserInfo('type'),
+            Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
+            LastId: 0,
+            Count: -1,
+        };
 
-    let url;
-    url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
-    this.http.post(url, params).subscribe(response => {
-        let result = response.json();
-        if(result.Success == true) {
-            let list = result.Data;
-            list.map((brand, idx) => {
-                brand['No'] = idx + 1;
-            });
-            this.allBrandList = list;
-            console.log("BRAND LIST", this.allBrandList);
-            this.brandList=list;
+        let url;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((brand, idx) => {
+                    brand['No'] = idx + 1;
+                });
+                this.allBrandList = list;
+                console.log("BRAND LIST", this.allBrandList);
+                this.brandList=list;
+                
+            } else {
+                this.toast("Failed on loading brands!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+    refreshType() {
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Type :this.userInfo.getUserInfo('type'),
+            Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
+            LastId: 0,
+            Count: -1,
+        };
+
+        let url;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.ALL_TYPE_LIST;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((type, idx) => {
+                    type['No'] = idx + 1;
+                });
+                this.allTypeList = list;
+                console.log("TYPE LIST", this.allTypeList);
+                this.typeList = list;
+            } else {
+                this.toast("Failed on loading types!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+   }
+    refreshTech(){
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            LastId: 0,
+            Count: -1,
+        };
+
+        let url;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
+        this.http.post(url, params).subscribe(response => {
+            debugger;
+            let result = response.json();
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((item, index) => {
+                    list[index]['No'] = index + 1;
+                    list[index]['name'] = item.firstName + ' ' + item.lastName;
+                    list[index]['phonenumber'] = item.phoneNumber ;
+                });
+                this.techList = list;
+                // console.log(this.techList);
+                console.log("techList========", this.techList)
+                this.technicianList=list;
+            } else {
+                this.toast("Failed on loading techs!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+
+    refreshInfo(i) {
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Type :this.userInfo.getUserInfo('type'),
+            LastId: 0,
+            Count: -1,
+            Status:i
+        };
+
+        let url;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                let list = result.Data;
+                console.log("Manager =========>");
+                console.log(list);
+                list.map((item, index) => {
+                    list[index]['No'] = index + 1;
+                    list[index]['name'] = item.firstName + ' ' + item.lastName;
+                });
+                this.userList = list;
+                console.log("userList",this.userList);
             
-        } else {
-            this.toast("Failed on loading brands!", "failed");
-        }
-    }, error => {
-        this.toast("Error on http request!", "failed");
-    });
-}
-refreshType() {
-  let params = {
-      UserId: this.userInfo.getUserInfo('id'),
-      Token: this.userInfo.getUserInfo('token'),
-      Type :this.userInfo.getUserInfo('type'),
-      Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
-      LastId: 0,
-      Count: -1,
-  };
+            } else {
+                this.toast("Failed on loading users!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
 
-  let url;
-  url = EnvVariables.SERVER_ADDR + EnvVariables.ALL_TYPE_LIST;
-  this.http.post(url, params).subscribe(response => {
-      let result = response.json();
-      if(result.Success == true) {
-          let list = result.Data;
-          list.map((type, idx) => {
-              type['No'] = idx + 1;
-          });
-          this.allTypeList = list;
-          console.log("TYPE LIST", this.allTypeList);
-      } else {
-          this.toast("Failed on loading types!", "failed");
-      }
-  }, error => {
-      this.toast("Error on http request!", "failed");
-  });
-}
-refreshInfo(i) {
-  let params = {
-      UserId: this.userInfo.getUserInfo('id'),
-      Token: this.userInfo.getUserInfo('token'),
-      Type :this.userInfo.getUserInfo('type'),
-      LastId: 0,
-      Count: -1,
-      Status:i
-  };
 
-  let url;
-  url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
-  this.http.post(url, params).subscribe(response => {
-      let result = response.json();
-      if(result.Success == true) {
-          let list = result.Data;
-          console.log("Manager =========>");
-          console.log(list);
-          list.map((item, index) => {
-              list[index]['No'] = index + 1;
-              list[index]['name'] = item.firstName + ' ' + item.lastName;
-          });
-          this.userList = list;
-          console.log("userList",this.userList);
-      
-      } else {
-          this.toast("Failed on loading users!", "failed");
-      }
-  }, error => {
-      this.toast("Error on http request!", "failed");
-  });
-}
-
-onConfirmBrand() {
-  this.addBrandToServer();
-  this.brandDlg.close();
-}
-onConfirmType() {
-  this.addTypeToServer();
-  this.typeDlg.close();
-}
-onCreateManager() {
-  this.managerDlg.open();
-}
-checkValidation()
-{
-    for (let controller in this.managerFrom.controls) {
-        this.managerFrom.get(controller).markAsTouched();
-      }
-      if(this.managerFrom.invalid) {
-          return false;
-      }
-     else
+    onConfirmBrand() {
+    this.addBrandToServer();
+    this.brandDlg.close();
+    }
+    onConfirmType() {
+    this.addTypeToServer();
+    this.typeDlg.close();
+    }
+    onCreateManager() {
+    this.managerDlg.open();
+    }
+    checkValidation()
     {
-        //this.onSignUpNow();
-        this.onConfirmManager();
+        debugger;
+        for (let controller in this.managerFrom.controls) {
+            this.managerFrom.get(controller).markAsTouched();
+        }
+        if(this.managerFrom.invalid) {
+            return false;
+        }
+        else
+        {
+            //this.onSignUpNow();
+            this.onConfirmManager();
+        }
+        debugger;
+    
     }
-}
-onCancelManager() {
+    checkTechValidatio(){
+        for (let controller in this.techFrom.controls) {
+            debugger;
+            this.techFrom.get(controller).markAsTouched();
+        }
+        if(this.techFrom.invalid) {
+            debugger;
+            return false;
+        }
+        else
+        {
+            debugger;
+            //this.onSignUpNow();
+            this.onConfirmTechnician();
+        }
+    }
+    onCancelManager() {
 
-  this.managerFrom.reset();
-  this.managerDlg.close();
-}
+    this.managerFrom.reset();
+    this.managerDlg.close();
+    }
 
-addBrandToServer() {
-  
-  let params = {
-      
-      UserId: this.userInfo.getUserInfo('id'),
-      Token: this.userInfo.getUserInfo('token'),
-      Name: this.name,
-  }
-
-  console.log(params);
-
-  let url;
-  if(this.actionType == 0) {
-      url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
-  } else {
-      url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
-      params['BrandId'] = this.info.id;
-  }
-
-  this.http.post(url, params).subscribe(response => {
+    addBrandToServer() {
+        let params = {
             
-      let result = response.json();
-     console.log(result);
-      if(result.Success == true) {
-          if(this.actionType == 0 ) {
-              this.toast("Success on add brand!", "success");
-              
-          } else {
-              this.toast("Success on update brand!", "success");
-          }
-          this.refreshBrand();
-          
-      } else {
-          if(this.actionType == 0) {
-              this.toast("Failed on add brand!", "danger");
-          } else {
-              this.toast("Failed on update brand!", "danger");
-          }
-      }
-      console.log(result);
-  }, error => {
-      this.toast("Error on http request!", "failed");
-  });
-}
-  addTypeToServer() {
-    let params = {
-        UserId: this.userInfo.getUserInfo('id'),
-        Token: this.userInfo.getUserInfo('token'),
-        Name: this.name,
-        UserType: this.userType,
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Name: this.name,
+        }
+
+        console.log(params);
+
+        let url;
+        if(this.actionType == 0) {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
+        } else {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
+            params['BrandId'] = this.info.id;
+        }
+
+        this.http.post(url, params).subscribe(response => {
+                    
+            let result = response.json();
+            console.log(result);
+            if(result.Success == true) {
+                if(this.actionType == 0 ) {
+                    this.toast("Success on add brand!", "success");
+                    
+                } else {
+                    this.toast("Success on update brand!", "success");
+                }
+                this.refreshBrand();
+                
+            } else {
+                if(this.actionType == 0) {
+                    this.toast("Failed on add brand!", "danger");
+                } else {
+                    this.toast("Failed on update brand!", "danger");
+                }
+            }
+            console.log(result);
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
     }
+    addTypeToServer() {
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Name: this.name,
+            UserType: this.userType,
+        }
+        let url;
+        if(this.actionType == 0) {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
+        } else {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
+            params['TypeId'] = this.info.id;
+        }
+        console.log("PARAMS", params);
 
-
-      let url;
-      if(this.actionType == 0) {
-          url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
-      } else {
-          url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
-          params['TypeId'] = this.info.id;
-      }
-      console.log("PARAMS", params);
-
-      this.http.post(url, params).subscribe(response => {
-          let result = response.json();
-          if(result.Success == true) {
-              if(this.actionType == 0) {
-                  this.toast("Success on add type!", "success");
-              } else {
-                  this.toast("Success on update type!", "success");
-              }
-              this.refreshType();
-          } else {
-              if(this.actionType == 0) {
-                  this.toast("Failed on add type!", "danger");
-              } else {
-                  this.toast("Failed on update type!", "danger");
-              }
-          }
-          console.log(result);
-      }, error => {
-          this.toast("Error on http request!", "failed");
-      });
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                if(this.actionType == 0) {
+                    this.toast("Success on add type!", "success");
+                } else {
+                    this.toast("Success on update type!", "success");
+                }
+                this.refreshType();
+            } else {
+                if(this.actionType == 0) {
+                    this.toast("Failed on add type!", "danger");
+                } else {
+                    this.toast("Failed on update type!", "danger");
+                }
+            }
+            console.log(result);
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
     }
     onConfirmManager() {
       let data = {
@@ -341,64 +438,162 @@ addBrandToServer() {
           this.toast("Error on http request!", "danger");
       });
       this.managerDlg.close();
-  }
-  onCancelBrand() {
-    this.brandDlg.close();
-  }
-
-  onCancelType() {
-    this.typeDlg.close();
-  }
-
-  onCreateBrand() {
-
-    this.brandDlg.open();
-  }
-  onCreateType() {
-    this.typeDlg.open();
-  }
-  public toast(text, type) {
-    var toast: Toast = {
-        type: type,
-        title: text,
-        showCloseButton: true
-    };
-    
-    this.mdToast.pop(toast);
-  }
-  addBrand(event:any){
-    this.brandList = this.filterSearch();
-}
-
-onCreateJobType(){
-this.JobDlg.open();
-}
-onConfirmJobType(){
-this.JobDlg.close();
-}
-onCancelJobType(){
-    this.JobDlg.close();
-}
-filterSearch() {
-    let list = [];
-    this.allBrandList.map(item => {
-
-        if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+    }
+  onConfirmTechnician(){
+        if(this.tech.FirstName == '') {
+            this.toast("Input valid first name!", "danger");
             return;
         }
 
+        if(this.tech.LastName == '') {
+            this.toast("Input valid last name!", "danger");
+            return;
+        }
+
+        if(!this.validateEmail(this.tech.Email)) {
+            this.toast("Input valid email!", "danger");
+            return;
+        }
+
+        let data = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Email: this.tech.Email,
+            FirstName: this.tech.FirstName,
+            LastName: this.tech.LastName,
+            PhoneNumber:this.tech.PhoneNumber,
+            EquipmentType: this.equipmentType,
+            TechManagerId: this.selTechManager.id,
+            UserType: this.selTechManager.userType,
+            Status:1
+            
+        };
+
+        let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
+        console.log(data);
+        this.http.post(url, data).subscribe(response => {
+            debugger;
+            let result = response.json();
+            console.log(result);
+            if(result.Success == true) {
+                this.toast("Success on creating technician!", "success");
+                this.refreshTech();
+            } else {
+                this.toast("Failed on creating technician!", "danger");
+            }
+        }, error => {
+            this.toast("Error on http request!", "danger");
+        });
+        this.techDlg.close();
+    }
+    validateEmail(email) {
+        var re = /^(?:[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
+        return re.test(email);
+    }
+
+    onCancelBrand() {
+        this.brandDlg.close();
+    }
+
+    onCancelType() {
+        this.typeDlg.close();
+    }
+
+    onCreateBrand() {
+
+        this.brandDlg.open();
+    }
+    onCreateType() {
+        this.typeDlg.open();
+    }
+    public toast(text, type) {
+        var toast: Toast = {
+            type: type,
+            title: text,
+            showCloseButton: true
+        };
+        
+        this.mdToast.pop(toast);
+    }
+    addBrand(event:any){
+        this.brandList = this.filterSearch();
+    }
+    addEquipType(event:any){
+        this.typeList = this.typefilterSearch();
+    }
+    addJobType(event :any){
+        this.jobList =this.jobfilterSerach();
+    }
+
+    onCreateJobType(){
+        this.JobDlg.open();
+    }
+    onConfirmJobType(){
+        this.JobDlg.close();
+    }
+    onCancelJobType(){
+        this.JobDlg.close();
+    }
+filterSearch() {
+    let list = [];
+    this.allBrandList.map(item => {
+        if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+            return;
+        }
         list.push(item);
     });
-
     return list;
 } 
 
-onCreateTechnician(){
-    console.log("onCreateTechnician");
-}
+    typefilterSearch(){
+        let list = [];
+        this.allTypeList.map(item => {
+        if(this.searchOpt.type.length > 0 && item.typename.toLowerCase().indexOf(this.searchOpt.type.toLowerCase()) == -1){
+            return;
+        }
+        list.push(item);
+        });
+        return list;
+    }
+    jobfilterSerach(){
+        let list = [];
+        this.items.map(item => {
+        if(this.searchOpt.jobtype.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.jobtype.toLowerCase()) == -1){
+            return;
+        }
+        list.push(item);
+        });
+        return list;
+    }
+    onCreateTechnician(){
+        debugger;
+        this.equipmentType = "HVAC";
+    
+        this.techDlg.open();
 
-onCancelTechnician(){
-    console.log("onCancelTechnician");
-}
+        console.log("onCreateTechnician");
+    }
 
+    onCancelTechnician(){
+        this.techDlg.close();
+        console.log("onCancelTechnician");
+    }
+
+    OnClick(click){
+        if(click==1){
+           this.onCreateBrand();
+        }
+        if(click == 2){
+            this.onCreateJobType();
+        }
+        if(click== 3){
+            this.onCreateType();
+        }
+        if(click== 4){
+            this.onCreateManager();
+        }
+        if(click== 5){
+            this.onCreateTechnician();
+        }
+    }
 }

@@ -2,7 +2,7 @@
         <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
         <div style= "text-align: center;">
                 <button class="custom-search"> 
-                    <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;">
+                    <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;height: 45px;">
                 </button>
                 <button class="btn btn-success"  *ngIf=" isAdmin == -1 ? true: false" style="float: right;"  (click)="onCreateManager()">Add Manager</button>
         </div>

@@ -2,7 +2,7 @@
 
     <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
         <div  class="col-md-4" *ngFor="let role of roles">
-            <div class="card"  (mouseenter)="role.hovered = true" (mouseleave)="role.hovered = false"  [style.background-color]="role.hovered ? 'red' : 'white'" *ngIf= "role.name != '' ? true : false "style="width: 18rem;margin:20px" (click)="navigate(role.href)" >
+            <div class="card"  (mouseenter)="role.hovered = true" (mouseleave)="role.hovered = false"  [style.background-color]="role.hovered ? 'red' : 'white'" *ngIf= "role.name != '' ? true : false "style="width: 30rem;margin:20px" (click)="navigate(role.href)" >
                 <div class="card-header">{{role.name}}</div>
                 <div class="card-body" style=" text-align: center;">
                     <i class="{{role.i}}" aria-hidden="true"></i> 
@@ -12,43 +12,44 @@
             <!-- <div class="card-footer"> <a href="/billing" class="card-link">Billing link</a></div> -->
         </div>
     </div>
-        <!-- <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
-                <div  class="col-md-3" *ngFor="let adds of add">
-                    <div class="card"  (mouseenter)="adds.hovered = true" (mouseleave)="adds.hovered = false"  [style.background-color]="adds.hovered ? 'red' : 'white'" *ngIf= "adds.name != '' ? true : false "style="width: 18rem;margin:20px" (click)="adds.click" >
-                        <div class="card-header">{{adds.name}}</div>
-                        <div class="card-body" style=" text-align: center;">
-                            <i class="{{adds.i}}" aria-hidden="true"></i> 
-                        
-                        </div>
-                    </div>
-                </div> -->
-        <div class="row" style="display:flex;justify-content: center; margin: 20px 0px;" >
-            <div  class="col-4" >
-                <div class="card"  (mouseenter)="brandhovered = true" (mouseleave)="brandhovered = false"  [style.background-color]="brandhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                    <div class="card-header">Add Brand</div>
-                    <div class="card-body" style=" text-align: center;" (click)="onCreateBrand()">
-                        <i class="fa fa-tag" aria-hidden="true"></i> 
-                    </div>
-                </div>
-            </div>
-       
-            <div  class="col-4"  >
-                <div class="card"  (mouseenter)="typehovered = true" (mouseleave)="typehovered = false"  [style.background-color]="typehovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                    <div class="card-header">Add Job Type</div>
-                    <div class="card-body" style=" text-align: center;" (click)="onCreateJobType()">
-                        <i class="fa fa-tag" aria-hidden="true"></i> 
-                    </div>
-                </div>
-            </div>
-            <div  class="col-4"  >
-                <div class="card"  (mouseenter)="grouphovered = true" (mouseleave)="grouphovered = false"  [style.background-color]="grouphovered ? 'red' : 'white'" style="width: 21rem;margin:20px">
-                    <div class="card-header">Add Equipment Type</div>
-                    <div class="card-body" style=" text-align: center;" (click)="onCreateType()">
-                        <i class="fa fa-tag" aria-hidden="true"></i> 
-                    </div>
+    <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
+        <div  class="col-md-4" *ngFor="let adds of add">
+            <div class="card"  (mouseenter)="adds.hovered = true" (mouseleave)="adds.hovered = false"  [style.background-color]="adds.hovered ? 'red' : 'white'" *ngIf= "adds.name != '' ? true : false "style="width: 30rem;margin:20px" (click)="OnClick(adds.click)" >
+                <div class="card-header">{{adds.name}}</div>
+                <div class="card-body" style=" text-align: center;">
+                    <i class="{{adds.i}}" aria-hidden="true"></i> 
+                
                 </div>
             </div>
         </div>
+    </div>
+    <!-- <div class="row" style="display:flex;justify-content: center; margin: 20px 0px;" >
+        <div  class="col-4" >
+            <div class="card"  (mouseenter)="brandhovered = true" (mouseleave)="brandhovered = false"  [style.background-color]="brandhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
+                <div class="card-header">Add Brand</div>
+                <div class="card-body" style=" text-align: center;" (click)="onCreateBrand()">
+                    <i class="fa fa-tag" aria-hidden="true"></i> 
+                </div>
+            </div>
+        </div>
+    
+        <div  class="col-4"  >
+            <div class="card"  (mouseenter)="typehovered = true" (mouseleave)="typehovered = false"  [style.background-color]="typehovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
+                <div class="card-header">Add Job Type</div>
+                <div class="card-body" style=" text-align: center;" (click)="onCreateJobType()">
+                    <i class="fa fa-tag" aria-hidden="true"></i> 
+                </div>
+            </div>
+        </div>
+        <div  class="col-4"  >
+            <div class="card"  (mouseenter)="grouphovered = true" (mouseleave)="grouphovered = false"  [style.background-color]="grouphovered ? 'red' : 'white'" style="width: 21rem;margin:20px">
+                <div class="card-header">Add Equipment Type</div>
+                <div class="card-body" style=" text-align: center;" (click)="onCreateType()">
+                    <i class="fa fa-tag" aria-hidden="true"></i> 
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="row" style="display:flex;justify-content: center; margin: 20px 0px;" >
         <div  class="col-4" >
             <div class="card"  (mouseenter)="managerhovered = true" (mouseleave)="managerhovered = false"  [style.background-color]="managerhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
@@ -66,16 +67,16 @@
                     <i class="fa fa-tag" aria-hidden="true"></i> 
                 </div>
             </div>
-        </div>
-        <div  class="col-4"  >
+        </div> -->
+        <!-- <div  class="col-4"  > -->
             <!-- <div class="card"  (mouseenter)="customerhovered = true" (mouseleave)="customerhovered = false"  [style.background-color]="customerhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
                 <div class="card-header">Add Customer</div>
                 <div class="card-body" style=" text-align: center;" (click)="onCreateType()">
                     <i class="fa fa-tag" aria-hidden="true"></i> 
                 </div>
             </div> -->
-        </div>
-    </div>
+        <!-- </div> -->
+    
 
     <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
         <modal-header class="modelHeader">         
@@ -107,7 +108,10 @@
         
         <modal-body style="text-align:center;">
             <div class="control-caption">Equipment Type Name</div>
-            <input class="form-control" style="width: 100%" type="text" [(ngModel)]="name">
+            <input class="form-control" style="width: 100%" type="text" [(ngModel)]="typename" (keyup)="addEquipType($event)" list="dynmicUserTypeIds" id="autocomplete">
+            <datalist id="dynmicUserTypeIds">
+                <option *ngFor="let typeLists of typeList">  {{typeLists.name}} </option>
+            </datalist>
         </modal-body>
         <modal-footer>
             <button class="btn btn-success" (click)="onConfirmType()">OK</button>
@@ -164,7 +168,15 @@
                 <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Job Type' : 'Update Job Type'}}</h2>
             <!-- </div> -->
         </modal-header>
-        
+
+        <modal-body style="text-align:center;">
+            <div class="control-caption">Job Type</div>
+            <input class="form-control" style="width: 100%" type="text" [(ngModel)]="countries"  (keyup)="addJobType($event)" list="dynmicJobTypeIds" id="autocomplete">
+            <datalist id="dynmicJobTypeIds">
+                <option *ngFor="let industry of items">  {{industry.name}} </option>
+            </datalist>
+        </modal-body>
+<!--         
         <modal-body style="text-align:center;">
             <div class="row">
                 <div class="col-md-12">
@@ -172,13 +184,13 @@
                         <div class="input-group mb-3">
                             <div class="input-group-prepend">
                                 </div>
-                            <select class="form-control" id="industry" [(ngModel)]="countries">
+                            <select class="form-control" id="industry" [(ngModel)]="countries" >
                                 <option *ngFor="let industry of items" [value]="industry.name" selected>{{industry.name}}</option>
                             </select>
                         </div>
                 </div>
             </div>
-        </modal-body>
+        </modal-body> -->
         <modal-footer>
             <button class="btn btn-success" (click)="onConfirmJobType()">OK</button>
             <button class="btn btn-danger" (click)="onCancelJobType()">Cancel</button>
@@ -186,46 +198,44 @@
     </modal>
 
     <modal #techDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-            <modal-header class="modelHeader">
-                <h3>Add Technician</h3>
-            </modal-header>
-            <modal-body style="text-align:center;">
-                 <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-                    <div class="control-caption">Name <span style="color:red">*</span></div>
-                    <div style="display: inline-block; width: 100%;">
-                        <div class="col-sm-6">
-                            <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                            <span class="valmsg">*Field Required</span>
-                            <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
-                        </div>
-                        <div class="col-sm-6">
-                            <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                            <span class="valmsg">*Field Required</span>
-                            <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
-                        </div>
-                    </div>
-        
-                    <div class="control-caption">Phone</div>            
-                    <div class="col-sm-12">
-                        <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-                    </div>
-                        
-        
-                    <div class="control-caption">Email <span style="color:red">*</span></div>
-                    <div class="col-sm-12">
-                        <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+        <modal-header class="modelHeader">
+            <h3>Add Technician</h3>
+        </modal-header>
+        <modal-body style="text-align:center;">
+            <form [formGroup]="techFrom" class="form-validate mb-lg" role="form" name="techFrom" novalidate="">
+                <div class="control-caption"   style="float: left;margin-left: 18px;" >Name <span style="color:red">*</span></div>
+                <div style="display: inline-block; width: 100%;">
+                    <div class="col-sm-6">
+                        <input class="form-control" id="exampleInputFirstName" [(ngModel)]="tech.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
                         <span class="valmsg">*Field Required</span>
-                        <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
-                        <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
+                        <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
                     </div>
-                </form>
-        
-            </modal-body>
-        
-            <modal-footer>
-                <button class="btn btn-success" (click)="checkValidation()">OK</button>
-                <button class="btn btn-danger" (click)=" onCancelTechnician()">Cancel</button>
-            </modal-footer>
-        </modal>
+                    <div class="col-sm-6">
+                        <input class="form-control" id="exampleLastName" [(ngModel)]="tech.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
+                        <span class="valmsg">*Field Required</span>
+                        <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
+                    </div>
+                </div>
+    
+                <div class="control-caption"  style="float: left;margin-left: 18px;">Phone</div>            
+                <div class="col-sm-12">
+                    <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="tech.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
+                </div>
+                    
+                <div class="control-caption"   style="float: left;margin-left: 18px;">Email <span style="color:red">*</span></div>
+                <div class="col-sm-12">
+                    <input class="form-control" id="exampleInputEmail1" [(ngModel)]="tech.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                    <span class="valmsg">*Field Required</span>
+                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
+                    <span class="text-danger" *ngIf="techFrom.controls['email'].hasError('email') && (techFrom.controls['email'].dirty || techFrom.controls['email'].touched)">This field must be a valid email address</span>
+                </div>
+            </form>
+        </modal-body>
+    
+        <modal-footer>
+            <button class="btn btn-success" (click)="checkTechValidatio()">OK</button>
+            <button class="btn btn-danger" (click)=" onCancelTechnician()">Cancel</button>
+        </modal-footer>
+       </modal>
 
                  

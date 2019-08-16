@@ -2,7 +2,7 @@
         <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
         <div style= "text-align: center;">
             <button class="custom-search"> 
-                <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;">
+                <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;height: 45px;">
             </button>
             <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateTechnician()">Add Technician</button>
         </div>
@@ -67,7 +67,6 @@
     </table>
 
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>
 
 <modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
@@ -95,7 +94,6 @@
                 <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
             </div>
                 
-
             <div class="control-caption">Email <span style="color:red">*</span></div>
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
@@ -104,7 +102,6 @@
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </form>
-
     </modal-body>
 
     <modal-footer>
@@ -114,18 +111,18 @@
 </modal>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-        <modal-header class="modelHeader">
-                <h4>Update Technician</h4>
-        </modal-header>
-        <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1 " >
-                Do you want to make this technician active ?
-        </modal-body>
-        <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
-                      Do you want to make this technician inactive ?
-        </modal-body>
-        <modal-footer>
-            <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-            <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
-        </modal-footer>
+    <modal-header class="modelHeader">
+            <h4>Update Technician</h4>
+    </modal-header>
+    <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1 " >
+            Do you want to make this technician active ?
+    </modal-body>
+    <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
+                    Do you want to make this technician inactive ?
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
+    </modal-footer>
 </modal>
     
