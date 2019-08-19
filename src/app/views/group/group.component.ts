@@ -24,6 +24,10 @@ export class GroupComponent {
     actionType = 0;
     groupInfo: any = {};
     isAdmin=0;
+    searchOpt: any = {
+        name: '',
+    };
+    public listGroup: Array<any> = [];
     public groupList: Array<any> = [];
     public selGroupIdx: any = null;
 
@@ -65,6 +69,7 @@ export class GroupComponent {
                     list[index]['No'] = index + 1;
                 });
                 this.groupList = list;
+                this.listGroup =list;
             } else {
                 this.toast("Failed on loading groups!", "failed");
             }
@@ -201,4 +206,28 @@ export class GroupComponent {
         
         this.mdToast.pop(toast);
     }
+    filterSearch() {
+        let list = [];
+        this.groupList.map(item => {
+
+            if(this.searchOpt.name.length > 0 && item.group_name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+                return;
+            }
+ 
+            list.push(item);
+        });
+ 
+        return list;
+    }
+    onChangeSearchValue(name, value) {
+     if(value) {
+         this.searchOpt[name] = value;
+     }
+ 
+     console.log("SEARCH OPT", this.searchOpt);
+ 
+     // Do Search function..
+     this.listGroup = this.filterSearch();
+     console.log("grouplist------2",this.listGroup)
+ }
 }

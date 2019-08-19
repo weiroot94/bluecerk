@@ -1,16 +1,20 @@
 <div class="content-heading">
+    <div style= "text-align: center;">
+        <button class="custom-search"> 
+                <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('groupname',searchOpt.name)" placeholder="Search" style="text-align: center;height: 45px;">
+        </button>
     <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateGroup()">Add</button>
+   </div>
 
-<br/>
     <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{groupList?.length}}</strong> groups</div>
-        Group List
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{listGroup?.length}}</strong> groups</div>
+     <br/>
     </div>
-    <table class="table table-striped" [mfData]="groupList" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="listGroup" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <!-- <th style="width: 5%"></th>

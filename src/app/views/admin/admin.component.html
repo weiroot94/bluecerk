@@ -119,6 +119,31 @@
         </modal-footer>
     </modal>
 
+    <modal #groupDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+            <modal-header>
+                <h3 style="margin-top: 20px;">{{actionType == 0 ? 'Add Group' : 'Update Group'}}</h3>
+            </modal-header>
+            <modal-body style="text-align:center;">
+                <div class="control-caption">Group Name   </div>
+                    <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
+                        <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="name" (keyup)="addGroup($event)" list="dynmicGroupIds" id="autocomplete">
+                        <datalist id="dynmicGroupIds">
+                                <option *ngFor="let listGroups of listGroup">  {{listGroups.group_name}} </option>
+                            </datalist>
+                    </div>
+               
+        
+            </modal-body>
+        
+            <modal-footer>
+                <button class="btn btn-success" (click)="onConfirmGroupAdd()">OK</button>
+                <button class="btn btn-danger" (click)="onCancelGroupAdd()">Cancel</button>
+            </modal-footer>
+        </modal>
+
+
+
+
     <modal #managerDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
         <modal-header class="modelHeader">
             <h3>Add Manager</h3>

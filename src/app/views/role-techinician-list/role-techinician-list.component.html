@@ -1,47 +1,22 @@
-<!-- <div class="content-heading">
-        <button mat-button  (click)="goBack()" >Back</button>
-    Role Functionility
-   
-</div> -->
-<!-- <br/> -->
+
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-           
-        <!-- <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div> -->
-        <!-- Manager Functionility List -->
         <div>
-            <!-- <p>Select Manager  </p> -->
-            <!-- <select> 
-                <option *ngFor="let userLists of userList">{{userLists.firstName}} {{userLists.lastName}}</option> 
-                </select> -->
-                <div class="row" >
-                    <div class="col-2" style="text-align: center">
-                <div class="control-caption">Select Manager </div>
-            </div>
-            <div class="col-4">
-                    <input class="form-control" type="text"   [(ngModel)]="managername" list="dynmicUserIds" id="autocomplete">
-                    <datalist id="dynmicUserIds">
-                        <option *ngFor="let userLists of userList"> {{userLists.firstName}} {{userLists.lastName}}</option>
-                    </datalist>
-                    </div>
+            <div class="row" >
+                <div class="col-2" style="text-align: center">
+                    <div class="control-caption">Select technician </div>
                 </div>
-               
-            </div>
-
-        <!-- <div class="dropdown" style="padding: 20px" >
-                <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">Select Manager
-                </button>
-                <ul   class="dropdown-menu list">
-                  <li *ngFor="let userLists of userList" (click)="onselectManager(userLists.id)">{{userLists.firstName}} {{userLists.lastName}}</li>
-                </ul>
-            </div>
-       -->
+                <div class="col-4">
+                    <input class="form-control" type="text"   [(ngModel)]="managername" (keyup)="addtechnician($event)" list="dynmicUserIds" id="autocomplete">
+                    <datalist id="dynmicUserIds">
+                        <option *ngFor="let technicianLists of technicianList"> {{technicianLists.firstName}} {{technicianLists.lastName}}</option>
+                    </datalist>
+                </div>
+            </div>  
+        </div>
     </div>
-      
-
-        
    
-    <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="technicianList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 40%;text-align: center;" >
@@ -68,10 +43,6 @@
                 <td style="width: 15%;text-align: center;">
                         <input type="checkbox" value="" name="Add" />
                 </td>
-                <!-- <td style="width: 15%;text-align: center;">
-                        <input type="checkbox" value="" name="Delete" />
-                </td>
-         -->
                 <td></td> 
             </tr>
         </tbody>
@@ -85,5 +56,4 @@
     </table>
 
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>

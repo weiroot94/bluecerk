@@ -29,11 +29,18 @@ export class RoleTechinicianListComponent  {
 
   public userList: Array<any> = [];
 
+  searchOpt: any = {
+    name: '',
+};
+selTechManager: any = {"first_name":""};
+
   public items: any = [];
-  public itemuser:any =[];
   public techList:any=[];
   public navItems :any;
   public managername :any;
+  public technicianList: Array<any> = [];
+  public techManagerList: Array<any> = [];
+  techManagerDict: any = {};
   public config : ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
@@ -88,7 +95,7 @@ export class RoleTechinicianListComponent  {
         console.log("this.items",this.items)
         // console.log("navItemssuperadmin");
         // console.log(this.navItems);
-        this.refreshInfo();
+         this.refreshTechManager();
 
     }
     refreshInfo() {
@@ -100,20 +107,55 @@ export class RoleTechinicianListComponent  {
         };
 
         let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
-                console.log("Manager =========>");
-                console.log(list);
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
+                    list[index]['phonenumber'] = item.phoneNumber ;
                 });
-                this.userList = list;
-                console.log(this.userList);
-            
+                this.techList = list;
+                // console.log(this.techList);
+                console.log("techList========", this.techList)
+                // this.technicianList=list;
+            } else {
+                this.toast("Failed on loading techs!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+    refreshTechManager() {
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            LastId: 0,
+            Count: -1,
+        };
+
+        let url;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((item, index) => {
+                    list[index]['No'] = index + 1;
+                    list[index]['name'] = item.first_name + ' ' + item.last_name;
+                    list[index]['phonenumber'] = item.phone_number ;
+                });
+                this.techManagerList = list;
+                console.log("techManagerList========", this.techManagerList)
+                this.techManagerList.map(type => {
+                    this.techManagerDict[type.id] = type;
+                });
+                this.technicianList=list;
+                console.log("technicianList========", this.technicianList)
+                this.onChangeType(this.techManagerList[0].id);
+                console.log("Tech Manager Dict", this.techManagerDict);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -133,8 +175,24 @@ export class RoleTechinicianListComponent  {
     onselectManager(id){
         console.log("id",id)
     }
-    goBack() {
-        this.location.back();
-      }
+    filterSearch() {
+        let list = [];
+        this.techList.map(item => {
 
+            if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+                return;
+            }
+
+            list.push(item);
+        });
+
+        return list;
+    } 
+    addtechnician(event:any){
+        this.technicianList = this.filterSearch();
+    }
+    onChangeType(id) {
+        this.selTechManager = this.techManagerDict[id];
+        console.log("SELECTED TECH MANAGER", this.selTechManager);
+    }
 }

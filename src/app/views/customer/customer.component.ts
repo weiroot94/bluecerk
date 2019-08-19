@@ -45,8 +45,6 @@ export class CustomerComponent {
     };
     public custList: Array<any> = [];
     isAdmin=0;
-   isActive:boolean;
-  buttonName = "Show";
     customer:any;
 
     editName:any;
@@ -202,7 +200,6 @@ export class CustomerComponent {
     onChangeStatus(status) {
         this.customer = status;
         console.log("teststatus====1", this.customer)
-        // console.log(this.customer);
         this.custeditDlg.close();
         this.confirmDlg.open();
        
@@ -212,8 +209,6 @@ export class CustomerComponent {
     onConfirmStatus(item) { 
         this.customer=item;        
         console.log()                                 
-        // this.confirmDlg.close();
-        // console.log("teststatus====2",  teststatus)
         console.log(this.customer.status);
          if(this.customer.status==0){
             debugger;
@@ -223,23 +218,12 @@ export class CustomerComponent {
             this.customer.status=0;
          }   
          console.log("teststatus====3",this.customer);   
-        // if(this.teststatus==0){
-        //    debugger;
-        //    this.teststatus=1;
-        // }
-        // else{   
-        //    this.teststatus=0;
-        // }   
-        // console.log("teststatus====3",this.teststatus); 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             CustomerId: this.customer.id,
-            Status:this.customer.status,
-            // Status:this.customer,
-          
+            Status:this.customer.status,          
         };
-
         console.log("params",params);    
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_CUSTOMER;
@@ -360,35 +344,22 @@ export class CustomerComponent {
     onConfirmEditCustomer(){
         
     }
-    activestatus(){
-        // this.teststatus =! this.status;
-        // this.customer=item.status;
-        console.log("teststatus------",  this.teststatus)
-        if(this.teststatus==1)
-        {
-           this.teststatus==0
-            this.isActive=true;
-            console.log("status --------",this.teststatus)
-            console.log("isActve",this.isActive)
-        }
-        else if(this.teststatus==0){
-            this.teststatus==1
-            this.isActive=false;
-            console.log("status==0-------",this.status)
-            console.log("isActve",this.isActive)
-    
-        }
-            
-         
-        
-    }
-    // toggle(status) {
-    //     status = !status;
-    
-    //     // CHANGE THE NAME OF THE BUTTON.
-    //     if( status==0)  
-    //       this.buttonName = "Hide";
-    //     else
-    //       this.buttonName = "Show";
-    //   }
+    // activestatus(){
+    //     // this.teststatus =! this.status;
+    //     // this.customer=item.status;
+    //     console.log("teststatus------",  this.teststatus)
+    //     if(this.teststatus==1)
+    //     {
+    //        this.teststatus==0
+    //         this.isActive=true;
+    //         console.log("status --------",this.teststatus)
+    //         console.log("isActve",this.isActive)
+    //     }
+    //     else if(this.teststatus==0){
+    //         this.teststatus==1
+    //         this.isActive=false;
+    //         console.log("status==0-------",this.status)
+    //         console.log("isActve",this.isActive)   
+    //     }                     
+    // }
 }

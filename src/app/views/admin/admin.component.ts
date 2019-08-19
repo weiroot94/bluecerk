@@ -21,6 +21,7 @@ export class AdminComponent implements OnInit {
   @ViewChild('managerDlg') managerDlg: ModalComponent;
  @ViewChild('JobDlg') JobDlg: ModalComponent;
  @ViewChild('techDlg') techDlg: ModalComponent;
+ @ViewChild('groupDlg') groupDlg: ModalComponent;
  public config : ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
@@ -38,9 +39,10 @@ export class AdminComponent implements OnInit {
     add=[
         {name :"Add Brand",click:1,i:"fa fa-tag"} ,
         {name :"Add Job",click:2,i:"fa fa-user fa"} ,
-        {name :"Add Equipment Type",click:3,i:"fa fa-wrench"} ,
-        {name :"Add Manager",click:4,i:"fa fa-user fa"} ,
-        {name :"Add Technician",click:5,i:"fa fa-wrench"} ,
+        {name :"Add Group",click:3,i:"fa fa-user fa"} ,
+        {name :"Add Equipment Type",click:4,i:"fa fa-wrench"} ,
+        {name :"Add Manager",click:5,i:"fa fa-user fa"} ,
+        {name :"Add Technician",click:6,i:"fa fa-wrench"} ,
         {name :"",click:"",i:""} ,
         // {name :"",click:"",i:""} ,
       
@@ -55,27 +57,24 @@ export class AdminComponent implements OnInit {
 //     {name :"",href:"",i:""} ,
 // ]
 actionType = 0;
-// brandhovered:boolean;
-// typehovered:boolean;
-// grouphovered:boolean;
-// managerhovered:boolean;
-// technicianhovered:boolean;
-// customerhovered:boolean;
-
 equipmentType: any = '';
 info: any = {};
 name: any = '';
 isAdmin = 0;
 userType: any = '';
 status=1;
+groupInfo: any = {};
 searchOpt: any = {
     brand: '',
     type:'',
-    jobtype:''
+    jobtype:'',
+    groupname: ''
 };
 selTechManager: any = {"first_name":""};
 managerFrom: FormGroup;
 techFrom:FormGroup;
+public listGroup: Array<any> = [];
+public groupList: Array<any> = [];
 public allBrandList: Array<any> = [];
 public allTypeList: Array<any> = [];
 public userList: Array<any> = [];
@@ -138,6 +137,7 @@ typename:any='';
     ngOnInit() {
         this.refreshBrand() ;
         this.refreshType();
+        this.refreshgroupInfo();
         this.items;
         this.jobList =this.items;
     }
@@ -269,6 +269,36 @@ typename:any='';
     }
 
 
+    refreshgroupInfo() {
+        debugger;
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+        };
+
+        console.log("Param", params);
+        
+        let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
+        this.http.post(url, params).subscribe(response => {
+            debugger;
+            let result = response.json();
+            console.log(result);
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((item, index) => {
+                    list[index]['No'] = index + 1;
+                });
+                this.groupList = list;
+                console.log("Group List-----",this.groupList)
+                this.listGroup =list;
+                console.log("Group List",this.listGroup)
+            } else {
+                this.toast("Failed on loading groups!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
     onConfirmBrand() {
     this.addBrandToServer();
     this.brandDlg.close();
@@ -280,6 +310,7 @@ typename:any='';
     onCreateManager() {
     this.managerDlg.open();
     }
+   
     checkValidation()
     {
         debugger;
@@ -490,6 +521,49 @@ typename:any='';
         var re = /^(?:[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
         return re.test(email);
     }
+    onConfirmGroupAdd() {
+        this.groupDlg.close();
+
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            Name: this.groupInfo.Name
+        };
+
+        let url;
+        if(this.actionType == 0) {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP;
+        } else {
+            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_GROUP;            
+            params['GroupId'] = this.groupInfo.Id;
+        }
+        console.log(params);
+        this.http.post(url, params).subscribe(response => {
+            debugger;
+            let result = response.json();
+            if(result.Success == true) {
+                if(this.actionType == 0) {
+                    this.toast("Success on add group!", "success");
+                } else {
+                    this.toast("Success on update group!", "success");
+                }
+                this.refreshgroupInfo();
+            } else {
+                if(this.actionType == 0) {
+                    this.toast("Failed on add group!", "danger");
+                } else {
+                    this.toast("Failed on update group!", "danger");
+                }
+            }
+            console.log(result);
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+  
+    onCancelGroupAdd() {
+        this.groupDlg.close();
+    }
 
     onCancelBrand() {
         this.brandDlg.close();
@@ -523,6 +597,9 @@ typename:any='';
     }
     addJobType(event :any){
         this.jobList =this.jobfilterSerach();
+    }
+    addGroup(event:any){
+        this.listGroup = this.groupfilter();
     }
 
     onCreateJobType(){
@@ -565,6 +642,21 @@ filterSearch() {
         });
         return list;
     }
+    groupfilter(){
+        let list = [];
+        this.groupList.map(item => {
+
+            if(this.searchOpt.name.length > 0 && item.group_name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+                return;
+            }
+ 
+            list.push(item);
+        });
+ 
+        return list;
+ 
+        return list;
+    }
     onCreateTechnician(){
         debugger;
         this.equipmentType = "HVAC";
@@ -578,6 +670,13 @@ filterSearch() {
         this.techDlg.close();
         console.log("onCancelTechnician");
     }
+    onCreateGroup() {
+        // debugger;
+        this.actionType = 0;
+        this.groupInfo.Name = "";
+
+        this.groupDlg.open();
+    }
 
     OnClick(click){
         if(click==1){
@@ -587,12 +686,16 @@ filterSearch() {
             this.onCreateJobType();
         }
         if(click== 3){
-            this.onCreateType();
+            this.onCreateGroup();
+          
         }
         if(click== 4){
-            this.onCreateManager();
+            this.onCreateType();
         }
         if(click== 5){
+            this.onCreateManager();
+        }
+        if(click== 6){
             this.onCreateTechnician();
         }
     }

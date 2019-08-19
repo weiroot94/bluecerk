@@ -55,7 +55,7 @@ export const navItems: NavData[] = [
   },
   {
     name: "Groups",
-    url: "/user",
+    url: "/group",
     icon: "icon-organization"
   },
   {
@@ -363,7 +363,7 @@ export const navTech: NavData[] = [
 // >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
     name: "Groups",
     url: "/group",
-    icon: "icon-user"
+    icon: "fa fa-users"
   },
   // {
   //   name: "Manager Groups",
@@ -435,12 +435,12 @@ export const navTech: NavData[] = [
   {
     name: "Customer List",
     url: "/customer",
-    icon: "icon-user"
+    icon: "icon-list"
   },
   {
     name: "Schedule",
     url: "/visitlist",
-     icon: "icon-user"
+     icon: "fa fa-calendar"
 },
   // {
   //   name: "Group",
@@ -454,12 +454,12 @@ export const navTech: NavData[] = [
   {
     name: "Purchased Tags",
     url: "/purchasedtag",
-    icon: "icon-list"
+    icon: "fa fa-tags"
   },
   {
     name: 'Buy Blue Tag',
     url: '/buytag',
-    icon: "icon-list"
+    icon: "icon-tag"
   },
 
   // {
@@ -498,7 +498,7 @@ export const navTech: NavData[] = [
  {
   name: "Company Inventory",
   url: '/inventory',
-  icon: "icon-list"
+  icon: "fa fa-wrench"
 },
   {
     title: true,
