@@ -9,7 +9,7 @@ import { StorageService } from '../../shared/storage/storage.service';
 })
 export class GroupManagersListComponent implements OnInit {
   groupId:any;
-  managers=[
+  members=[
     {no:"1",name:"test"},
     {no:"2",name:"tester"}
   ]

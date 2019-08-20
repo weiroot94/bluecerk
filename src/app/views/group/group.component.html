@@ -17,8 +17,8 @@
     <table class="table table-striped" [mfData]="listGroup" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <!-- <th style="width: 5%"></th>
-                <th style="width: 5%"></th> -->
+                <!-- <th style="width: 5%"></th>-->
+                <th style="width: 5%"></th> 
                 <th style="width: 5%"></th>
                 <th style="width: 5%;text-align: center;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
@@ -38,6 +38,7 @@
                 <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteGroup($event, item)" title="Delete Customer"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditGroup($event, item)" title="Edit Customer"></span></td> -->
                 <!-- <td class="text-right"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td> -->
+                <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Inventory" (click)="Inventory(item)" ></span></td>
                 <td style="text-align: center;"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td>
                 <td style="text-align: center;">{{item.No}}</td>
                 <td style="text-align: center;">{{item.group_name}}</td>

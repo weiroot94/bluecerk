@@ -7,7 +7,7 @@
                     <div class="control-caption">Select technician </div>
                 </div>
                 <div class="col-4">
-                    <input class="form-control" type="text"   [(ngModel)]="managername" (keyup)="addtechnician($event)" list="dynmicUserIds" id="autocomplete">
+                    <input class="form-control" type="text"   [(ngModel)]="techname" (keyup)="addtechnician($event)" list="dynmicUserIds" id="autocomplete">
                     <datalist id="dynmicUserIds">
                         <option *ngFor="let technicianLists of technicianList"> {{technicianLists.firstName}} {{technicianLists.lastName}}</option>
                     </datalist>

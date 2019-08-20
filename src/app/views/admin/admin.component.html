@@ -23,59 +23,6 @@
             </div>
         </div>
     </div>
-    <!-- <div class="row" style="display:flex;justify-content: center; margin: 20px 0px;" >
-        <div  class="col-4" >
-            <div class="card"  (mouseenter)="brandhovered = true" (mouseleave)="brandhovered = false"  [style.background-color]="brandhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                <div class="card-header">Add Brand</div>
-                <div class="card-body" style=" text-align: center;" (click)="onCreateBrand()">
-                    <i class="fa fa-tag" aria-hidden="true"></i> 
-                </div>
-            </div>
-        </div>
-    
-        <div  class="col-4"  >
-            <div class="card"  (mouseenter)="typehovered = true" (mouseleave)="typehovered = false"  [style.background-color]="typehovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                <div class="card-header">Add Job Type</div>
-                <div class="card-body" style=" text-align: center;" (click)="onCreateJobType()">
-                    <i class="fa fa-tag" aria-hidden="true"></i> 
-                </div>
-            </div>
-        </div>
-        <div  class="col-4"  >
-            <div class="card"  (mouseenter)="grouphovered = true" (mouseleave)="grouphovered = false"  [style.background-color]="grouphovered ? 'red' : 'white'" style="width: 21rem;margin:20px">
-                <div class="card-header">Add Equipment Type</div>
-                <div class="card-body" style=" text-align: center;" (click)="onCreateType()">
-                    <i class="fa fa-tag" aria-hidden="true"></i> 
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row" style="display:flex;justify-content: center; margin: 20px 0px;" >
-        <div  class="col-4" >
-            <div class="card"  (mouseenter)="managerhovered = true" (mouseleave)="managerhovered = false"  [style.background-color]="managerhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                <div class="card-header">Add Manager</div>
-                <div class="card-body" style=" text-align: center;" (click)="onCreateManager()">
-                    <i class="fa fa-tag" aria-hidden="true"></i> 
-                </div>
-            </div>
-        </div>
-    
-        <div  class="col-4"  >
-            <div class="card"  (mouseenter)="technicianhovered = true" (mouseleave)="technicianhovered = false"  [style.background-color]="technicianhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                <div class="card-header">Add Technicians</div>
-                <div class="card-body" style=" text-align: center;" (click)="onCreateTechnician()">
-                    <i class="fa fa-tag" aria-hidden="true"></i> 
-                </div>
-            </div>
-        </div> -->
-        <!-- <div  class="col-4"  > -->
-            <!-- <div class="card"  (mouseenter)="customerhovered = true" (mouseleave)="customerhovered = false"  [style.background-color]="customerhovered ? 'red' : 'white'" style="width: 18rem;margin:20px">
-                <div class="card-header">Add Customer</div>
-                <div class="card-body" style=" text-align: center;" (click)="onCreateType()">
-                    <i class="fa fa-tag" aria-hidden="true"></i> 
-                </div>
-            </div> -->
-        <!-- </div> -->
     
 
     <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
@@ -126,13 +73,11 @@
             <modal-body style="text-align:center;">
                 <div class="control-caption">Group Name   </div>
                     <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-                        <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="name" (keyup)="addGroup($event)" list="dynmicGroupIds" id="autocomplete">
+                        <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="groupInfo.Name" (keyup)="addGroup($event)" list="dynmicGroupIds" id="autocomplete">
                         <datalist id="dynmicGroupIds">
                                 <option *ngFor="let listGroups of listGroup">  {{listGroups.group_name}} </option>
-                            </datalist>
+                        </datalist>
                     </div>
-               
-        
             </modal-body>
         
             <modal-footer>

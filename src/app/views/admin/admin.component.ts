@@ -153,10 +153,11 @@ typename:any='';
             LastId: 0,
             Count: -1,
         };
-
+        console.log("params",params);
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
+            debugger;
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -274,6 +275,7 @@ typename:any='';
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
+            // Name: this.groupInfo.Name
         };
 
         console.log("Param", params);
@@ -400,8 +402,10 @@ typename:any='';
             Name: this.name,
             UserType: this.userType,
         }
+        console.log("brand param",params)
         let url;
         if(this.actionType == 0) {
+            debugger;
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
@@ -410,7 +414,9 @@ typename:any='';
         console.log("PARAMS", params);
 
         this.http.post(url, params).subscribe(response => {
+            debugger
             let result = response.json();
+            console.log("result",result);
             if(result.Success == true) {
                 if(this.actionType == 0) {
                     this.toast("Success on add type!", "success");
@@ -487,6 +493,7 @@ typename:any='';
         }
 
         let data = {
+            
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             Email: this.tech.Email,
@@ -499,7 +506,7 @@ typename:any='';
             Status:1
             
         };
-
+        debugger;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
@@ -522,8 +529,7 @@ typename:any='';
         return re.test(email);
     }
     onConfirmGroupAdd() {
-        this.groupDlg.close();
-
+       
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -539,7 +545,6 @@ typename:any='';
         }
         console.log(params);
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if(result.Success == true) {
                 if(this.actionType == 0) {
@@ -559,6 +564,7 @@ typename:any='';
         }, error => {
             this.toast("Error on http request!", "failed");
         });
+        this.groupDlg.close();
     }
   
     onCancelGroupAdd() {
@@ -646,7 +652,7 @@ filterSearch() {
         let list = [];
         this.groupList.map(item => {
 
-            if(this.searchOpt.name.length > 0 && item.group_name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+            if(this.searchOpt.groupname.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.groupname.toLowerCase()) == -1) {
                 return;
             }
  
@@ -654,8 +660,7 @@ filterSearch() {
         });
  
         return list;
- 
-        return list;
+
     }
     onCreateTechnician(){
         debugger;

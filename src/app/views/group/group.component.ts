@@ -230,4 +230,11 @@ export class GroupComponent {
      this.listGroup = this.filterSearch();
      console.log("grouplist------2",this.listGroup)
  }
+ Inventory(item){
+    this.storage.setValue('SEL_GROUP', item);
+    this.groupId=item.id
+    console.log("groupId",this.groupId)
+    // this.router.navigate(['/main/group-equipment']);
+     this.router.navigate(['/main/groupinventorylist',{'id':this.groupId}]);
+ }
 }

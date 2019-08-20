@@ -37,10 +37,8 @@ selTechManager: any = {"first_name":""};
   public items: any = [];
   public techList:any=[];
   public navItems :any;
-  public managername :any;
+  public techname :any;
   public technicianList: Array<any> = [];
-  public techManagerList: Array<any> = [];
-  techManagerDict: any = {};
   public config : ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
@@ -95,7 +93,8 @@ selTechManager: any = {"first_name":""};
         console.log("this.items",this.items)
         // console.log("navItemssuperadmin");
         // console.log(this.navItems);
-         this.refreshTechManager();
+    
+         this.refreshInfo()
 
     }
     refreshInfo() {
@@ -120,7 +119,8 @@ selTechManager: any = {"first_name":""};
                 this.techList = list;
                 // console.log(this.techList);
                 console.log("techList========", this.techList)
-                // this.technicianList=list;
+                this.technicianList=list;
+                console.log("technicianList========", this.technicianList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -128,41 +128,7 @@ selTechManager: any = {"first_name":""};
             this.toast("Error on http request!", "failed");
         });
     }
-    refreshTechManager() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            LastId: 0,
-            Count: -1,
-        };
-
-        let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if(result.Success == true) {
-                let list = result.Data;
-                list.map((item, index) => {
-                    list[index]['No'] = index + 1;
-                    list[index]['name'] = item.first_name + ' ' + item.last_name;
-                    list[index]['phonenumber'] = item.phone_number ;
-                });
-                this.techManagerList = list;
-                console.log("techManagerList========", this.techManagerList)
-                this.techManagerList.map(type => {
-                    this.techManagerDict[type.id] = type;
-                });
-                this.technicianList=list;
-                console.log("technicianList========", this.technicianList)
-                this.onChangeType(this.techManagerList[0].id);
-                console.log("Tech Manager Dict", this.techManagerDict);
-            } else {
-                this.toast("Failed on loading users!", "failed");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
+   
     public toast(text, type) {
         var toast: Toast = {
             type: type,
@@ -179,7 +145,7 @@ selTechManager: any = {"first_name":""};
         let list = [];
         this.techList.map(item => {
 
-            if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
                 return;
             }
 
@@ -191,8 +157,5 @@ selTechManager: any = {"first_name":""};
     addtechnician(event:any){
         this.technicianList = this.filterSearch();
     }
-    onChangeType(id) {
-        this.selTechManager = this.techManagerDict[id];
-        console.log("SELECTED TECH MANAGER", this.selTechManager);
-    }
+  
 }

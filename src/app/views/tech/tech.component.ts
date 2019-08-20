@@ -30,6 +30,7 @@ export class TechComponent {
         positionClass: 'toast-bottom-right'
     });
     managerFrom: FormGroup;
+    techname:any;
     public items: any = [];
     public manager: any = {
         FirstName: '',
@@ -49,7 +50,7 @@ export class TechComponent {
     selTechManager: any = {"first_name":""};
 
     searchOpt: any = {
-        name: '',
+        techname: '',
     };
     public technicianList: Array<any> = [];
 
@@ -99,6 +100,7 @@ export class TechComponent {
                 // console.log(this.techList);
                 console.log("techList========", this.techList)
                 this.technicianList=list;
+                console.log("technicianlist", this.technicianList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -295,7 +297,7 @@ export class TechComponent {
         let list = [];
         this.techList.map(item => {
  
-            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+            if(this.searchOpt.techname.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.techname.toLowerCase()) == -1) {
                 return;
             }
  
@@ -304,9 +306,9 @@ export class TechComponent {
  
         return list;
     }
-    onChangeSearchValue(name, value) {
+    onChangeSearchValue(techname, value) {
      if(value) {
-         this.searchOpt[name] = value;
+         this.searchOpt[techname] = value;
      }
  
      console.log("SEARCH OPT", this.searchOpt);
