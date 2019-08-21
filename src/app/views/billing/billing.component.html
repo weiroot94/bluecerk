@@ -1,59 +1,11 @@
-<!-- <div class="container"> -->
-<!-- <div class="content-heading">
-        <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button>
-    <br/>
-</div> -->
-        <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
-        <div  class="col-md-3" *ngFor="let historys of history">
-            <div class="card" style="width: 18rem;margin:20px" (click)="navigate(historys.href)" 
+  <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
+    <div  class="col-md-3" *ngFor="let historys of history">
+        <div class="card" style="width: 18rem;margin:20px" (click)="navigate(historys.href)" 
             (mouseenter)="historys.hovered = true" (mouseleave)="historys.hovered = false"  [style.background-color]="historys.hovered ? 'red' : 'white'" *ngIf= "historys.name != '' ? true : false " >
-                <div class="card-header">{{historys.name}}</div>
-                <div class="card-body" style=" text-align: center;">
-                    <i class="{{historys.i}}" aria-hidden="true"></i> 
-                
-                </div>
+            <div class="card-header">{{historys.name}}</div>
+            <div class="card-body" style=" text-align: center;">
+                <i class="{{historys.i}}" aria-hidden="true"></i> 
             </div>
         </div>
-        </div>
-    <!-- 
-        <div class="container">
-            <div class="table-responsive-sm" >
-      <div class="table-responsive-sm"  >
-          <table class="table table-striped">
-              <thead>
-                  <tr>
-                      <th class="center">#</th>
-                     
-                      <th>Unit (equipment info) </th>
-                      <th>Work Performed</th>
-                      <th class="center">Note</th>
-                      <th class="right">Technician name</th>
-                      <th class="right">Time of scan</th>
-                      <th class="right"></th>
-                  </tr>
-              </thead>
-              <tbody>
-                  <tr>
-                      <td class="center">1</td>
-                      <td class="left">Test</td>
-                      <td class="left">Completed</td>
-                      <td class="center">Tested</td>
-                      <td class="right">Tester</td>
-                      <td class="right">5:00 PM</td>
-                      <td class="right"> <button class="btn btn-block btn-success payment-btn" type="button" (click)="showReport()">View</button></td>
-                  </tr>
-                  <tr>
-                          <td class="center">2</td>
-                          <td class="left">Abc</td>
-                          <td class="left">Completed</td>
-                          <td class="center">Bcd</td>
-                          <td class="right">Tester</td>
-                          <td class="right">1:00 PM</td>
-                          <td class="right"> <button class="btn btn-block btn-success payment-btn" type="button" (click)="showReport()">View</button></td>
-                      </tr>
-              </tbody>
-  
-              </table>
-          </div>
-      </div> 
-    </div>-->
+    </div>
+</div>

@@ -11,8 +11,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { DragulaModule } from 'ng2-dragula';
 
-import { OrderByPosition } from "./orderByPosition.pipe";
-
 @NgModule({
   imports: [
     FormsModule,
@@ -26,7 +24,7 @@ import { OrderByPosition } from "./orderByPosition.pipe";
    DragulaModule,
    
   ],
-  declarations: [ DashboardComponent ,OrderByPosition],
+  declarations: [ DashboardComponent ],
   exports: [
 DashboardComponent
 ]

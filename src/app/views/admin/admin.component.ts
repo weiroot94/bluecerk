@@ -29,33 +29,18 @@ export class AdminComponent implements OnInit {
   roles=[
     {name :"Billing",href: "/main/billing" ,i:"fa fa-money"},
     {name :"Company Profile",href: "/company-profile", i:"fa fa-user fa fa-user-circle"} ,
-    // {name :"Inventory",href:"/inventory",i:"fa fa-list"} ,
     {name :"Roles",href:"/roles",i:"fa fa-user fa"} ,
-    // {name :"Add Brand",href:" this.brandDlg.open()",i:"fa fa-tag"} ,
-    // {name :"Add Job",href:"/visitlist",i:"fa fa-user fa"} ,
-    // {name :"Add Type",href:"/type",i:"fa fa-wrench"} ,
-    // {name :"",href:"",i:""} ,
     ]
-    add=[
-        {name :"Add Brand",click:1,i:"fa fa-tag"} ,
-        {name :"Add Job",click:2,i:"fa fa-user fa"} ,
-        {name :"Add Group",click:3,i:"fa fa-user fa"} ,
-        {name :"Add Equipment Type",click:4,i:"fa fa-wrench"} ,
-        {name :"Add Manager",click:5,i:"fa fa-user fa"} ,
-        {name :"Add Technician",click:6,i:"fa fa-wrench"} ,
-        {name :"",click:"",i:""} ,
-        // {name :"",click:"",i:""} ,
-      
-        
+add=[
+    {name :"Add Brand",click:1,i:"fa fa-tag"} ,
+    {name :"Add Job",click:2,i:"fa fa-user fa"} ,
+    {name :"Add Group",click:3,i:"fa fa-user fa"} ,
+    {name :"Add Equipment Type",click:4,i:"fa fa-wrench"} ,
+    {name :"Add Manager",click:5,i:"fa fa-user fa"} ,
+    {name :"Add Technician",click:6,i:"fa fa-wrench"} ,
+    {name :"",click:"",i:""}      
     ]
 
-
-// add=[
-//     {name :"Add Brand",click:"onCreateBrand()",i:"fa fa-tag"} ,
-//     {name :"Add Job",click:"onCreateJobType()",i:"fa fa-user fa"} ,
-//     {name :"Add Type",click:"onCreateType()",i:"fa fa-wrench"} ,
-//     {name :"",href:"",i:""} ,
-// ]
 actionType = 0;
 equipmentType: any = '';
 info: any = {};
@@ -109,7 +94,7 @@ items = [{'id':1, 'name':'Maintenance'},
 {'id':4, 'name': 'Installation'},
 {'id':5, 'name': 'Cleaning'},
 ];
-countries:any='';
+types:any='';
 typename:any='';
   constructor(    public colors: ColorsService,
     public http: Http,
@@ -359,7 +344,6 @@ typename:any='';
             Token: this.userInfo.getUserInfo('token'),
             Name: this.name,
         }
-
         console.log(params);
 
         let url;
@@ -476,7 +460,8 @@ typename:any='';
       });
       this.managerDlg.close();
     }
-  onConfirmTechnician(){
+
+    onConfirmTechnician(){
         if(this.tech.FirstName == '') {
             this.toast("Input valid first name!", "danger");
             return;
@@ -506,11 +491,9 @@ typename:any='';
             Status:1
             
         };
-        debugger;
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
         console.log(data);
         this.http.post(url, data).subscribe(response => {
-            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
@@ -617,16 +600,16 @@ typename:any='';
     onCancelJobType(){
         this.JobDlg.close();
     }
-filterSearch() {
-    let list = [];
-    this.allBrandList.map(item => {
-        if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
-            return;
-        }
-        list.push(item);
-    });
-    return list;
-} 
+    filterSearch() {
+        let list = [];
+        this.allBrandList.map(item => {
+            if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+                return;
+            }
+            list.push(item);
+        });
+        return list;
+    } 
 
     typefilterSearch(){
         let list = [];

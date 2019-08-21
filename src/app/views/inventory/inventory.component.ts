@@ -43,7 +43,6 @@ export class InventoryComponent implements OnInit {
   }
 
     refreshInfo() {
-      debugger;
       let params = {
           UserId: this.userInfo.getUserInfo('id'),
           Token: this.userInfo.getUserInfo('token'),
@@ -52,8 +51,7 @@ export class InventoryComponent implements OnInit {
       console.log("Param", params);
       
       let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
-      this.http.post(url, params).subscribe(response => {
-          debugger;
+      this.http.post(url, params).subscribe(response => {;
           let result = response.json();
           console.log(result);
           if(result.Success == true) {

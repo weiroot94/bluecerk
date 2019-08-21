@@ -14,11 +14,8 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
-// import { PdfmakeService } from 'ng-pdf-make/pdfmake/pdfmake.service';
-// import { Cell, Row, Table } from 'ng-pdf-make/objects/table';
 
 declare var pdfMake: any;
-
 
 @Component({
     selector: 'app-invoice',

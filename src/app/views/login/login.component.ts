@@ -81,7 +81,6 @@ export class LoginComponent implements OnInit {
             this.valForm.controls[c].markAsTouched();
         }
         if (this.valForm.valid) {
-            debugger;
             let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
             let body = {
                 Email: value.email,
@@ -100,7 +99,6 @@ export class LoginComponent implements OnInit {
             //let options = new RequestOptions({headers:header});
             this.http.post(apiURL, body, options).subscribe(response => {
                 console.log("response",response)
-                debugger;
                 this.y.Success= response['Success'];
                 this.y.Data=response['Data'];
                 
@@ -127,7 +125,6 @@ export class LoginComponent implements OnInit {
                         this.router.navigate(['/tech']);
                     }
                     else {
-                        debugger;
                         console.log("Admin Info", info);
                         if(info.type == -1) {
                             console.log("I am MAIN ADMIN");

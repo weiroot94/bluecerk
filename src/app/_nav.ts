@@ -472,10 +472,6 @@ export const navTech: NavData[] = [
   //   icon: "icon-envelope"
   // },
   // {
-  //   name: "Change password",
-  //   url: "/changepassword",
-  //   icon: "icon-envelope"
-  // },
   // {
   //   name: "Groups",
   //   url: "/group",
@@ -514,10 +510,7 @@ export const navTech: NavData[] = [
   //   name: "Roles",
   //   url: "/roles",
 // =======
-  //   name: "Change password",
-  //   url: "/changepassword",
-  //   icon: "icon-envelope"
-  // },
+
   // {
   //   name: "Groups",
   //   url: "/group",

@@ -12,46 +12,32 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material';
-
-import * as AWS from 'aws-sdk/global';
-import * as S3 from 'aws-sdk/clients/s3';
 import { Location } from '@angular/common';
-
-
-
-
 @Component({
     selector: 'app-generate-invoice',
     templateUrl: './generate-invoice.component.html',
     styleUrls: ['./generate-invoice.component.scss']
 })
 export class GenerateInvoiceComponent {
-
-   toasterService: ToasterService;
-  Unitname:'';
-   Unit:'';
-   Work:''
-Work_Performed:'';
-Note:'';
- note:'';
-
- TechName:'';
-  techname:'';
-
-  Time:'';
-  time:'';
-  isDisplay=false;
-
-
     @ViewChild('equipmentDlg') equipmentDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     @ViewChild('fileInput') fileInput: ElementRef;
     @ViewChild('productImg') productImg: ElementRef;
 
+    toasterService: ToasterService;
+    Unitname:'';
+    Unit:'';
+    Work:''
+    Work_Performed:'';
+    Note:'';
+    note:'';
+    TechName:'';
+    techname:'';
+    Time:'';
+    time:'';
+    isDisplay=false;
     valForm1: FormGroup;
     
-
-
     constructor(
         public http: Http,
         private route: ActivatedRoute,

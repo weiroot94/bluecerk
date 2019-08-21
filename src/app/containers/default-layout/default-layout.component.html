@@ -1,59 +1,43 @@
 <app-header   [sidebarToggler]=false [asideMenuToggler]=false
-  [navbarBrandRouterLink]="['/dashboard']"
-  [fixed]="true"
-  [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo'}"
-  [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo'}"
-  [sidebarToggler]="'lg'">
-  <!-- <ul class="nav navbar-nav d-md-down-none">
-    <li class="nav-item px-3">
-      <a class="nav-link" href="#">Dashboard</a>
-    </li>
-    <li class="nav-item px-3">
-      <a class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
-    </li> -->
-    <!-- <li class="nav-item px-3">
-      <a class="nav-link" href="javascript:void(0);" (click)="logOut()">Logout</a>
-    </li>
-  
-  </ul> -->
-  <div class="search-container">
-    <form action="/action_page.php">
-      <input type="text" placeholder="Search.." name="search">
-      <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
-    </form>
-  </div>
-
-  <a  style="font-size: 19px;margin-right: 12px;" class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
-
-  <div dropdown > 
-    <a dropdownToggle role="button"  class=" dropdown-toggle">   
-      <i class="cui-bell" aria-hidden="true"  style="font-size: 22px;margin-right: 20px;"> </i>
-      <i class="icon-settings" style="font-size: 22px;margin-right: 20px;" ma></i>
-    </a> 
-    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" style="min-width: 141px;margin: 0px 59px 0"  >
-      <li role="menuitem" class="custommenu"><a class="nav-link" href="javascript:void(0);" (click)="logOut()"><i class="fa fa-lock"></i> Logout</a></li>
-    </ul> 
-  </div> 
-<!--  
-  <li class="nav-item dropdown" dropdown placement="bottom right">
-      <a class="nav-link nav-item dropdown" data-toggle="dropdown" href="#" role="button" aria-haspopup="true"  aria-expanded="false"  dropdownToggle (click)="false">
-          <i class="icon-settings" style="font-size: 22px;margin-right: 20px;"></i>
-      </a>
-      <div class="dropdown-menu dropdown-menu-right" *dropdownMenu aria-labelledby="simple-dropdown">
-        <div class="dropdown-header text-center"><strong>Account</strong></div>
+    [navbarBrandRouterLink]="['/dashboard']"
+    [fixed]="true"
+    [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo'}"
+    [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo'}"
+    [sidebarToggler]="'lg'">
+    <!-- <ul class="nav navbar-nav d-md-down-none">
+      <li class="nav-item px-3">
+        <a class="nav-link" href="#">Dashboard</a>
+      </li>
+      <li class="nav-item px-3">
+        <a class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
+      </li> -->
+      <!-- <li class="nav-item px-3">
         <a class="nav-link" href="javascript:void(0);" (click)="logOut()">Logout</a>
-      
-        <a class="dropdown-item nav-link" href="javascript:void(0)" (click)="logOut()"><i class="fa fa-lock"></i> Logout</a>
-      </div>
-    </li> -->
+      </li>
+    
+    </ul> -->
+    <div class="search-container">
+      <form action="/action_page.php">
+        <input type="text" placeholder="Search.." name="search">
+        <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
+      </form>
+    </div>
 
-  <!-- <div>
-      <i class="icon-settings" style="font-size: 22px;margin-right: 20px;"></i>
-      
-  </div> -->
-  <div>
+    <a style="font-size: 19px;margin-right: 12px;" class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
+
+    <div dropdown > 
+      <a dropdownToggle role="button"  class=" dropdown-toggle">   
+        <i class="cui-bell" aria-hidden="true"  style="font-size: 22px;margin-right: 20px;"> </i>
+        <i class="icon-settings" style="font-size: 22px;margin-right: 20px;" a></i>
+      </a> 
+      <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" style="min-width: 141px;margin: 0px 59px 0"  >
+        <li role="menuitem" class="custommenu"><a class="nav-link" href="javascript:void(0);" (click)="logOut()"><i class="fa fa-lock"></i> Logout</a></li>
+      </ul> 
+    </div> 
+
+    <div>
         <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
-  </div>
+    </div>
 </app-header>    
 <div class="app-body">
   <app-sidebar [fixed]="true" [display]="'lg'">
@@ -63,24 +47,21 @@
   <!-- Main content -->
   <main class="main">
    <!-- Breadcrumb -->
-   
     <cui-breadcrumb  style="font-size: 17px;">
-       <button mat-button  style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;" (click)="goBack()" >Back</button></cui-breadcrumb>
+      <button mat-button  style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;" (click)="goBack()" >Back</button>
+    </cui-breadcrumb>
        
     <div class="container-fluid">
       <router-outlet></router-outlet>
     </div>
   </main>
-  <app-aside [fixed]="true" [display]="false">
-
-  </app-aside>
+  <app-aside [fixed]="true" [display]="false"></app-aside>
 </div>   
 <!-- <app-footer>
   <span><a href="https://coreui.io/pro/angular/">CoreUI Pro</a> &copy; 2018 creativeLabs.</span>
   <span class="ml-auto">Powered by <a href="https://coreui.io/pro/angular">CoreUI Pro for Angular</a></span>
 </app-footer> -->
 <app-footer>
- 
   <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
   <span class="ml-auto" style="text-align: center">Phone:512-846-6035 </span>
   <span class="ml-auto" style="margin-right: 130px"><a href="https://info@dasolgroup.com">info@dasolgroup.com</a></span>

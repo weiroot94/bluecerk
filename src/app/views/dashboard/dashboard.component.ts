@@ -1,6 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { DragulaService } from 'ng2-dragula';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import dragula from 'dragula';
 @Component({
   templateUrl: 'dashboard.component.html',
@@ -8,7 +9,6 @@ import dragula from 'dragula';
 })
 
 export class DashboardComponent{
-
   items=[
     {name :"Group",link:"Group Link",href: "/group" ,i:"fa fa-users"},
   {name :"Technicians",link:"Technician List Link",href: "/tech", i:" fa fa-user"} ,
@@ -27,9 +27,23 @@ export class DashboardComponent{
 hovered: boolean;
 
   constructor(private dragulaService: DragulaService) {
+
+
+    this.dragulaService.drop.subscribe(value => {
+      //Bag       
+      console.log(value[0]);
   
-   
+      // What is moved
+      console.log(value[1]);
+      
+      // Destination
+      console.log(value[2]);
+      
   
+      // Origin
+      console.log(value[3]);
+     
+  });
     // dragulaService.setOptions('second-bag', {
     //   moves: function (el, container, handle) {
     //     return handle.className === 'card-header drag';
@@ -95,57 +109,10 @@ hovered: boolean;
 //     const [e, el, container] = args;
 //     this.removeClass(el, 'ex-over');
 //   }
- 
-  
 }
+
 navigate(url){
   window.location.href=url;
  }
 
-  // dropped: EventEmitter<CdkDragDrop<T, any>> = 
-  //   new EventEmitter<CdkDragDrop<T, any>>();
-
-  // items:any[]=[{name :"Group",link:"Group Link",href: "/group"},
-  //               {name :"Technician List",link:"Technician List Link",href: "/tech"} ,
-  //               {name :"Manager List",link:"Manager List Link",href:"/manager"} ,
-  //               {name :"Equipment Type",link:"Equipment Type",href:"/type"} ,
-  //               {name :"Customer Equipment List",link:"Customer Equipment Lnk",href:"/equipment"} ,
-  //               {name :"Customer List",link:"Customer List Link",href:"/user"},
-  //               {name :"Purchased Tags",link:"Purchased Tags link",href:"/user"} ,
-  //               {name :"Bug Blue Tag",link:"Bug Blue Tag Link",href:"/buytag"} ,
-  //             ]
-
-// itemcol:any[]=[{name :"Equipment Type",link:"Equipment Type",href:"/type"} ,
-//                 {name :"Customer Equipment List",link:"Customer Equipment Lnk",href:"/equipment"} ,
-//                 {name :"Customer List",link:"Customer List Link",href:"/user"}
-//               ]
-
-// itemcol1:any[]=[ {name :"Purchased Tags",link:"Purchased Tags link",href:"/user"} ,
-//                 {name :"Bug Blue Tag",link:"Bug Blue Tag Link",href:"/buytag"} ,
-              // ]
-  // ngOnInit(): void { }
-  // dropped(event: CdkDragDrop<string[]>) {
-  //   moveItemInArray(
-  //      this.items, 
-  //      event.previousIndex, 
-  //      event.currentIndex
-  //     );
-  //   }
-
-  // dropped(event: CdkDragDrop<string[]>) {
-  //   if (event.previousContainer === event.container) {
-  //    moveItemInArray(
-  //      event.container.data, 
-  //       event.previousIndex, 
-  //       event.currentIndex
-  //    );
-  //   } else {
-  //     transferArrayItem(
-  //      event.previousContainer.data,
-  //      event.container.data,
-  //      event.previousIndex,
-  //      event.currentIndex
-  //    );
-  //  }
-  // }
 }

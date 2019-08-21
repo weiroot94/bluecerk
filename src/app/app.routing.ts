@@ -124,11 +124,6 @@ export const routes: Routes = [
         path: 'profile',
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
-
-      {
-        path: 'changepassword',
-        loadChildren: './views/changepassword/changepassword.module#ChangepasswordModule'
-      },
       // {
       //   path: 'group',
       //   loadChildren: './views/group/group.module#GroupModule'
@@ -149,7 +144,6 @@ export const routes: Routes = [
         path: 'inventory',
         loadChildren: './views/inventory/inventory.module#InventoryModule'
       },
-      
 
       {
         path: 'roles',
@@ -171,9 +165,6 @@ export const routes: Routes = [
         path: 'admin',
         loadChildren: './views/admin/admin.module#AdminModule'   
       },
-      
-         
-     
     ]       
   }
 ];

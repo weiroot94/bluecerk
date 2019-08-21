@@ -3,8 +3,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
  import { EnvVariables } from '../../service/env-variables';
@@ -25,9 +23,7 @@ export class BuyTagComponent {
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-
     public tagList: Array<any> = [];
-    
     addressForPayment = "";
     cityForPayment = "";
     stateForPayment = "";

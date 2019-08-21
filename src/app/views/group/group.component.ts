@@ -50,7 +50,6 @@ export class GroupComponent {
     }
 
     refreshInfo() {
-        debugger;
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -60,7 +59,6 @@ export class GroupComponent {
         
         let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             console.log(result);
             if(result.Success == true) {
@@ -96,11 +94,10 @@ export class GroupComponent {
         this.groupId=item.id
         console.log("groupId",this.groupId)
         // this.router.navigate(['/main/group-equipment']);
-         this.router.navigate(['/main/groupmanagerlist',{'id':this.groupId}]);
+         this.router.navigate(['/main/grouptechnicianlist',{'id':this.groupId}]);
     }
 
     onCreateGroup() {
-        debugger;
         this.actionType = 0;
         this.groupInfo.Name = "";
 

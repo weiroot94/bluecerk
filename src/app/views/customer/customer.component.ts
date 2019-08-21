@@ -3,15 +3,12 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-
-//import{ UserComponent } from './user.'
  import { CustomerRoutingModule } from './customer-routing.module';
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
  import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
-import { threadId } from 'worker_threads';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
  import { Location } from '@angular/common';
 
@@ -108,13 +105,11 @@ export class CustomerComponent {
             let result = response.json();
         //   if(result.Success==true)
         if(response.status== 200)
-           {
-            // this.toast("Success on adding of User!", "success");        
+           {        
             this.toast("Customer Added Successfully", "success");
             this.onCancelCustomer();
             this.refreshInfo(1);
            }
-            // console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
@@ -211,7 +206,6 @@ export class CustomerComponent {
         console.log()                                 
         console.log(this.customer.status);
          if(this.customer.status==0){
-            debugger;
             this.customer.status=1;
          }
          else{   
@@ -344,22 +338,4 @@ export class CustomerComponent {
     onConfirmEditCustomer(){
         
     }
-    // activestatus(){
-    //     // this.teststatus =! this.status;
-    //     // this.customer=item.status;
-    //     console.log("teststatus------",  this.teststatus)
-    //     if(this.teststatus==1)
-    //     {
-    //        this.teststatus==0
-    //         this.isActive=true;
-    //         console.log("status --------",this.teststatus)
-    //         console.log("isActve",this.isActive)
-    //     }
-    //     else if(this.teststatus==0){
-    //         this.teststatus==1
-    //         this.isActive=false;
-    //         console.log("status==0-------",this.status)
-    //         console.log("isActve",this.isActive)   
-    //     }                     
-    // }
 }
