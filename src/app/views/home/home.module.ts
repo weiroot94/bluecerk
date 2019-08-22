@@ -43,6 +43,7 @@ import { BillingInvoiceComponent } from '../billing-invoice/billing-invoice.comp
 import { GroupTechnicianListComponent } from '../group-technician-list/group-technician-list.component';
 import { RolemanagerlistComponent } from '../rolemanagerlist/rolemanagerlist.component';
 import { GroupInventoryListComponent } from '../group-inventory-list/group-inventory-list.component';
+import {ViewGroupTechnicianComponent} from '../view-group-technician/view-group-technician.component';
 
 
 const routes: Routes = [
@@ -76,7 +77,8 @@ const routes: Routes = [
  {path:"roletechinicianlist",component:RoleTechinicianListComponent},
  {path:"grouptechnicianlist",component:GroupTechnicianListComponent},
  {path:"rolemanagerlist" , component: RolemanagerlistComponent},
- {path:"groupinventorylist" , component: GroupInventoryListComponent}
+ {path:"groupinventorylist" , component: GroupInventoryListComponent},
+ {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent}
 ];
 
 @NgModule({
@@ -124,7 +126,8 @@ GroupTechnicianListComponent,
     //EmailScheduleComponent,
     RoleTechinicianListComponent,
     RolemanagerlistComponent,
-    GroupInventoryListComponent
+    GroupInventoryListComponent,
+    ViewGroupTechnicianComponent
   ],
   providers: [UserService, StorageService],
   exports: [RouterModule]

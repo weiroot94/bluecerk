@@ -1,14 +1,20 @@
 <div class="content-heading">
+       
     <div style= "text-align: center;">
+        <p style="font-size: 20px;float: left;"> <strong >Group Name :</strong> {{GroupName}}</p> 
         <button class="custom-search"> 
             <input class="form-control" [(ngModel)]="searchOpt.techname" (input)="onChangeSearchValue('techname',searchOpt.techname)" placeholder="Search" style="text-align: center;height: 45px;">
         </button>
         <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateTechnician()">Add Technician</button>
+        
     </div>
+    
 </div>
 <br/>
 <div class="panel panel-default custom-size">
 <div class="panel-heading">
+<strong>Manager Name:</strong> Tester
+
     <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{technicianList?.length}}</strong> Technicians</div>
   <br/>
 </div>
@@ -16,6 +22,7 @@
     <thead>
         <tr>
             <th style="width: 5%"></th>
+
             <th style="width: 5%;text-align: center" >
                 <mfDefaultSorter by="No">No.</mfDefaultSorter>
             </th>
@@ -44,8 +51,7 @@
                 <td style="width: 20%;text-align: center"></td>
             </tr> -->
         <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-            <td class="text-right"><span *ngIf=" isAdmin == -1 ? true: false" class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td>
-            <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td> -->
+            <td style="text-align: center;"><span class="fa fa-info-circle" (click)="onInfo(item)"  style="font-size: 20px;color: brown;"  tooltip="View Technician"></span></td>
             <td style="text-align: center; ">{{item.No}}</td>
             <td style="text-align: center;">{{item.name}}</td>
             <td style="text-align: center;">{{item.email}}</td>
@@ -106,7 +112,7 @@
     <button class="btn btn-danger" (click)=" onCancelTechnician()">Cancel</button>
 </modal-footer>
 </modal>
-
+<!-- 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
 <modal-header class="modelHeader">
         <h4>Update Technician</h4>
@@ -121,4 +127,4 @@
     <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
     <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
 </modal-footer>
-</modal>
+</modal> -->

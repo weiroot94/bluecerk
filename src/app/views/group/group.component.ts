@@ -21,6 +21,7 @@ export class GroupComponent {
     @ViewChild('groupDlg') groupDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     groupId:any;
+    groupName:any;
     actionType = 0;
     groupInfo: any = {};
     isAdmin=0;
@@ -92,9 +93,11 @@ export class GroupComponent {
         evt.stopPropagation();
         this.storage.setValue('SEL_GROUP', item);
         this.groupId=item.id
+        this.groupName = item.group_name
         console.log("groupId",this.groupId)
+        console.log("groupName",this.groupName)
         // this.router.navigate(['/main/group-equipment']);
-         this.router.navigate(['/main/grouptechnicianlist',{'id':this.groupId}]);
+         this.router.navigate(['/main/grouptechnicianlist',{'id':this.groupId,'groupName':this.groupName}]);
     }
 
     onCreateGroup() {
@@ -233,5 +236,8 @@ export class GroupComponent {
     console.log("groupId",this.groupId)
     // this.router.navigate(['/main/group-equipment']);
      this.router.navigate(['/main/groupinventorylist',{'id':this.groupId}]);
+ }
+ getId(){
+     return this.groupId;
  }
 }

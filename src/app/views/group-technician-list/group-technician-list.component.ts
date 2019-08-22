@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
+import { GroupComponent } from '../group/group.component';
 
 @Component({
   selector: 'app-group-technician-list',
@@ -22,7 +23,8 @@ export class GroupTechnicianListComponent {
 
   @ViewChild('addDlg') addDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-
+    GroupId:'';
+    GroupName:'';
     equipmentType: any = '';
     public techList: Array<any> = [];
     public techManagerList: Array<any> = [];
@@ -62,8 +64,14 @@ export class GroupTechnicianListComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,private location: Location
+        fb: FormBuilder,private location: Location,
+      
     ) {
+        this.GroupId = this.route.snapshot.params.id;
+        console.log("GroupId",this.GroupId)
+        this.GroupName = this.route.snapshot.params.groupName;
+        console.log("group name",this.GroupName)
+
         this.equipmentType = 'HVAC';
         this.refreshInfo();
         this.managerFrom = fb.group({
@@ -231,55 +239,6 @@ export class GroupTechnicianListComponent {
         var re = /^(?:[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
         return re.test(email);
     }
-
-    onDelete(item) {
-        this.manager = item;
-        this.confirmDlg.open();
-    }
-
-    onConfirmDelete() {
-        this.confirmDlg.close();;
-        console.log(this.manager.status);
-         if(this.manager.status==0){
-            this.manager.status=1;
-         }
-         else{   
-            this.manager.status=0;
-         }   
-         console.log(this.manager.status);   
-
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            TechId: this.manager.id,
-            Status:this.manager.status,
-        };
-
-        console.log(params);
-
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
-
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
-                this.toast("Technician Updated Sucessfully!", "success");
-                // this.toast("Success on delete technician!", "success");
-                this.refreshInfo();
-            } else {
-                this.toast("Failed to Update Technician !", "danger");
-                // this.toast("Failed on add delete technician!", "danger");
-            }
-            console.log("tech result",result);
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
-
-    onCancelDelete() {
-        this.confirmDlg.close();        
-    }
-
     public toast(text, type) {
         var toast: Toast = {
             type: type,
@@ -289,9 +248,6 @@ export class GroupTechnicianListComponent {
         
         this.mdToast.pop(toast);
     }
-    goBack() {
-        this.location.back();
-      }
       filterSearch() {
         let list = [];
         this.techList.map(item => {
@@ -315,5 +271,8 @@ export class GroupTechnicianListComponent {
      // Do Search function..
      this.technicianList = this.filterSearch();
      console.log("technician list-----2",this.technicianList)
+ }
+ onInfo(item){
+     this.router.navigate(['/main/viewgrouptechnician'])
  }
 }
