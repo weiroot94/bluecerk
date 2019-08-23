@@ -307,14 +307,14 @@ export class TechComponent {
         return list;
     }
     onChangeSearchValue(techname, value) {
-     if(value) {
-         this.searchOpt[techname] = value;
-     }
- 
-     console.log("SEARCH OPT", this.searchOpt);
- 
-     // Do Search function..
-     this.technicianList = this.filterSearch();
-     console.log("technician list-----2",this.technicianList)
- }
+        if(value) {
+            this.searchOpt[techname] = value;
+        }
+
+        console.log("SEARCH OPT", this.searchOpt);
+
+        // Do Search function..
+        this.technicianList = this.filterSearch();
+        console.log("technician list-----2",this.technicianList)
+    }
 }

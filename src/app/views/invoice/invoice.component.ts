@@ -127,7 +127,6 @@ export class InvoiceComponent {
                 }
             }]
         };
-
         pdfMake.createPdf(docDefinition).download(this.name + ' report.pdf');
     }
 
@@ -143,7 +142,6 @@ export class InvoiceComponent {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -155,8 +153,7 @@ export class InvoiceComponent {
             type: type,
             title: text,
             showCloseButton: true
-        };
-        
+        };        
         this.mdToast.pop(toast);
     }
 }

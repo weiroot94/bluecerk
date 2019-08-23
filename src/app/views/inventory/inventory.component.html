@@ -1,21 +1,21 @@
 <div class="panel panel-default custom-size">
-  <div class="panel-heading">
-      <div>
-        <div class="row" >
-          <div class="col-2" style="text-align: center">
-              <div class="control-caption">Select Group</div>
-          </div>
-            <div class="col-4">
-              <input class="form-control" type="text"   [(ngModel)]="groupname"  (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete">
-              <!-- <datalist id="dynmicUserIds">
-                  <option *ngFor="let groupLists of InventGroupList"> {{groupLists.group_name}}</option>
-              </datalist> -->
+    <div class="panel-heading">
+        <div>
+            <div class="row" >
+            <div class="col-2" style="text-align: center">
+                <div class="control-caption">Select Group</div>
+            </div>
+                <div class="col-4">
+                <input class="form-control" type="text"   [(ngModel)]="groupname"  (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete">
+                <!-- <datalist id="dynmicUserIds">
+                    <option *ngFor="let groupLists of InventGroupList"> {{groupLists.group_name}}</option>
+                </datalist> -->
+                </div>
             </div>
         </div>
     </div>
-  </div>
 
-  <table class="table table-striped" [mfData]="inventoryName" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="inventoryName" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
           <tr>
             <th style="width: 20%;text-align: center;" >
@@ -38,13 +38,11 @@
       </tbody>
       <tfoot>
           <tr>
-              <td colspan="5">
-                  <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
-              </td>
+            <td colspan="5">
+                <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+            </td>
           </tr>
       </tfoot>
-  </table>
-
+    </table>
   <!-- <toaster-container [toasterconfig]="config"></toaster-container> -->
-
 </div>

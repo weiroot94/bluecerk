@@ -3,8 +3,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
  import { EnvVariables } from '../../service/env-variables';
@@ -51,15 +49,15 @@ export class PurchasedTagComponent implements OnInit {
       console.log("isAdmin",this.isAdmin)
   }
 
-  ngOnInit() {
+    ngOnInit() {
       this.addressForPayment = this.userInfo.getUserInfo('card_street');
       this.cityForPayment = this.userInfo.getUserInfo('card_city');
       this.stateForPayment = this.userInfo.getUserInfo('card_state');
       this.zipForPayment = this.userInfo.getUserInfo('card_zip_code');
       this.buyTagCnt = 0;
-  }
+    }
 
-  getPurchasedTags() {
+    getPurchasedTags() {
       this.curTagCnt = 0;
       let params = {
           UserId: this.userInfo.getUserInfo('id'),
@@ -79,9 +77,9 @@ export class PurchasedTagComponent implements OnInit {
       }, error => {
           this.toast("Error on http request!", "failed");
       });
-  }
+    }
 
-  onBuyTag() {
+    onBuyTag() {
       var inputs = document.querySelectorAll('input.field');
       Array.prototype.forEach.call(inputs, function(input) {
           input.addEventListener('focus', function() {
@@ -99,16 +97,15 @@ export class PurchasedTagComponent implements OnInit {
           });
       });
       this.buyDlg.open();
-  }
+    }
 
-  onConfirmBuy() {
+    onConfirmBuy() {
       var customerId = this.userInfo.getUserInfo('account_id');
       if(customerId == '') {
           this.toast("Please attach your card first!", "failed");
           return;
       }
-
-      let params = {
+        let params = {
           UserId: this.userInfo.getUserInfo('id'),
           Token: this.userInfo.getUserInfo('token'),
           Customer: customerId,
@@ -119,42 +116,37 @@ export class PurchasedTagComponent implements OnInit {
           City: this.cityForPayment,
           State: this.stateForPayment,
           ZipCode: this.zipForPayment,
-      };
+        };
 
-      let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_TAG_CHARGE;
-      this.http.post(url, params).subscribe(response => {
+        let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_TAG_CHARGE;
+        this.http.post(url, params).subscribe(response => {
           let result = response.json();
           console.log("TAG BUY  Result", result);
-          if(result.code == 201) {
+            if(result.code == 201) {
               this.toast("Success on purchase tag!", "success");
               this.buyDlg.close();
               this.getPurchasedTags();
-          } else {
+            } else {
               this.toast("Failed on purchase tag!", "failed");
-          }
-      }, error => {
+            }
+        }, error => {
           this.toast("Error on http request!", "failed");
-      });
-  }
-
-  onCancelBuy() {
-      this.buyDlg.close();
-  }
-
-  public toast(text, type) {
-      var toast: Toast = {
-          type: type,
-          title: text,
-          showCloseButton: true
-      };
-      
-      this.mdToast.pop(toast);
-  }
-  goToInvoice(){
-      this.router.navigate(['/main/taginvoice']);
-  }
-  goBack() {
-      this.location.back();
+        });
     }
-  
+
+    onCancelBuy() {
+        this.buyDlg.close();
+    }
+
+    public toast(text, type) {
+        var toast: Toast = {
+            type: type,
+            title: text,
+            showCloseButton: true
+        };
+        this.mdToast.pop(toast);
+    }
+    goToInvoice(){
+        this.router.navigate(['/main/taginvoice']);
+    }
 }

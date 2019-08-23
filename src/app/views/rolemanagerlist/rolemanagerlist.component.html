@@ -22,30 +22,22 @@
                     <mfDefaultSorter by="name">Functionility</mfDefaultSorter>
                 </th>
                 <th style="width: 15%;text-align: center;">
-                        <mfDefaultSorter by="name">View</mfDefaultSorter>
+                    <mfDefaultSorter by="name">View</mfDefaultSorter>
                 </th>
                 <th style="width: 15%;text-align: center;">
-                        <mfDefaultSorter by="name">Add / Edit</mfDefaultSorter>
+                    <mfDefaultSorter by="name">Add / Edit</mfDefaultSorter>
                 </th>    
-                <!-- <th style="width: 15%;text-align: center;">
-                        <mfDefaultSorter by="name">Delete</mfDefaultSorter>
-                </th> -->
             </tr>
         </thead> 
         <tbody>
             <tr  class="line-hover"  *ngFor="let navItem of items " >
-                <!-- <td class="text-right">{{navItems.name}}</td> -->
-                 <td style="width: 5%; text-align: center;" >{{navItem.name}}</td>
-                 <td style="width: 15%;text-align: center;">
-                        <input type="checkbox" value="" name="View" />
+                <td style="width: 5%; text-align: center;" >{{navItem.name}}</td>
+                <td style="width: 15%;text-align: center;">
+                    <input type="checkbox" value="" name="View" />
                 </td>
                 <td style="width: 15%;text-align: center;">
-                        <input type="checkbox" value="" name="Add" />
+                    <input type="checkbox" value="" name="Add" />
                 </td>
-                <!-- <td style="width: 15%;text-align: center;">
-                        <input type="checkbox" value="" name="Delete" />
-                </td>
-         -->
                 <td></td> 
             </tr>
         </tbody>
@@ -57,7 +49,5 @@
             </tr>
         </tfoot>
     </table>
-
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>

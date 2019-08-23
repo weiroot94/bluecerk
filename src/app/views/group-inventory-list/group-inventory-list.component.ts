@@ -10,8 +10,6 @@ export class GroupInventoryListComponent implements OnInit {
                   {name:"Pc Beta",type:"A3",group:"GroupB"}
                ]
   constructor() { }
-
   ngOnInit() {
   }
-
 }

@@ -57,25 +57,19 @@ export class GenerateInvoiceComponent {
             'time': [null, Validators.required],
         });
     }
-
     showReport(){
         this.router.navigate(['/main/invoice']);
     }
-
-    goBack() {
-        this.location.back();
-      }
-      save(){
-           this.isDisplay = true;
-          this.Unit=this.Unitname;
-          this.Work=this.Work_Performed;
-          this.Note=this.note;
-          this.TechName=this.techname;
-          this.Time=this.time;
-
-      }
-      cancel(){
-        this.isDisplay = false;
-      }
+    save(){
+        this.isDisplay = true;
+        this.Unit=this.Unitname;
+        this.Work=this.Work_Performed;
+        this.Note=this.note;
+        this.TechName=this.techname;
+        this.Time=this.time;
+    }
+    cancel(){
+    this.isDisplay = false;
+    }
     
 }

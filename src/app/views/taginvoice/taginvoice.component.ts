@@ -3,20 +3,11 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
-import * as AWS from 'aws-sdk/global';
-import * as S3 from 'aws-sdk/clients/s3';
-// import { PdfmakeService } from 'ng-pdf-make/pdfmake/pdfmake.service';
-// import { Cell, Row, Table } from 'ng-pdf-make/objects/table';
-
 declare var pdfMake: any;
 
 @Component({
@@ -42,22 +33,8 @@ export class TaginvoiceComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        // private pdfmake: PdfmakeService
     ) {
-        // //-----get timezone
-        // const timeZoneOffset = new Date().getTimezoneOffset();
-        // this.hourOffset = -(timeZoneOffset / 60);
-        // console.log("UTC", this.hourOffset);
-
-        // let id = this.storage.getValue('REPORT_ID');
-        // this.flag = this.storage.getValue('REPORT_FLAG');
-        // this.name = this.storage.getValue('REPORT_NAME');
-        // console.log("REPORT FLAG", this.flag);
-        // if(id && this.flag) {
-        //     this.refreshInfo(this.flag, id);
-        // } else {
-        //     this.router.navigate(['/main/gym']);
-        // }
+        
     }
 
     refreshInfo(flag, id) {
@@ -157,8 +134,6 @@ export class TaginvoiceComponent {
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
 }
-

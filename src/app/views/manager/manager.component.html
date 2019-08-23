@@ -1,12 +1,10 @@
 <div class="content-heading">
-        <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
-        <div style= "text-align: center;">
-                <button class="custom-search"> 
-                    <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;height: 45px;">
-                </button>
-                <button class="btn btn-success"  *ngIf=" isAdmin == -1 ? true: false" style="float: right;"  (click)="onCreateManager()">Add Manager</button>
-        </div>
-    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
+    <div style= "text-align: center;">
+        <button class="custom-search"> 
+            <input class="form-control" [(ngModel)]="searchOpt.managername" (input)="onChangeSearchValue('managername',searchOpt.managername)" placeholder="Search" style="text-align: center;height: 45px;">
+        </button>
+        <button class="btn btn-success"  *ngIf=" isAdmin == -1 ? true: false" style="float: right;"  (click)="onCreateManager()">Add Manager</button>
+    </div>
 </div>
 <br/>
 <div class="panel panel-default custom-size">
@@ -59,9 +57,7 @@
             </tr>
         </tfoot>
     </table>
-
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>
 
 <modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
@@ -139,9 +135,7 @@
             (data)="refreshList($event)" 
             placeholder="No selection">
         </ng-select> -->
-
     </modal-body>
-
     <modal-footer>
         <button class="btn btn-success" (click)="checkValidation()">OK</button>
         <button class="btn btn-danger" (click)="onCancelManager()">Cancel</button>
@@ -149,15 +143,15 @@
 </modal>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-        <modal-header class="modelHeader">
-                <h4>Update Manager{{manager.status}}</h4>
-        </modal-header>
-        <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1" >
-                Do you want to make this manager active  ?
-              </modal-body>
-              <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
-                      Doyou want to  make this manager inactive  ?
-              </modal-body>
+    <modal-header class="modelHeader">
+            <h4>Update Manager{{manager.status}}</h4>
+    </modal-header>
+    <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1" >
+        Do you want to make this manager active  ?
+    </modal-body>
+    <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
+        Do you want to  make this manager inactive  ?
+    </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmDelete()">Yes</button>
         <button class="btn btn-danger" (click)="onCancelDelete()">No</button>

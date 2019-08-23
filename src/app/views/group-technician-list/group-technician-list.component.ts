@@ -4,7 +4,6 @@ import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } 
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
@@ -12,7 +11,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
-import { GroupComponent } from '../group/group.component';
+
 
 @Component({
   selector: 'app-group-technician-list',
@@ -150,29 +149,23 @@ export class GroupTechnicianListComponent {
             this.toast("Error on http request!", "failed");
         });
     }
-
     onCreateTechnician() {
         this.equipmentType = "HVAC";
         this.addDlg.open();
     }
-
     onChangeType(id) {
         this.selTechManager = this.techManagerDict[id];
         console.log("SELECTED TECH MANAGER", this.selTechManager);
     }
-
     onChangeValue(value) {
         this.equipmentType = value;
     }
-
     public refreshList(value: any): void {
         this.manager.list = value;
     }
-
     onCancelTechnician() {
         this.addDlg.close();
     }
-
     checkValidation()
     {
         // for (let controller in this.managerFrom.controls) {
@@ -187,7 +180,6 @@ export class GroupTechnicianListComponent {
             this.onConfirmManager();
         // }
     }
-
     onConfirmManager() {
         if(this.manager.FirstName == '') {
             this.toast("Input valid first name!", "danger");
@@ -245,34 +237,28 @@ export class GroupTechnicianListComponent {
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
-      filterSearch() {
+    filterSearch() {
         let list = [];
         this.techList.map(item => {
- 
             if(this.searchOpt.techname.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.techname.toLowerCase()) == -1) {
                 return;
             }
- 
-            list.push(item);
-        });
- 
+        list.push(item);
+    });
         return list;
     }
     onChangeSearchValue(techname, value) {
-     if(value) {
-         this.searchOpt[techname] = value;
-     }
- 
-     console.log("SEARCH OPT", this.searchOpt);
- 
-     // Do Search function..
-     this.technicianList = this.filterSearch();
-     console.log("technician list-----2",this.technicianList)
- }
- onInfo(item){
-     this.router.navigate(['/main/viewgrouptechnician'])
- }
+        if(value) {
+            this.searchOpt[techname] = value;
+        }
+        console.log("SEARCH OPT", this.searchOpt);
+        // Do Search function..
+        this.technicianList = this.filterSearch();
+        console.log("technician list-----2",this.technicianList)
+    }
+    onInfo(item){
+        this.router.navigate(['/main/viewgrouptechnician'])
+    }
 }

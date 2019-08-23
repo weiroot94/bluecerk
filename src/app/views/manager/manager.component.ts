@@ -343,29 +343,21 @@ export class ManagerComponent {
             this.onConfirmManager();
         }
     }
-    goBack() {
-        this.location.back();
-      }
-      filterSearch() {
+    filterSearch() {
         let list = [];
         this.userList.map(item => {
-
             if(this.searchOpt.managername.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.managername.toLowerCase()) == -1) {
                 return;
             }
-
             list.push(item);
         });
-
         return list;
     }
     onChangeSearchValue(managername, value) {
         if(value) {
             this.searchOpt[managername] = value;
         }
-
         console.log("SEARCH OPT", this.searchOpt);
-
         // Do Search function..
         this.managerList = this.filterSearch();
         console.log("maangerlist",this.managerList)

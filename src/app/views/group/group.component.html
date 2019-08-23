@@ -3,10 +3,8 @@
         <button class="custom-search"> 
                 <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('groupname',searchOpt.name)" placeholder="Search" style="text-align: center;height: 45px;">
         </button>
-    <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateGroup()">Add</button>
+        <button class="btn btn-success" style="float: right;"  *ngIf=" isAdmin == -1 ? true: false" (click)="onCreateGroup()">Add</button>
    </div>
-
-    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
@@ -53,9 +51,7 @@
             </tr>
         </tfoot>
     </table>
-
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
@@ -78,7 +74,6 @@
                 <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="groupInfo.Name">
             </div>
         </div>
-
     </modal-body>
 
     <modal-footer>

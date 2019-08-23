@@ -1,8 +1,6 @@
 <div class="content-heading">
-        <!-- <button mat-button  style="float: left;margin-right: 13px;" (click)="goBack()" >Back</button> -->
     <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1? true: false"  (click)="onCreateEquipment()">Add</button>
    <br/>
-    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
@@ -43,7 +41,6 @@
                 <td></td>
                 <td></td>
             </tr>
-
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
                 <td></td>
                 <td></td>
@@ -65,9 +62,7 @@
             </tr>
         </tfoot>
     </table>
-
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">

@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import {ViewuserComponent} from '../../views/viewuser/viewuser.component';
-
-
 const routes: Routes = [
   {
     path: '',

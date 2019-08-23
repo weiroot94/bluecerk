@@ -54,12 +54,9 @@ selTechManager: any = {"first_name":""};
       fb: FormBuilder,
       private location: Location
   ) {
-      
         if(this.userInfo.getUserInfo('type')== 1)
         {
-
         this.navItems= navItemsTechManager;
-
         }
         else if(this.userInfo.getUserInfo('type') == 6)
         {
@@ -80,22 +77,13 @@ selTechManager: any = {"first_name":""};
         for(let i = 0; i<this.navItems.length; i++){
             console.log("i",i);
             console.log("navitemstitle",this.navItems[i].title);
-
             if(!this.navItems[i].title)
             {
-                
-                this.items.push(this.navItems[i]);
-                
+                this.items.push(this.navItems[i]); 
             }
-        
         }     
-
         console.log("this.items",this.items)
-        // console.log("navItemssuperadmin");
-        // console.log(this.navItems);
-    
-         this.refreshInfo()
-
+        this.refreshInfo()
     }
     refreshInfo() {
         let params = {
@@ -144,18 +132,14 @@ selTechManager: any = {"first_name":""};
     filterSearch() {
         let list = [];
         this.techList.map(item => {
-
             if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
                 return;
             }
-
             list.push(item);
         });
-
         return list;
     } 
     addtechnician(event:any){
         this.technicianList = this.filterSearch();
     }
-  
 }

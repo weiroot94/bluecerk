@@ -1,11 +1,8 @@
 import { validate } from 'codelyzer/walkerFactory/walkerFn';
 import { Component, OnInit, ViewChild,ViewEncapsulation } from '@angular/core';
 import { Http } from '@angular/http';
-import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-
-//import{ UserComponent } from './user.'
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
  import { EnvVariables } from '../../service/env-variables';
@@ -14,8 +11,6 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { threadId } from 'worker_threads';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
  import { Location } from '@angular/common';
- import {IOption} from 'ng-select';
- 
 
 @Component({
   selector: 'app-visit-list',
@@ -25,7 +20,7 @@ import { threadId } from 'worker_threads';
 })
 export class VisitListComponent  {
 
-  @ViewChild('custDlg') custDlg: ModalComponent;
+    @ViewChild('custDlg') custDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     @ViewChild('viewDlg') viewDlg: ModalComponent;
     public customerList: Array<any> = [];
@@ -44,11 +39,12 @@ export class VisitListComponent  {
         tech: '',
         customer: ''
     };
-    items = [{'id':1, 'name':'Maintenance'}, 
-    {'id':2, 'name': 'Repair'}, 
-    {'id':3, 'name': 'Diagnosis'},
-    {'id':4, 'name': 'Installation'},
- ];
+    items = [
+        {'id':1, 'name':'Maintenance'}, 
+        {'id':2, 'name': 'Repair'}, 
+        {'id':3, 'name': 'Diagnosis'},
+        {'id':4, 'name': 'Installation'},
+    ];
     selectcustomer:any='';
     selecttechnician:any='';
     selecttype:any='';
@@ -59,8 +55,6 @@ export class VisitListComponent  {
     // bsValue:any='';
     selectedValue:any="";
     bsValue:any="";
-    
-  
     // Timepicker
   
     public hstep: number = 1;
@@ -168,23 +162,22 @@ export class VisitListComponent  {
         this.custDlg.close();
     }
 
-      genReport(){
-          console.log("Generate invoice")
-
-        //   this.router.navigate(['/report']);
-           this.router.navigate(['/generate-invoice']);
-      }
-      goToVisitList(){
-       this.custDlg.open();
-      }
-      public toast(text, type) {
+    genReport(){
+        console.log("Generate invoice")
+    //   this.router.navigate(['/report']);
+        this.router.navigate(['/generate-invoice']);
+    }
+    goToVisitList(){
+    this.custDlg.open();
+    }
+    public toast(text, type) {
         var toast: Toast = { 
             type: type,
             title: text,
             showCloseButton: true
         };
-        
-        this.mdToast.pop(toast);
+    
+    this.mdToast.pop(toast);
     }
     addTech(event:any){
         this.techDataList = this.filterSearch(0);
@@ -194,58 +187,48 @@ export class VisitListComponent  {
     }
     filterSearch(j) {
         let list = [];
-       
         if(j== 0){
             this.techList.map(item => {
-
                 if(this.searchOpt.tech.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.tech.toLowerCase()) == -1) {
                     return;
                 }
                 if((item.name.length!= this.techname.trim().length) && item.name.toLowerCase() != this.techname.toLowerCase().trim())
                 list.push(item);
             });
-    
         }else if(j==1){
-
             this.customerList.map(item => {
-
                 if(this.searchOpt.customer.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.customer.toLowerCase()) == -1) {
                     return;
                 }
-    
                 if((item.name.length!= this.customername.trim().length) && item.name.toLowerCase() != this.customername.toLowerCase().trim())
                 list.push(item);
             });
         }
-   
-
         return list;
     } 
     onChangeValue(type, value) {
         if(value) {
             this.searchOpt[type] = value;
         }
-
         console.log("SEARCH OPT", this.searchOpt);
-
         // Do Search function..
         this.techList = this.filterSearch(0);
         this.customerList= this.filterSearch(1);
     }
     
-onConfirmVisitor(){
-    this.custDlg.close();
-    this.selectcustomer= this.customername;
-    this.selecttechnician= this.techname;
-    this.selecttype=this.countries;
-    this.selectedValue=this.bsValue;
-    console.log("selectcustomer",this.selectcustomer)
-}
-showReport(){
-    console.log("show report");
-    this.router.navigate(['/main/invoice']);
-}     
-goBack() {
-    this.location.back();
-  }
+    onConfirmVisitor(){
+        this.custDlg.close();
+        this.selectcustomer= this.customername;
+        this.selecttechnician= this.techname;
+        this.selecttype=this.countries;
+        this.selectedValue=this.bsValue;
+        console.log("selectcustomer",this.selectcustomer)
+    }
+    showReport(){
+        console.log("show report");
+        this.router.navigate(['/main/invoice']);
+    }     
+    goBack() {
+        this.location.back();
+    }
 }

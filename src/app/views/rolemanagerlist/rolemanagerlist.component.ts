@@ -4,8 +4,6 @@ import { Http, Headers } from '@angular/http';
 import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
-import { CustomValidators } from 'ng2-validation';
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
@@ -13,7 +11,6 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
-import { ThemeService } from 'ng2-charts';
 import { Location } from '@angular/common';
 
 @Component({
@@ -53,12 +50,9 @@ export class RolemanagerlistComponent  {
       fb: FormBuilder,
       private location: Location
   ) {
-      
         if(this.userInfo.getUserInfo('type')== 1)
         {
-
         this.navItems= navItemsTechManager;
-
         }
         else if(this.userInfo.getUserInfo('type') == 6)
         {
@@ -79,21 +73,13 @@ export class RolemanagerlistComponent  {
         for(let i = 0; i<this.navItems.length; i++){
             console.log("i",i);
             console.log("navitemstitle",this.navItems[i].title);
-
             if(!this.navItems[i].title)
-            {
-                
+            {  
                 this.items.push(this.navItems[i]);
-                
             }
-        
         }     
-
         console.log("this.items",this.items)
-        // console.log("navItemssuperadmin");
-        // console.log(this.navItems);
         this.refreshInfo();
-
     }
     refreshInfo() {
         let params = {
@@ -119,7 +105,6 @@ export class RolemanagerlistComponent  {
                 console.log(this.userList);
                 this.managerList = list;
                 console.log("managerlist--1",this.managerList)
-            
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -133,7 +118,6 @@ export class RolemanagerlistComponent  {
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
     onselectManager(id){
@@ -151,20 +135,17 @@ export class RolemanagerlistComponent  {
       });
 
       return list;
-  }
-  onChangeSearchValue(managername, value) {
-    if(value) {
-        this.searchOpt[managername] = value;
     }
-
-    console.log("SEARCH OPT", this.searchOpt);
-
-    // Do Search function..
-    this.managerList = this.filterSearch();
-    console.log("maangerlist",this.managerList)
-}
-addManager(event:any){
-  this.managerList = this.filterSearch();
-}
-
+    onChangeSearchValue(managername, value) {
+        if(value) {
+            this.searchOpt[managername] = value;
+        }
+        console.log("SEARCH OPT", this.searchOpt);
+        // Do Search function..
+        this.managerList = this.filterSearch();
+        console.log("maangerlist",this.managerList)
+    }
+    addManager(event:any){
+        this.managerList = this.filterSearch();
+    }
 }

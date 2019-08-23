@@ -1,7 +1,6 @@
 
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
+
 @Component({
     selector: 'app-roles',
     templateUrl: './roles.component.html',
@@ -15,14 +14,9 @@ export class RolesComponent {
      
     ]
     constructor(
-        private router: Router,
-        private location: Location
     ) {
     }
     navigate(url){
         window.location.href=url;
     }
-    goBack() {
-        this.location.back();
-      }
 }

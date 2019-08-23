@@ -1,7 +1,6 @@
 <div class="content-heading">
     <button class="btn btn-success" style="float: right;" (click)="onCreateEquipment()">Add</button>
     <br/>
-    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
 </div>
 <br/>
 <div class="panel panel-default custom-size">
@@ -52,9 +51,7 @@
             </tr>
         </tfoot>
     </table>
-
     <toaster-container [toasterconfig]="config"></toaster-container>
-
 </div>
 
 <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
@@ -120,12 +117,10 @@
         
             <toaster-container [toasterconfig]="config"></toaster-container>
         </div>
-            
         <div>
             <div class="control-caption">Blue Tag ID</div>
             <input class="form-control" style="width: 100%" type="text" [(ngModel)]="tagId">
         </div>
-
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmEquipment()">OK</button>

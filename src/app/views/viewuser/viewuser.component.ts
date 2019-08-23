@@ -5,7 +5,6 @@ import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } 
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
@@ -72,13 +71,9 @@ export class ViewuserComponent {
           'phoneNumber': [null],
       });
       // this.refreshTechManager();
-
-      
       if(this.userInfo.getUserInfo('type')== 1)
       {
-
       this.navItems= navItemsTechManager;
-
       }
       else if(this.userInfo.getUserInfo('type') == 6)
       {
@@ -99,23 +94,14 @@ export class ViewuserComponent {
       for(let i = 0; i<this.navItems.length; i++){
           console.log("i",i);
           console.log("navitemstitle",this.navItems[i].title);
-
           if(!this.navItems[i].title)
           {
-              
-              this.items.push(this.navItems[i]);
-              
+            this.items.push(this.navItems[i]);
           }
-      
       }     
-
       console.log("this.items",this.items)
-      // console.log("navItemssuperadmin");
-      // console.log(this.navItems);
       this.refreshInfo();
-
-  
-  }
+    }
 
   refreshInfo() {
       let params = {
@@ -148,7 +134,7 @@ export class ViewuserComponent {
       });
   }
 
-  refreshTechManager() {
+    refreshTechManager() {
       let params = {
           UserId: this.userInfo.getUserInfo('id'),
           Token: this.userInfo.getUserInfo('token'),
@@ -156,51 +142,49 @@ export class ViewuserComponent {
           Count: -1,
       };
 
-      let url;
-      url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
-      this.http.post(url, params).subscribe(response => {
-          let result = response.json();
-          if(result.Success == true) {
-              let list = result.Data;
-              list.map((item, index) => {
-                  list[index]['No'] = index + 1;
-                  list[index]['name'] = item.first_name + ' ' + item.last_name;
-                  list[index]['phonenumber'] = item.phone_number ;
-              });
-              this.techManagerList = list;
-              console.log("techManagerList========", this.techManagerList)
-              this.techManagerList.map(type => {
-                  this.techManagerDict[type.id] = type;
-              });
-              this.onChangeType(this.techManagerList[0].id);
-              console.log("Tech Manager Dict", this.techManagerDict);
-          } else {
-              this.toast("Failed on loading users!", "failed");
-          }
-      }, error => {
-          this.toast("Error on http request!", "failed");
-      });
-  }
-  onChangeType(id) {
-    this.selTechManager = this.techManagerDict[id];
-    console.log("SELECTED TECH MANAGER", this.selTechManager);
-}
+        let url;
+        url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if(result.Success == true) {
+                let list = result.Data;
+                list.map((item, index) => {
+                    list[index]['No'] = index + 1;
+                    list[index]['name'] = item.first_name + ' ' + item.last_name;
+                    list[index]['phonenumber'] = item.phone_number ;
+                });
+                this.techManagerList = list;
+                console.log("techManagerList========", this.techManagerList)
+                this.techManagerList.map(type => {
+                    this.techManagerDict[type.id] = type;
+                });
+                this.onChangeType(this.techManagerList[0].id);
+                console.log("Tech Manager Dict", this.techManagerDict);
+            } else {
+                this.toast("Failed on loading users!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+        }
+    onChangeType(id) {
+        this.selTechManager = this.techManagerDict[id];
+        console.log("SELECTED TECH MANAGER", this.selTechManager);
+    }
   public toast(text, type) {
     var toast: Toast = {
         type: type,
         title: text,
         showCloseButton: true
     };
-    
-    this.mdToast.pop(toast);
-}
+        this.mdToast.pop(toast);
+    }
 
-SaveTemplate(){
-    this.confirmDlg.open();
+    SaveTemplate(){
+        this.confirmDlg.open();
 
-}
-goBack() {
-    this.location.back();
-  }
-
+    }
+    goBack() {
+        this.location.back();
+    }
 }

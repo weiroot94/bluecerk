@@ -54,7 +54,6 @@ const routes: Routes = [
  // { path: "gym-equipment", component: GymEquipmentComponent },
  // { path: "group", component: GroupComponent },
   { path: "group-equipment", component: GroupEquipmentComponent },
- 
   { path: "group-manager", component: GroupManagerComponent },
   { path:"taginvoice", component: TaginvoiceComponent },
   //{ path: "user", component: UserComponent },
@@ -74,11 +73,11 @@ const routes: Routes = [
   { path: "action-stuff", component: ActionStuffComponent },
   { path: "data-entry", component: DataEntryComponent },
  // { path: "email-schedule", component: EmailScheduleComponent },
- {path:"roletechinicianlist",component:RoleTechinicianListComponent},
- {path:"grouptechnicianlist",component:GroupTechnicianListComponent},
- {path:"rolemanagerlist" , component: RolemanagerlistComponent},
- {path:"groupinventorylist" , component: GroupInventoryListComponent},
- {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent}
+  {path:"roletechinicianlist",component:RoleTechinicianListComponent},
+  {path:"grouptechnicianlist",component:GroupTechnicianListComponent},
+  {path:"rolemanagerlist" , component: RolemanagerlistComponent},
+  {path:"groupinventorylist" , component: GroupInventoryListComponent},
+  {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent}
 ];
 
 @NgModule({
@@ -91,7 +90,6 @@ const routes: Routes = [
     Ng2TableModule,
     ToasterModule,
     Ng2Bs3ModalModule,
- 
     FullCalendarModule,
     AgmCoreModule.forRoot({
       apiKey: "AIzaSyDVpFdNVfFFFLgzn_V7Zch_ZzkUiyxdxuw"
@@ -99,13 +97,12 @@ const routes: Routes = [
     OwlDateTimeModule
   ],
   declarations: [
-
     GymComponent,
    // GymEquipmentComponent,
     //GroupComponent,
-    GroupEquipmentComponent,
+  GroupEquipmentComponent,
   GroupManagerComponent,
-GroupTechnicianListComponent,
+  GroupTechnicianListComponent,
   InvoiceComponent,
   TaginvoiceComponent,
   BillingComponent,
@@ -113,21 +110,21 @@ GroupTechnicianListComponent,
   BillingInvoiceComponent,
     //UserComponent,
     //EquipmentComponent,
-    ReportComponent,
-  //  BrandComponent,
-    //TypeComponent,
-    //ManagerComponent,
-    EquipmentExerciseComponent,
-    //TechManagerComponent,
-    //TechComponent,
-    TechstuffComponent,
-    ActionStuffComponent,
-    DataEntryComponent,
-    //EmailScheduleComponent,
-    RoleTechinicianListComponent,
-    RolemanagerlistComponent,
-    GroupInventoryListComponent,
-    ViewGroupTechnicianComponent
+  ReportComponent,
+//  BrandComponent,
+  //TypeComponent,
+  //ManagerComponent,
+  EquipmentExerciseComponent,
+  //TechManagerComponent,
+  //TechComponent,
+  TechstuffComponent,
+  ActionStuffComponent,
+  DataEntryComponent,
+  //EmailScheduleComponent,
+  RoleTechinicianListComponent,
+  RolemanagerlistComponent,
+  GroupInventoryListComponent,
+  ViewGroupTechnicianComponent
   ],
   providers: [UserService, StorageService],
   exports: [RouterModule]
