@@ -378,10 +378,10 @@ export class AccessComponent {
 
     registerAccount() {
         let params = {
-            Email: this.email,
-            Password: this.password,
-            FirstName: this.firstName,
-            LastName: this.lastName,
+            email: this.email,
+            password: this.password,
+            firstName: this.firstName,
+            lastName: this.lastName,
             GymId: 0, 
             VerifyType: this.verifyType,
             PhoneNumber: this.phoneNumber,
@@ -401,18 +401,26 @@ export class AccessComponent {
 debugger;
         this.showLoadingSpinner = true;
   
-     let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
-    //let url = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
+     //let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
+    let url = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
+    let body = JSON.stringify(params) 
+    console.log("body",body)
+    let headers = new HttpHeaders({
+        'Content-Type': 'application/json'
+     });
+     let options = {
+        headers: headers
+     }
+;
     console.log("URL",url)
-        this.http.post(url, params).subscribe(response => {
+        this.http.post(url, params,options).subscribe(response => {
+            
             debugger;
-            //let u = response;
-            this.u.Success= response['Success'];
+            this.u.Success= response['user'];
             console.log("this.u",this.u.Success)
-            this.u.code= response['Code'];
-            //let result = response.json();
-            //console.log("register result:", result);
-            if(this.u.Success == true) {
+         
+        
+            if(this.u.Success == "created!") {
                 this.sweetalertDemo3();
                 this.clearValues();
                 if(this.from == "trial")
@@ -420,16 +428,30 @@ debugger;
                 else
                     this.router.navigate(['/login']);
             } else {
-                console.log(this.u.code);
-                if(this.u.code == 401) {
-                    this.toasterService.pop('Failed', 'This account is already registered');
-                }
-                this.toasterService.pop('Failed', 'Failed on registering with document!');
+                this.toasterService.pop('Failed', 'Error on http request!');
+    
+             
+                
             }
+
             this.showLoadingSpinner = false;
         }, error => {
             debugger;
-            this.toasterService.pop('Failed', 'Error on http request!');
+            console.log("error",error)
+            this.u.code= error["error"]["error"]
+            console.log("this.u.code",this.u.code)
+            console.log("error",this.u.code.errors)//invalid
+            if(this.u.code.errors == undefined)
+            {
+                this.toasterService.pop('Failed', 'This account is already registered');
+            }else{
+                for(let i in this.u.code.errors){
+                    console.log(i)
+                    console.log("password",this.u.code.errors[i]["message"])
+                    this.toasterService.pop('Failed', this.u.code.errors[i]["message"]);
+                }
+            }
+            // this.toasterService.pop('Failed', 'Error on http request!');
             this.showLoadingSpinner = false;
         });
     }
