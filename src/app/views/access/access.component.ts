@@ -402,7 +402,8 @@ debugger;
         this.showLoadingSpinner = true;
   
      //let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
-    let url = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
+    // let url = "https://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
+    let url = "https://blueclerk-node-api.deploy.blueclerk.com/v1/signup";
     let body = JSON.stringify(params) 
     console.log("body",body)
     let headers = new HttpHeaders({

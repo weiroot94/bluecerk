@@ -84,7 +84,8 @@ export class LoginComponent implements OnInit {
         if (this.valForm.valid) {
             debugger;
             // let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
-           let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/login";
+        //    let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/login";
+        let apiURL ="https://blueclerk-node-api.deploy.blueclerk.com/v1/login" ;
             let body = {
                 email: value.email,
                 password: value.password,
