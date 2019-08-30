@@ -1,6 +1,7 @@
 import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
+import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture, navItemsOfficeAdmin,/*, navMainItems*/
+} from '../../_nav';
 import Swal from 'sweetalert2';
 import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
@@ -39,6 +40,7 @@ export class DefaultLayoutComponent implements OnDestroy {
 
     console.log("======>");
     console.log(this.user.getUserInfo('type'))
+  
     if(this.user.getUserInfo('type')== 1)
     {
       this.navItems= navItemsTechManager;
@@ -55,9 +57,9 @@ export class DefaultLayoutComponent implements OnDestroy {
     this.navItems = navTech;
     }else if(this.user.getUserInfo('type') == -1){
       this.navItems = navTech;//navMainItems;
-    }
-    else{
-    this.navItems = navItems;
+    
+    }else{
+    this.navItems = navItemsOfficeAdmin//navItems;
     }
 
     this.changes = new MutationObserver((mutations) => {
@@ -82,13 +84,11 @@ export class DefaultLayoutComponent implements OnDestroy {
       confirmButtonAriaLabel: 'Yes',
       cancelButtonAriaLabel: 'No',
     }).then((result) => {
-      debugger;
       if (result.value) {
         console.log("I am logout.");
         this.user.clearUserInfo();
         //this.location.replaceState('/');
           this.router.navigate(['/login']);
-         
       }
     })
   }

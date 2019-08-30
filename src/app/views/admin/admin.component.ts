@@ -26,19 +26,20 @@ export class AdminComponent implements OnInit {
     positionClass: 'toast-bottom-right'
 });
   custom_add:any;
+  
   roles=[
-    {name :"Billing",href: "/main/billing" ,i:"fa fa-money"},
-    {name :"Company Profile",href: "/company-profile", i:"fa fa-user fa fa-user-circle"} ,
-    {name :"Roles",href:"/roles",i:"fa fa-user fa"} ,
+        {name :"Billing",href: "/main/billing" ,i:"fa fa-money"},
+        {name :"Company Profile",href: "/company-profile", i:"fa fa-user fa fa-user-circle"} ,
+        {name :"Roles",href:"/roles",i:"fa fa-user fa"} ,
     ]
-add=[
-    {name :"Add Brand",click:1,i:"fa fa-tag"} ,
-    {name :"Add Job",click:2,i:"fa fa-user fa"} ,
-    {name :"Add Group",click:3,i:"fa fa-user fa"} ,
-    {name :"Add Equipment Type",click:4,i:"fa fa-wrench"} ,
-    {name :"Add Manager",click:5,i:"fa fa-user fa"} ,
-    {name :"Add Technician",click:6,i:"fa fa-wrench"} ,
-    {name :"",click:"",i:""}      
+ add=[
+        {name :"Add Brand",click:1,i:"fa fa-tag"} ,
+        {name :"Add Job",click:2,i:"fa fa-user fa"} ,
+        {name :"Add Group",click:3,i:"fa fa-user fa"} ,
+        {name :"Add Equipment Type",click:4,i:"fa fa-wrench"} ,
+        {name :"Add Manager",click:5,i:"fa fa-user fa"} ,
+        {name :"Add Technician",click:6,i:"fa fa-wrench"} ,
+        {name :"",click:"",i:""}      
     ]
 
 actionType = 0;
@@ -88,11 +89,12 @@ public tech: any = {
     list: [],
   };
 
-items = [{'id':1, 'name':'Maintenance'}, 
-{'id':2, 'name': 'Repair'}, 
-{'id':3, 'name': 'Diagnosis'},
-{'id':4, 'name': 'Installation'},
-{'id':5, 'name': 'Cleaning'},
+items = [
+    {'id':1, 'name':'Maintenance'}, 
+    {'id':2, 'name': 'Repair'}, 
+    {'id':3, 'name': 'Diagnosis'},
+    {'id':4, 'name': 'Installation'},
+    {'id':5, 'name': 'Cleaning'},
 ];
 types:any='';
 typename:any='';

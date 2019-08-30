@@ -87,6 +87,14 @@ export const routes: Routes = [
         loadChildren: './views/manager/manager.module#ManagerModule'
       },
       {
+        path: 'officeadmin',
+        loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
+      },
+      {
+        path: 'pastinvoice',
+        loadChildren: './views/past-invoice/past-invoice.module#PastInvoiceModule'
+      },
+      {
         path: 'buytag',
         loadChildren: './views/buytag/buytag.module#BuytagModule'
       },

@@ -29,6 +29,7 @@ export interface NavData {
   wrapper?: NavWrapper;
 }
 
+
 export const navItems: NavData[] = [
   {
     name: "Dashboard",
@@ -146,7 +147,42 @@ export const navItems: NavData[] = [
     icon: "icon-envelope"
   },
 ];
-
+export const navItemsOfficeAdmin: NavData[] = [ 
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+  },
+  
+  {
+    title: true,
+    name: "People"
+  },
+  {
+    name: "Technicians",
+    url: "/tech",
+    icon: "icon-user"
+  },
+  {
+        name: "Groups",
+        url: "/group",
+        icon: "fa fa-users"
+  },
+  {
+    title: true,
+    name: "Customers"
+  },
+  {
+    name: "Schedule",
+    url: "/visitlist",
+     icon: "fa fa-calendar"
+},
+{
+  name: "Invoices",
+  url: "/pastinvoice",
+   icon: "fa fa-calendar"
+},
+]
 export const navItemsManufacture: NavData[] = [
   {
     name: "Dashboard",
@@ -252,14 +288,15 @@ const Gym = {
 };
 
 export const navItemsTechManager: NavData[] = [
+  
   {
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
     // badge: {
-    //   variant: "info",
-    //   text: "NEW"
-    // }
+    //  text: "NEW"
+    // } variant: "info",
+    //   
   },
   {
     title: true,
@@ -385,6 +422,11 @@ export const navTech: NavData[] = [
     url: "/manager",
     icon: "icon-user-follow"
   },
+  {
+    name: "Office Admin",
+    url: "/officeadmin",
+    icon: "icon-user-follow"
+  },
 
  
   // {
@@ -504,7 +546,7 @@ export const navTech: NavData[] = [
         name: "Admin",
         url: "/admin",
         icon: "icon-user"
-      },
+    },
   // {
 // <<<<<<< HEAD
   //   name: "Roles",

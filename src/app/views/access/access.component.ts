@@ -14,8 +14,6 @@ import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms'
 import { CustomValidators } from 'ng2-validation';
 import { MatDialog } from '@angular/material';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-import * as AWS from 'aws-sdk/global';
-import * as S3 from 'aws-sdk/clients/s3';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import 'sweetalert2/src/sweetalert2.scss';
 
@@ -28,7 +26,6 @@ import 'sweetalert2/src/sweetalert2.scss';
 export class AccessComponent {
 
     private toasterService: ToasterService;
-
     public toasterconfig: ToasterConfig =
       new ToasterConfig({
         tapToDismiss: true,
@@ -165,7 +162,6 @@ export class AccessComponent {
             this.toasterService.pop('Failed', 'Please input your missing information');
             return false;
         }
-        
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Please agree with terms of use and privacy');
             return false;
@@ -202,7 +198,6 @@ export class AccessComponent {
         });
         this.card = card;
         card.mount('#card-element');
-
         var inputs = document.querySelectorAll('input.field');
         Array.prototype.forEach.call(inputs, function(input) {
             input.addEventListener('focus', function() {
@@ -226,7 +221,6 @@ export class AccessComponent {
             var errorElement = document.querySelector('.error');
             successElement.classList.remove('visible');
             errorElement.classList.remove('visible');
-
             if (result.token) {
                 // Use the token to create a charge or a customer
                 // https://stripe.com/docs/charges
@@ -237,11 +231,9 @@ export class AccessComponent {
                 errorElement.classList.add('visible');
             }
         }
-
         card.addEventListener('change', function(event) {
             setOutcome(event);
         });
-
         document.querySelector('form').addEventListener('submit', function(e) {
             e.preventDefault();
             var form = document.querySelector('form');
@@ -250,31 +242,23 @@ export class AccessComponent {
             };
             stripe.createToken(card, extraDetails).then(setOutcome);
         });
-
         this.myModal.show();
-   
-}
+    }
     onFreeTrial() {
-        debugger;
-
         this.from = "trial";
-
         this.paymentType = this.industry;
         if(this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Please select user type!');
             return false;
         }
-        
         if(this.email == "" || this.firstName == "" || this.lastName == ""|| this.password == "" ||this.phoneNumber=="" || this.companyName == "") {
             this.toasterService.pop('Failed', 'Please input your missing information');
             return false;
         }
-
         if(!this.termAgreed) {
             this.toasterService.pop('Failed', 'Please agree with terms of use and privacy');
             return false;
         }
-
         switch(this.paymentType) {
             case 4:
                 this.userType = "HVAC";
@@ -292,7 +276,6 @@ export class AccessComponent {
                 this.userType = "Restaurants";
                 break;
         }
-        
         this.paidAccount = 0;
         for (let controller in this.valForm1.controls) {
             this.valForm1.get(controller).markAsTouched();
@@ -300,12 +283,10 @@ export class AccessComponent {
           if(this.valForm1.invalid) {
               return false;
           }
-         else
-        {
+         else{
             console.log(this.from+" success");
             this.registerAccount();
         }
-        
     }
 
     onPay() {
@@ -315,12 +296,8 @@ export class AccessComponent {
         }
         var promise = this.stripeObj.createToken(this.card);
         //this.stripeObj.then
-
-        
         promise.then((result) => {
-            debugger;
             console.log("Test card result", result);
-
             if(result.error) {
                 this.toasterService.pop('Failed', result.error.message);
                 return false;
@@ -337,18 +314,14 @@ export class AccessComponent {
             };
             console.log("Create Card PARAM", params);
             this.showLoadingSpinner = true;
-
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
                 console.log(response)
-                
-                debugger;
                // let g = response;
                // this.u.success= response['Success'];
                 this.u.code= response['code'];
                //let result = response.json();
                 if(this.u.code == 201) {
-                    debugger;
                     this.userInfo.setStripeAccountId(result.customerID);
                     this.customerId = result.customerID;
                     this.paidAccount = 1;
@@ -357,7 +330,6 @@ export class AccessComponent {
                     this.toasterService.pop('success', 'Success Toaster','Your membership is purchased successfully');
                     //this.toasterService.success("Your membership is purchased successfully", "success");
                 } else {
-                    debugger;
                     if(this.u.code == 199 || result.code == 200) {
                         this.toasterService.pop('success', 'Success Toaster',result.codeText);
                        // this.mdToast.success(result.codeText, "failed");
@@ -374,7 +346,6 @@ export class AccessComponent {
            });
         });
     }
-
 
     registerAccount() {
         let params = {
@@ -398,29 +369,22 @@ export class AccessComponent {
             PaidAccount:this.paidAccount,
         }
         console.log("payment params:", params);
-debugger;
         this.showLoadingSpinner = true;
-  
      //let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
     // let url = "https://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
-    let url = "https://blueclerk-node-api.deploy.blueclerk.com/v1/signup";
-    let body = JSON.stringify(params) 
-    console.log("body",body)
-    let headers = new HttpHeaders({
-        'Content-Type': 'application/json'
-     });
-     let options = {
-        headers: headers
-     }
-;
-    console.log("URL",url)
+        let url = "https://blueclerk-node-api.deploy.blueclerk.com/v1/signup";
+        let body = JSON.stringify(params) 
+        console.log("body",body)
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json'
+        });
+        let options = {
+            headers: headers
+        };
+        console.log("URL",url)
         this.http.post(url, params,options).subscribe(response => {
-            
-            debugger;
             this.u.Success= response['user'];
             console.log("this.u",this.u.Success)
-         
-        
             if(this.u.Success == "created!") {
                 this.sweetalertDemo3();
                 this.clearValues();
@@ -430,14 +394,9 @@ debugger;
                     this.router.navigate(['/login']);
             } else {
                 this.toasterService.pop('Failed', 'Error on http request!');
-    
-             
-                
             }
-
             this.showLoadingSpinner = false;
         }, error => {
-            debugger;
             console.log("error",error)
             this.u.code= error["error"]["error"]
             console.log("this.u.code",this.u.code)
@@ -456,10 +415,8 @@ debugger;
             this.showLoadingSpinner = false;
         });
     }
-
     sweetalertDemo3() {
         console.log("sweatalert");
-       
         Swal.fire({
             type: 'success',
             title: 'Account registered successfully. Please check your email.'
@@ -469,15 +426,12 @@ debugger;
           })
         //  swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
     }
-
     onCancelPaymentDialog() {
        // this.paymentDlg.close();
     }
-
     goToLogin() {
         this.router.navigate(['/login']);
     }
-
     clearValues() {
         this.firstName = "";
         this.lastName = "";
@@ -486,17 +440,13 @@ debugger;
         this.userType = "";
         this.phoneNumber="";
     }
-
     onSelectTd(id) {
         this.paymentType = id;
     }
-
     goToChat() {
         window.open("https://spark.adobe.com/page/s8YG8su4HdaYr/", "_blank");
     }
-
     getHelp() {
         window.open("http://dasolgroup.freshdesk.com/", "_blank");
     }
-
 }
