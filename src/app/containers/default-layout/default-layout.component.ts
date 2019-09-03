@@ -58,8 +58,14 @@ export class DefaultLayoutComponent implements OnDestroy {
     }else if(this.user.getUserInfo('type') == -1){
       this.navItems = navTech;//navMainItems;
     
-    }else{
-    this.navItems = navItemsOfficeAdmin//navItems;
+    }else{ 
+      console.log(this.user.getUserInfo('email'))
+      if(this.user.getUserInfo('email') == 'officeadmin@gmail.com'){
+        this.navItems = navItemsOfficeAdmin//navItems;
+      }else{
+        this.navItems = navItems;
+      }
+   
     }
 
     this.changes = new MutationObserver((mutations) => {

@@ -1,6 +1,6 @@
 <div class="animated fadeIn" style="overflow: hidden;">
   <div class="row " >
-      <div class="col-md-4 dragdrop" [dragula]='"second-bag"'  [(dragulaModel)]="items" *ngFor="let item of items" >
+      <div class="col-md-4 dragdrop" [dragula]='"second-bag"'  [(dragulaModel)]="items" *ngFor="let item of dashboard" >
           <div class="card card-accent-secondary"  (mouseenter)="item.hovered = true" (mouseleave)="item.hovered = false"  [style.background-color]="item.hovered ? 'red' : 'white'" (click)="navigate(item.href)">
               <div class="card-header drag">
               {{item.name}}
