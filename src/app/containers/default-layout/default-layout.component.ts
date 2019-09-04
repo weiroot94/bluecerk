@@ -62,7 +62,11 @@ export class DefaultLayoutComponent implements OnDestroy {
       console.log(this.user.getUserInfo('email'))
       if(this.user.getUserInfo('email') == 'officeadmin@gmail.com'){
         this.navItems = navItemsOfficeAdmin//navItems;
-      }else{
+      }else  if(this.user.getUserInfo('email') == 'afrostyyul@gmail.com'){
+        console.log("superadmin email", this.user.getUserInfo('email'))
+        this.navItems = navTech;
+      }
+        else{
         this.navItems = navItems;
       }
    
