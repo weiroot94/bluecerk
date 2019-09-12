@@ -173,6 +173,10 @@ export const routes: Routes = [
         path: 'admin',
         loadChildren: './views/admin/admin.module#AdminModule'   
       },
+      {
+        path: 'newuser',
+        loadChildren: './views/new-user/new-user.module#NewUserModule'
+      },
     ]       
   }
 ];

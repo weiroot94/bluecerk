@@ -547,6 +547,11 @@ export const navTech: NavData[] = [
         url: "/admin",
         icon: "icon-user"
     },
+    {
+      name: "New User",
+      url: "/newuser",
+      icon: "icon-user"
+  },
   // {
 // <<<<<<< HEAD
   //   name: "Roles",
