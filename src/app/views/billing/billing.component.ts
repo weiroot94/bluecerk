@@ -14,7 +14,7 @@ export class BillingComponent implements OnInit {
     
   toasterService: ToasterService;
   history=[
-    {name :"Billing Methods",href: "/main/billing" ,i:"fa fa-money"},
+    {name :"Billing Methods",href: "/main/billingmethod" ,i:"fa fa-money"},
     {name :"History",href: "/main/billinghistory", i:"cui-task"} ,
 ]
   constructor(private location: Location,) { }

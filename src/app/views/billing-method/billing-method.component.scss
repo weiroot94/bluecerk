@@ -1,0 +1,50 @@
+.model-div{
+    width: 786px;
+    height: 250px;
+    background-color: white;
+    margin: 0 auto;
+}
+.labeltext {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: bold;
+    margin-top: 25px;
+}   
+.title{
+    color: cornflowerblue;
+    font-size: 20px;
+} 
+.custom-size{
+    font-size: 17px;
+}
+.custom_form{
+    // transform: translateY(50%);
+    // padding: 0 50px;
+}
+.custom_label{
+width: 100%;
+}
+.report-icon {
+    color: rgb(88, 146, 93);
+    cursor: pointer;
+    font-size: 20px;
+
+    &:hover {
+        color: rgb(179, 241, 189);
+    }
+}
+
+.del-icon {
+    color: rgb(146, 88, 88);
+    cursor: pointer;
+    font-size: 20px;
+
+    &:hover {
+        color: rgb(241, 179, 179);
+    }
+}
+.modal-body {
+    position: relative;
+    padding: 0px;
+}

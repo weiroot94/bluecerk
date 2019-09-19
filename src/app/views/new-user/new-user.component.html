@@ -50,11 +50,12 @@
               </div>
             </div>
             <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;background-color: lightgray">
-              <p  style="font-weight: bold;margin-top: 20px;">Office/Dispatch (only has web access)</p>
+              <p  style="font-weight: bold;margin-top: 20px;">Office/Dispatch</p>
                 <p> Can View their schedule,mark work complete </p> 
                 <div >
                 <button type="button" class="btn btn-outline-success" style="border: 1px solid;margin: 13px;">Select</button>
               </div>
+              <p> (only has web access) </p> 
             </div>
             <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;background-color: lightgray">
               <p  style="font-weight: bold;margin-top: 20px;">Administrator</p>
@@ -67,35 +68,55 @@
       </div>
       <div>
         <ul class="nav nav-tabs" style="justify-content: space-between;margin-top: 4%;">
-          <li  ><a data-toggle="tab" href="#Account">Account Info</a></li>
           <li><a data-toggle="tab" href="#Group">Group</a></li>
           <li><a data-toggle="tab" href="#Permissions">Advanced Permissions</a></li>
         </ul>
         <div class="tab-content" style="padding: 30px;">
-          <div id="Account" class="tab-pane fade">
-            <div class="row">
-              <div class="col-6 custom_tab">
-                  <p>UserName / Email</p>
-              </div>
-              <div class="col-6 custom_tab">
-                  <p>Contact Information</p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-6 custom_tab_p">
-                  <p>afrostyyul@gmail.com</p>
-              </div>
-              <div class="col-6 custom_tab_p">
-                  <p>Phone : 9876748982</p>
-              </div>
-            </div>
-            <!-- <h3>Account Info</h3> -->
-           
-
-          </div>
+         
           <div id="Group" class="tab-pane fade">
             <!-- <h3>Group1</h3> -->
-            <button style="background-color: #44a225;color:white">Add New Group</button>
+            <!-- <button style="background-color: #44a225;color:white">Add New Group</button> -->
+            <div class="content-heading">
+              <div style= "text-align: center;">
+                  <button class="btn btn-success" (click)="addGroup()"  >Add To Group</button>
+             </div>
+             <br/>
+          </div><br/>
+       
+          <!-- <div class="panel panel-default custom-size">
+              <div class="panel-heading">
+                  <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{techlist?.length}}</strong> technician</div>
+               <br/>
+              </div>
+                      <table class="table table-striped"   [mfData]="techlist" #mf="mfDataTable" [mfRowsOnPage]="10">
+                  <thead>
+                      <tr>
+                          <th style="width: 5%;text-align: center;" >
+                              <mfDefaultSorter by="No">No.</mfDefaultSorter>
+                          </th>
+                          <th style="width: 20%;text-align: center;">
+                              <mfDefaultSorter by="name">Technician Name</mfDefaultSorter>
+                          </th>
+                          <th style="width: 5%"></th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  >
+                          <td style="text-align: center;">{{item.No}}</td>
+                          <td style="text-align: center;">{{item.techName}}</td>
+                          <td><button class="btn btn-success"(click)="addGroup()">Add To Group</button></td>
+                      </tr>
+                  </tbody>
+                  <tfoot>
+                      <tr>
+                          <td colspan="5">
+                              <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+                          </td>
+                      </tr>
+                  </tfoot>
+              </table>
+          </div> -->
+          
           </div>
           <div id="Permissions" class="tab-pane fade">
             <!-- <h3>Permissions</h3> -->
@@ -128,197 +149,31 @@
             </label>
           </div>    
         </div>
-      <!-- </div> -->
-
-     <!--Accordion wrapper-->
-      <!-- <div class="accordion md-accordion accordion-blocks" id="accordionEx78" role="tablist"aria-multiselectable="true">
-        <div style="margin:20px">
-          <a data-toggle="collapse" data-parent="#accordionEx78" href="#collapseUnfiled" aria-expanded="true" aria-controls="collapseUnfiled">
-            <div style="text-align: right;color: #55cb19;font-size: 15px"> 
-              <span > SHOW ADVANCED PERMISSIONS</span>
-              <i class="fa fa-angle-down rotate-icon"></i>
-            </div>
-          </a>
-        </div>
-        <div id="collapseUnfiled" class="collapse" role="tabpanel" aria-labelledby="headingUnfiled" data-parent="#accordionEx78">
-          <div class="card-body" >
-            <div  class="row"  style="    padding: 10px;">
-              <div class="col-4">
-                <label style="line-height: 2.5">
-                  <input type="checkbox" value="" />
-                  <span >Group</span>
-                </label>
-              </div>
-              <div class="col-4"  style="    padding: 10px;">
-                <label>
-               
-                    <select  class="custom-select">
-                      <option value="1" selected>Add group</option>
-                      <option value="2">View groups </option>
-                      <option value="3">View group managers</option>
-                      <option value="3">View group tchnicians</option>
-                    </select>
-              
-                </label>
-              </div>
-            </div>
-
-            <div  class="row"  style="    padding: 10px;">
-              <div class="col-4">
-                <label style="line-height: 2.5">
-                  <input type="checkbox" value="" />
-                  <span >Customer</span>
-                </label>
-              </div>
-            <div class="col-4">
-              <label>
-          
-                  <select  class="custom-select">
-                    <option value="1" selected>Add customer </option>
-                    <option value="2">View customer </option>
-                    <option value="3">View active customer</option>
-                    <option value="3">View inactive customer</option>
-                  </select>
-
-              </label>
-            </div>
-            <div class="col-4">
-              <label style="line-height: 2.5">
-                <input type="checkbox" value=""/>
-                <span >List all customers</span>
-                </label>
-              </div>
-          </div>
-
-          <div  class="row"  style="    padding: 10px;">
-            <div class="col-4">
-              <label style="line-height: 2.5">
-                <input type="checkbox" value="" />
-                <span >Technician</span>
-              </label>
-            </div>
-            <div class="col-4">
-              <label>
-     
-                <select  class="custom-select">
-                  <option value="1" selected>Add technician</option>
-                  <option value="2">View technicians </option>
-                  <option value="3">Edit,delete</option>
-                </select>
-             
-              </label>
-            </div>
-            <div class="col-4">
-              <label style="line-height: 2.5">
-                <input type="checkbox" value=""/>
-                <span >List all technician</span>
-                </label>
-              </div>
-            </div>
-            <div >
-              <div  class="row custom_row" style="border-bottom: 1px solid #d5d5d5;
-              border-top: 1px solid #d5d5d5;">
-                <div class="col-4">
-                  <label style="line-height: 2.5">
-                    <input type="checkbox" value=""/>
-                    <span >Managers</span>
-                  </label>
-                </div>
-                <div class="col-4">
-                  <label>
- 
-                      <select class="custom-select" >
-                        <option value="1" selected>Add managers</option>
-                        <option value="2">View managers </option>
-                        <option value="3">Edit,delete</option>
-                      </select>
-   
-                  </label>
-                </div>
-                <div class="col-4">
-                    <label style="line-height: 2.5">
-                      <input type="checkbox" value=""/>
-                      <span >List all managers </span>
-                    </label>
-                  </div>
-              </div>
-
-              <div  class="row custom_row" style="border-bottom: 1px solid #d5d5d5;
-              border-top: 1px solid #d5d5d5;">
-                  <div class="col-4">
-                    <label style="line-height: 2.5">
-                      <input type="checkbox" value="" />
-                      <span >Brands</span>
-                    </label>
-                  </div>
-                  <div class="col-4">
-                    <label>
-                  
-                        <select  class="custom-select" >
-                          <option value="1" selected>Add brand </option>
-                          <option value="2">View brands </option>
-                          <option value="3">Edit,delete</option>
-                        </select>
-                     
-                    </label>
-                  </div>
-                  <div class="col-4">
-                      <label style="line-height: 2.5">
-                        <input type="checkbox" value="" />
-                        <span >List all brand </span>
-                      </label>
-                    </div>
-                </div>
-                <div  class="row custom_row"style="border-bottom: 1px solid #d5d5d5;
-                border-top: 1px solid #d5d5d5;">
-                    <div class="col-4">
-                      <label>
-                        <input type="checkbox" value=""/>
-                        <span >Inventory</span>
-                      </label>
-                    </div>
-                    <div class="col-4">
-                      <label>
-                        
-                          <select  class="custom-select" >
-                            <option value="1" selected>View inventory </option>
-                            <option value="2">View group inventory</option>
-                            <option value="3">Edit,delete</option>
-                          </select>
-            
-                      </label>
-                    </div>
-                    <div class="col-4">
-                        <label style="line-height: 2.5">
-                          <input type="checkbox" value="" />
-                          <span >List all inventory </span>
-                        </label>
-                      </div>
-                  </div>
-            </div>
-            <div  class="row "  style="  padding: 10px;">
-              <div class="col-4">
-                <label style="line-height: 2.5">
-                  <input type="checkbox" value="" />
-                  <span >Admin</span>
-                </label>
-              </div>
-              <div class="col-4">
-                <label>
-             
-                    <select  class="custom-select" >
-                      <option value="1" selected>Billing</option>
-                      <option value="2">Company Pofile</option>
-                      <option value="3">Roles</option>
-                    </select>
-                
-                </label>
-              </div>
-            </div>
-        </div>
-      </div> -->
     </div>
   </div>
+  <modal #groupDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header>
+        <h3 style="margin-top: 20px;">Add to Group</h3>
+    </modal-header>
+    <modal-body style="text-align:center;">
+      <div style="text-align: center">
+        <div class="control-caption">Select Group  </div>
+      </div>
+      <div>
+        <input class="form-control" type="text"   [(ngModel)]="Group" list="UserIds" id="autocomplete">
+        <datalist id="UserIds">
+            <option>Group a </option>
+            <option> Group b</option>
+            <option> Group c</option>
+        </datalist>
+      </div>
+    </modal-body>
+
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmAdd()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelAdd()">Cancel</button>
+    </modal-footer>
+</modal>
   <div>
    
     <!-- <p  style="color:#44a225"> -->
@@ -326,3 +181,4 @@
   <!-- </p> -->
   </div>
 </div>    
+

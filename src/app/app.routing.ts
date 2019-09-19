@@ -177,6 +177,7 @@ export const routes: Routes = [
         path: 'newuser',
         loadChildren: './views/new-user/new-user.module#NewUserModule'
       },
+      
     ]       
   }
 ];

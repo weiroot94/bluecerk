@@ -44,6 +44,7 @@ import { GroupTechnicianListComponent } from '../group-technician-list/group-tec
 import { RolemanagerlistComponent } from '../rolemanagerlist/rolemanagerlist.component';
 import { GroupInventoryListComponent } from '../group-inventory-list/group-inventory-list.component';
 import {ViewGroupTechnicianComponent} from '../view-group-technician/view-group-technician.component';
+import { BillingMethodComponent } from '../billing-method/billing-method.component';
 
 
 const routes: Routes = [
@@ -64,6 +65,7 @@ const routes: Routes = [
   { path: "billing", component: BillingComponent },
   { path: "billinghistory", component: BillingHistoryComponent },
   { path: "billinginvoice", component: BillingInvoiceComponent },
+  { path: "billingmethod", component: BillingMethodComponent },
   //{ path: "manager", component: ManagerComponent },
   { path: "invoice", component: InvoiceComponent },
   { path: "equipment-exercise", component: EquipmentExerciseComponent },
@@ -108,6 +110,7 @@ const routes: Routes = [
   BillingComponent,
   BillingHistoryComponent,
   BillingInvoiceComponent,
+  BillingMethodComponent,
     //UserComponent,
     //EquipmentComponent,
   ReportComponent,
