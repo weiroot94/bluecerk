@@ -10,6 +10,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
+import { ApiProvider } from '../../service/api';
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
@@ -98,13 +99,18 @@ items = [
 ];
 types:any='';
 typename:any='';
+
+//new api
+title:any;
+jobTypeData:any;
+
   constructor(    public colors: ColorsService,
     public http: Http,
     private route: ActivatedRoute,
     private router: Router,
     private userInfo: UserService,
     private storage: StorageService,
-    private mdToast: ToasterService, fb: FormBuilder,) 
+    private mdToast: ToasterService, fb: FormBuilder,public apiProvider:ApiProvider) 
     {
         this.equipmentType = 'HVAC';
         this.managerFrom = fb.group({
@@ -131,6 +137,7 @@ typename:any='';
     navigate(url){
         window.location.href=url;
     }
+
    refreshBrand() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -597,7 +604,22 @@ typename:any='';
         this.JobDlg.open();
     }
     onConfirmJobType(){
-        this.JobDlg.close();
+        debugger;
+        this.apiProvider.apitoken= JSON.parse(this.userInfo.getUserData('token'));
+        let params={
+            title:this.title
+        }
+        this.apiProvider.createJobType(params).subscribe(response =>{
+            console.log("jobtype",response);
+            if(response['status']=='1'){
+                debugger;
+                this.toast("Job type created successfully!", "success");
+            }else if(response['status']=='0'){
+                this.toast("Parameters are missing!", "success");
+            }
+            this.JobDlg.close();
+        })
+       
     }
     onCancelJobType(){
         this.JobDlg.close();

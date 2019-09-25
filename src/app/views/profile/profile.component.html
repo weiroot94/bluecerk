@@ -5,10 +5,10 @@
         </div>
 
         <div class="panel-body ">
-            <div class="control-caption">User Profile Picture</div>
+            <div class="control-caption">User Profile Picture<span style="color:red">*</span></div>
             <div style="display: inline-block; width: 100%; text-align: left;">
                 <div style="width: 100%; text-align: left;">
-                    <img #productImg src="{{imgUrl}}" 
+                    <img #productImg src="{{imageUrl}}" 
                         style="min-height: 100px; max-height: 100px; min-width: 100px; max-width: 300px; border: 1px solid #CCC;font-size: 17px">
                 </div>
                 <label id="#bb" class="btn btn-primary" style="margin: 10px;font-size: 17px"> Select File
@@ -20,12 +20,12 @@
                         style="display: none;">
                 </label>
             </div>
-            <div class="control-caption">First Name</div>
+            <div class="control-caption">First Name<span style="color:red">*</span></div>
             <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="firstName">
-            <div class="control-caption">Last Name</div>
+            <div class="control-caption">Last Name<span style="color:red">*</span></div>
             <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="lastName">
-            <div class="control-caption">Email</div>
-            <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="email">
+            <!-- <div class="control-caption">Email</div>
+            <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="email"> -->
 
             <div class="changepassworddiv">
                 <button style="background-color: cornflowerblue;color:white;font-size: 17px" class="btn" type="button"  data-toggle="modal" data-target="#basicExampleModal" >Change Password</button>
@@ -45,7 +45,24 @@
                     <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
+
+                <!-- new api -->
                 <div class="modal-body">
+                    <div style="display: inline-block; width: 100%; margin-top: 8px;">
+                        <div class="col-sm-12">
+                        <div class="control-caption">Current Password (At Least 8 Characters)<span style="color:red">*</span></div>
+                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="currentPassword">
+                    
+                        </div>
+                        <div class="col-sm-12">
+                        <div class="control-caption"> New Password<span style="color:red">*</span></div>
+                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="newPassword">
+                        <span *ngIf="err" class="err">{{err}}</span>   
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="modal-body">
                     <div style="display: inline-block; width: 100%; margin-top: 8px;">
                         <div class="col-sm-12">
                         <div class="control-caption">Current Password (At Least 8 Characters)</div>
@@ -54,7 +71,7 @@
                         </div>
                         <div class="col-sm-12">
                         <div class="control-caption"> New Password</div>
-                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="passwordC">
+                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="passwordC">     
                         <span *ngIf="err" class="err">{{err}}</span>   
                         </div>
 
@@ -64,7 +81,7 @@
                         <span *ngIf="err" class="err">{{err}}</span>
                         </div>
                     </div>
-                </div>
+                </div> -->
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <button class="btn btn-success"  type="button"  (click)="onUpdatePassword()">Change Password</button>

@@ -9,6 +9,8 @@ export class UserService {
     private token = '';
     private stripeAccountId = '';
     info = {};
+    user ={};
+
 
     constructor() { 
         this.loadUserInfo();
@@ -43,7 +45,7 @@ export class UserService {
 
     loadUserInfo() {
         this.loadDataFromLocal();
-        if(this.info) {
+        if(this.info ) {
             let token = this.info['token'];
             if(token == '' || token == undefined) {
                 this.loadDataFromGlobal();
@@ -52,6 +54,8 @@ export class UserService {
         else {
             this.loadDataFromGlobal();
         }
+     
+
     }
 
     updateUserInfo(key, info) {
@@ -163,5 +167,36 @@ export class UserService {
 
         return data;
     }
+    setUserdata(userData){
+        this.clearUserInfo();
+        //this.user = userData;
 
-}
+        localStorage.setItem('token', JSON.stringify(userData));
+       
+        // this.saveDataToGlobal();
+        // this.saveDataToLocal();
+    }
+    getUserData(key) {
+        // this.loadUserInfo();
+
+        // console.log("USerIInfo",this.info);
+        
+        // if(this.info) {
+        //     return this.user[key];
+        // } else {
+        //     return undefined;
+        // }
+
+       return localStorage.getItem(key);
+
+    }
+    setUserinformation(userData){
+        this.clearUserInfo();
+        localStorage.setItem('userInfo', JSON.stringify(userData));
+    }
+  
+  
+
+    }
+
+

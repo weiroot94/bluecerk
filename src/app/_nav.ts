@@ -64,6 +64,28 @@ export const navItems: NavData[] = [
     url: "/theme/typography",
     icon: "icon-wrench"
   },
+
+  //new api
+
+  {
+    name: "Office Admin",
+    url: "/officeadmin",
+    icon: "icon-user-follow"
+  },
+
+  //new api
+  {
+    name: "New User",
+    url: "/newuser",
+    icon: "icon-user"
+  },
+  //new api
+  {
+    name: "Schedule",
+    url: "/visitlist",
+     icon: "fa fa-calendar"
+},
+
   {
     name: "Add",
     url: "/theme/typography",
@@ -126,6 +148,13 @@ export const navItems: NavData[] = [
     name: "Profile",
     url: "/profile",
     icon: "icon-envelope"
+  },
+
+  //new api
+   {
+    name: "Company Profile",
+    url: "/company-profile",
+    icon: "icon-list"
   },
   {
     title: true,

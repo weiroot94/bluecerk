@@ -13,6 +13,7 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { CustomValidators } from 'ng2-validation';
 import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
 @Component({
     selector: 'app-manager',
     templateUrl: './manager.component.html',
@@ -54,6 +55,15 @@ export class ManagerComponent {
     managerFrom: FormGroup;
     phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
 
+    // new api
+     email:'';
+     password:'';
+     firstName:'';
+     lastName:'';
+     phone:'';
+     managerData:'';
+     userdata:any;
+     role:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -62,9 +72,11 @@ export class ManagerComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,private location: Location
+        fb: FormBuilder,private location: Location,
+        public apiProvider:ApiProvider
     ) {
-        this.refreshInfo(1);
+//this.refreshInfo(1);
+this.getManager();
         //this.refreshGymList();
         //this.refreshBrandList();
 
@@ -72,10 +84,29 @@ export class ManagerComponent {
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
             'firstName': [null, Validators.required],
             'lastName': [null, Validators.required],
-            'phoneNumber': [null],
+            'password': [null, Validators.required],
+            'phone': [null, Validators.required],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
         console.log("isAdmin",this.isAdmin)
+        this.userdata=JSON.parse(this.userInfo.getUserData('userInfo'));
+        console.log("userInfo==",this.userdata)
+        this.role=this.userdata['permissions']['role'];
+        console.log("role",this.role)
+    }
+
+    //new api
+    getManager(){
+        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getManager().subscribe(response =>{
+            console.log("manager response data",response)
+            if(response['status']=='1'){
+                this.managerData =response['users'];
+            }else if(response['status']=='0'){
+                this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
+            }
+            
+        })
     }
 
     refreshInfo(i) {
@@ -173,7 +204,8 @@ export class ManagerComponent {
     }
 
     onCreateManager() {
-        this.addDlg.open();
+        this.router.navigate(['/newuser']);
+        // this.addDlg.open();
     }
 
     onChangeType(value) {
@@ -192,58 +224,80 @@ export class ManagerComponent {
     }
 
     onConfirmManager() {
-        // if(this.manager.FirstName == '') {
-        //     this.toast("Input valid first name!", "danger");
-        //     return;
+                    // if(this.manager.FirstName == '') {
+                    //     this.toast("Input valid first name!", "danger");
+                    //     return;
+                    // }
+
+                    // if(this.manager.LastName == '') {
+                    //     this.toast("Input valid last name!", "danger");
+                    //     return;
+                    // }
+
+                    // if(!this.validateEmail(this.manager.Email)) {
+                    //     this.toast("Input valid email!", "danger");
+                    //     return;
+                    // }
+
+        // let data = {
+        //     UserId: this.userInfo.getUserInfo('id'),
+        //     Token: this.userInfo.getUserInfo('token'),
+        //     Email: this.manager.Email,
+        //     FirstName: this.manager.FirstName,
+        //     LastName: this.manager.LastName,
+        //     PhoneNumber: this.manager.PhoneNumber,
+        //     Type: this.manager.Type,
+        //     Status:this.status
+        // };
+
+        // if(this.manager.Type == 1) {
+        //     let count = this.manager.list.length;
+        //     data['Count'] = count;
+
+        //     for(var i = 0; i < count; i++) {
+        //         let brand = this.manager.list[i];
+        //         data['BrandId' + i] = brand.id;
+        //     }
+        // } else {
+        //     data['GymId'] = this.manager.list.id;
         // }
 
-        // if(this.manager.LastName == '') {
-        //     this.toast("Input valid last name!", "danger");
-        //     return;
-        // }
+        // let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_MANAGER;
+        // console.log(data);
+        // this.http.post(url, data).subscribe(response => {
+        //     let result = response.json();
+        //     console.log(result);
+        //     if(result.Success == true) {
+        //         this.toast("Success on creating manager!", "success");
+        //         this.refreshInfo(1);
+        //     } else {
+        //         this.toast("Failed on creating manager!", "danger");
+        //     }
+        // }, error => {
+        //     this.toast("Error on http request!", "danger");
+        // });
 
-        // if(!this.validateEmail(this.manager.Email)) {
-        //     this.toast("Input valid email!", "danger");
-        //     return;
-        // }
 
-        let data = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Email: this.manager.Email,
-            FirstName: this.manager.FirstName,
-            LastName: this.manager.LastName,
-            PhoneNumber: this.manager.PhoneNumber,
-            Type: this.manager.Type,
-            Status:this.status
-        };
-
-        if(this.manager.Type == 1) {
-            let count = this.manager.list.length;
-            data['Count'] = count;
-
-            for(var i = 0; i < count; i++) {
-                let brand = this.manager.list[i];
-                data['BrandId' + i] = brand.id;
-            }
-        } else {
-            data['GymId'] = this.manager.list.id;
-        }
-
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_MANAGER;
-        console.log(data);
-        this.http.post(url, data).subscribe(response => {
-            let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+        //new api
+          this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'))
+          let params ={
+              email:this.email,
+              password:this.password,
+              firstName:this.firstName,
+              lastName:this.lastName,
+              phone:this.phone
+          }
+          this.apiProvider.createManager(params).subscribe(response =>{
+              console.log("manager response",response)
+              if(response['status']=='1'){
                 this.toast("Success on creating manager!", "success");
-                this.refreshInfo(1);
-            } else {
-                this.toast("Failed on creating manager!", "danger");
-            }
-        }, error => {
-            this.toast("Error on http request!", "danger");
-        });
+                this.getManager();
+              }
+              if(response['status']=='0'){
+                this.toast("Parameters missing!", "danger");
+              }
+          })
+
         this.addDlg.close();
     }
 

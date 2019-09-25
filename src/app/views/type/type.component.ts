@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
-
+import { ApiProvider } from '../../service/api';
 
 @Component({
     selector: 'app-type',
@@ -36,7 +36,9 @@ export class TypeComponent {
         positionClass: 'toast-bottom-right'
     });
 
-
+    //new api 
+    title:any='';
+    industryData:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -44,7 +46,9 @@ export class TypeComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService,private location: Location
+        private mdToast: ToasterService,
+        private location: Location,
+        public apiProvider:ApiProvider
     ) {
         this.isAdmin = this.userInfo.getUserInfo('type');
         console.log("isAdmin",this.isAdmin);
@@ -52,8 +56,24 @@ export class TypeComponent {
 
         this.userType = 'HVAC';
         this.refreshType();
+        this.  getIndustry();
     }
-    
+    getIndustry(){
+  
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+
+        let params = {
+        title :this.title,
+        //Token: this.userInfo.getUserInfo('token'),
+     }
+        this.apiProvider.getEquipmentTypes(params).subscribe(response =>{
+        console.log("responseindustries", response);
+        this.industryData=response['types'];
+        console.log("industry data",this.industryData)
+       
+    })
+
+}
     refreshType() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -99,43 +119,64 @@ export class TypeComponent {
     }
 
     addTypeToServer() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Name: this.name,
-            UserType: this.userType,
+
+         console.log(JSON.parse(this.userInfo.getUserData('token')));
+
+         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+
+           let params = {
+           title :this.title,
+           //Token: this.userInfo.getUserInfo('token'),
         }
-
-
-        let url;
-        if(this.actionType == 0) {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
-        } else {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
-            params['TypeId'] = this.info.id;
-        }
-        console.log("PARAMS", params);
-
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if(result.Success == true) {
-                if(this.actionType == 0) {
+              /// new api
+              this.apiProvider.createEquipmentType(params).subscribe(response=>{
+                console.log("response",response)
+                if(response['status'] == "1"){
                     this.toast("Success on add type!", "success");
-                } else {
-                    this.toast("Success on update type!", "success");
                 }
-                this.refreshType();
-            } else {
-                if(this.actionType == 0) {
-                    this.toast("Failed on add type!", "danger");
-                } else {
-                    this.toast("Failed on update type!", "danger");
-                }
-            }
-            console.log(result);
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+                this.getIndustry();
+                   
+            }) 
+
+
+
+        // let params = {
+        //     UserId: this.userInfo.getUserInfo('id'),
+        //     Token: this.userInfo.getUserInfo('token'),
+        //     Name: this.name,
+        //     UserType: this.userType,
+        // }
+
+
+        // let url;
+        // if(this.actionType == 0) {
+        //     url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
+        // } else {
+        //     url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
+        //     params['TypeId'] = this.info.id;
+        // }
+        // console.log("PARAMS", params);
+
+        // this.http.post(url, params).subscribe(response => {
+        //     let result = response.json();
+        //     if(result.Success == true) {
+        //         if(this.actionType == 0) {
+        //             this.toast("Success on add type!", "success");
+        //         } else {
+        //             this.toast("Success on update type!", "success");
+        //         }
+        //         this.refreshType();
+        //     } else {
+        //         if(this.actionType == 0) {
+        //             this.toast("Failed on add type!", "danger");
+        //         } else {
+        //             this.toast("Failed on update type!", "danger");
+        //         }
+        //     }
+        //     console.log(result);
+        // }, error => {
+        //     this.toast("Error on http request!", "failed");
+        // });
     }
 
     onChangeSearchValue(type, value) {
@@ -154,12 +195,14 @@ export class TypeComponent {
     }
 
     onCreateType() {
-        this.actionType = 0;
-        this.info = {
-            name: '',
-        };
-        this.name = '';
-        this.userType = 'HVAC';
+      
+        
+        // this.actionType = 0;
+        // this.info = {
+        //     name: '',
+        // };
+        // this.name = '';
+        // this.userType = 'HVAC';
         this.typeDlg.open();
     }
 

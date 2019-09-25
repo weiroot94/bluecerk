@@ -30,6 +30,10 @@ export class DefaultLayoutComponent implements OnDestroy {
     public config : ToasterConfig = new ToasterConfig({
       positionClass: 'toast-bottom-right'
   });
+
+  //new api
+  userdata:any;
+  role:any;
   constructor( private location: Location,public router:Router,private storage: StorageService,public http: Http,private mdToast: ToasterService,private user:UserService, @Inject(DOCUMENT) _document?: any,
   ) {
   
@@ -40,37 +44,49 @@ export class DefaultLayoutComponent implements OnDestroy {
 
     console.log("======>");
     console.log(this.user.getUserInfo('type'))
-  
-    if(this.user.getUserInfo('type')== 1)
-    {
-      this.navItems= navItemsTechManager;
-    }
-    else if(this.user.getUserInfo('type') == 6)
-    {
-      this.navItems = navItemsManufacture;
-    }
-    else if(this.user.getUserInfo('type') == 2 ||this.user.getUserInfo('type') == 5)
-    {
-      this.navItems = navItemsGym;
-    }
-    else if(this.user.getUserInfo('type') == 0){
-    this.navItems = navTech;
-    }else if(this.user.getUserInfo('type') == -1){
-      this.navItems = navTech;//navMainItems;
+
+    //new api
+ 
+  this.userdata=JSON.parse(this.user.getUserData('userInfo'));
+  console.log("userInfo==",this.userdata)
+  this.role=this.userdata['permissions']['role'];
+  console.log("role",this.role)
+    // if(this.user.getUserInfo('type')== 1)
+    // {
+    //   this.navItems= navItemsTechManager;
+    // }
+    // else if(this.user.getUserInfo('type') == 6)
+    // {
+    //   this.navItems = navItemsManufacture;
+    // }
+    // else if(this.user.getUserInfo('type') == 2 ||this.user.getUserInfo('type') == 5)
+    // {
+    //   this.navItems = navItemsGym;
+    // }
+    // else if(this.user.getUserInfo('type') == 0){
+    // this.navItems = navTech;
+    // }else if(this.user.getUserInfo('type') == -1){
+    //   this.navItems = navTech;//navMainItems;
     
-    }else{ 
-      console.log(this.user.getUserInfo('email'))
-      if(this.user.getUserInfo('email') == 'officeadmin@gmail.com'){
-        this.navItems = navItemsOfficeAdmin//navItems;
-      }else  if(this.user.getUserInfo('email') == 'afrostyyul@gmail.com'){
-        console.log("superadmin email", this.user.getUserInfo('email'))
-        this.navItems = navTech;
-      }
-        else{
+    // }else{ 
+    //   console.log(this.user.getUserInfo('email'))
+    //   if(this.user.getUserInfo('email') == 'officeadmin@gmail.com'){
+    //     this.navItems = navItemsOfficeAdmin//navItems;
+    //   }else  if(this.user.getUserInfo('email') == 'afrostyyul@gmail.com'){
+    //     console.log("superadmin email", this.user.getUserInfo('email'))
+    //     this.navItems = navTech;
+    //   }
+    //   else{
+    //   this.navItems = navItems;
+    //   }
+
+    //new api
+    if(this.role== 3){
+      this.navItems = navTech;;
+    } else{
         this.navItems = navItems;
-      }
-   
-    }
+        }
+    
 
     this.changes = new MutationObserver((mutations) => {
       this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');

@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
 
 
 @Component({
@@ -36,7 +37,9 @@ export class BrandComponent {
         positionClass: 'toast-bottom-right'
     });
 
-
+//new api
+title:'';
+Brands:'';
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -45,7 +48,8 @@ export class BrandComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        private location: Location
+        private location: Location,
+        private apiProvide : ApiProvider
     ) {
         console.log("Brand ======>")
         console.log(this.userInfo.getUserInfo('type'));
@@ -53,9 +57,23 @@ export class BrandComponent {
         console.log("isAdmin",this.isAdmin)
         this.refreshBrand();
         console.log(this.userInfo.getUserInfo('mainadmin_id'))
-
+        this.getBrand();
     }
 
+    getBrand(){
+        this.apiProvide.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+        let params={
+            title : this.title
+        }
+        this.apiProvide.getEquipmentBrand(params).subscribe(response =>{
+            console.log("getresponse brand",response)
+            if(response['status'] == '1'){
+                this.Brands=response['brands'];
+                console.log("Brands",this.Brands)
+            }
+        })
+    }
+    
     refreshBrand() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -98,48 +116,61 @@ export class BrandComponent {
     } 
 
     addBrandToServer() {
-  
-        let params = {
-            
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Name: this.name,
-        }
 
-        console.log(params);
-
-        let url;
-        if(this.actionType == 0) {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
-        } else {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
-            params['BrandId'] = this.info.id;
-        }
-
-        this.http.post(url, params).subscribe(response => {
-                  
-            let result = response.json();
-           console.log(result);
-            if(result.Success == true) {
-                if(this.actionType == 0 ) {
-                    this.toast("Success on add brand!", "success");
-                    
-                } else {
-                    this.toast("Success on update brand!", "success");
-                }
-                this.refreshBrand();
-                
-            } else {
-                if(this.actionType == 0) {
-                    this.toast("Failed on add brand!", "danger");
-                } else {
-                    this.toast("Failed on update brand!", "danger");
-                }
+  //new api
+         this.apiProvide.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+         let params={
+             title : this.title
+         }
+         this.apiProvide.createEquipmentBrand(params).subscribe(response =>{
+            console.log("responseBrand",response)
+            if(response['status'] == '1'){
+                this.toast("Success on add brand!", "success");
             }
-            console.log(result);
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+            this.getBrand();
+         })
+
+        // let params = {
+            
+        //     UserId: this.userInfo.getUserInfo('id'),
+        //     Token: this.userInfo.getUserInfo('token'),
+        //     Name: this.name,
+        // }
+
+        // console.log(params);
+
+        // let url;
+        // if(this.actionType == 0) {
+        //     url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
+        // } else {
+        //     url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
+        //     params['BrandId'] = this.info.id;
+        // }
+
+        // this.http.post(url, params).subscribe(response => {
+                  
+        //     let result = response.json();
+        //    console.log(result);
+        //     if(result.Success == true) {
+        //         if(this.actionType == 0 ) {
+        //             this.toast("Success on add brand!", "success");
+                    
+        //         } else {
+        //             this.toast("Success on update brand!", "success");
+        //         }
+        //         this.refreshBrand();
+                
+        //     } else {
+        //         if(this.actionType == 0) {
+        //             this.toast("Failed on add brand!", "danger");
+        //         } else {
+        //             this.toast("Failed on update brand!", "danger");
+        //         }
+        //     }
+        //     console.log(result);
+        // }, error => {
+        //     this.toast("Error on http request!", "failed");
+        // });
     }
 
     onChangeValue(type, value) {

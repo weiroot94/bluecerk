@@ -5,10 +5,10 @@
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{VisitorList?.length}}</strong></div>
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{jobData?.length}}</strong></div>
         <br/>
     </div>
-    <table class="table table-striped" [mfData]="VisitorList" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="jobData" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th class="text-right" style="width: 5%;text-align: center; ">
@@ -27,22 +27,22 @@
                     <mfDefaultSorter by="Type">Type</mfDefaultSorter>
                 </th>
                 <th style="width: 10% ;text-align: center;">
-                    <mfDefaultSorter by="Date">Date</mfDefaultSorter>
+                    <mfDefaultSorter by="Date">Date and Time</mfDefaultSorter>
                 </th>
-                <th style="width: 10% ;text-align: center;">
+                <!-- <th style="width: 10% ;text-align: center;">
                     <mfDefaultSorter by="Time">Time</mfDefaultSorter>
-                </th>
+                </th> -->
             </tr>
         </thead>
         <tbody >
-            <tr class="line-hover">
+            <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;">
                 <td class="text-right"><span class="cui-file" style="font-size: 20px;" tooltip="View Report"  aria-hidden="true" (click)="showReport()" ></span> </td>   
                 <td style="text-align: center;">1</td>
-                <td style="text-align: center;">{{techname}}</td>
-                <td style="text-align: center;">{{customername}}</td>
-                <td style="text-align: center;">{{countries}}</td>
-                <td  style="text-align: center;">{{bsValue}}</td>
-                <td  style="text-align: center;">{{mytime}}</td>
+                <td style="text-align: center;">{{item.technician}}</td>
+                <td style="text-align: center;">{{item.customer}}</td>
+                <td style="text-align: center;">{{item.type}}</td>
+                <td  style="text-align: center;">{{item.dateTime}}</td>
+                <!-- <td  style="text-align: center;">{{mytime}}</td> -->
             </tr>
         </tbody>
         <tfoot>
@@ -64,7 +64,76 @@
         </div>
     </modal-header>
 
+    <!-- new api -->
     <modal-body style="text-align:center;">
+        <div class="row">
+            <div class="col-12" >
+                    <!-- <input id="selected" list="browsers" name="browser" [(ngModel)]="temp" (change)="select(temp)">
+                    <datalist id="browsers">
+                        <option data-value="InternetExplorer" value="1"></option>
+                        <option data-value="Firefox" value="1"></option>
+                        <option data-value="Chrome" value="3"></option>
+                        <option data-value="Opera" value="4"></option>
+                        <option data-value="Safari" value="5"></option>
+                    </datalist> -->
+
+
+                <div class="control-caption">Select Technician </div>
+                <div>
+                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="technicianId"  (keyup)="addTech($event)" list="dynmicUserIds" id="autocomplete" (change)="select(technicianId)">
+                        <datalist id="dynmicUserIds">
+                            <!-- <option *ngFor="let k of technicianData" [value]="k._id"> {{k.profile.displayName}}</option> -->
+                            <option *ngFor="let k of technicianData" [value]="k.profile.displayName"></option>
+                        </datalist>
+                </div>
+            </div>
+        </div>
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Select Customer </div>
+                <div >
+                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="customerId"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
+                        <datalist id="dynmicCutsomerIds">
+                            <option *ngFor="let customerLists of customerdata "  [value]="customerLists.info.name"> </option>
+                        </datalist>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div  class="control-caption">Job Type</div>
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend"></div>
+                    <select class="form-control" id="industry" [(ngModel)]="jobTypeId" (change)="selectType(jobTypeId)">
+                        <option *ngFor="let type of jobTypeData" [value]="type.title" >{{type.title}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Date </div>
+                <div>
+                    <input type="datetime"class="form-control" [(ngModel)]="dateTime">
+                </div>
+            </div>
+        </div>
+        
+        <!-- <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Time </div>
+                <div>
+                    <div>
+                        <input type="time"class="form-control" [(ngModel)]="dateTime">
+                    </div>
+                        <hr>
+                </div>
+            </div>
+        </div> -->
+    </modal-body>
+
+    <!-- <modal-body style="text-align:center;">
         <div class="row">
             <div class="col-12" >
                 <div class="control-caption">Select Technician </div>
@@ -93,8 +162,8 @@
                 <div  class="control-caption">Job Type</div>
                 <div class="input-group mb-3">
                     <div class="input-group-prepend"></div>
-                    <select class="form-control" id="industry" [(ngModel)]="countries">
-                        <option *ngFor="let industry of items" [value]="industry.name" selected>{{industry.name}}</option>
+                    <select class="form-control" id="industry" [(ngModel)]="jobTypeData">
+                        <option *ngFor="let type of jobTypeData" [value]="type.name" selected>{{type.title}}</option>
                     </select>
                 </div>
             </div>
@@ -107,19 +176,6 @@
                 </div>
             </div>
         </div>
-            <!-- <div class="row">
-                <div class="col-xs-12 col-12 col-md-6 form-group">
-                <input type="text"
-                class="form-control"
-                [minDate]="minDate"
-                [maxDate]="maxDate"
-                #dp="bsDatepicker"
-                bsDatepicker [(bsValue)]="bsValue">
-                </div>
-                <div class="col-xs-12 col-12 col-md-3 form-group">
-                <button class="btn btn-success custmdate" (click)="dp.toggle()">Date Picker</button>
-                </div>
-            </div> -->
         
         <div class="row">         
             <div class="col-12" >
@@ -128,16 +184,11 @@
                     <div>
                         <input type="time"class="form-control" [(ngModel)]="mytime">
                     </div>
-                    
-                    <!-- <timepicker [(ngModel)]="mytime" (change)="changed()" [hourStep]="hstep"
-                        [minuteStep]="mstep" [showMeridian]="ismeridian"
-                        [readonlyInput]="!isEnabled"></timepicker> -->
-                        <!-- <pre class="alert alert-info">Time is: {{mytime}}</pre> -->
                         <hr>
                 </div>
             </div>
         </div>
-    </modal-body>
+    </modal-body> -->
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmVisitor()">OK</button>
         <button class="btn btn-danger" (click)="onCancelVisitor()">Cancel</button>

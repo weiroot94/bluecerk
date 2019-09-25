@@ -33,7 +33,7 @@ import { LoginComponent } from './views/login/login.component';
 import { AccessComponent} from './views/access/access.component';
 import { RecoverComponent } from './views/recover/recover.component';
 import { ngxZendeskWebwidgetModule,ngxZendeskWebwidgetConfig } from 'ngx-zendesk-webwidget';
-
+import {ApiProvider} from './service/api'
 // <<<<<<< HEAD
 import { DragDropModule } from '@angular/cdk/drag-drop';
 // =======
@@ -126,7 +126,7 @@ export class ZendeskConfig extends ngxZendeskWebwidgetConfig {
     //ToastrComponent,
     RecoverComponent,
   ],
-  providers: [ToasterService,TranslatePipe/*,{ 
+  providers: [ApiProvider,ToasterService,TranslatePipe/*,{ 
     provide: LocationStrategy,
     useClass: HashLocationStrategy
   }*/],

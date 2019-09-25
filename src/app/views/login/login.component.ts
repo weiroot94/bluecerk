@@ -12,7 +12,7 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
 //import { ToasterConfig } from 'angular2-toaster';
 import 'rxjs/add/operator/map';
-
+import { ApiProvider } from '../../service/api';
 // import { ToasterConfig } from 'angular2-toaster';
 
 @Component({
@@ -26,6 +26,7 @@ export class LoginComponent implements OnInit {
     valForm: FormGroup;
     errText: String = "";
    param:any;
+
     private toasterService: ToasterService;
 
     public toasterconfig: ToasterConfig =
@@ -46,6 +47,7 @@ export class LoginComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute,
         toasterService: ToasterService,
+        public apiProvider:ApiProvider
     ) {
         this.toasterService = toasterService;
         this.valForm = fb.group({
@@ -85,39 +87,49 @@ export class LoginComponent implements OnInit {
         if (this.valForm.valid) {
             debugger;
             // let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
-           let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/login";
-         
+        //    let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/login";
+        // let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/api/v1/login";
             let body = {
                 email: value.email,
                 password: value.password,
             };
-            let headers = new HttpHeaders({
-                'Content-Type': 'application/json'
-             });
-             let options = {
-                headers: headers
-             }
-            let header = new Headers({
-                'Content-Type':'application/json',
-                'Access-Control-Allow-Origin': '*'
-            });
-            let data = {email: this.valForm.value.email ,password : this.valForm.value.password}
-            this.userInfo.setUserInfo(data, false);
-            console.log("emaillll",this.valForm.value.email)
-            if((this.valForm.value.email== "officeadmin@gmail.com"&& this.valForm.value.password=="123456") || (this.valForm.value.email== "afrostyyul@gmail.com"&& this.valForm.value.password=="abc123")){
+        //     let headers = new HttpHeaders({
+        //         'Content-Type': 'application/json'
+        //      });
+        //      let options = {
+        //         headers: headers
+        //      }
+        //     let header = new Headers({
+        //         'Content-Type':'application/json',
+        //         'Access-Control-Allow-Origin': '*'
+        //     });
+        //     let data = {email: this.valForm.value.email ,password : this.valForm.value.password}
+        //     this.userInfo.setUserInfo(data, false);
+        //     console.log("emaillll",this.valForm.value.email)
+            if((this.valForm.value.email== "officeadmin@gmail.com"&& this.valForm.value.password=="123456") || (this.valForm.value.email== "afrostyyul@gmail.com"&& this.valForm.value.password=="abc123"))
+            {
                 this.router.navigate(['/dashboard']);
-        }else{
+         }else{
            
-            this.http.post(apiURL, body, options).subscribe(response => {
-                debugger;
-                console.log("response",response)
-                this.y.Success= response['subscriber'];
-                this.y.Data=response['Data'];
-                
-                //let result = response.json();
-                console.log("USER INFO", this.y);
-                if(this.y.Success != undefined || this.y.Success != null) {
+            this.apiProvider.login(body).subscribe(response => {
+                //debugger;
+                console.log("response ",response);
+                console.log("response ",response['user']);
+            
+                if(response['status'] == "1"){
+                    this.userInfo.setUserdata(response['token'])
+                    this.userInfo.setUserinformation(response['user']) 
+                    
+                   
                     this.router.navigate(['/dashboard']);
+                
+                // this.y.Success= response['subscriber'];
+                // this.y.Data=response['Data'];
+                
+                // //let result = response.json();
+                // console.log("USER INFO", this.y);
+                // if(this.y.Success != undefined || this.y.Success != null) {
+                //     this.router.navigate(['/dashboard']);
                     // this.errText = '';
                     // let info = this.y.Data;
                     // info.password = value.password;
@@ -179,8 +191,9 @@ export class LoginComponent implements OnInit {
                 this.errText = 'Error occurred in network! Try again later!';
             });
         }
+        }
     }
-    }
+    
 
     // submitForm($ev, value: any) {
     //     $ev.preventDefault();

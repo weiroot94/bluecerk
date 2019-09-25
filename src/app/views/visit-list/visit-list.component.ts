@@ -11,6 +11,7 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { threadId } from 'worker_threads';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
  import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
 
 @Component({
   selector: 'app-visit-list',
@@ -82,6 +83,21 @@ export class VisitListComponent  {
     public clear(): void {
       this.mytime = void 0;
     }
+
+
+    //new api
+     title:any;
+     jobTypeData:any;
+     dateTime:any;
+     technicianId:any;
+     customerId:any;
+     jobTypeId:any;
+     jobData:any;
+     technicianData:any;
+     customerdata:any;
+     tech_Id:any;
+     cust_Id:any;
+     jobtype_id:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -90,12 +106,73 @@ export class VisitListComponent  {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        private location: Location
+        private location: Location,
+        public apiProvider:ApiProvider
     ) {
-        this.refreshTech();
-       this.refreshCustomer(1) ;
-       
+    //     this.refreshTech();
+    //    this.refreshCustomer(1) ;
+       this.getType();
+       this.getTechnician();
+       this.getJob();
+    //    this.jobData=JSON.parse(userInfo.getUserData('userInfo'));
+       this.getCustomer('true','false')
     }
+    getJob(){
+        this.apiProvider.apitoken= JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getJob().subscribe(response =>{
+        console.log("response", response);
+        this.jobData=response['jobs'];
+        })
+    }
+
+    //new api
+    getType(){
+        this.apiProvider.apitoken= JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getJobType().subscribe(response =>{
+            this.createType();
+        console.log("response", response);
+        this.jobTypeData=response['types'];
+        })
+       
+    }  
+    getTechnician(){
+        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getTechnician().subscribe(response =>{
+            console.log("tech data",response);
+            if(response['status']=='1'){
+                this.technicianData=response['users'];
+            }
+        })
+    }
+    getCustomer(includeActive,includeNonActive){
+        this.apiProvider.apitoken =JSON.parse(this.userInfo.getUserData('token'));
+        let params={
+           includeActive :includeActive,
+           includeNonActive:includeNonActive,
+        }
+        console.log("params",params);
+        this.apiProvider.getCustomer(params).subscribe(response =>{
+            debugger;
+               console.log('customer response----------',response)
+               if(response['status'] == '1'){
+                   debugger
+                   console.log("customer data",response['customers'])
+                   this.customerdata=response['customers']
+               }
+        })
+
+    }
+
+    createType(){
+        this.apiProvider.apitoken= JSON.parse(this.userInfo.getUserData('token'));
+        let params={
+            title:this.title
+        }
+        this.apiProvider.createJobType(params).subscribe(response =>{
+            console.log("jobtype",response);
+        })
+    }
+
     refreshTech() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -217,12 +294,30 @@ export class VisitListComponent  {
     }
     
     onConfirmVisitor(){
+       this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+       let param={
+        dateTime:this.dateTime,
+        technicianId:this.tech_Id,
+        customerId:this.cust_Id,
+        jobTypeId:this.jobtype_id
+       }
+       this.apiProvider.createJob(param).subscribe(response =>{
+        console.log("job response",response)
+        if(response['status']=='1'){
+            this.toast("Job created successfully!", "success");
+            this.getJob();
+        }
+        else   if(response['status']=='0'){
+            this.toast("Parameters are missing!", "danger");
+        }
+       })
+
         this.custDlg.close();
-        this.selectcustomer= this.customername;
-        this.selecttechnician= this.techname;
-        this.selecttype=this.countries;
-        this.selectedValue=this.bsValue;
-        console.log("selectcustomer",this.selectcustomer)
+        // this.selectcustomer= this.customername;
+        // this.selecttechnician= this.techname;
+        // this.selecttype=this.countries;
+        // this.selectedValue=this.bsValue;
+        // console.log("selectcustomer",this.selectcustomer)
     }
     showReport(){
         console.log("show report");
@@ -230,5 +325,26 @@ export class VisitListComponent  {
     }     
     goBack() {
         this.location.back();
+    }
+    select(name){
+        console.log(name);
+
+        var id = this.technicianData.find(x => x.profile.displayName == name);
+        this.tech_Id=id._id;
+        console.log(id._id);
+    }
+    selectCustomer(name){
+        console.log(name);
+
+        var id = this.customerdata.find(x => x.info.name == name);
+        this.cust_Id=id._id;
+        console.log(id._id);
+    }
+    selectType(name){
+        console.log(name);
+
+        var id = this.jobTypeData.find(x => x.title == name);
+        this.jobtype_id=id._id;
+        console.log(id._id);
     }
 }

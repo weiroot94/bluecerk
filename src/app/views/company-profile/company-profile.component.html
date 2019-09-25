@@ -5,10 +5,12 @@
         </div>
 
         <div class="panel-body">
-            <div class="control-caption" style="font-size: 15px;font-weight: bold;">Company Logo</div>
+            <div class="control-caption" style="font-size: 15px;font-weight: bold;">Company Logo <span style="color:red">*</span></div>
             <div style="display: inline-block; width: 100%; text-align: left;">
                 <div style="width: 100%; text-align: left;">
-                    <img #productImg src="{{imgUrl}}" 
+                    <!-- <img #productImg src="{{imgUrl}}" 
+                        style="min-height: 100px; max-height: 100px; min-width: 100px; max-width: 300px; border: 1px solid #CCC;"> -->
+                        <img #productImg src="{{logoUrl}}" 
                         style="min-height: 100px; max-height: 100px; min-width: 100px; max-width: 300px; border: 1px solid #CCC;">
                 </div>
                 <label id="#bb" class="btn btn-primary" style="margin: 10px;"> Select File
@@ -23,42 +25,42 @@
             <div class="control-caption">Company Information
                 <div style="display: inline-block; width: 100%; margin-top: 8px;">
                     <div class="col-sm-12">
-                        <div class="control-caption">Name</div>
+                        <div class="control-caption">Name<span style="color:red">*</span></div>
                         <input class="form-control" style="width: 100%; margin-bottom: 8px;" type="text" placeholder="Name" [(ngModel)]="companyName">
                     </div>
                     <div class="col-sm-6">
-                        <div class="control-caption">Street</div>
+                        <div class="control-caption">Street<span style="color:red">*</span></div>
                         <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="companyStreet">
                     </div>
                     <div class="col-sm-6">
-                        <div class="control-caption">City</div>
+                        <div class="control-caption">City<span style="color:red">*</span></div>
                         <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="companyCity">
                     </div>
                 </div>
     
                 <div style="display: inline-block; width: 100%;">
                     <div class="col-sm-6">
-                        <div class="control-caption">State</div>
+                        <div class="control-caption">State<span style="color:red">*</span></div>
                         <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="companyState">
                     </div>
                     <div class="col-sm-6">
-                        <div class="control-caption">Zip Code</div>
+                        <div class="control-caption">Zip Code<span style="color:red">*</span></div>
                         <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="companyZipCode">
                     </div>
                 </div>
 
                 <div style="display: inline-block; width: 100%;">
                     <div class="col-sm-6">
-                        <div class="control-caption">Phone Number</div>                
+                        <div class="control-caption">Phone Number<span style="color:red">*</span></div>                
                         <input class="form-control" style="width: 100%" type="text" placeholder="Phone" [(ngModel)]="companyPhone">
                     </div>
                     <div class="col-sm-6">
-                        <div class="control-caption">Fax</div>                
+                        <div class="control-caption">Fax<span style="color:red">*</span></div>                
                         <input class="form-control" style="width: 100%" type="text" placeholder="Fax" [(ngModel)]="companyFax">
                     </div>
                 </div>
             </div>
-            <button class="btn btn-success" style="margin-top: 10px; float: right;" (click)="onUpdatePassword()">Update Profile</button>
+            <button class="btn btn-success" style="margin-top: 10px; float: right;" (click)="onUpdateProfile()">Update Profile</button>
         </div>
 
         <toaster-container [toasterconfig]="config"></toaster-container>

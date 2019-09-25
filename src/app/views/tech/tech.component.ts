@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
 @Component({
     selector: 'app-tech',
     templateUrl: './tech.component.html',
@@ -54,6 +55,15 @@ export class TechComponent {
     };
     public technicianList: Array<any> = [];
 
+      // new api
+      email:'';
+      password:'';
+      firstName:'';
+      lastName:'';
+      phone:'';
+     technicianData:'';
+     userdata:any;
+     role:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -62,7 +72,8 @@ export class TechComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,private location: Location
+        fb: FormBuilder,private location: Location,
+        public apiProvider:ApiProvider
     ) {
         this.equipmentType = 'HVAC';
         this.refreshInfo();
@@ -70,13 +81,32 @@ export class TechComponent {
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
             'firstName': [null, Validators.required],
             'lastName': [null, Validators.required],
-            'phoneNumber': [null],
+            'password': [null, Validators.required],
+            'phone': [null, Validators.required],
+            // 'phoneNumber': [null],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
         console.log("isAdmin",this.isAdmin)
-        this.refreshTechManager();
+       // this.refreshTechManager();
+        this.getTechnician();
+        this.userdata=JSON.parse(this.userInfo.getUserData('userInfo'));
+        console.log("userInfo==",this.userdata)
+        this.role=this.userdata['permissions']['role'];
+        console.log("role",this.role)
     }
+    //new api
 
+    getTechnician(){
+        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getTechnician().subscribe(response =>{
+            console.log("tech data",response);
+            if(response['status']=='1'){
+                this.technicianData=response['users']
+            }else if(response['status']=='0'){
+                this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
+            }
+        })
+    }
     refreshInfo() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -182,49 +212,75 @@ export class TechComponent {
     }
 
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
-            this.toast("Input valid first name!", "danger");
-            return;
-        }
+        debugger;
+        // if(this.manager.FirstName == '') {
+        //     this.toast("Input valid first name!", "danger");
+        //     return;
+        // }
 
-        if(this.manager.LastName == '') {
-            this.toast("Input valid last name!", "danger");
-            return;
-        }
+        // if(this.manager.LastName == '') {
+        //     this.toast("Input valid last name!", "danger");
+        //     return;
+        // }
 
-        if(!this.validateEmail(this.manager.Email)) {
-            this.toast("Input valid email!", "danger");
-            return;
-        }
+        // if(!this.validateEmail(this.manager.Email)) {
+        //     this.toast("Input valid email!", "danger");
+        //     return;
+        // }
 
-        let data = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Email: this.manager.Email,
-            FirstName: this.manager.FirstName,
-            LastName: this.manager.LastName,
-            PhoneNumber:this.manager.PhoneNumber,
-            EquipmentType: this.equipmentType,
-            TechManagerId: this.selTechManager.id,
-            UserType: this.selTechManager.userType,
-            Status:1
+        // let data = {
+        //     UserId: this.userInfo.getUserInfo('id'),
+        //     Token: this.userInfo.getUserInfo('token'),
+        //     Email: this.manager.Email,
+        //     FirstName: this.manager.FirstName,
+        //     LastName: this.manager.LastName,
+        //     PhoneNumber:this.manager.PhoneNumber,
+        //     EquipmentType: this.equipmentType,
+        //     TechManagerId: this.selTechManager.id,
+        //     UserType: this.selTechManager.userType,
+        //     Status:1
             
-        };
+        // };
 
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
-        console.log(data);
-        this.http.post(url, data).subscribe(response => {
-            let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
-                this.toast("Success on creating technician!", "success");
-                this.refreshInfo();
-            } else {
-                this.toast("Failed on creating technician!", "danger");
-            }
-        }, error => {
-            this.toast("Error on http request!", "danger");
-        });
+        // let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
+        // console.log(data);
+        // this.http.post(url, data).subscribe(response => {
+        //     let result = response.json();
+        //     console.log(result);
+        //     if(result.Success == true) {
+        //         this.toast("Success on creating technician!", "success");
+        //         this.refreshInfo();
+        //     } else {
+        //         this.toast("Failed on creating technician!", "danger");
+        //     }
+        // }, error => {
+        //     this.toast("Error on http request!", "danger");
+        // });
+
+        //nw api
+        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+          let params={
+              email:this.email,
+              password:this.password,
+              firstName:this.firstName,
+              lastName:this.lastName,
+              phone:this.phone
+          }
+          console.log("prams",params)
+          this.apiProvider.createTechnician(params).subscribe(response =>{
+          
+              console.log("tech response",response)
+              debugger;
+              if(response['status']== '1'){
+                  debugger
+                this.toast("User created successfully!", "success");
+                this.getTechnician();
+              }
+              if(response['status']=='0'){
+                this.toast( "Email address already registered. Please try with some other email address", "danger");
+              }
+          })
+    
         this.addDlg.close();
     }
 

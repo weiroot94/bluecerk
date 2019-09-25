@@ -3,28 +3,36 @@
         <button class="custom-search"> 
                 <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)" placeholder="Search" style="text-align: center;height: 45px;">
         </button>
-        <button class="btn btn-success" style="float: right;"  (click)="onCreateCustomer()">Add Customer</button>
+        <button class="btn btn-success" *ngIf=" role == 3 ? true: false" style="float: right;"  (click)="onCreateCustomer()">Add Customer</button>
     </div>
 </div>
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
         <div>
-            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+            <!-- <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
             type="button" (click)="refreshInfo(1)">Active</button>
             <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
-            type="button" (click)="refreshInfo(0)">Inactive</button>
+            type="button" (click)="refreshInfo(0)">Inactive</button> -->
+
+
+            <!-- new api -->
+                <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+            type="button" (click)="getCustomer('true','false')">Active</button>
+            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+            type="button" (click)="getCustomer('false','true')">Inactive</button>
+            
             <!-- <ul class="nav nav-tabs">
             <li  (click)="refreshInfo(1)" ><a>Active Customers</a></li>
             <li (click)="refreshInfo(0)"><a>Inactive Customers</a></li>
             </ul>  -->
-            <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{custList?.length}}</strong></div>
+            <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{customerdata?.length}}</strong></div>
         </div>
     
 
     </div>
     <br/>
-    <table class="table table-striped" [mfData]="custList" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="customerdata" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <!-- <th style="width: 5%"></th> -->
@@ -84,9 +92,9 @@
                 <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Edit Information" (click)="Editinfo(item)" ></span></td>
                 <td style="text-align: center;"><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  style="font-size: 20px;"  tooltip="Edit Customer"></span></td>
                 <td style="text-align: center;">{{item.No}}</td>
-                <td style="text-align: center;">{{item.name}}</td>
-                <td style="text-align: center;">{{item.email}}</td>
-                <td style="text-align: center;">{{item.phoneNumber}}</td>
+                <td style="text-align: center;">{{item.info.name}}</td>
+                <td style="text-align: center;">{{item.info.email}}</td>
+                <td style="text-align: center;">{{item.contact.phone}}</td>
                 <!-- <td>{{item.street}}</td>
                 <td>{{item.city}}</td> -->
                 <!-- <td>{{item.userType}}</td> -->
@@ -114,7 +122,60 @@
         </div>
 </modal-header>
 
-<modal-body style="text-align:center;">
+    <!-- new api -->
+    <modal-body style="text-align:center;">
+        <div class="control-caption">Name  
+            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="name">
+            </div>
+        </div>
+    
+        <div class="control-caption">Email  
+            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="email">
+            </div>
+        </div>
+    
+        <div class="control-caption">Other Information
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <div class="control-caption">Contact Name</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Contact Name" [(ngModel)]="contactName">
+                </div>
+                <div class="col-sm-6">
+                    <div class="control-caption">Phone Number</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Phone Number" [(ngModel)]="phone">
+                </div>
+            </div>
+    
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <div class="control-caption">Street</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="street">
+                </div>
+                <div class="col-sm-6">
+                    <div class="control-caption">City</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="city">
+                </div>
+            </div>
+    
+            <div style="display: inline-block; width: 100%;">
+                <div class="col-sm-6">
+                    <div class="control-caption">State</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="state">
+                </div>
+                <div class="col-sm-3">
+                    <div class="control-caption">ZipCode</div>
+                    <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="zipCode">
+                </div>
+            </div>
+        </div>
+    </modal-body>
+
+
+
+
+<!-- <modal-body style="text-align:center;">
     <div class="control-caption">Name  
         <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
             <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="Name">
@@ -161,33 +222,33 @@
             </div>
             <div class="col-sm-3">
                 <div class="control-caption">*</div>
-                <!-- <button class="btn btn-success" (click)="onGetLocation()">Get Location</button> -->
-            </div>
+                        <button class="btn btn-success" (click)="onGetLocation()">Get Location</button>
+                </div>
         </div>
             
-        <!-- <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <div class="control-caption">Suite</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Suite" [(ngModel)]="Suite">
-            </div>
-            <div class="col-sm-6">
-                <div class="control-caption">Apt</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Apt" [(ngModel)]="Apt">
-            </div>
-        </div>
+                            <div style="display: inline-block; width: 100%;">
+                                <div class="col-sm-6">
+                                    <div class="control-caption">Suite</div>
+                                    <input class="form-control" style="width: 100%" type="text" placeholder="Suite" [(ngModel)]="Suite">
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="control-caption">Apt</div>
+                                    <input class="form-control" style="width: 100%" type="text" placeholder="Apt" [(ngModel)]="Apt">
+                                </div>
+                            </div>
 
-        <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <div class="control-caption">Latitude</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Latitude" [(ngModel)]="Lat">
-            </div>
-            <div class="col-sm-6">
-                <div class="control-caption">Longitude</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Longitude" [(ngModel)]="Lng">
-            </div>
-        </div> -->
+                            <div style="display: inline-block; width: 100%;">
+                                <div class="col-sm-6">
+                                    <div class="control-caption">Latitude</div>
+                                    <input class="form-control" style="width: 100%" type="text" placeholder="Latitude" [(ngModel)]="Lat">
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="control-caption">Longitude</div>
+                                    <input class="form-control" style="width: 100%" type="text" placeholder="Longitude" [(ngModel)]="Lng">
+                                </div>
+                            </div>
     </div>
-</modal-body>
+</modal-body> -->
 <modal-footer>
         
     <button class="btn btn-success" (click)="onConfirmCustomer()">OK</button>
@@ -267,10 +328,10 @@
                     <h4>Update Customer</h4>
             </modal-header>
             
-            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==1" >
+            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.isActive==true" >
               Do you want to make this customer inactive ?
             </modal-body>
-            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.status==0" >
+            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.isActive==false" >
                     Do you want make this customer active  ?
                  </modal-body>
             <modal-footer>

@@ -11,6 +11,9 @@ import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
  import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
  import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
+import { throwIfAlreadyLoaded } from '../../core/module-import-guard';
+import { consoleTestResultHandler } from 'tslint/lib/test';
 
 @Component({
     selector: 'app-customer',
@@ -27,7 +30,7 @@ export class CustomerComponent {
     public config : ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-    public email="";
+    // public email="";
     Name:any;
     Email:any;
     ContactName: any;
@@ -54,6 +57,22 @@ export class CustomerComponent {
     editZipCode: any;
     teststatus:any;
     check: boolean = true;
+
+    // new api
+    name:any;
+    email:any;
+    contactName: any;
+    phone: any;
+    street: any;
+    city: any;
+    state: any;
+    zipCode: any;
+    // includeActive = true;
+    // includeNonActive=true;
+    customerdata:any;
+    userdata:any;
+    role:any;
+
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -62,12 +81,39 @@ export class CustomerComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        private location: Location
+        private location: Location,
+        public apiProvider : ApiProvider
     ) {
-        this.refreshInfo(1);
+        //this.refreshInfo(1);
         this.isAdmin = this.userInfo.getUserInfo('type');
         console.log("isAdmin",this.isAdmin)
+        this.getCustomer(true,false);
+        this.userdata=JSON.parse(this.userInfo.getUserData('userInfo'));
+        console.log("userInfo==",this.userdata)
+        this.role=this.userdata['permissions']['role'];
+        console.log("role",this.role)
     }
+    //new api
+     getCustomer(includeActive,includeNonActive){
+         this.apiProvider.apitoken =JSON.parse(this.userInfo.getUserData('token'));
+         let params={
+            includeActive :includeActive,
+            includeNonActive:includeNonActive,
+         }
+         console.log("params",params);
+         this.apiProvider.getCustomer(params).subscribe(response =>{
+             debugger;
+                console.log('customer response----------',response)
+                if(response['status'] == '1'){
+                    debugger
+                    console.log("customer data",response['customers'])
+                    this.customerdata=response['customers']
+                }else if(response['status']=='0'){
+                    this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
+                }
+         })
+
+     }
 
     onCreateCustomer()
     {
@@ -78,45 +124,70 @@ export class CustomerComponent {
         this.custDlg.close();
     }
     addCustomerToServer() {
+        //new api
+            this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+            let params={
+                email :this.email,
+                name: this.name,
+                contactName :this.contactName,
+                phone:this.phone,
+                city:this.city,
+                state:this.state,
+                street:this.street,
+                zipCode:this.zipCode,
+            }
+            console.log("customer parma",params)
+            this.apiProvider.createCustomer(params).subscribe(response => {
+               
+                console.log("customer response",response)
+                if(response['status']=='1'){
+                    this.toast("Customer created successfully","success");
+                    this.getCustomer(true,false);
+                }
+               
+                
+                
+            })
   
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Name: this.Name,
-            Email:this.Email,
-            ContactName:this.ContactName,
-            PhoneNumber:this.PhoneNumber,
-            Street:this.Street,
-            City:this.City,
-            State:this.State,
-            ZipCode:this.ZipCode,
-           Status:this.status
-        }
+        // let params = {
+        //     UserId: this.userInfo.getUserInfo('id'),
+        //     Token: this.userInfo.getUserInfo('token'),
+        //     Name: this.Name,
+        //     Email:this.Email,
+        //     ContactName:this.ContactName,
+        //     PhoneNumber:this.PhoneNumber,
+        //     Street:this.Street,
+        //     City:this.City,
+        //     State:this.State,
+        //     ZipCode:this.ZipCode,
+        //    Status:this.status
+        // }
        
 
-        console.log(params);
+        // console.log(params);
 
-        let url;
+        // let url;
       
-            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_CUSTOMER;
+        //     url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_CUSTOMER;
             
-            this.http.post(url, params).subscribe(response => {
-                console.log("response",response)
-            let result = response.json();
-        //   if(result.Success==true)
-        if(response.status== 200)
-           {        
-            this.toast("Customer Added Successfully", "success");
-            this.onCancelCustomer();
-            this.refreshInfo(1);
-           }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+        //     this.http.post(url, params).subscribe(response => {
+        //         console.log("response",response)
+        //     let result = response.json();
+        // //   if(result.Success==true)
+        // if(response.status== 200)
+        //    {        
+        //     this.toast("Customer Added Successfully", "success");
+        //     this.onCancelCustomer();
+        //     this.refreshInfo(1);
+        //    }
+        // }, error => {
+        //     this.toast("Error on http request!", "failed");
+        // });
     }
     onConfirmCustomer()
     {
         this.addCustomerToServer();
+        this.custDlg.close();
         
     }
     refreshInfo(i) {

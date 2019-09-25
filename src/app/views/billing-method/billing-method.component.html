@@ -42,7 +42,7 @@
             <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete card"></span></td>
             <td style="text-align: center;">{{item.No}}</td>
             <td style="text-align: center;">{{item.cardname}}</td>
-            <td style="text-align: center;">{{item.cardnumber}}</td>
+            <td style="text-align: center;">{{lastDigit}}</td>
          <td></td>
        
           </tr>
@@ -59,51 +59,94 @@
 
 <modal #cardDlg data-toggle="modal" data-backdrop="static" data-keyboard="false" class="">
   <!-- <div class="model-div"> -->
-      <modal-body style="text-align:center; height: 250px; ">
-          <label class="title">
-                Card Info
-          </label>
+      <!-- <modal-body style="text-align:center;  "> -->
+          <div class="panel-heading " style="background-color:#0885c5 !important;color: #ffff !important;font-size: 17px">
+              Card Information
+           </div>
           <div class="custom_form">
-                <div class="row" >
+              <div class="row content_row" >
                   <div class="col-md-12" style="flex: 19px;" >
-                    <label  class="custom_labels">
-                        <span><span>CardHolder Name </span></span>
-                        <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
-                    </label>
-                  </div>
-                  <div class="col-md-6"  style=" max-width: 60%;" >
-                      <label lass="custom_labels">
+                    <div class="control-caption custom_select" >
+                        <span><span>Select Card </span></span>
+                        <select class="form-control" id="industry" [(ngModel)]="cardInfo.card">
+                            <option *ngFor="let card of items" [value]="card.name" selected>{{card.name}}</option>
+                        </select>
+                      </div>
+                  </div>   
+                </div>
+
+              <div class="row content_row" >
+                  <div class="col-md-12" style="flex: 19px;" >
+                      <label class="custom_select">
                           <span><span>Billing Address</span></span>
                           <input name="address" type="text"  [(ngModel)]="cardInfo.address" class="form-control" placeholder="Address"/>
                       </label>
                   </div>
-                </div>
-                <div class="row" >
-                  <div class="col-md-12 " style="flex: 19px;" >
-                    <label lass="custom_labels" >
-                        <span><span>Card number expiration date</span></span>
-                        <input type="date"class="form-control" [(ngModel)]="cardInfo.bsValue">
-                    </label>
-                  </div>   
-                  <div class="col-md-6" style=" max-width: 60%;" >
-                    <label lass="custom_labels">
-                        <span><span>CVV</span></span>
-                        <input name="cvv" type="number" [(ngModel)]="cardInfo.cvv" class="form-control" placeholder="Cvv" />
-                    </label>
+                  <div class="col-md-6"  style=" max-width: 60%;" >
+                      <label class="custom_select">
+                          <span><span>City</span></span>
+                          <input name="city" type="text"  [(ngModel)]="cardInfo.city" class="form-control" placeholder="City"/>
+                      </label>
                   </div>
                 </div>
-                <div class="row" >
+
+                <div class="row content_row" >
+                    <div class="col-md-12" style="flex: 19px;" >
+                      <label  class="custom_select">
+                          <span><span>State</span></span>
+                          <input name="state" type="text" [(ngModel)]="cardInfo.state"  class="form-control" placeholder="State" />
+                      </label>
+                    </div>
+                    <div class="col-md-6"  style=" max-width: 60%;" >
+                        <label class="custom_select">
+                            <span><span>Zip code</span></span>
+                            <input name="zipcode" type="number"  [(ngModel)]="cardInfo.zipcode" class="form-control" placeholder="Zip Code"/>
+                        </label>
+                    </div>
+                  </div>
+                  
+                  <div class="row content_row" >
+                      <div class="col-md-12 " style="flex: 19px;" >
+                        <label class="custom_select" >
+                            <span><span>Expiration date</span></span>
+                            <input type="date"class="form-control" [(ngModel)]="cardInfo.bsValue">
+                        </label>
+                      </div>   
+                      <div class="col-md-6" style=" max-width: 60%;" >
+                        <label class="custom_select">
+                            <span><span>CVV</span></span>
+                            <input name="cvv" type="number" [(ngModel)]="cardInfo.cvv" class="form-control" placeholder="Cvv" />
+                        </label>
+                      </div>
+                    </div>
+              
+                  <div class="row content_row" >
+                    <div class="col-md-12" style="flex: 19px;" >
+                      <label  class="custom_select">
+                          <span><span> Name  on card</span></span>
+                          <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
+                      </label>
+                    </div>
+                    <div class="col-md-6"  style=" max-width: 60%;" >
+                        <label class="custom_select">
+                            <span><span>Card number</span></span>
+                            <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
+                        </label>
+                    </div>
+                  </div>
+               
+                <!-- <div class="row" >
                   <div class="col-md-12" style="flex: 19px;" >
                     <label lass="custom_labels">
                         <span><span>Card number</span></span>
                         <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
                     </label>
                   </div>   
-                </div>
+                </div> -->
             </div>
-      </modal-body>
+      <!-- </modal-body> -->
       <modal-footer>
-          <button class="mb-sm btn btn-success btn-outline" (click)="onConfirmCard()">Ok</button>
+          <button class="mb-sm btn btn-success btn-outline" (click)="onConfirmCard()">OK</button>
           <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelCard()">Cancel</button>
       </modal-footer>
   <!-- </div> -->
@@ -118,38 +161,70 @@
                Card Info
             </div>
             <div class="panel-body .modal-body ">
-                  <div class="row"  style="margin: 10px">
+                <div class="row viewcard_row" >
                     <div class="col-sm-12"  >
-                      <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px"> CardHolder Name :</div>
+                        <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Select card :</div>
+                        <select class="form-control" id="industry" [(ngModel)]="ViewCard">
+                            <option *ngFor="let card of items" [value]="card.name" selected>{{ViewCard}}</option>
+                        </select>
+                    </div>
+                  </div>
+
+                <div class="row viewcard_row" >
+                  <div class="col-sm-12"  >
+                      <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Billing Address :</div>
+                      <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "Viewaddress">
+                  </div>
+                </div>
+
+                <div class="row viewcard_row">
+                  <div class="col-sm-12"  >
+                      <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">City :</div>
+                      <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "ViewCity">
+                  </div>
+                </div>
+
+                <div class="row viewcard_row">
+                  <div class="col-sm-12"  >
+                      <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">State:</div>
+                      <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "ViewState">
+                  </div>
+                </div>
+
+                <div class="row viewcard_row">
+                  <div class="col-sm-12"  >
+                      <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Zip code:</div>
+                      <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "ViewZipcode">
+                  </div>
+                </div>
+
+                  <div class="row viewcard_row">
+                    <div class="col-sm-12"  >
+                      <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Name on card :</div>
                       <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "Viewname">
                     </div>
                   </div>
           
-                  <div class="row"  style="margin: 10px">
-                    <div class="col-sm-12"  >
-                        <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Billing Address :</div>
-                        <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "Viewaddress">
-                    </div>
-                  </div>
+                 
 
-                  <div class="row" style="margin: 10px" >
+                  <div class="row viewcard_row" >
                     <div class="col-sm-12" >
-                        <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Card number expiration date</div>
+                        <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Expiration date</div>
                         <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text" [(ngModel)]="Viewbsvalue">
                     </div> 
                   </div>
 
-                  <div class="row" style="margin: 10px" >  
+                  <div class="row viewcard_row" >  
                     <div class="col-sm-12" >
                         <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">CVV</div>
                         <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text" [(ngModel)]= "Viewcvv">
                     </div>
                   </div>
 
-                  <div class="row" style="margin: 10px" >
+                  <div class="row viewcard_row" >
                     <div class="col-sm-12">
                         <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Card number</div>
-                        <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "Viewcardnumber">
+                        <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "lastDigit">
                     </div>   
                   </div>
             </div>
