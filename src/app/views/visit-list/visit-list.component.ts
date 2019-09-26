@@ -98,6 +98,7 @@ export class VisitListComponent  {
      tech_Id:any;
      cust_Id:any;
      jobtype_id:any;
+     dateformate:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -158,6 +159,7 @@ export class VisitListComponent  {
                    debugger
                    console.log("customer data",response['customers'])
                    this.customerdata=response['customers']
+                
                }
         })
 
@@ -292,20 +294,44 @@ export class VisitListComponent  {
         this.techList = this.filterSearch(0);
         this.customerList= this.filterSearch(1);
     }
-    
+    formatDate(date){
+        console.log("date" ,(date.substring(0,10)))
+        // this.dateformate=(new Date(date))
+
+        var today = new Date(date);
+        var dd = today.getDate();
+        var mm = today.getMonth() + 1;
+        var yyyy = today.getFullYear();
+        var HH =today.getHours();
+        var MM =today.getMinutes();
+        var hh = HH % 12;
+        var ampm = HH >12 ? 'PM' : 'AM';
+        if (dd < 10)
+        dd = 0 + dd
+    if (mm < 10)
+        mm = 0 + mm
+    return  mm + '/' + dd + '/' + yyyy + ' '+ ' ' + hh +':'+ MM + ' '+ ampm
+  
+        // return (date.substring(0,10))
+     
+    }
     onConfirmVisitor(){
        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
+
        let param={
         dateTime:this.dateTime,
         technicianId:this.tech_Id,
         customerId:this.cust_Id,
         jobTypeId:this.jobtype_id
        }
+       console.log("datetime",this.dateTime)
        this.apiProvider.createJob(param).subscribe(response =>{
         console.log("job response",response)
         if(response['status']=='1'){
             this.toast("Job created successfully!", "success");
             this.getJob();
+          
+        
         }
         else   if(response['status']=='0'){
             this.toast("Parameters are missing!", "danger");
@@ -321,7 +347,7 @@ export class VisitListComponent  {
     }
     showReport(){
         console.log("show report");
-        this.router.navigate(['/main/invoice']);
+        this.router.navigate(['/main/viewreport']);
     }     
     goBack() {
         this.location.back();
@@ -331,7 +357,8 @@ export class VisitListComponent  {
 
         var id = this.technicianData.find(x => x.profile.displayName == name);
         this.tech_Id=id._id;
-        console.log(id._id);
+
+       
     }
     selectCustomer(name){
         console.log(name);

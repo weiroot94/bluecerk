@@ -12,10 +12,10 @@
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{technicianData?.length}}</strong> Technicians</div>
+        <div class="pull-right text-muted" style="font-size: 17px"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div>
       <br/>
     </div>
-    <table class="table table-striped" [mfData]="technicianData" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 5%"></th>

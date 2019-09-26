@@ -11,10 +11,10 @@
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{managerData?.length}}</strong> Users</div>
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{managerList?.length}}</strong> Users</div>
        <br/>
     </div>
-    <table class="table table-striped" [mfData]="managerData" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="managerList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 5%"></th>

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture, navItemsOfficeAdmin,/*, navMainItems*/
+import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture, navItemsOfficeAdmin, MenuSubscriber, Menutechnician, MenuGlobalAdmin,/*, navMainItems*/
 } from '../../_nav';
 import Swal from 'sweetalert2';
 import { UserService } from '../../shared/users/user.service';
@@ -82,10 +82,12 @@ export class DefaultLayoutComponent implements OnDestroy {
 
     //new api
     if(this.role== 3){
-      this.navItems = navTech;;
-    } else{
-        this.navItems = navItems;
-        }
+      this.navItems = MenuSubscriber;;
+    } else if(this.role == 0 || this.role == 1 || this.role == 2){
+        this.navItems = Menutechnician;
+      }else if(this.role == 4){
+        this.navItems = MenuGlobalAdmin
+      }
     
 
     this.changes = new MutationObserver((mutations) => {

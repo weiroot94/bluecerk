@@ -1,14 +1,15 @@
 <div class="content-heading">
-    <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1? true: false"  (click)="onCreateEquipment()">Add</button>
+    <!-- <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1? true: false"  (click)="onCreateEquipment()">Add</button> -->
+    <button class="btn btn-success" style="float: right;"(click)="onCreateEquipment()">Add</button>
    <br/>
 </div>
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipList?.length}}</strong> </div>
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipmentData?.length}}</strong> </div>
         <br/>
     </div>
-    <table class="table table-striped" [mfData]="equipList" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="equipmentData" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 3%"></th>
@@ -16,7 +17,7 @@
                 <th style="width: 5%; text-align: center;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 5% ; text-align: center;">Image</th>
+                <th style="width: 10% ; text-align: center;">Image</th>
                 <th style="width: 8%  ;text-align: center;">
                     <mfDefaultSorter by="type">Machine Type</mfDefaultSorter>
                 </th>
@@ -47,11 +48,12 @@
                 <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteEquipment(item)" title="Delete Equipment"></span></td>
                 <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditEquipment(item)" title="Edit Equipment"></span></td> -->
                 <td style=" text-align: center;">{{item.No}}</td>
-                <td  style=" text-align: center;"><img src="{{item.imgUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
-                <td  style="width: 40px; text-align: center;" >{{item.typeName}}</td>
-                <td  style=" text-align: center;">{{item.brandName}}</td>
-                <td  style=" text-align: center;">{{item.model}}</td>
-                <td  style=" text-align: center;">1</td>
+                <!-- <td  style=" text-align: center;"><img src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td> -->
+                <td  style=" text-align: center;"><img src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
+                <td  style="width: 40px; text-align: center;" >{{item.type}}</td>
+                <td  style=" text-align: center;">{{item.brand}}</td>
+                <td  style=" text-align: center;">{{item.info.model}}</td>
+                <td  style=" text-align: center;">{{item.info.serialNumber}}</td>
             </tr>
         </tbody>
         <tfoot>
@@ -84,8 +86,83 @@
         <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment' : 'Update Equipment'}}</h2>
     <!-- </div> -->
     </modal-header>
-
-    <modal-body style="text-align:left;">
+    <modal-body style="text-align:center;">
+            <div class="control-caption">Equipment Image</div>
+            <div style="display: inline-block; width: 100%; text-align: left;">
+                <div style="width: 100%; text-align: left;">
+                    <img #productImg src="{{imageUrl}}" 
+                        style="min-height: 100px; max-height: 100px; min-width: 100px; max-width: 300px; border: 1px solid #CCC;">
+                </div>
+                <label id="#bb" class="btn btn-primary" style="margin: 10px;"> Select File
+                    <input #fileInput 
+                        type="file"
+                        size="60"
+                        (change)="chooseFile($event)"
+                        accept="image/x-png,image/gif,image/jpeg"
+                        style="display: none;">
+                </label>          
+            </div>
+            <div class="row">
+                <div class="col-12" >
+                <div class="control-caption">Model</div>
+                <div>
+                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="model"   id="autocomplete">
+                </div>
+                </div>
+            </div>
+            <div class="row">         
+                <div class="col-12" >
+                    <div class="control-caption">serialNumber </div>
+                    <div >
+                        <input class="form-control" type="number"   style="width: 100%"  [(ngModel)]="serialNumber" id="autocomplete">
+                    </div>
+                </div>
+            </div>
+    
+            <div class="row">
+                <div class="col-md-12">
+                        <div class="control-caption">nfcTag</div>
+                        <div >
+                            <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="nfcTag" id="autocomplete">
+                        </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" >
+                    <div class="control-caption">Equipment Type Name</div>
+                    <div>
+                        <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="equipmentTypeId"  (keyup)="addequipment($event)" list="dynmictypeIds" id="autocomplete"(change)="selectType(equipmentTypeId)">
+                        <datalist id="dynmictypeIds">
+                            <option *ngFor="let industryDatas of industryData"  [value]="industryDatas.title"> </option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12" >
+                    <div class="control-caption">Equipment Brand</div>
+                    <div>
+                        <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="equipmentBrandId"  (keyup)="addBrand($event)" list="dynmicBrandIds" id="autocomplete"(change)="selectBrand(equipmentBrandId )">
+                        <datalist id="dynmicBrandIds">
+                            <option *ngFor="let Brand of Brands"  [value]="Brand.title"> </option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-12" >
+                        <div class="control-caption">Customer</div>
+                        <div>
+                            <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="customerId"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
+                            <datalist id="dynmicCutsomerIds">
+                                <option *ngFor="let customerLists of customerdata"  [value]="customerLists.info.name"> </option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+        </modal-body>
+    <!-- <modal-body style="text-align:left;">
         <div class="control-caption">Equipment Image</div>
         <div style="display: inline-block; width: 100%; text-align: left;">
             <div style="width: 100%; text-align: left;">
@@ -112,14 +189,14 @@
                 </ul>
             </div>
         </div>
-        <!-- <div class="control-caption">Select Equipment Type Below</div>
-        <div class="btn-group" dropdown style="width: 100%;">
-            <button class="btn btn-default" dropdownToggle>{{selType.name}}
-                 <b class="caret" style="float: right; margin: 7px;"></b></button>
-            <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li *ngFor="let item of typeList"><a  (click)="onChangeType(item.id)">{{item.name}}</a></li>
-            </ul>
-        </div> -->
+                    <div class="control-caption">Select Equipment Type Below</div>
+                    <div class="btn-group" dropdown style="width: 100%;">
+                        <button class="btn btn-default" dropdownToggle>{{selType.name}}
+                            <b class="caret" style="float: right; margin: 7px;"></b></button>
+                        <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
+                            <li *ngFor="let item of typeList"><a  (click)="onChangeType(item.id)">{{item.name}}</a></li>
+                        </ul>
+                    </div>
 
           <div class="dropdown control-caption">Brand
             <div style="width: 100%;">
@@ -131,21 +208,21 @@
                 </ul>
             </div>
         </div>
-        <!-- <div class="control-caption">Brand
-        <div class="btn-group" dropdown style="width: 100%;">
-            <button class="btn btn-default" dropdownToggle>{{selBrand.name}}
-                    
-               <b class="caret" style="float: right; margin: 7px;"></b></button>
-            <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li *ngFor="let item of brandList"><a  (click)="onChangeBrand(item.id)">{{item.name}}</a></li>
-            </ul>
-        </div>
-    </div> -->
+                    <div class="control-caption">Brand
+                    <div class="btn-group" dropdown style="width: 100%;">
+                        <button class="btn btn-default" dropdownToggle>{{selBrand.name}}
+                                
+                        <b class="caret" style="float: right; margin: 7px;"></b></button>
+                        <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
+                            <li *ngFor="let item of brandList"><a  (click)="onChangeBrand(item.id)">{{item.name}}</a></li>
+                        </ul>
+                    </div>
+                </div>
 
         <div class="control-caption">Model</div>
         <input class="form-control" style="width: 100%" type="text" [(ngModel)]="equipmentInfo.model">    
    
-    </modal-body>
+    </modal-body> -->
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmEquipment()">OK</button>
         <button class="btn btn-danger" (click)="onCancelEquipment()">Cancel</button>

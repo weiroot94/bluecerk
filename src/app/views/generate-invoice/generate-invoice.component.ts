@@ -58,7 +58,7 @@ export class GenerateInvoiceComponent {
         });
     }
     showReport(){
-        this.router.navigate(['/main/invoice']);
+        this.router.navigate(['/main/viewreport']);
     }
     save(){
         this.isDisplay = true;

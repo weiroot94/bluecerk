@@ -27,11 +27,11 @@ export class TechComponent {
     equipmentType: any = '';
     public techList: Array<any> = [];
     public techManagerList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
     managerFrom: FormGroup;
-    techname:any;
+    techname: any;
     public items: any = [];
     public manager: any = {
         FirstName: '',
@@ -45,25 +45,25 @@ export class TechComponent {
         "Manufacturer",
         "Gym Owner"
     ];
-    status=1;
-    isAdmin=0;
+    status = 1;
+    isAdmin = 0;
     techManagerDict: any = {};
-    selTechManager: any = {"first_name":""};
+    selTechManager: any = { "first_name": "" };
 
     searchOpt: any = {
         techname: '',
     };
     public technicianList: Array<any> = [];
 
-      // new api
-      email:'';
-      password:'';
-      firstName:'';
-      lastName:'';
-      phone:'';
-     technicianData:'';
-     userdata:any;
-     role:any;
+    // new api
+    email: '';
+    password: '';
+    firstName: '';
+    lastName: '';
+    phone: '';
+    technicianData:any;
+    userdata: any;
+    role: any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -72,11 +72,11 @@ export class TechComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,private location: Location,
-        public apiProvider:ApiProvider
+        fb: FormBuilder, private location: Location,
+        public apiProvider: ApiProvider
     ) {
         this.equipmentType = 'HVAC';
-        this.refreshInfo();
+        // this.refreshInfo();
         this.managerFrom = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
             'firstName': [null, Validators.required],
@@ -86,23 +86,24 @@ export class TechComponent {
             // 'phoneNumber': [null],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin",this.isAdmin)
-       // this.refreshTechManager();
+        console.log("isAdmin", this.isAdmin)
+        // this.refreshTechManager();
         this.getTechnician();
-        this.userdata=JSON.parse(this.userInfo.getUserData('userInfo'));
-        console.log("userInfo==",this.userdata)
-        this.role=this.userdata['permissions']['role'];
-        console.log("role",this.role)
+        this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
+        console.log("userInfo==", this.userdata)
+        this.role = this.userdata['permissions']['role'];
+        console.log("role", this.role)
     }
     //new api
 
-    getTechnician(){
-        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
-        this.apiProvider.getTechnician().subscribe(response =>{
-            console.log("tech data",response);
-            if(response['status']=='1'){
-                this.technicianData=response['users']
-            }else if(response['status']=='0'){
+    getTechnician() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getTechnician().subscribe(response => {
+            console.log("tech data", response);
+            if (response['status'] == '1') {
+                this.technicianData = response['users'];
+                this.techList=this.technicianData;
+            } else if (response['status'] == '0') {
                 this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
             }
         })
@@ -119,17 +120,17 @@ export class TechComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
-                    list[index]['phonenumber'] = item.phoneNumber ;
+                    list[index]['phonenumber'] = item.phoneNumber;
                 });
                 this.techList = list;
                 // console.log(this.techList);
                 console.log("techList========", this.techList)
-                this.technicianList=list;
+                this.technicianList = list;
                 console.log("technicianlist", this.technicianList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
@@ -151,12 +152,12 @@ export class TechComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
-                    list[index]['phonenumber'] = item.phone_number ;
+                    list[index]['phonenumber'] = item.phone_number;
                 });
                 this.techManagerList = list;
                 console.log("techManagerList========", this.techManagerList)
@@ -195,9 +196,7 @@ export class TechComponent {
         this.addDlg.close();
     }
 
-    checkValidation()
-    {
-        debugger;
+    checkValidation() {
         // for (let controller in this.managerFrom.controls) {
         //     this.managerFrom.get(controller).markAsTouched();
         //   }
@@ -206,13 +205,12 @@ export class TechComponent {
         //   }
         //  else
         // {
-            //this.onSignUpNow();
-            this.onConfirmManager();
+        //this.onSignUpNow();
+        this.onConfirmManager();
         // }
     }
 
     onConfirmManager() {
-        debugger;
         // if(this.manager.FirstName == '') {
         //     this.toast("Input valid first name!", "danger");
         //     return;
@@ -239,7 +237,7 @@ export class TechComponent {
         //     TechManagerId: this.selTechManager.id,
         //     UserType: this.selTechManager.userType,
         //     Status:1
-            
+
         // };
 
         // let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
@@ -258,29 +256,27 @@ export class TechComponent {
         // });
 
         //nw api
-        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
-          let params={
-              email:this.email,
-              password:this.password,
-              firstName:this.firstName,
-              lastName:this.lastName,
-              phone:this.phone
-          }
-          console.log("prams",params)
-          this.apiProvider.createTechnician(params).subscribe(response =>{
-          
-              console.log("tech response",response)
-              debugger;
-              if(response['status']== '1'){
-                  debugger
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            email: this.email,
+            password: this.password,
+            firstName: this.firstName,
+            lastName: this.lastName,
+            phone: this.phone
+        }
+        console.log("prams", params)
+        this.apiProvider.createTechnician(params).subscribe(response => {
+
+            console.log("tech response", response)
+            if (response['status'] == '1') {
                 this.toast("User created successfully!", "success");
                 this.getTechnician();
-              }
-              if(response['status']=='0'){
-                this.toast( "Email address already registered. Please try with some other email address", "danger");
-              }
-          })
-    
+            }
+            if (response['status'] == '0') {
+                this.toast("Email address already registered. Please try with some other email address", "danger");
+            }
+        })
+
         this.addDlg.close();
     }
 
@@ -297,19 +293,19 @@ export class TechComponent {
     onConfirmDelete() {
         this.confirmDlg.close();;
         console.log(this.manager.status);
-         if(this.manager.status==0){
-            this.manager.status=1;
-         }
-         else{   
-            this.manager.status=0;
-         }   
-         console.log(this.manager.status);   
+        if (this.manager.status == 0) {
+            this.manager.status = 1;
+        }
+        else {
+            this.manager.status = 0;
+        }
+        console.log(this.manager.status);
 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             TechId: this.manager.id,
-            Status:this.manager.status,
+            Status: this.manager.status,
         };
 
         console.log(params);
@@ -319,7 +315,7 @@ export class TechComponent {
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
             console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Technician Updated Sucessfully!", "success");
                 // this.toast("Success on delete technician!", "success");
                 this.refreshInfo();
@@ -327,14 +323,14 @@ export class TechComponent {
                 this.toast("Failed to Update Technician !", "danger");
                 // this.toast("Failed on add delete technician!", "danger");
             }
-            console.log("tech result",result);
+            console.log("tech result", result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     public toast(text, type) {
@@ -343,34 +339,34 @@ export class TechComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
     goBack() {
         this.location.back();
-      }
-      filterSearch() {
+    }
+    filterSearch() {
         let list = [];
-        this.techList.map(item => {
- 
-            if(this.searchOpt.techname.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.techname.toLowerCase()) == -1) {
+        this.technicianData.map(item => {
+
+            if (this.searchOpt.techname.length > 0 && item.profile.displayName.toLowerCase().indexOf(this.searchOpt.techname.toLowerCase()) == -1) {
                 return;
             }
- 
+
             list.push(item);
         });
- 
+
         return list;
     }
     onChangeSearchValue(techname, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[techname] = value;
         }
 
         console.log("SEARCH OPT", this.searchOpt);
 
         // Do Search function..
-        this.technicianList = this.filterSearch();
-        console.log("technician list-----2",this.technicianList)
+        this.techList = this.filterSearch();
+        console.log("technician list-----2", this.technicianList)
     }
 }

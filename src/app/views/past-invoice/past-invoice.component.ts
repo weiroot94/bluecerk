@@ -15,6 +15,6 @@ export class PastInvoiceComponent implements OnInit {
   }
   showReport(){
     console.log("show report");
-    this.router.navigate(['/main/invoice']);
+    this.router.navigate(['/main/viewreport']);
 }
 }

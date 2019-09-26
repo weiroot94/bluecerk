@@ -581,51 +581,7 @@ export const navTech: NavData[] = [
       url: "/newuser",
       icon: "icon-user"
   },
-  // {
-// <<<<<<< HEAD
-  //   name: "Roles",
-  //   url: "/roles",
-// =======
-
-  // {
-  //   name: "Groups",
-  //   url: "/group",
-// >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
-  //   icon: "icon-user"
-  // },
-
-  // {
-  //   name: "Company Profile",
-  //   url: "/company-profile",
-  //   icon: "icon-list"
-  // },
-
-  // {
-
-  //   name: "Roles",
-  //   url: "/roles",
-  //   icon: "icon-user"
-  // },
-  // {
-  //   title: true,
-  //   name: "Settings"
-  // },
-  // {
-  //   name: "Settings",
-  //   url: "/setting",
-  // },
-// =======
-// {
-//     name: 'Inventory',
-//     url: '/inventory',
-//     icon: "icon-list"
-//   },
-//   {
-//     name: "Roles",
-//     url: "/roles",
-// // >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
-//     icon: "icon-user"
-//   }
+ 
 
 ];
 
@@ -650,3 +606,288 @@ export const navTech: NavData[] = [
 //   },
 
 // ];
+
+// role:3
+export const MenuSubscriber: NavData[] = [
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+  },
+  {
+    title: true,
+    name: "People"
+  },
+  {
+    name: "Groups",
+    url: "/group",
+    icon: "fa fa-users"
+  },
+  {
+    name: "Technicians",
+    url: "/tech",
+    icon: "icon-user"
+  },
+  {
+    name: "Managers",
+    url: "/manager",
+    icon: "icon-user-follow"
+  },
+  {
+    name: "Office Admin",
+    url: "/officeadmin",
+    icon: "icon-user-follow"
+  },
+  {
+    title: true,
+    name: "Equipment"
+  },
+  {
+    name: "Equipment Type",
+    url: "/type",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Brand",
+    url: "/brand",
+    icon: "icon-pencil"
+
+  },
+  {
+    title: true,
+    name: "Customers"
+  },
+  {
+    name: "Customer List",
+    url: "/customer",
+    icon: "icon-list"
+  },
+  {
+    name: "Schedule",
+    url: "/visitlist",
+     icon: "fa fa-calendar"
+  },
+
+  {
+    title: true,
+    name: "Tags"
+  },
+  {
+    name: "Purchased Tags",
+    url: "/purchasedtag",
+    icon: "fa fa-tags"
+  },
+  {
+    name: 'Buy Blue Tag',
+    url: '/buytag',
+    icon: "icon-tag"
+  },
+{
+  title: true,
+  name: "Inventory"
+},
+ {
+  name: "Company Inventory",
+  url: '/inventory',
+  icon: "fa fa-wrench"
+},
+  {
+    title: true,
+    name: "Admin"
+  },
+  {
+        name: "Admin",
+        url: "/admin",
+        icon: "icon-user"
+    },
+    {
+      name: "New User",
+      url: "/newuser",
+      icon: "icon-user"
+  },
+ 
+
+];
+
+//role:0,1,2
+export const Menutechnician:NavData[] =[
+  {
+    name: "Dashboard",
+    url: "/dashboard",
+    icon: "icon-speedometer",
+  },
+  //new api
+  {
+    name: "New User",
+    url: "/newuser",
+    icon: "icon-user"
+  },
+  //new api
+  {
+    name: "Schedule",
+    url: "/visitlist",
+     icon: "fa fa-calendar"
+},
+  {
+    title: true,
+    name: "Equipment"
+  },
+  {
+    name: "Customer Equipment List",
+    url: "/equipment",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Equipment Type",
+    url: "/type",
+    icon: "icon-wrench"
+  },
+  {
+    name: "Brand",
+    url: "/brand",
+    icon: "icon-pencil"
+  },
+  {
+    name: "Customer List",
+    url: "/customer",
+    icon: "icon-user"
+  },
+  {
+    title: true,
+    name: "Tags"
+  },
+  {
+    name: "Purchased Tags",
+    url: "/purchasedtag",
+    icon: "fa fa-tags"
+  },
+  {
+    name: 'Buy Blue Tag',
+    url: '/buytag',
+    icon: "icon-tag"
+  },
+  {
+    title: true,
+    name: "Profile"
+  },
+
+  //new api
+   {
+    name: "Company Profile",
+    url: "/company-profile",
+    icon: "icon-list"
+  },
+  {
+    title: true,
+    name: "Inventory"
+  },
+   {
+    name: "Company Inventory",
+    url: '/inventory',
+    icon: "fa fa-wrench"
+  },
+    {
+      title: true,
+      name: "Admin"
+    },
+    {
+          name: "Admin",
+          url: "/admin",
+          icon: "icon-user"
+      },
+      {
+        name: "New User",
+        url: "/newuser",
+        icon: "icon-user"
+    },
+  ];
+
+ //role:4
+
+export const MenuGlobalAdmin:NavData[] =[ 
+{
+  name: "Dashboard",
+  url: "/dashboard",
+  icon: "icon-speedometer",
+},
+//new api
+{
+  name: "New User",
+  url: "/newuser",
+  icon: "icon-user"
+},
+//new api
+{
+  name: "Schedule",
+  url: "/visitlist",
+   icon: "fa fa-calendar"
+},
+{
+  title: true,
+  name: "Equipment"
+},
+{
+  name: "Customer Equipment List",
+  url: "/equipment",
+  icon: "icon-wrench"
+},
+{
+  name: "Equipment Type",
+  url: "/type",
+  icon: "icon-wrench"
+},
+{
+  name: "Brand",
+  url: "/brand",
+  icon: "icon-pencil"
+},
+{
+  title: true,
+  name: "Tags"
+},
+{
+  name: "Purchased Tags",
+  url: "/purchasedtag",
+  icon: "fa fa-tags"
+},
+{
+  name: 'Buy Blue Tag',
+  url: '/buytag',
+  icon: "icon-tag"
+},
+{
+  title: true,
+  name: "Profile"
+},
+
+//new api
+ {
+  name: "Company Profile",
+  url: "/company-profile",
+  icon: "icon-list"
+},
+{
+  title: true,
+  name: "Inventory"
+},
+ {
+  name: "Company Inventory",
+  url: '/inventory',
+  icon: "fa fa-wrench"
+},
+  {
+    title: true,
+    name: "Admin"
+  },
+  {
+        name: "Admin",
+        url: "/admin",
+        icon: "icon-user"
+    },
+    {
+      name: "New User",
+      url: "/newuser",
+      icon: "icon-user"
+  },
+];
+

@@ -27,7 +27,7 @@ export class ManagerComponent {
 
     public userList: Array<any> = [];
     public managerList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
     name: any = '';
@@ -48,22 +48,22 @@ export class ManagerComponent {
         "Manufacturer",
         "Gym Owner"
     ];
-    status=1;
-    isAdmin=0;
+    status = 1;
+    isAdmin = 0;
     public gymList = [];
     public brandList = [];
     managerFrom: FormGroup;
     phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
 
     // new api
-     email:'';
-     password:'';
-     firstName:'';
-     lastName:'';
-     phone:'';
-     managerData:'';
-     userdata:any;
-     role:any;
+    email: '';
+    password: '';
+    firstName: '';
+    lastName: '';
+    phone: '';
+    managerData:any;
+    userdata: any;
+    role: any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -72,11 +72,11 @@ export class ManagerComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,private location: Location,
-        public apiProvider:ApiProvider
+        fb: FormBuilder, private location: Location,
+        public apiProvider: ApiProvider
     ) {
-//this.refreshInfo(1);
-this.getManager();
+        //this.refreshInfo(1);
+        this.getManager();
         //this.refreshGymList();
         //this.refreshBrandList();
 
@@ -88,24 +88,25 @@ this.getManager();
             'phone': [null, Validators.required],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin",this.isAdmin)
-        this.userdata=JSON.parse(this.userInfo.getUserData('userInfo'));
-        console.log("userInfo==",this.userdata)
-        this.role=this.userdata['permissions']['role'];
-        console.log("role",this.role)
+        console.log("isAdmin", this.isAdmin)
+        this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
+        console.log("userInfo==", this.userdata)
+        this.role = this.userdata['permissions']['role'];
+        console.log("role", this.role)
     }
 
     //new api
-    getManager(){
-        this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'));
-        this.apiProvider.getManager().subscribe(response =>{
-            console.log("manager response data",response)
-            if(response['status']=='1'){
-                this.managerData =response['users'];
-            }else if(response['status']=='0'){
+    getManager() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getManager().subscribe(response => {
+            console.log("manager response data", response)
+            if (response['status'] == '1') {
+                this.managerData = response['users'];
+               this.managerList = this.managerData;
+            } else if (response['status'] == '0') {
                 this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
             }
-            
+
         })
     }
 
@@ -113,17 +114,17 @@ this.getManager();
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
-            Type :this.userInfo.getUserInfo('type'),
+            Type: this.userInfo.getUserInfo('type'),
             LastId: 0,
             Count: -1,
-            Status:i
+            Status: i
         };
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 console.log("Manager =========>");
                 console.log(list);
@@ -132,9 +133,9 @@ this.getManager();
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log("userList",this.userList);
+                console.log("userList", this.userList);
                 this.managerList = list;
-                console.log("managerlist--1",this.managerList)
+                console.log("managerlist--1", this.managerList)
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -155,7 +156,7 @@ this.getManager();
         url = EnvVariables.SERVER_ADDR + EnvVariables.GYM_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = [];
                 result.Data.map((item, index) => {
                     list.push({
@@ -185,7 +186,7 @@ this.getManager();
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = [];
                 result.Data.map((item, idx) => {
                     list.push({
@@ -224,20 +225,20 @@ this.getManager();
     }
 
     onConfirmManager() {
-                    // if(this.manager.FirstName == '') {
-                    //     this.toast("Input valid first name!", "danger");
-                    //     return;
-                    // }
+        // if(this.manager.FirstName == '') {
+        //     this.toast("Input valid first name!", "danger");
+        //     return;
+        // }
 
-                    // if(this.manager.LastName == '') {
-                    //     this.toast("Input valid last name!", "danger");
-                    //     return;
-                    // }
+        // if(this.manager.LastName == '') {
+        //     this.toast("Input valid last name!", "danger");
+        //     return;
+        // }
 
-                    // if(!this.validateEmail(this.manager.Email)) {
-                    //     this.toast("Input valid email!", "danger");
-                    //     return;
-                    // }
+        // if(!this.validateEmail(this.manager.Email)) {
+        //     this.toast("Input valid email!", "danger");
+        //     return;
+        // }
 
         // let data = {
         //     UserId: this.userInfo.getUserInfo('id'),
@@ -279,24 +280,25 @@ this.getManager();
 
 
         //new api
-          this.apiProvider.apitoken=JSON.parse(this.userInfo.getUserData('token'))
-          let params ={
-              email:this.email,
-              password:this.password,
-              firstName:this.firstName,
-              lastName:this.lastName,
-              phone:this.phone
-          }
-          this.apiProvider.createManager(params).subscribe(response =>{
-              console.log("manager response",response)
-              if(response['status']=='1'){
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
+        let params = {
+            email: this.email,
+            password: this.password,
+            firstName: this.firstName,
+            lastName: this.lastName,
+            phone: this.phone
+        }
+        this.apiProvider.createManager(params).subscribe(response => {
+            console.log("manager response", response)
+            if (response['status'] == '1') {
                 this.toast("Success on creating manager!", "success");
                 this.getManager();
-              }
-              if(response['status']=='0'){
-                this.toast("Parameters missing!", "danger");
-              }
-          })
+            }
+            if (response['status'] == '0') {
+                // this.toast("Parameters missing!", "danger");
+                this.toast("All Fields Required", "danger");
+            }
+        })
 
         this.addDlg.close();
     }
@@ -313,22 +315,20 @@ this.getManager();
 
     onConfirmDelete() {
         this.confirmDlg.close();
-        debugger;
         console.log(this.manager.status);
-         if(this.manager.status==0){
-            debugger;
-            this.manager.status=1;
-         }
-         else{   
-            this.manager.status=0;
-         }   
-         console.log(this.manager.status);   
+        if (this.manager.status == 0) {
+            this.manager.status = 1;
+        }
+        else {
+            this.manager.status = 0;
+        }
+        console.log(this.manager.status);
 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             ManagerId: this.manager.id,
-            Status:1
+            Status: 1
         };
 
         console.log(params);
@@ -336,10 +336,9 @@ this.getManager();
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
-            debugger;
-            let result = response.json();  
+            let result = response.json();
             console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Manager Updated Sucessfully!", "success");
                 this.refreshInfo(this.manager.status);
             } else {
@@ -351,7 +350,7 @@ this.getManager();
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     formatDate(date) {
@@ -362,11 +361,11 @@ this.getManager();
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -379,28 +378,26 @@ this.getManager();
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
-    
-    checkValidation()
-    {
+
+    checkValidation() {
         for (let controller in this.managerFrom.controls) {
             this.managerFrom.get(controller).markAsTouched();
-          }
-          if(this.managerFrom.invalid) {
-              return false;
-          }
-         else
-        {
+        }
+        if (this.managerFrom.invalid) {
+            return false;
+        }
+        else {
             //this.onSignUpNow();
             this.onConfirmManager();
         }
     }
     filterSearch() {
         let list = [];
-        this.userList.map(item => {
-            if(this.searchOpt.managername.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.managername.toLowerCase()) == -1) {
+        this.managerData.map(item => {
+            if (this.searchOpt.managername.length > 0 && item.profile.displayName.toLowerCase().indexOf(this.searchOpt.managername.toLowerCase()) == -1) {
                 return;
             }
             list.push(item);
@@ -408,12 +405,12 @@ this.getManager();
         return list;
     }
     onChangeSearchValue(managername, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[managername] = value;
         }
         console.log("SEARCH OPT", this.searchOpt);
         // Do Search function..
         this.managerList = this.filterSearch();
-        console.log("maangerlist",this.managerList)
+        console.log("maangerlist", this.managerList)
     }
 }

@@ -29,16 +29,16 @@ export class TypeComponent {
     searchOpt: any = {
         type: '',
     };
-    isAdmin=0;
+    isAdmin = 0;
     public allTypeList: Array<any> = [];
     public typeList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
     //new api 
-    title:any='';
-    industryData:any;
+    title: any = '';
+    industryData: any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -48,38 +48,38 @@ export class TypeComponent {
         private storage: StorageService,
         private mdToast: ToasterService,
         private location: Location,
-        public apiProvider:ApiProvider
+        public apiProvider: ApiProvider
     ) {
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin",this.isAdmin);
+        console.log("isAdmin", this.isAdmin);
         console.log(this.userInfo.getUserInfo('mainadmin_id'))
 
         this.userType = 'HVAC';
-        this.refreshType();
-        this.  getIndustry();
+        //this.refreshType();
+        this.getIndustry();
     }
-    getIndustry(){
-  
+    getIndustry() {
+
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
 
         let params = {
-        title :this.title,
-        //Token: this.userInfo.getUserInfo('token'),
-     }
-        this.apiProvider.getEquipmentTypes(params).subscribe(response =>{
-        console.log("responseindustries", response);
-        this.industryData=response['types'];
-        console.log("industry data",this.industryData)
-       
-    })
+            title: this.title,
+            //Token: this.userInfo.getUserInfo('token'),
+        }
+        this.apiProvider.getEquipmentTypes(params).subscribe(response => {
+            console.log("responseindustries", response);
+            this.industryData = response['types'];
+            console.log("industry data", this.industryData)
 
-}
+        })
+
+    }
     refreshType() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
-            Type :this.userInfo.getUserInfo('type'),
-            Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
+            Type: this.userInfo.getUserInfo('type'),
+            Mainadmin_id: this.userInfo.getUserInfo('mainadmin_id'),
             LastId: 0,
             Count: -1,
         };
@@ -88,7 +88,7 @@ export class TypeComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.ALL_TYPE_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((type, idx) => {
                     type['No'] = idx + 1;
@@ -108,7 +108,7 @@ export class TypeComponent {
         let list = [];
         this.allTypeList.map(item => {
 
-            if(this.searchOpt.type.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.type.toLowerCase()) == -1) {
+            if (this.searchOpt.type.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.type.toLowerCase()) == -1) {
                 return;
             }
 
@@ -120,23 +120,23 @@ export class TypeComponent {
 
     addTypeToServer() {
 
-         console.log(JSON.parse(this.userInfo.getUserData('token')));
+        console.log(JSON.parse(this.userInfo.getUserData('token')));
 
-         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
 
-           let params = {
-           title :this.title,
-           //Token: this.userInfo.getUserInfo('token'),
+        let params = {
+            title: this.title,
+            //Token: this.userInfo.getUserInfo('token'),
         }
-              /// new api
-              this.apiProvider.createEquipmentType(params).subscribe(response=>{
-                console.log("response",response)
-                if(response['status'] == "1"){
-                    this.toast("Success on add type!", "success");
-                }
-                this.getIndustry();
-                   
-            }) 
+        /// new api
+        this.apiProvider.createEquipmentType(params).subscribe(response => {
+            console.log("response", response)
+            if (response['status'] == "1") {
+                this.toast("Success on add type!", "success");
+            }
+            this.getIndustry();
+
+        })
 
 
 
@@ -180,7 +180,7 @@ export class TypeComponent {
     }
 
     onChangeSearchValue(type, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[type] = value;
         }
 
@@ -195,8 +195,8 @@ export class TypeComponent {
     }
 
     onCreateType() {
-      
-        
+
+
         // this.actionType = 0;
         // this.info = {
         //     name: '',
@@ -243,13 +243,13 @@ export class TypeComponent {
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-               
+            if (result.Success == true) {
+
                 this.toast("Success on delete brand!", "success");
                 this.refreshType();
             } else {
-               
-                 this.toast("Failed on add delete brand!", "danger");
+
+                this.toast("Failed on add delete brand!", "danger");
             }
             console.log(result);
         }, error => {
@@ -258,7 +258,7 @@ export class TypeComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     public toast(text, type) {
@@ -267,7 +267,7 @@ export class TypeComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

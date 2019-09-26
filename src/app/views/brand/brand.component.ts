@@ -55,7 +55,7 @@ Brands:'';
         console.log(this.userInfo.getUserInfo('type'));
         this.isAdmin = this.userInfo.getUserInfo('type');
         console.log("isAdmin",this.isAdmin)
-        this.refreshBrand();
+        //this.refreshBrand();
         console.log(this.userInfo.getUserInfo('mainadmin_id'))
         this.getBrand();
     }

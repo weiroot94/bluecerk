@@ -67,7 +67,7 @@ const routes: Routes = [
   { path: "billinginvoice", component: BillingInvoiceComponent },
   { path: "billingmethod", component: BillingMethodComponent },
   //{ path: "manager", component: ManagerComponent },
-  { path: "invoice", component: InvoiceComponent },
+  { path: "viewreport", component: InvoiceComponent },
   { path: "equipment-exercise", component: EquipmentExerciseComponent },
   //{ path: "tech", component: TechComponent },
  // { path: "tech-manager", component: TechManagerComponent },
