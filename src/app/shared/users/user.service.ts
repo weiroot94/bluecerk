@@ -9,24 +9,21 @@ export class UserService {
     private token = '';
     private stripeAccountId = '';
     info = {};
-    user ={};
+    user = {};
 
-
-    constructor() { 
+    constructor() {
         this.loadUserInfo();
     }
 
     setUserInfo(userInfo, isGlobal) {
-        // console.log('User information', userInfo);
         this.clearUserInfo();
         this.info = userInfo;
-        
+
         /*if(isGlobal) {
             this.saveDataToGlobal();
         } else {
             this.saveDataToLocal();
         }*/
-
         this.saveDataToGlobal();
         this.saveDataToLocal();
     }
@@ -45,28 +42,26 @@ export class UserService {
 
     loadUserInfo() {
         this.loadDataFromLocal();
-        if(this.info ) {
+        if (this.info) {
             let token = this.info['token'];
-            if(token == '' || token == undefined) {
+            if (token == '' || token == undefined) {
                 this.loadDataFromGlobal();
             }
         }
         else {
             this.loadDataFromGlobal();
         }
-     
-
     }
 
     updateUserInfo(key, info) {
         let isGlobal = false;
         let userInfo = this.getDataFromLocal('info');
-        if(!userInfo) {
+        if (!userInfo) {
             isGlobal = true;
             userInfo = this.getDataFromGlobal('info');
         }
 
-        if(userInfo) {
+        if (userInfo) {
             userInfo[key] = info;
         }
         this.setUserInfo(userInfo, isGlobal);
@@ -74,10 +69,7 @@ export class UserService {
 
     getUserInfo(key) {
         this.loadUserInfo();
-
-        console.log("USerIInfo",this.info);
-        
-        if(this.info) {
+        if (this.info) {
             return this.info[key];
         } else {
             return undefined;
@@ -97,13 +89,12 @@ export class UserService {
     }
 
     saveDataToGlobal() {
-        var localData : any = localStorage.getItem('lm_admin');
-        if(localData) {
+        var localData: any = localStorage.getItem('lm_admin');
+        if (localData) {
             localData = JSON.parse(localData);
         } else {
             localData = {};
         }
-
         localData = {
             info: this.info,
         };
@@ -111,13 +102,12 @@ export class UserService {
     }
 
     saveDataToLocal() {
-        var localData : any = sessionStorage.getItem('lm_admin');
-        if(localData) {
+        var localData: any = sessionStorage.getItem('lm_admin');
+        if (localData) {
             localData = JSON.parse(localData);
         } else {
             localData = {};
         }
-
         localData = {
             info: this.info
         };
@@ -134,69 +124,47 @@ export class UserService {
 
     getDataFromGlobal(key) {
         let data = JSON.parse(localStorage.getItem('lm_admin'));
-
-        if(!data){
+        if (!data) {
             return undefined;
         }
-
-        if(key){
-            if(data[key]){
+        if (key) {
+            if (data[key]) {
                 return data[key];
             } else {
                 return undefined;
             }
         }
-
         return data;
     }
 
     getDataFromLocal(key) {
         let data = JSON.parse(sessionStorage.getItem('lm_admin'));
-
-        if(!data){
+        if (!data) {
             return undefined;
         }
-
-        if(key){
-            if(data[key]){
+        if (key) {
+            if (data[key]) {
                 return data[key];
-            }else{
+            } else {
                 return undefined;
             }
         }
-
         return data;
     }
-    setUserdata(userData){
+    setUserdata(userData) {
         this.clearUserInfo();
         //this.user = userData;
 
         localStorage.setItem('token', JSON.stringify(userData));
-       
+
         // this.saveDataToGlobal();
         // this.saveDataToLocal();
     }
     getUserData(key) {
-        // this.loadUserInfo();
-
-        // console.log("USerIInfo",this.info);
-        
-        // if(this.info) {
-        //     return this.user[key];
-        // } else {
-        //     return undefined;
-        // }
-
-       return localStorage.getItem(key);
-
+        return localStorage.getItem(key);
     }
-    setUserinformation(userData){
+    setUserinformation(userData) {
         this.clearUserInfo();
         localStorage.setItem('userInfo', JSON.stringify(userData));
     }
-  
-  
-
-    }
-
-
+}

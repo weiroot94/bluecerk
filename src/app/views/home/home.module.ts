@@ -45,6 +45,8 @@ import { RolemanagerlistComponent } from '../rolemanagerlist/rolemanagerlist.com
 import { GroupInventoryListComponent } from '../group-inventory-list/group-inventory-list.component';
 import {ViewGroupTechnicianComponent} from '../view-group-technician/view-group-technician.component';
 import { BillingMethodComponent } from '../billing-method/billing-method.component';
+import { CustomerComponent } from '../customer/customer.component';
+import { CustomerListComponent } from '../customer-list/customer-list.component';
 
 
 const routes: Routes = [
@@ -79,7 +81,8 @@ const routes: Routes = [
   {path:"grouptechnicianlist",component:GroupTechnicianListComponent},
   {path:"rolemanagerlist" , component: RolemanagerlistComponent},
   {path:"groupinventorylist" , component: GroupInventoryListComponent},
-  {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent}
+  {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent},
+  // {path:"customerList", component: CustomerListComponent}
 ];
 
 @NgModule({
@@ -127,14 +130,14 @@ const routes: Routes = [
   RoleTechinicianListComponent,
   RolemanagerlistComponent,
   GroupInventoryListComponent,
-  ViewGroupTechnicianComponent
+  ViewGroupTechnicianComponent,
+  // CustomerListComponent
   ],
   providers: [UserService, StorageService],
   exports: [RouterModule]
 })
 export class HomeModule {
   constructor(private userInfo: UserService, private router: Router) {
-    debugger;
     let type = this.userInfo.getUserInfo("type");
     if (type == 1) {
      router.navigate(["/dashboard"]);

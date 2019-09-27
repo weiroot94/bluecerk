@@ -89,13 +89,10 @@ export class ViewuserComponent {
             this.navItems = navItems;
         }
         for (let i = 0; i < this.navItems.length; i++) {
-            console.log("i", i);
-            console.log("navitemstitle", this.navItems[i].title);
             if (!this.navItems[i].title) {
                 this.items.push(this.navItems[i]);
             }
         }
-        console.log("this.items", this.items)
         this.refreshInfo();
     }
 
@@ -119,8 +116,6 @@ export class ViewuserComponent {
                     list[index]['phonenumber'] = item.phoneNumber;
                 });
                 this.techList = list;
-                // console.log(this.techList);
-                console.log("techManagerList========", this.techList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -149,12 +144,10 @@ export class ViewuserComponent {
                     list[index]['phonenumber'] = item.phone_number;
                 });
                 this.techManagerList = list;
-                console.log("techManagerList========", this.techManagerList)
                 this.techManagerList.map(type => {
                     this.techManagerDict[type.id] = type;
                 });
                 this.onChangeType(this.techManagerList[0].id);
-                console.log("Tech Manager Dict", this.techManagerDict);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -164,7 +157,6 @@ export class ViewuserComponent {
     }
     onChangeType(id) {
         this.selTechManager = this.techManagerDict[id];
-        console.log("SELECTED TECH MANAGER", this.selTechManager);
     }
     public toast(text, type) {
         var toast: Toast = {
@@ -174,10 +166,8 @@ export class ViewuserComponent {
         };
         this.mdToast.pop(toast);
     }
-
     SaveTemplate() {
         this.confirmDlg.open();
-
     }
     goBack() {
         this.location.back();

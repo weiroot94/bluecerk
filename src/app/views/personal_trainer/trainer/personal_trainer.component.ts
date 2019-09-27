@@ -75,7 +75,6 @@ export class PersonalTrainerComponent {
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log(list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -127,10 +126,8 @@ export class PersonalTrainerComponent {
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_MANAGER_TRAINER;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log(result);
             if(result.Success == true) {
                 this.toast("Success on creating trainer!", "success");
                 this.refreshInfo();
@@ -155,7 +152,6 @@ export class PersonalTrainerComponent {
     }
 
     onDelete(item) {
-        console.log("delete");
         this.manager = item;
         this.confirmDlg.open();
     }
@@ -169,13 +165,10 @@ export class PersonalTrainerComponent {
             TrainerId: this.manager.id,
         };
 
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_MANAGER_TRAINER;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
             if(result.Success == true) {
                 this.toast("Success on delete trainer!", "success");
                 this.refreshInfo();

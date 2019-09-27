@@ -58,7 +58,6 @@ export class EquipmentExerciseComponent {
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
             if(result.Success == true) {
-                console.log(result);
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -81,8 +80,6 @@ export class EquipmentExerciseComponent {
             BodyPart: this.bodyPart,
             EquipmentId: this.equipment.EquipmentId,
         }
-
-        console.log("PARAMS", params);
 
         let url;
         if(this.actionType == 0) {
@@ -110,7 +107,6 @@ export class EquipmentExerciseComponent {
                     this.toast("Failed on update exercise!", "danger");
                 }
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
@@ -169,7 +165,6 @@ export class EquipmentExerciseComponent {
             } else {
                 this.toast("Failed on add delete exercise!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });

@@ -91,7 +91,7 @@ export class FlotDirective implements OnInit, OnChanges, OnDestroy {
         this.plot.draw();
 
         function toggleFor(sName) {
-            return function(s, i) {
+            return function (s, i) {
                 if (someData[i] && someData[i][sName]) {
                     someData[i][sName].show = s;
                 }

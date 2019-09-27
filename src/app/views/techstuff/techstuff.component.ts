@@ -24,7 +24,7 @@ export class TechstuffComponent {
     {"No": 3, "Name":"Maintenance", "ActionId": 3},
     {"No": 4, "Name":"Cleaning", "ActionId": 4},
 {"No": 5, "Name":"Installation", "ActionId": 5},*/];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -53,7 +53,6 @@ export class TechstuffComponent {
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
             if(result.Success == true) {
-                console.log(result);
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -71,7 +70,6 @@ export class TechstuffComponent {
     onDetailEquipment(item) {
         this.storage.setValue('SEL_ACTION', item);
         this.router.navigate(['/main/action-stuff']);
-        console.log("ACTION ITEM", item);
     }
 
     formatDate(date) {
@@ -82,11 +80,11 @@ export class TechstuffComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -99,7 +97,7 @@ export class TechstuffComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

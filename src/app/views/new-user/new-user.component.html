@@ -20,19 +20,18 @@
             <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text" placeholder="Email Address"> -->
             <input class="form-control" id="exampleInputEmail" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
           </div>
-          <div style="margin: 20px;">
-              <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text" placeholder="Email Address"> -->
+          <!-- <div style="margin: 20px;">
               <input class="form-control" id="exampleInputpassword" [(ngModel)]="password" type="password" name="password" placeholder="Enter password" autocomplete="off" formControlName="password"/>
-          </div>
+          </div> -->
           <div style="margin: 20px;">
             <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text" placeholder="Phone Number"> -->
             <input class="form-control" id="exampleInputphone" [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phone"/>
           </div>
       </div>
       <div style="text-align:end;margin: 20px;">
-        <button style="background-color: #44a225;color:white"  (click)="onConfirmManager()">Add Manager</button>
+        <button class="btn btn-success"  (click)="onConfirmManager()">Add</button>
+  
       </div>
-    
     </div>
     <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
   </form>

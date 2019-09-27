@@ -24,7 +24,7 @@ export class FitnessManagerComponent {
 
 
     public userList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -63,20 +63,19 @@ export class FitnessManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             GymId: this.userInfo.getUserInfo('gym_id')
         };
-        
+
         let url;
         //this is part to change in the future.
         url = EnvVariables.SERVER_ADDR + EnvVariables.FITNESS_MANAGER;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
                 });
                 this.userList = list;
-                console.log(list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -103,17 +102,17 @@ export class FitnessManagerComponent {
     }
 
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
+        if (this.manager.FirstName == '') {
             this.toast("Input valid first name!", "danger");
             return;
         }
 
-        if(this.manager.LastName == '') {
+        if (this.manager.LastName == '') {
             this.toast("Input valid last name!", "danger");
             return;
         }
 
-        if(!this.validateEmail(this.manager.Email)) {
+        if (!this.validateEmail(this.manager.Email)) {
             this.toast("Input valid email!", "danger");
             return;
         }
@@ -124,15 +123,13 @@ export class FitnessManagerComponent {
             Email: this.manager.Email,
             FirstName: this.manager.FirstName,
             LastName: this.manager.LastName,
-            GymId: this.userInfo.getUserInfo('gym_id')  
+            GymId: this.userInfo.getUserInfo('gym_id')
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_FITNESS_MANAGER;
-        console.log("uploading", data);
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on creating trainer!", "success");
                 this.refreshInfo();
             } else {
@@ -162,15 +159,11 @@ export class FitnessManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             ManagerId: this.manager.id,
         };
-
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_FITNTESS_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete trainer!", "success");
                 this.refreshInfo();
             } else {
@@ -182,7 +175,7 @@ export class FitnessManagerComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     formatDate(date) {
@@ -193,11 +186,11 @@ export class FitnessManagerComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -210,7 +203,7 @@ export class FitnessManagerComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

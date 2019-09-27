@@ -19,12 +19,12 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import * as AWS from 'aws-sdk/global';
 import * as S3 from 'aws-sdk/clients/s3';
 @Component({
-  selector: 'app-email-schedule',
-  templateUrl: './email-schedule.component.html',
-  styleUrls: ['./email-schedule.component.scss']
+    selector: 'app-email-schedule',
+    templateUrl: './email-schedule.component.html',
+    styleUrls: ['./email-schedule.component.scss']
 })
 export class EmailScheduleComponent {
-     @ViewChild('addDlg') addDlg: ModalComponent;
+    @ViewChild('addDlg') addDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     settings: any;
 
@@ -33,18 +33,18 @@ export class EmailScheduleComponent {
     dateTimeLocal: Date;
 
     public techList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
     public items: any = [];
     marginDlg = 220;
-    
+
     public mail: any = {
-        Name:'',
-        Description:'',
+        Name: '',
+        Description: '',
         ckeditorContent: ''
-  };
+    };
     constructor(
         public http: Http,
         private route: ActivatedRoute,
@@ -53,7 +53,7 @@ export class EmailScheduleComponent {
         private storage: StorageService,
         private mdToast: ToasterService,
         private datePipe: TranslatePipe,
-        private test:ElementRef
+        private test: ElementRef
     ) {
         this.refreshInfo();
     }
@@ -79,13 +79,12 @@ export class EmailScheduleComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.EMAIL_SCHEDULE_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                 });
                 this.techList = list;
-                console.log("fetchemails",list);
             } else {
                 this.toast("Failed on loading email templates!", "failed");
             }
@@ -106,23 +105,23 @@ export class EmailScheduleComponent {
     }
 
     onConfirmEmailTemplate() {
-        if(this.mail.Name == '') {
+        if (this.mail.Name == '') {
             this.toast("Input valid Name", "danger");
             return;
         }
 
-        if(this.mail.Description == '' || this.mail.Description == undefined) {
+        if (this.mail.Description == '' || this.mail.Description == undefined) {
             this.toast("Input valid Description!", "danger");
             return;
         }
 
-        if(this.mail.ckeditorContent == '') {
+        if (this.mail.ckeditorContent == '') {
             this.toast("Input valid Mail Template", "danger");
             return;
         }
-      
-//var dateFormat = require('dateformat');
-        var scheduleDateTime = this.datePipe.transform(this.dateTimeLocal.toDateString(),"yyyy-mm-dd");
+
+        //var dateFormat = require('dateformat');
+        var scheduleDateTime = this.datePipe.transform(this.dateTimeLocal.toDateString(), "yyyy-mm-dd");
         //var scheduleDateTime = dateFormat(this.dateTimeLocal, "yyyy-mm-dd");
         var fireDate = scheduleDateTime;
         let data = {
@@ -135,21 +134,19 @@ export class EmailScheduleComponent {
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_EMAIL_SCHEDULE;
-        if(this.actionType == 1) {
-            data['ScheduleId'] = this.mail.Id; 
+        if (this.actionType == 1) {
+            data['ScheduleId'] = this.mail.Id;
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_EMAIL_SCHEDULE;
         }
-        console.log("input data", data);
 
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log("after add data",result);
-            if(result.Success == true) {
-                this.mail.Name='';
-                this.mail.ckeditorContent='';
-                this.mail.Description='';
+            if (result.Success == true) {
+                this.mail.Name = '';
+                this.mail.ckeditorContent = '';
+                this.mail.Description = '';
                 this.mail.FireDate = '';
-                if(this.actionType == 0) {
+                if (this.actionType == 0) {
                     this.toast("Success on creating email template!", "success");
                 }
                 else {
@@ -157,7 +154,7 @@ export class EmailScheduleComponent {
                 }
                 this.refreshInfo();
             } else {
-                if(this.actionType == 0) {
+                if (this.actionType == 0) {
                     this.toast("Failed on creating email template!", "danger");
                 }
                 else {
@@ -167,7 +164,7 @@ export class EmailScheduleComponent {
         }, error => {
             this.toast("Error on http request!", "danger");
         });
-   
+
         this.showDialog = false;
         // this.addDlg.close();
     }
@@ -181,14 +178,11 @@ export class EmailScheduleComponent {
     onEdit(item) {
         this.actionType = 1;
         this.mail = item;
-        console.log("Schedule", this.mail);
 
         var dateStr = this.mail.FireDate;
-        var year   = parseInt(dateStr.substring(0, 4));
-        var month  = parseInt(dateStr.substring(5, 7));
-        var day   = parseInt(dateStr.substring(8, 10));
-
-        console.log("ABCDEFG", year + ":" + month + ":" + day + ":" + 0 + ":" + 0);
+        var year = parseInt(dateStr.substring(0, 4));
+        var month = parseInt(dateStr.substring(5, 7));
+        var day = parseInt(dateStr.substring(8, 10));
         this.dateTimeLocal = new Date(year, month - 1, day, 0, 0);
         this.mail.ckeditorContent = item.Template;
         this.showDialog = true;
@@ -202,15 +196,11 @@ export class EmailScheduleComponent {
             Token: this.userInfo.getUserInfo('token'),
             EmailTemplateId: this.mail.Id,
         };
-
-        console.log("Delete Params", params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_EMAIL_SCHEDULE;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete email template!", "success");
                 this.refreshInfo();
             } else {
@@ -222,7 +212,7 @@ export class EmailScheduleComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     public toast(text, type) {
@@ -231,7 +221,7 @@ export class EmailScheduleComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

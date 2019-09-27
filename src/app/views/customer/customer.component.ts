@@ -14,7 +14,8 @@ import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
 import { throwIfAlreadyLoaded } from '../../core/module-import-guard';
 import { consoleTestResultHandler } from 'tslint/lib/test';
-
+import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
+import { CustomValidators } from 'ng2-validation';
 @Component({
     selector: 'app-customer',
     templateUrl: './customer.component.html',
@@ -57,10 +58,10 @@ export class CustomerComponent {
     userdata: any;
     role: any;
     searchOpt: any = {
-                name: '',
-            };
+        name: '',
+    };
     public custList: Array<any> = [];
-
+    customerFrom: FormGroup;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -70,13 +71,16 @@ export class CustomerComponent {
         private storage: StorageService,
         private mdToast: ToasterService,
         private location: Location,
-        public apiProvider: ApiProvider
+        public apiProvider: ApiProvider,
+        fb: FormBuilder
     ) {
         this.getCustomer(true, false);
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
-        console.log("userInfo==", this.userdata)
         this.role = this.userdata['permissions']['role'];
-        console.log("role", this.role)
+        this.customerFrom = fb.group({
+            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
+            'name': [null, Validators.required],
+        });
     }
     //new api
     getCustomer(includeActive, includeNonActive) {
@@ -85,15 +89,12 @@ export class CustomerComponent {
             includeActive: includeActive,
             includeNonActive: includeNonActive,
         }
-        console.log("params", params);
         this.apiProvider.getCustomer(params).subscribe(response => {
-            console.log('customer response----------', response)
             if (response['status'] == '1') {
-                console.log("customer data", response['customers'])
                 this.customerdata = response['customers'];
-                this.custList =this.customerdata
+                this.custList = this.customerdata
             } else if (response['status'] == '0') {
-                this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
+                this.toast("All fields required!", "failed");
             }
         })
     }
@@ -117,9 +118,7 @@ export class CustomerComponent {
             street: this.street,
             zipCode: this.zipCode,
         }
-        console.log("customer parma", params)
         this.apiProvider.createCustomer(params).subscribe(response => {
-            console.log("customer response", response)
             if (response['status'] == '1') {
                 this.toast("Customer created successfully", "success");
                 this.getCustomer(true, false);
@@ -142,19 +141,15 @@ export class CustomerComponent {
         this.custeditDlg.close();
     }
     onConfirmEditCustomer() {
-
     }
-        filterSearch() {
+    filterSearch() {
         let list = [];
         this.customerdata.map(item => {
-        console.log("item",item)
             if (this.searchOpt.name.length > 0 && item.info.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
                 return;
             }
-
             list.push(item);
         });
-
         return list;
     }
     onChangeSearchValue(name, value) {
@@ -162,17 +157,17 @@ export class CustomerComponent {
             this.searchOpt[name] = value;
         }
 
-        console.log("SEARCH OPT", this.searchOpt);
-
         // Do Search function..
         this.custList = this.filterSearch();
-        console.log("customerlist------2", this.custList)
     }
-        onChangeStatus(status) {
+    onChangeStatus(status) {
         this.customer = status;
-        console.log("teststatus====1", this.customer)
         this.custeditDlg.close();
         this.confirmDlg.open();
+    }
+    Editinfo(item) {
+        this.customer = item;
+        this.router.navigate(['/equipment']);
     }
 }
 
@@ -266,7 +261,6 @@ export class CustomerComponent {
 //     ) {
 //         this.refreshInfo(1);
 //         this.isAdmin = this.userInfo.getUserInfo('type');
-//         console.log("isAdmin", this.isAdmin)
 //     }
 //     onCreateCustomer() {
 //         this.custDlg.open();
@@ -288,11 +282,9 @@ export class CustomerComponent {
 //             ZipCode:this.ZipCode,
 //            Status:this.status
 //         }
-//         console.log(params);
 //         let url;
 //             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_CUSTOMER;
 //             this.http.post(url, params).subscribe(response => {
-//                 console.log("response",response)
 //             let result = response.json();
 //         //   if(result.Success==true)
 //         if(response.status== 200)
@@ -322,21 +314,17 @@ export class CustomerComponent {
 //         let url;
 //         url = EnvVariables.SERVER_ADDR + EnvVariables.GET_CUSTOMER;
 //         this.http.post(url, params).subscribe(response => {
-//             console.log("Customer Data", response.json());
 //             let result = response.json();
 //             // if(result.Success == true) {
 //             if (response.status == 200) {
 //                 let list = result.Data;
-//                 console.log("listt-----", list)
 //                 list.map((item, index) => {
 //                     list[index]['No'] = index + 1;
 //                     list[index]['name'] = item.name;
 //                 });
 
 //                 this.customerList = list;
-//                 console.log("customerList-----", this.customerList)
 //                 this.custList = list;
-//                 console.log("customerlist--------1", this.custList)
 
 //             } else {
 //                 this.toast("Failed on loading users!", "failed");
@@ -385,38 +373,30 @@ export class CustomerComponent {
 
 //     onChangeStatus(status) {
 //         this.customer = status;
-//         console.log("teststatus====1", this.customer)
 //         this.custeditDlg.close();
 //         this.confirmDlg.open();
 //     }
 
 //     onConfirmStatus(item) {
 //         this.customer = item;
-//         console.log()
-//         console.log(this.customer.status);
 //         if (this.customer.status == 0) {
 //             this.customer.status = 1;
 //         }
 //         else {
 //             this.customer.status = 0;
 //         }
-//         console.log("teststatus====3", this.customer);
 //         let params = {
 //             UserId: this.userInfo.getUserInfo('id'),
 //             Token: this.userInfo.getUserInfo('token'),
 //             CustomerId: this.customer.id,
 //             Status: this.customer.status,
 //         };
-//         console.log("params", params);
 
 //         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_CUSTOMER;
 //         this.http.post(url, params).subscribe(response => {
-//             console.log(response.json());
 //             let result = response.json();
-//             console.log(result);
 //             if (result.Success == true) {
 //                 this.toast("Cutomer Updated Sucessfully!", "success");
-//                 console.log("status2", this.customer.status)
 //                 this.refreshInfo(this.customer.status);
 //                 // this.refreshInfo(this.customer);
 
@@ -433,7 +413,6 @@ export class CustomerComponent {
 //     }
 //     // onDetailGroup(item) {
 //     //     this.storage.setValue('SEL_GROUP', item);
-//     //     console.log("item",item)
 //     //      this.router.navigate(['/equipment']);
 //     // }
 //     Editinfo(item) {
@@ -455,7 +434,6 @@ export class CustomerComponent {
 //     }
 
 //     genReport() {
-//         console.log("Generate invoice")
 //         //   this.router.navigate(['/report']);
 //         this.router.navigate(['/generate-invoice']);
 //     }
@@ -463,7 +441,6 @@ export class CustomerComponent {
 //         this.router.navigate(['/main/scan']);
 //     }
 //     goToVisitList() {
-//         console.log("In visit list")
 //         this.router.navigate(['/visitlist']);
 //     }
 //     goToEditCustomer() {
@@ -489,17 +466,13 @@ export class CustomerComponent {
 //             this.searchOpt[name] = value;
 //         }
 
-//         console.log("SEARCH OPT", this.searchOpt);
-
 //         // Do Search function..
 //         this.custList = this.filterSearch();
-//         console.log("customerlist------2", this.custList)
 //     }
 
 //     onEditCustomer(item) {
 //         this.custeditDlg.open();
 //         this.editName = item.name;
-//         console.log("edit name", this.editName)
 //         this.editEmail = item.email;
 //         this.editPhoneNumber = item.phoneNumber;
 //         this.editContactName = item.contactName;
@@ -508,7 +481,6 @@ export class CustomerComponent {
 //         this.editStreet = item.street;
 //         this.ZipCode = item.ZipCode;
 //         this.teststatus = item.status;
-//         console.log("teststatus", this.teststatus)
 
 //         // this.customer = item;
 //         // let email=item.email;

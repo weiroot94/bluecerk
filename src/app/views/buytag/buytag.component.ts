@@ -5,7 +5,7 @@ import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } 
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
- import { EnvVariables } from '../../service/env-variables';
+import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
@@ -20,7 +20,7 @@ declare var Stripe: any;
 export class BuyTagComponent {
     @ViewChild('buyDlg') buyDlg: ModalComponent;
 
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
     public tagList: Array<any> = [];
@@ -30,7 +30,7 @@ export class BuyTagComponent {
     zipForPayment = "";
     curTagCnt = 0;
     buyTagCnt = 0;
-    isAdmin=0;
+    isAdmin = 0;
 
     constructor(
         public colors: ColorsService,
@@ -44,7 +44,6 @@ export class BuyTagComponent {
     ) {
         this.getPurchasedTags();
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin",this.isAdmin)
     }
 
     ngOnInit() {
@@ -79,18 +78,18 @@ export class BuyTagComponent {
 
     onBuyTag() {
         var inputs = document.querySelectorAll('input.field');
-        Array.prototype.forEach.call(inputs, function(input) {
-            input.addEventListener('focus', function() {
+        Array.prototype.forEach.call(inputs, function (input) {
+            input.addEventListener('focus', function () {
                 input.classList.add('is-focused');
             });
-            input.addEventListener('blur', function() {
+            input.addEventListener('blur', function () {
                 input.classList.remove('is-focused');
             });
-            input.addEventListener('keyup', function() {
+            input.addEventListener('keyup', function () {
                 if (input.value.length === 0) {
-                input.classList.add('is-empty');
+                    input.classList.add('is-empty');
                 } else {
-                input.classList.remove('is-empty');
+                    input.classList.remove('is-empty');
                 }
             });
         });
@@ -99,7 +98,7 @@ export class BuyTagComponent {
 
     onConfirmBuy() {
         var customerId = this.userInfo.getUserInfo('account_id');
-        if(customerId == '') {
+        if (customerId == '') {
             this.toast("Please attach your card first!", "failed");
             return;
         }
@@ -120,8 +119,7 @@ export class BuyTagComponent {
         let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_TAG_CHARGE;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log("TAG BUY  Result", result);
-            if(result.code == 201) {
+            if (result.code == 201) {
                 this.toast("Success on purchase tag!", "success");
                 this.buyDlg.close();
                 this.getPurchasedTags();
@@ -143,14 +141,13 @@ export class BuyTagComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
-    goToInvoice(){
+    goToInvoice() {
         this.router.navigate(['/main/taginvoice']);
     }
     goBack() {
         this.location.back();
-      }
-    
+    }
 }

@@ -39,7 +39,7 @@ export class EquipmentDetailComponent {
         },
         tooltip: true,
         tooltipOpts: {
-            content: function(label, x, y) { return x + ' : ' + y; }
+            content: function (label, x, y) { return x + ' : ' + y; }
         },
         xaxis: {
             tickColor: '#fcfcfc',
@@ -65,7 +65,7 @@ export class EquipmentDetailComponent {
                 label: {
                     show: true,
                     radius: 0.8,
-                    formatter: function(label, series) {
+                    formatter: function (label, series) {
                         return '<div class="flot-pie-label">' +
                             // label + ' : ' +
                             Math.round(series.percent) +
@@ -79,8 +79,8 @@ export class EquipmentDetailComponent {
             }
         }
     };
-    
-    public config : ToasterConfig = new ToasterConfig({
+
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -100,9 +100,8 @@ export class EquipmentDetailComponent {
             "data": [
 
             ]
-          }];
+        }];
         this.equipment = this.storage.getValue('SEL_EQUIPMENT');
-        console.log("Equipment", this.equipment);
         this.refreshInfo();
     }
 
@@ -113,18 +112,17 @@ export class EquipmentDetailComponent {
             EquipmentId: this.equipment.id,
             TimeFilter: this.timeFilterVal
         };
-        console.log("PARAMS", params);
-        
+
         let url;
         //this is part to change in the future.
         url = EnvVariables.SERVER_ADDR + EnvVariables.GET_EQUIPMENT_DETAIL;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let graphInfo = result.Data;
                 let timeUsageArr = graphInfo.TimeUsage;
                 var timeData = [];
-                for(var i = 0; i < timeUsageArr.length ; i++) {
+                for (var i = 0; i < timeUsageArr.length; i++) {
                     let timeUsage = timeUsageArr[i];
                     let time = timeUsage.Time;
                     let usage = timeUsage.Num;
@@ -132,12 +130,11 @@ export class EquipmentDetailComponent {
                     timeData[i].push(time);
                     timeData[i].push(usage);
                 }
-
                 this.timeUsageData = [{
                     "label": "Number of users",
                     "color": "#9cd159",
                     "data": timeData
-                  }];
+                }];
 
                 let genderUsage = graphInfo.GenderUsage;
                 this.genderUsageData = [{
@@ -210,14 +207,14 @@ export class EquipmentDetailComponent {
         var w = window.open("");
         w.document.write(image.outerHTML);
     }
-    
+
     public toast(text, type) {
         var toast: Toast = {
             type: type,
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

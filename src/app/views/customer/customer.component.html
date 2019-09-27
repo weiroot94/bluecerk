@@ -17,9 +17,9 @@
 
 
             <!-- new api -->
-                <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+                <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
             type="button" (click)="getCustomer('true','false')">Active</button>
-            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
+            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
             type="button" (click)="getCustomer('false','true')">Inactive</button>
             
             <!-- <ul class="nav nav-tabs">
@@ -123,19 +123,24 @@
 </modal-header>
 
     <!-- new api -->
+
     <modal-body style="text-align:center;">
+        <form [formGroup]="customerFrom" class="form-validate mb-lg" role="form" name="customerFrom" novalidate="">
         <div class="control-caption">Name  
-            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="name">
+            <div style="display: inline-block; width: 100%;" >
+                <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="name"  formControlName="name" required="" >
+                <span class="text-danger" *ngIf="customerFrom.controls['name'].hasError('required') && (customerFrom.controls['name'].dirty || customerFrom.controls['name'].touched)">This field is required</span>
             </div>
         </div>
     
         <div class="control-caption">Email  
-            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="email">
+            <div style="display: inline-block; width: 100%;">
+                <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="email" formControlName="email" required="" >
+                <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('required') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field is required</span>
+                <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('email') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </div>
-    
+    </form>
         <div class="control-caption">Other Information
             <div style="display: inline-block; width: 100%;">
                 <div class="col-sm-6">
@@ -170,6 +175,7 @@
                 </div>
             </div>
         </div>
+       
     </modal-body>
 
 

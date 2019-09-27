@@ -61,7 +61,7 @@ export class ManagerComponent {
     firstName: '';
     lastName: '';
     phone: '';
-    managerData:any;
+    managerData: any;
     userdata: any;
     role: any;
     constructor(
@@ -88,23 +88,19 @@ export class ManagerComponent {
             'phone': [null, Validators.required],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin", this.isAdmin)
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
-        console.log("userInfo==", this.userdata)
         this.role = this.userdata['permissions']['role'];
-        console.log("role", this.role)
     }
 
     //new api
     getManager() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getManager().subscribe(response => {
-            console.log("manager response data", response)
             if (response['status'] == '1') {
                 this.managerData = response['users'];
-               this.managerList = this.managerData;
+                this.managerList = this.managerData;
             } else if (response['status'] == '0') {
-                this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
+                this.toast("All Fields Required", "failed");
             }
 
         })
@@ -126,16 +122,12 @@ export class ManagerComponent {
             let result = response.json();
             if (result.Success == true) {
                 let list = result.Data;
-                console.log("Manager =========>");
-                console.log(list);
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log("userList", this.userList);
                 this.managerList = list;
-                console.log("managerlist--1", this.managerList)
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -165,7 +157,6 @@ export class ManagerComponent {
                     });
                 });
                 this.gymList = list;
-                console.log("GYM LIST", this.gymList);
             } else {
                 this.toast("Failed on loading gyms!", "failed");
             }
@@ -195,7 +186,6 @@ export class ManagerComponent {
                     });
                 });
                 this.brandList = list;
-                console.log("BRAND LIST", this.brandList);
             } else {
                 this.toast("Failed on loading brands!", "failed");
             }
@@ -264,10 +254,8 @@ export class ManagerComponent {
         // }
 
         // let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_MANAGER;
-        // console.log(data);
         // this.http.post(url, data).subscribe(response => {
         //     let result = response.json();
-        //     console.log(result);
         //     if(result.Success == true) {
         //         this.toast("Success on creating manager!", "success");
         //         this.refreshInfo(1);
@@ -289,7 +277,6 @@ export class ManagerComponent {
             phone: this.phone
         }
         this.apiProvider.createManager(params).subscribe(response => {
-            console.log("manager response", response)
             if (response['status'] == '1') {
                 this.toast("Success on creating manager!", "success");
                 this.getManager();
@@ -315,14 +302,12 @@ export class ManagerComponent {
 
     onConfirmDelete() {
         this.confirmDlg.close();
-        console.log(this.manager.status);
         if (this.manager.status == 0) {
             this.manager.status = 1;
         }
         else {
             this.manager.status = 0;
         }
-        console.log(this.manager.status);
 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -330,14 +315,10 @@ export class ManagerComponent {
             ManagerId: this.manager.id,
             Status: 1
         };
-
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
             if (result.Success == true) {
                 this.toast("Manager Updated Sucessfully!", "success");
                 this.refreshInfo(this.manager.status);
@@ -408,9 +389,7 @@ export class ManagerComponent {
         if (value) {
             this.searchOpt[managername] = value;
         }
-        console.log("SEARCH OPT", this.searchOpt);
         // Do Search function..
         this.managerList = this.filterSearch();
-        console.log("maangerlist", this.managerList)
     }
 }

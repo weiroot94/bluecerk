@@ -22,13 +22,13 @@ export class GroupManagerComponent {
     @ViewChild('addDlg') addDlg: ModalComponent;
     @ViewChild('addTechDlg') addTechDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    
+
 
     public userList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
- 
+
     group: any;
     searchOpt: any = {
         name: '',
@@ -64,9 +64,8 @@ export class GroupManagerComponent {
         private mdToast: ToasterService,
         fb: FormBuilder,
     ) {
-    console.log("selfManager",this.selManager);
         this.group = this.storage.getValue('SEL_GROUP');
-        if(this.group) {
+        if (this.group) {
             this.refreshInfo();
             this.getTechManagerList();
             this.getTechList();
@@ -82,29 +81,22 @@ export class GroupManagerComponent {
     }
 
     refreshInfo() {
-        //debugger;
-        //console.log("group manage params here ===================================================>");
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
-            Email:this.selManager.email,
-            Name:this.selManager.name,
-            MemberId:this.selManager.id,
-            ManagerId:this.userInfo.getUserInfo('id'),
+            Email: this.selManager.email,
+            Name: this.selManager.name,
+            MemberId: this.selManager.id,
+            ManagerId: this.userInfo.getUserInfo('id'),
             LastId: 0,
             Count: -1,
         };
-        console.log("group manage params here ===================================================>");
-        console.log("Param", params);
-
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
-            console.log("result of detail member group is here====================",result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -112,7 +104,6 @@ export class GroupManagerComponent {
                 });
                 //this.groupList = list;
                 this.userList = list;
-                console.log(list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -127,32 +118,27 @@ export class GroupManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             AdminId: this.userInfo.getUserInfo('id'),
             GroupId: this.group.id,
-            Email:this.selManager.email,
-            Name:this.selManager.name,
+            Email: this.selManager.email,
+            Name: this.selManager.name,
             // MemberId:this.userInfo.getUserInfo('id'),
-            ManagerId:this.userInfo.getUserInfo('id'),
-            MemberId:this.selManager.id,
-            
+            ManagerId: this.userInfo.getUserInfo('id'),
+            MemberId: this.selManager.id,
+
             LastId: 0,
             Count: -1,
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
-           debugger;
-            console.log("12222manager================================");
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
-                console.log("12222manager================================",list);
                 list.map((item, index) => {
-                    debugger;
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.allManagerList = list;
                 this.managerList = this.filterSearch();
-                console.log("manager================================",list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -162,7 +148,6 @@ export class GroupManagerComponent {
     }
 
     getTechList() {
-
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -175,7 +160,7 @@ export class GroupManagerComponent {
         let url = EnvVariables.SERVER_ADDR + EnvVariables.COMPANY_TECH_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -183,7 +168,6 @@ export class GroupManagerComponent {
                 });
                 this.allTechList = list;
                 this.techList = this.filterSearchTech();
-                console.log("tech================================",list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -191,15 +175,15 @@ export class GroupManagerComponent {
             this.toast("Error on http request!", "failed");
         });
     }
-    
+
     filterSearch() {
         let list = [];
         this.allManagerList.map(item => {
-            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+            if (this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
                 return;
             }
 
-            if(this.searchOpt.email.length > 0 && item.email.toLowerCase().indexOf(this.searchOpt.email.toLowerCase()) == -1) {
+            if (this.searchOpt.email.length > 0 && item.email.toLowerCase().indexOf(this.searchOpt.email.toLowerCase()) == -1) {
                 return;
             }
 
@@ -212,11 +196,11 @@ export class GroupManagerComponent {
     filterSearchTech() {
         let list = [];
         this.allTechList.map(item => {
-            if(this.searchOptTech.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOptTech.name.toLowerCase()) == -1) {
+            if (this.searchOptTech.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOptTech.name.toLowerCase()) == -1) {
                 return;
             }
 
-            if(this.searchOptTech.email.length > 0 && item.email.toLowerCase().indexOf(this.searchOptTech.email.toLowerCase()) == -1) {
+            if (this.searchOptTech.email.length > 0 && item.email.toLowerCase().indexOf(this.searchOptTech.email.toLowerCase()) == -1) {
                 return;
             }
             list.push(item);
@@ -227,14 +211,14 @@ export class GroupManagerComponent {
 
 
     onChangeValue(type, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[type] = value;
         }
         this.allManagerList = this.filterSearch();
     }
 
     onChangeValueTech(type, value) {
-        if(value) {
+        if (value) {
             this.searchOptTech[type] = value;
         }
         this.allTechList = this.filterSearchTech();
@@ -266,45 +250,32 @@ export class GroupManagerComponent {
     }
 
     onConfirmManager() {
-        debugger;
-        console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
-
         // if(this.selManager == '') {
         //     this.toast("Input select manager!", "danger");
         //     return;
         // }
-        if(!this.selManager.id) {
+        if (!this.selManager.id) {
             this.toast("Input select manager!", "danger");
             return;
         }
-
-        console.log("checking for the manager group details section===============================");
-
         let data = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
-            Email :this.selManager.email,
-            MemberId:this.selManager.id,
-            Name:this.selManager.name,
+            Email: this.selManager.email,
+            MemberId: this.selManager.id,
+            Name: this.selManager.name,
             // MemberId:this.userInfo.getUserInfo('id')
-             ManagerId: this.userInfo.getUserInfo('id'),
-            
-            
-        };
-        console.log("the manager group details are here=======================", data);
+            ManagerId: this.userInfo.getUserInfo('id'),
 
+
+        };
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
-            debugger;
             // let result = response.json();
-            // console.log("result================================", result);
-            let t= response.text();
-            console.log("ttttttttttttttttttttttttttttttttttt===================",t);
+            let t = response.text();
             // let result = response.json();
-            // console.log(result);
-            if(response.statusText== "OK") {
+            if (response.statusText == "OK") {
                 this.toast("Success on creating manager!", "success");
                 this.refreshInfo();
                 this.getTechManagerList();
@@ -319,7 +290,7 @@ export class GroupManagerComponent {
     }
 
     onConfirmTech() {
-        if(!this.seltech.id) {
+        if (!this.seltech.id) {
             this.toast("Input select technicion!", "danger");
             return;
         }
@@ -329,16 +300,13 @@ export class GroupManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             GroupId: this.group.id,
             ManagerId: this.userInfo.getUserInfo('id'),
-        };  
+        };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
-            debugger;
             // let result = response.json();
-            // console.log(result);
             // if(result.Success == true) {
-            if(response.statusText== "OK") {
+            if (response.statusText == "OK") {
                 this.toast("Success on creating technician!", "success");
                 this.refreshInfo();
                 // this.getTechManagerList();
@@ -365,15 +333,11 @@ export class GroupManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             GroupMemberId: this.selGroupMember.id,
         };
-
-        console.log("DELETE Group Member",params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_GROUP_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete manager!", "success");
                 this.refreshInfo();
             } else {
@@ -385,7 +349,7 @@ export class GroupManagerComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     formatDate(date) {
@@ -396,11 +360,11 @@ export class GroupManagerComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -413,26 +377,23 @@ export class GroupManagerComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
-    checkValidation()
-    {
+    checkValidation() {
         for (let controller in this.managerFrom.controls) {
             this.managerFrom.get(controller).markAsTouched();
-          }
-          if(this.managerFrom.invalid) {
-              return false;
-          }
-         else
-        {
+        }
+        if (this.managerFrom.invalid) {
+            return false;
+        }
+        else {
             //this.onSignUpNow();
             this.onConfirmManager();
         }
     }
     onDetailGroup(item) {
         this.storage.setValue('SEL_GROUP', item);
-        console.log("item",item)
         this.router.navigate(['/main/group-manager']);
     }
 }

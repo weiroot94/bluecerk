@@ -55,7 +55,6 @@ export class OfficeAdminComponent implements OnInit {
   ) {
     this.refreshInfo();
     this.getOfficeAdmin();
-    console.log("admin list111", this.storage.getValue('grouplist'))
     this.officeadminForm = fb.group({
       'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
       'firstName': [null, Validators.required],
@@ -64,11 +63,8 @@ export class OfficeAdminComponent implements OnInit {
       'phone': [null, Validators.required],
     });
     this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
-    console.log("userInfo==", this.userdata)
     this.role = this.userdata['permissions']['role'];
-    console.log("role", this.role)
     this.isAdmin = this.userInfo.getUserInfo('type');
-    console.log("isAdmin", this.isAdmin)
   }
   isAdmin = 0;
   adminLastName: any;
@@ -83,7 +79,6 @@ export class OfficeAdminComponent implements OnInit {
   getOfficeAdmin() {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
     this.apiProvider.getOfficeAdmin().subscribe(response => {
-      console.log("get admin", response);
       if (response['status'] == '1') {
         this.officeadminData = response['users']
       } else if (response['status'] == '0') {
@@ -116,7 +111,6 @@ export class OfficeAdminComponent implements OnInit {
     }
 
     this.apiProvider.createOfficeAdmin(param).subscribe(response => {
-      console.log("admin response", response);
       if (response['status'] == '1') {
         this.toast("User created successfully!", "success");
         this.getOfficeAdmin();
@@ -139,16 +133,12 @@ export class OfficeAdminComponent implements OnInit {
 
     // this.list = { adminFirstName:this.officeadminInfo.FirstName, adminLastName:this.officeadminInfo.LastName,adminEmail:this.officeadminInfo.Email}
     // this.officeadminList.push(this.list);
-    // console.log("officeadmin List",this.officeadminList);
     // this.storage.setValue("officeadminlist",this.officeadminList)
 
   }
   refreshInfo() {
     if (this.storage.getValue('officeadminlist') != undefined)
       this.officeadminList = this.storage.getValue('officeadminlist')
-    console.log("storage list", this.officeadminList);
-
-
   }
 
   checkValidation() {

@@ -17,8 +17,8 @@ export class RecoverComponent implements OnInit {
 
     valForm: FormGroup;
     errText: any = '';
-    
-    public config : ToasterConfig = new ToasterConfig({
+
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -41,11 +41,7 @@ export class RecoverComponent implements OnInit {
             this.valForm.controls[c].markAsTouched();
         }
         if (this.valForm.valid) {
-            console.log('Valid!',this.valForm.valid);
-
-            
             this.sendLink(value.email);
-            console.log("value.email",this.sendLink(value.email))
         }
     }
 
@@ -55,23 +51,20 @@ export class RecoverComponent implements OnInit {
             Email: email,
         };
 
-        let header = new Headers({'Content-Type':'application/json'});
-        let options = new RequestOptions({headers:header});
+        let header = new Headers({ 'Content-Type': 'application/json' });
+        let options = new RequestOptions({ headers: header });
         this.http.post(apiURL, body, options).subscribe(response => {
-            debugger
             let result = response.json();
-            console.log(result);
-            if(result.Success) {
+            if (result.Success) {
 
                 Swal.fire({
                     type: 'success',
                     title: 'Link sent successfully.  Please check your email.'
                 })
             } else {
-                this.errText = "Failed on send reset link!";                
+                this.errText = "Failed on send reset link!";
             }
         }, error => {
-            console.log("Error on sent http request!");
             this.errText = "Error on send http requset!";
         });
     }
@@ -85,7 +78,7 @@ export class RecoverComponent implements OnInit {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

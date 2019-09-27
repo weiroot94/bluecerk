@@ -1,6 +1,7 @@
 import { Component, OnDestroy, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture, navItemsOfficeAdmin, MenuSubscriber, Menutechnician, MenuGlobalAdmin,/*, navMainItems*/
+import {
+  navItems, navTech, navItemsTechManager, navItemsGym, navItemsManufacture, navItemsOfficeAdmin, MenuSubscriber, Menutechnician, MenuGlobalAdmin,/*, navMainItems*/
 } from '../../_nav';
 import Swal from 'sweetalert2';
 import { UserService } from '../../shared/users/user.service';
@@ -10,14 +11,14 @@ import { userInfo } from 'os';
 import { EnvVariables } from '../../service/env-variables';
 import { Http } from '@angular/http';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';import { Location } from '@angular/common';
+import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster'; import { Location } from '@angular/common';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
   styleUrls: ['./default-layout.component.scss'],
 })
 export class DefaultLayoutComponent implements OnDestroy {
-  public navItems :any;
+  public navItems: any;
   public sidebarMinimized = true;
   private changes: MutationObserver;
   public element: HTMLElement;
@@ -25,32 +26,26 @@ export class DefaultLayoutComponent implements OnDestroy {
   public passwordC = '';
   public password = '';
   public confirmPassword = '';
-    public err = "";
-    public company :any;
-    public config : ToasterConfig = new ToasterConfig({
-      positionClass: 'toast-bottom-right'
+  public err = "";
+  public company: any;
+  public config: ToasterConfig = new ToasterConfig({
+    positionClass: 'toast-bottom-right'
   });
 
   //new api
-  userdata:any;
-  role:any;
-  constructor( private location: Location,public router:Router,private storage: StorageService,public http: Http,private mdToast: ToasterService,private user:UserService, @Inject(DOCUMENT) _document?: any,
+  userdata: any;
+  role: any;
+  constructor(private location: Location, public router: Router, private storage: StorageService, public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
-  
-      this.password = user.getUserInfo('password');
-      this.passwordC = user.getUserInfo('password');
-      this.confirmPassword=user.getUserInfo('password');
-    
 
-    console.log("======>");
-    console.log(this.user.getUserInfo('type'))
+    this.password = user.getUserInfo('password');
+    this.passwordC = user.getUserInfo('password');
+    this.confirmPassword = user.getUserInfo('password');
 
     //new api
- 
-  this.userdata=JSON.parse(this.user.getUserData('userInfo'));
-  console.log("userInfo==",this.userdata)
-  this.role=this.userdata['permissions']['role'];
-  console.log("role",this.role)
+
+    this.userdata = JSON.parse(this.user.getUserData('userInfo'));
+    this.role = this.userdata['permissions']['role'];
     // if(this.user.getUserInfo('type')== 1)
     // {
     //   this.navItems= navItemsTechManager;
@@ -67,13 +62,11 @@ export class DefaultLayoutComponent implements OnDestroy {
     // this.navItems = navTech;
     // }else if(this.user.getUserInfo('type') == -1){
     //   this.navItems = navTech;//navMainItems;
-    
+
     // }else{ 
-    //   console.log(this.user.getUserInfo('email'))
     //   if(this.user.getUserInfo('email') == 'officeadmin@gmail.com'){
     //     this.navItems = navItemsOfficeAdmin//navItems;
     //   }else  if(this.user.getUserInfo('email') == 'afrostyyul@gmail.com'){
-    //     console.log("superadmin email", this.user.getUserInfo('email'))
     //     this.navItems = navTech;
     //   }
     //   else{
@@ -81,14 +74,13 @@ export class DefaultLayoutComponent implements OnDestroy {
     //   }
 
     //new api
-    if(this.role== 3){
+    if (this.role == 3) {
       this.navItems = MenuSubscriber;;
-    } else if(this.role == 0 || this.role == 1 || this.role == 2){
-        this.navItems = Menutechnician;
-      }else if(this.role == 4){
-        this.navItems = MenuGlobalAdmin
-      }
-    
+    } else if (this.role == 0 || this.role == 1 || this.role == 2) {
+      this.navItems = Menutechnician;
+    } else if (this.role == 4) {
+      this.navItems = MenuGlobalAdmin
+    }
 
     this.changes = new MutationObserver((mutations) => {
       this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');
@@ -100,7 +92,7 @@ export class DefaultLayoutComponent implements OnDestroy {
     });
   }
 
-  logOut(){
+  logOut() {
     Swal.fire({
       title: '<strong>Log Out</strong>',
       type: 'info',
@@ -113,87 +105,73 @@ export class DefaultLayoutComponent implements OnDestroy {
       cancelButtonAriaLabel: 'No',
     }).then((result) => {
       if (result.value) {
-        console.log("I am logout.");
         this.user.clearUserInfo();
         //this.location.replaceState('/');
-          this.router.navigate(['/login']);
+        this.router.navigate(['/login']);
       }
     })
   }
- 
+
   onUpdatePassword() {
     this.err = '';
-  if(this.password == this.passwordC){
-       this.err = 'Current password and New password!';
-        return;
-  }
-  else if(this.passwordC!=this.confirmPassword){
-    this.err='NewPassword and Confirm password not match'
-  
-  }
-
+    if (this.password == this.passwordC) {
+      this.err = 'Current password and New password!';
+      return;
+    }
+    else if (this.passwordC != this.confirmPassword) {
+      this.err = 'NewPassword and Confirm password not match'
+    }
     var strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
     let check = strongRegex.test(this.passwordC);
-      if(!check) {
-          this.err = 'Password must contains at least one uppercase, lowercase, number and special character, must be at least eight (8) characters.';
-          return;
-      }
-
-      else {
-          this.updatePassword();
-      }
-}
-  updatePassword() {         
+    if (!check) {
+      this.err = 'Password must contains at least one uppercase, lowercase, number and special character, must be at least eight (8) characters.';
+      return;
+    }
+    else {
+      this.updatePassword();
+    }
+  }
+  updatePassword() {
     let params = {
-        UserId: this.user.getUserInfo('id'),
-        Token: this.user.getUserInfo('token'),
-        Password: this.passwordC,
+      UserId: this.user.getUserInfo('id'),
+      Token: this.user.getUserInfo('token'),
+      Password: this.passwordC,
     };
-    console.log("UPDATE PARAM", params);
-
     let url = EnvVariables.SERVER_ADDR + EnvVariables.CHANGE_PASSWORD;
     this.http.post(url, params).subscribe(response => {
-      debugger;
-        let result = response.json();
-        console.log(result);
-        if(result.Success == true) {
-          this.user.updateUserInfo('password', this.passwordC);
-            this.toast("Password Changed Successfully !", "success");
-            let url1=EnvVariables.SERVER_ADDR+EnvVariables.CHANGE_PASSWORD_MAIL;
-            this.http.post(url1,params).subscribe(data=>{
-              debugger;
-              let result1=data.json();
-              console.log("Mail Check",result1);
-              if(result1.Success==true)
-              {
-                this.toast("Mail Sent to you !", "success");   
-              }
-            })
-
-        } else {
-            this.toast("Failed to Update Password!", "failed");
-        }
+      let result = response.json();
+      if (result.Success == true) {
+        this.user.updateUserInfo('password', this.passwordC);
+        this.toast("Password Changed Successfully !", "success");
+        let url1 = EnvVariables.SERVER_ADDR + EnvVariables.CHANGE_PASSWORD_MAIL;
+        this.http.post(url1, params).subscribe(data => {
+          let result1 = data.json();
+          if (result1.Success == true) {
+            this.toast("Mail Sent to you !", "success");
+          }
+        })
+      } else {
+        this.toast("Failed to Update Password!", "failed");
+      }
     }, error => {
-        this.toast("Error on http request!", "failed");
+      this.toast("Error on http request!", "failed");
     });
   }
-    public toast(text, type) {
+  public toast(text, type) {
     var toast: Toast = {
-        type: type,
-        title: text,
-        showCloseButton: true
+      type: type,
+      title: text,
+      showCloseButton: true
     };
-    
     this.mdToast.pop(toast);
   }
   ngOnDestroy(): void {
     this.changes.disconnect();
   }
-  goToProfile(){
+  goToProfile() {
     this.router.navigate(['/profile']);
   }
   goBack() {
     this.location.back();
   }
-
 }

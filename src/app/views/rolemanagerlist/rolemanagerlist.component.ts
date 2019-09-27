@@ -71,14 +71,11 @@ export class RolemanagerlistComponent  {
         this.navItems = navItems;
         }  
         for(let i = 0; i<this.navItems.length; i++){
-            console.log("i",i);
-            console.log("navitemstitle",this.navItems[i].title);
             if(!this.navItems[i].title)
             {  
                 this.items.push(this.navItems[i]);
             }
-        }     
-        console.log("this.items",this.items)
+        }
         this.refreshInfo();
     }
     refreshInfo() {
@@ -95,16 +92,12 @@ export class RolemanagerlistComponent  {
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
-                console.log("Manager =========>");
-                console.log(list);
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log(this.userList);
                 this.managerList = list;
-                console.log("managerlist--1",this.managerList)
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -121,7 +114,6 @@ export class RolemanagerlistComponent  {
         this.mdToast.pop(toast);
     }
     onselectManager(id){
-        console.log("id",id)
     }
     filterSearch() {
       let list = [];
@@ -140,10 +132,8 @@ export class RolemanagerlistComponent  {
         if(value) {
             this.searchOpt[managername] = value;
         }
-        console.log("SEARCH OPT", this.searchOpt);
         // Do Search function..
         this.managerList = this.filterSearch();
-        console.log("maangerlist",this.managerList)
     }
     addManager(event:any){
         this.managerList = this.filterSearch();

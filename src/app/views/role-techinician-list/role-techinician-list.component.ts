@@ -12,77 +12,70 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
+import { navItems, navTech, navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/ } from '../../_nav';
 import { ThemeService } from 'ng2-charts';
 import { Location } from '@angular/common';
 @Component({
-  selector: 'app-role-techinician-list',
-  templateUrl: './role-techinician-list.component.html',
-  styleUrls: ['./role-techinician-list.component.scss']
+    selector: 'app-role-techinician-list',
+    templateUrl: './role-techinician-list.component.html',
+    styleUrls: ['./role-techinician-list.component.scss']
 })
-export class RoleTechinicianListComponent  {
+export class RoleTechinicianListComponent {
 
-  
-  @ViewChild('addDlg') addDlg: ModalComponent;
-  @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-  @ViewChild('confirmDeleteDlg') confirmDeleteDlg: ModalComponent;
 
-  public userList: Array<any> = [];
+    @ViewChild('addDlg') addDlg: ModalComponent;
+    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('confirmDeleteDlg') confirmDeleteDlg: ModalComponent;
 
-  searchOpt: any = {
-    name: '',
-};
-selTechManager: any = {"first_name":""};
+    public userList: Array<any> = [];
 
-  public items: any = [];
-  public techList:any=[];
-  public navItems :any;
-  public techname :any;
-  public technicianList: Array<any> = [];
-  public config : ToasterConfig = new ToasterConfig({
-    positionClass: 'toast-bottom-right'
-});
+    searchOpt: any = {
+        name: '',
+    };
+    selTechManager: any = { "first_name": "" };
 
-  constructor(
-      public colors: ColorsService,
-      public http: Http,
-      private route: ActivatedRoute,
-      private router: Router,
-      private userInfo: UserService,
-      private storage: StorageService,
-      private mdToast: ToasterService,
-      fb: FormBuilder,
-      private location: Location
-  ) {
-        if(this.userInfo.getUserInfo('type')== 1)
-        {
-        this.navItems= navItemsTechManager;
+    public items: any = [];
+    public techList: any = [];
+    public navItems: any;
+    public techname: any;
+    public technicianList: Array<any> = [];
+    public config: ToasterConfig = new ToasterConfig({
+        positionClass: 'toast-bottom-right'
+    });
+
+    constructor(
+        public colors: ColorsService,
+        public http: Http,
+        private route: ActivatedRoute,
+        private router: Router,
+        private userInfo: UserService,
+        private storage: StorageService,
+        private mdToast: ToasterService,
+        fb: FormBuilder,
+        private location: Location
+    ) {
+        if (this.userInfo.getUserInfo('type') == 1) {
+            this.navItems = navItemsTechManager;
         }
-        else if(this.userInfo.getUserInfo('type') == 6)
-        {
-        this.navItems = navItemsManufacture;
+        else if (this.userInfo.getUserInfo('type') == 6) {
+            this.navItems = navItemsManufacture;
         }
-        else if(this.userInfo.getUserInfo('type') == 2 ||this.userInfo.getUserInfo('type') == 5)
-        {
-        this.navItems = navItemsGym;
+        else if (this.userInfo.getUserInfo('type') == 2 || this.userInfo.getUserInfo('type') == 5) {
+            this.navItems = navItemsGym;
         }
-        else if(this.userInfo.getUserInfo('type') == 0){
-        this.navItems = navTech;
-        }else if(this.userInfo.getUserInfo('type') == -1){
-        this.navItems = navTech;//navMainItems;
+        else if (this.userInfo.getUserInfo('type') == 0) {
+            this.navItems = navTech;
+        } else if (this.userInfo.getUserInfo('type') == -1) {
+            this.navItems = navTech;//navMainItems;
         }
-        else{
-        this.navItems = navItems;
-        }  
-        for(let i = 0; i<this.navItems.length; i++){
-            console.log("i",i);
-            console.log("navitemstitle",this.navItems[i].title);
-            if(!this.navItems[i].title)
-            {
-                this.items.push(this.navItems[i]); 
+        else {
+            this.navItems = navItems;
+        }
+        for (let i = 0; i < this.navItems.length; i++) {
+            if (!this.navItems[i].title) {
+                this.items.push(this.navItems[i]);
             }
-        }     
-        console.log("this.items",this.items)
+        }
         this.refreshInfo()
     }
     refreshInfo() {
@@ -97,18 +90,15 @@ selTechManager: any = {"first_name":""};
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
-                    list[index]['phonenumber'] = item.phoneNumber ;
+                    list[index]['phonenumber'] = item.phoneNumber;
                 });
                 this.techList = list;
-                // console.log(this.techList);
-                console.log("techList========", this.techList)
-                this.technicianList=list;
-                console.log("technicianList========", this.technicianList)
+                this.technicianList = list;
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -116,30 +106,29 @@ selTechManager: any = {"first_name":""};
             this.toast("Error on http request!", "failed");
         });
     }
-   
+
     public toast(text, type) {
         var toast: Toast = {
             type: type,
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
-    onselectManager(id){
-        console.log("id",id)
+    onselectManager(id) {
     }
     filterSearch() {
         let list = [];
         this.techList.map(item => {
-            if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+            if (this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
                 return;
             }
             list.push(item);
         });
         return list;
-    } 
-    addtechnician(event:any){
+    }
+    addtechnician(event: any) {
         this.technicianList = this.filterSearch();
     }
 }

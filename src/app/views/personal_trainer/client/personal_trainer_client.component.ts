@@ -34,7 +34,7 @@ export class PersonalTrainerClientComponent {
     public trainerList: Array<any> = [];
     public selTrainerIdx: any = null;
 
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -52,7 +52,6 @@ export class PersonalTrainerClientComponent {
     }
 
     refreshInfo() {
-        console.log(this.storage.getValue('trainer_id'));
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -63,8 +62,7 @@ export class PersonalTrainerClientComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.ATRAINER_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log("trainerlist", result.Data);
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -74,13 +72,11 @@ export class PersonalTrainerClientComponent {
                 this.toast("Failed on loading trainers!", "failed");
             }
         }, error => {
-            console.log(error);
             this.toast("Error on http request!", "failed");
         });
     }
 
     displayWorkout(item) {
-        console.log(item.id);
         localStorage.setItem('SEL_CLIENT_ID', item.id);
         this.router.navigate(['/trainer/workout']);
     }
@@ -93,11 +89,11 @@ export class PersonalTrainerClientComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -110,7 +106,7 @@ export class PersonalTrainerClientComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

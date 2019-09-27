@@ -38,7 +38,7 @@ export class BrandComponent {
 
     public allBrandList: Array<any> = [];
     public brandList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -67,13 +67,12 @@ export class BrandComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((brand, idx) => {
                     brand['No'] = idx + 1;
                 });
                 this.allBrandList = list;
-                console.log("BRAND LIST", this.allBrandList);
                 this.brandList = this.filterSearch();
             } else {
                 this.toast("Failed on loading brands!", "failed");
@@ -87,7 +86,7 @@ export class BrandComponent {
         let list = [];
         this.allBrandList.map(item => {
 
-            if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+            if (this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
                 return;
             }
 
@@ -98,17 +97,14 @@ export class BrandComponent {
     }
 
     addBrandToServer() {
-  
+
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             Name: this.name,
         }
-
-        console.log(params);
-
         let url;
-        if(this.actionType == 0) {
+        if (this.actionType == 0) {
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
@@ -117,32 +113,29 @@ export class BrandComponent {
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                if(this.actionType == 0) {
+            if (result.Success == true) {
+                if (this.actionType == 0) {
                     this.toast("Success on add brand!", "success");
                 } else {
                     this.toast("Success on update brand!", "success");
                 }
                 this.refreshBrand();
             } else {
-                if(this.actionType == 0) {
+                if (this.actionType == 0) {
                     this.toast("Failed on add brand!", "danger");
                 } else {
                     this.toast("Failed on update brand!", "danger");
                 }
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onChangeValue(type, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[type] = value;
         }
-
-        console.log("SEARCH OPT", this.searchOpt);
 
         // Do Search function..
         this.brandList = this.filterSearch();
@@ -193,20 +186,19 @@ export class BrandComponent {
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete brand!", "success");
                 this.refreshBrand();
             } else {
                 this.toast("Failed on add delete brand!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     public toast(text, type) {
@@ -215,7 +207,7 @@ export class BrandComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

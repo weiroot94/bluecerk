@@ -24,7 +24,7 @@ export class DataEntryComponent {
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
 
     public techList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -61,14 +61,13 @@ export class DataEntryComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.DATA_ENTRY_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
                 });
                 this.techList = list;
-                console.log(list);
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -90,17 +89,17 @@ export class DataEntryComponent {
     }
 
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
+        if (this.manager.FirstName == '') {
             this.toast("Input valid first name!", "danger");
             return;
         }
 
-        if(this.manager.LastName == '') {
+        if (this.manager.LastName == '') {
             this.toast("Input valid last name!", "danger");
             return;
         }
 
-        if(!this.validateEmail(this.manager.Email)) {
+        if (!this.validateEmail(this.manager.Email)) {
             this.toast("Input valid email!", "danger");
             return;
         }
@@ -114,11 +113,9 @@ export class DataEntryComponent {
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_DATA_ENTRY;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on creating technician!", "success");
                 this.refreshInfo();
             } else {
@@ -149,14 +146,11 @@ export class DataEntryComponent {
             DataEntryId: this.manager.id,
         };
 
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_DATA_ENTRY;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete technician!", "success");
                 this.refreshInfo();
             } else {
@@ -168,7 +162,7 @@ export class DataEntryComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     public toast(text, type) {
@@ -177,7 +171,6 @@ export class DataEntryComponent {
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
 }

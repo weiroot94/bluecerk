@@ -28,7 +28,7 @@ declare var pdfMake: any;
 export class ReportComponent {
 
     public reportList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -49,13 +49,11 @@ export class ReportComponent {
         //-----get timezone
         const timeZoneOffset = new Date().getTimezoneOffset();
         this.hourOffset = -(timeZoneOffset / 60);
-        console.log("UTC", this.hourOffset);
 
         let id = this.storage.getValue('REPORT_ID');
         this.flag = this.storage.getValue('REPORT_FLAG');
         this.name = this.storage.getValue('REPORT_NAME');
-        console.log("REPORT FLAG", this.flag);
-        if(id && this.flag) {
+        if (id && this.flag) {
             this.refreshInfo(this.flag, id);
         } else {
             this.router.navigate(['/main/gym']);
@@ -72,21 +70,19 @@ export class ReportComponent {
         };
 
         let url;
-        if(flag == 'USER') {
+        if (flag == 'USER') {
             params['UserReportId'] = id;
             url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_USER;
         } else {
-            params['GymId'] = id;            
+            params['GymId'] = id;
             url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_GYM;
         }
-        console.log("REPORT PARAM", params);
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log(result);
+            if (result.Success == true) {
                 let list = result.Data;
-                if(list) {
+                if (list) {
                     list.map((item, index) => {
                         list[index]['No'] = index + 1;
                     });
@@ -116,7 +112,7 @@ export class ReportComponent {
             tableRow.push(row.serial);
             rows.push(tableRow);
         });
-    
+
         var docDefinition = {
             pageSize: {
                 width: 1340,
@@ -125,7 +121,7 @@ export class ReportComponent {
             content: [{
                 table: {
                     headerRows: 1,
-                    widths: [ 200, 200, 200, 200, 200, 200 ],          
+                    widths: [200, 200, 200, 200, 200, 200],
                     body: rows
                 }
             }]
@@ -142,11 +138,11 @@ export class ReportComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -159,7 +155,7 @@ export class ReportComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

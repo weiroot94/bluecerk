@@ -97,7 +97,7 @@ export const navItems: NavData[] = [
   },
   {
     name: "Customer Equipment List",
-    url: "/equipment",
+    url: "/customerlist",
     icon: "icon-wrench"
   },
   {
@@ -112,7 +112,7 @@ export const navItems: NavData[] = [
   },
   {
     name: "Customer List",
-    url: "/customer",
+    url: "/customerlist",
     icon: "icon-user"
   },
   // {
@@ -734,7 +734,7 @@ export const Menutechnician:NavData[] =[
   },
   {
     name: "Customer Equipment List",
-    url: "/equipment",
+    url: "/customerlist",
     icon: "icon-wrench"
   },
   {

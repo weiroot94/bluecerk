@@ -61,7 +61,6 @@ const routes: Routes = [
 })
 export class GymModule {
     constructor(private userInfo: UserService, private router: Router) {
-        debugger;
         let type = this.userInfo.getUserInfo('type');
         if(type == 0) {
             router.navigate(['/main']);

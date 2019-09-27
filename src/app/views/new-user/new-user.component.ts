@@ -32,7 +32,6 @@ export class NewUserComponent implements OnInit {
   managerData: '';
   managerFrom: FormGroup;
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
-    console.log("techlist", this.techlist)
 
     this.managerFrom = fb.group({
       'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
@@ -57,7 +56,6 @@ export class NewUserComponent implements OnInit {
   getManager() {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
     this.apiProvider.getManager().subscribe(response => {
-      console.log("manager response data", response)
       if (response['status'] == '1') {
         this.managerData = response['users'];
       }
@@ -75,7 +73,6 @@ export class NewUserComponent implements OnInit {
       phone: this.phone
     }
     this.apiProvider.createManager(params).subscribe(response => {
-      console.log("manager response", response)
       if (response['status'] == '1') {
         this.toast("Success on creating manager!", "success");
         this.router.navigate(['/manager']);

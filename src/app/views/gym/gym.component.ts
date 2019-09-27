@@ -46,7 +46,7 @@ export class GymComponent {
     public gymList: Array<any> = [];
     public selGymIdx: any = null;
 
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -74,8 +74,7 @@ export class GymComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.GYM_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log(result);
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -137,17 +136,17 @@ export class GymComponent {
     }
 
     onConfirmAdd() {
-        if(this.customer.Name == '') {
+        if (this.customer.Name == '') {
             this.toast("Input valid name!", "danger");
             return;
         }
 
-        if(!this.validateEmail(this.customer.Email)) {
+        if (!this.validateEmail(this.customer.Email)) {
             this.toast("Input valid email!", "danger");
             return;
         }
 
-        if(this.customer.PhoneNumber == '' || this.customer.ContactName == "" || this.customer.Street == "" || this.customer.City == "" || this.customer.State == "" || this.customer.ZipCode == "" )  {
+        if (this.customer.PhoneNumber == '' || this.customer.ContactName == "" || this.customer.Street == "" || this.customer.City == "" || this.customer.State == "" || this.customer.ZipCode == "") {
             this.toast("Input valid other information!", "danger");
             return;
         }
@@ -168,34 +167,30 @@ export class GymComponent {
             Lat: this.customer.Lat,
             Lng: this.customer.Lng,
         };
-
-        console.log(params);
-
         let url;
-        if(this.actionType == 0) {
+        if (this.actionType == 0) {
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GYM;
         } else {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_GYM;            
+            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_GYM;
             params['CustomerId'] = this.customer.Id;
         }
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                if(this.actionType == 0) {
+            if (result.Success == true) {
+                if (this.actionType == 0) {
                     this.toast("Success on add gym!", "success");
                 } else {
                     this.toast("Success on update gym!", "success");
                 }
                 this.refreshInfo();
             } else {
-                if(this.actionType == 0) {
+                if (this.actionType == 0) {
                     this.toast("Failed on add gym!", "danger");
                 } else {
                     this.toast("Failed on update gym!", "danger");
                 }
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
@@ -222,28 +217,24 @@ export class GymComponent {
             Token: this.userInfo.getUserInfo('token'),
             CustomerId: this.customer.id,
         };
-
-        console.log(params);
-
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_GYM;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete gym!", "success");
                 this.refreshInfo();
             } else {
                 this.toast("Failed on add delete!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
 
@@ -257,22 +248,19 @@ export class GymComponent {
 
     onGetLocation() {
         var address = this.customer.Street + " " + this.customer.City + " " + this.customer.State + " " + this.customer.ZipCode;
-        console.log("Original Address", address);
         address = encodeURIComponent(address);
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             Address: address,
         };
-        console.log("Address Param", params);
         let url = EnvVariables.SERVER_ADDR + EnvVariables.GET_LOCATION;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.status == "OK") {
+            if (result.status == "OK") {
                 var location = result.results[0].geometry.location;
                 this.customer.Lat = location.lat;
                 this.customer.Lng = location.lng;
-                console.log("LOCATION", result.results[0].geometry);
             }
             else {
                 this.toast("Can't get location", "failed");
@@ -281,19 +269,16 @@ export class GymComponent {
             this.toast("Error on http request!", "failed");
         });
     }
-
     validateEmail(email) {
         var re = /^(?:[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&amp;'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/;
         return re.test(email);
     }
-
     public toast(text, type) {
         var toast: Toast = {
             type: type,
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
 }

@@ -61,7 +61,7 @@ export class TechComponent {
     firstName: '';
     lastName: '';
     phone: '';
-    technicianData:any;
+    technicianData: any;
     userdata: any;
     role: any;
     constructor(
@@ -86,23 +86,19 @@ export class TechComponent {
             // 'phoneNumber': [null],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin", this.isAdmin)
         // this.refreshTechManager();
         this.getTechnician();
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
-        console.log("userInfo==", this.userdata)
         this.role = this.userdata['permissions']['role'];
-        console.log("role", this.role)
     }
     //new api
 
     getTechnician() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getTechnician().subscribe(response => {
-            console.log("tech data", response);
             if (response['status'] == '1') {
                 this.technicianData = response['users'];
-                this.techList=this.technicianData;
+                this.techList = this.technicianData;
             } else if (response['status'] == '0') {
                 this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
             }
@@ -128,10 +124,7 @@ export class TechComponent {
                     list[index]['phonenumber'] = item.phoneNumber;
                 });
                 this.techList = list;
-                // console.log(this.techList);
-                console.log("techList========", this.techList)
                 this.technicianList = list;
-                console.log("technicianlist", this.technicianList)
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -160,12 +153,10 @@ export class TechComponent {
                     list[index]['phonenumber'] = item.phone_number;
                 });
                 this.techManagerList = list;
-                console.log("techManagerList========", this.techManagerList)
                 this.techManagerList.map(type => {
                     this.techManagerDict[type.id] = type;
                 });
                 this.onChangeType(this.techManagerList[0].id);
-                console.log("Tech Manager Dict", this.techManagerDict);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -181,7 +172,6 @@ export class TechComponent {
 
     onChangeType(id) {
         this.selTechManager = this.techManagerDict[id];
-        console.log("SELECTED TECH MANAGER", this.selTechManager);
     }
 
     onChangeValue(value) {
@@ -241,10 +231,8 @@ export class TechComponent {
         // };
 
         // let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
-        // console.log(data);
         // this.http.post(url, data).subscribe(response => {
         //     let result = response.json();
-        //     console.log(result);
         //     if(result.Success == true) {
         //         this.toast("Success on creating technician!", "success");
         //         this.refreshInfo();
@@ -264,10 +252,7 @@ export class TechComponent {
             lastName: this.lastName,
             phone: this.phone
         }
-        console.log("prams", params)
         this.apiProvider.createTechnician(params).subscribe(response => {
-
-            console.log("tech response", response)
             if (response['status'] == '1') {
                 this.toast("User created successfully!", "success");
                 this.getTechnician();
@@ -291,15 +276,13 @@ export class TechComponent {
     }
 
     onConfirmDelete() {
-        this.confirmDlg.close();;
-        console.log(this.manager.status);
+        this.confirmDlg.close();
         if (this.manager.status == 0) {
             this.manager.status = 1;
         }
         else {
             this.manager.status = 0;
         }
-        console.log(this.manager.status);
 
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -308,13 +291,10 @@ export class TechComponent {
             Status: this.manager.status,
         };
 
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
             if (result.Success == true) {
                 this.toast("Technician Updated Sucessfully!", "success");
                 // this.toast("Success on delete technician!", "success");
@@ -323,7 +303,6 @@ export class TechComponent {
                 this.toast("Failed to Update Technician !", "danger");
                 // this.toast("Failed on add delete technician!", "danger");
             }
-            console.log("tech result", result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
@@ -362,11 +341,7 @@ export class TechComponent {
         if (value) {
             this.searchOpt[techname] = value;
         }
-
-        console.log("SEARCH OPT", this.searchOpt);
-
         // Do Search function..
         this.techList = this.filterSearch();
-        console.log("technician list-----2", this.technicianList)
     }
 }

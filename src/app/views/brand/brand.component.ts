@@ -30,16 +30,15 @@ export class BrandComponent {
     searchOpt: any = {
         brand: '',
     };
-
     public allBrandList: Array<any> = [];
     public brandList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
-//new api
-title:'';
-Brands:'';
+    //new api
+    title: '';
+    Brands: '';
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -49,37 +48,31 @@ Brands:'';
         private storage: StorageService,
         private mdToast: ToasterService,
         private location: Location,
-        private apiProvide : ApiProvider
+        private apiProvide: ApiProvider
     ) {
-        console.log("Brand ======>")
-        console.log(this.userInfo.getUserInfo('type'));
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin",this.isAdmin)
         //this.refreshBrand();
-        console.log(this.userInfo.getUserInfo('mainadmin_id'))
         this.getBrand();
     }
 
-    getBrand(){
-        this.apiProvide.apitoken=JSON.parse(this.userInfo.getUserData('token'));
-        let params={
-            title : this.title
+    getBrand() {
+        this.apiProvide.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            title: this.title
         }
-        this.apiProvide.getEquipmentBrand(params).subscribe(response =>{
-            console.log("getresponse brand",response)
-            if(response['status'] == '1'){
-                this.Brands=response['brands'];
-                console.log("Brands",this.Brands)
+        this.apiProvide.getEquipmentBrand(params).subscribe(response => {
+            if (response['status'] == '1') {
+                this.Brands = response['brands'];
             }
         })
     }
-    
+
     refreshBrand() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
-            Type :this.userInfo.getUserInfo('type'),
-            Mainadmin_id:this.userInfo.getUserInfo('mainadmin_id'),
+            Type: this.userInfo.getUserInfo('type'),
+            Mainadmin_id: this.userInfo.getUserInfo('mainadmin_id'),
             LastId: 0,
             Count: -1,
         };
@@ -88,14 +81,13 @@ Brands:'';
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((brand, idx) => {
                     brand['No'] = idx + 1;
                 });
                 this.allBrandList = list;
-                console.log("BRAND LIST", this.allBrandList);
-                this.brandList=list;
+                this.brandList = list;
             } else {
                 this.toast("Failed on loading brands!", "failed");
             }
@@ -107,38 +99,34 @@ Brands:'';
     filterSearch() {
         let list = [];
         this.allBrandList.map(item => {
-            if(this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
+            if (this.searchOpt.brand.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.brand.toLowerCase()) == -1) {
                 return;
             }
             list.push(item);
         });
         return list;
-    } 
+    }
 
     addBrandToServer() {
 
-  //new api
-         this.apiProvide.apitoken=JSON.parse(this.userInfo.getUserData('token'));
-         let params={
-             title : this.title
-         }
-         this.apiProvide.createEquipmentBrand(params).subscribe(response =>{
-            console.log("responseBrand",response)
-            if(response['status'] == '1'){
+        //new api
+        this.apiProvide.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            title: this.title
+        }
+        this.apiProvide.createEquipmentBrand(params).subscribe(response => {
+            if (response['status'] == '1') {
                 this.toast("Success on add brand!", "success");
             }
             this.getBrand();
-         })
+        })
 
         // let params = {
-            
+
         //     UserId: this.userInfo.getUserInfo('id'),
         //     Token: this.userInfo.getUserInfo('token'),
         //     Name: this.name,
         // }
-
-        // console.log(params);
-
         // let url;
         // if(this.actionType == 0) {
         //     url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
@@ -148,18 +136,17 @@ Brands:'';
         // }
 
         // this.http.post(url, params).subscribe(response => {
-                  
+
         //     let result = response.json();
-        //    console.log(result);
         //     if(result.Success == true) {
         //         if(this.actionType == 0 ) {
         //             this.toast("Success on add brand!", "success");
-                    
+
         //         } else {
         //             this.toast("Success on update brand!", "success");
         //         }
         //         this.refreshBrand();
-                
+
         //     } else {
         //         if(this.actionType == 0) {
         //             this.toast("Failed on add brand!", "danger");
@@ -167,17 +154,15 @@ Brands:'';
         //             this.toast("Failed on update brand!", "danger");
         //         }
         //     }
-        //     console.log(result);
         // }, error => {
         //     this.toast("Error on http request!", "failed");
         // });
     }
 
     onChangeValue(type, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[type] = value;
         }
-        console.log("SEARCH OPT", this.searchOpt);
         // Do Search function..
         this.brandList = this.filterSearch();
     }
@@ -207,7 +192,6 @@ Brands:'';
         this.brandDlg.close();
     }
 
-
     onDeleteBrand(item) {
         this.info = item;
         this.confirmDlg.open();
@@ -215,7 +199,6 @@ Brands:'';
 
     onConfirmDelete() {
         this.confirmDlg.close();
-
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -227,20 +210,19 @@ Brands:'';
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete brand!", "success");
                 this.refreshBrand();
             } else {
                 this.toast("Failed on add delete brand!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     public toast(text, type) {
@@ -249,14 +231,13 @@ Brands:'';
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
 
-    addBrand(event:any){
+    addBrand(event: any) {
         this.brandList = this.filterSearch();
     }
     goBack() {
         this.location.back();
-      }
+    }
 }

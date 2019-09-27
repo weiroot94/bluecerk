@@ -28,7 +28,7 @@ export class ActionStuffComponent {
     bodyPart: any = 'Pectorals (Chest)';
 
     public exerciseList: Array<any>;
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -56,8 +56,7 @@ export class ActionStuffComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.ACTION_STUFF_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log(result);
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -78,22 +77,17 @@ export class ActionStuffComponent {
             Stuff: this.name,
             ActionId: this.action.ActionId,
         }
-
-        console.log("PARAMS", params);
-
         let url;
-        if(this.actionType == 0) {
+        if (this.actionType == 0) {
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_STUFF;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_STUFF;
             params['StuffId'] = this.info.id;
         }
-        console.log("Stuff Param", params);
-
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                if(this.actionType == 0) {
+            if (result.Success == true) {
+                if (this.actionType == 0) {
                     this.toast("Success on add exercise!", "success");
                 }
                 else {
@@ -101,14 +95,13 @@ export class ActionStuffComponent {
                 }
                 this.refreshInfo();
             } else {
-                if(this.actionType == 0) {
+                if (this.actionType == 0) {
                     this.toast("Failed on add exercise!", "danger");
                 }
                 else {
                     this.toast("Failed on update exercise!", "danger");
                 }
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
@@ -158,23 +151,21 @@ export class ActionStuffComponent {
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_EXERCISE;
-
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete stuff!", "success");
                 this.refreshInfo();
             } else {
                 this.toast("Failed on add delete stuff!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     onChangeBodyPart(value) {
@@ -189,7 +180,7 @@ export class ActionStuffComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }

@@ -153,10 +153,8 @@ export class VisitListComponent  {
         }
         console.log("params",params);
         this.apiProvider.getCustomer(params).subscribe(response =>{
-            debugger;
                console.log('customer response----------',response)
                if(response['status'] == '1'){
-                   debugger
                    console.log("customer data",response['customers'])
                    this.customerdata=response['customers']
                 
@@ -185,8 +183,7 @@ export class VisitListComponent  {
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
-        this.http.post(url, params).subscribe(response => {
-            debugger;             
+        this.http.post(url, params).subscribe(response => {         
             let result = response.json();
             if(result.Success == true) {
                 let list = result.Data;
@@ -295,7 +292,7 @@ export class VisitListComponent  {
         this.customerList= this.filterSearch(1);
     }
     formatDate(date){
-        console.log("date" ,(date.substring(0,10)))
+        // console.log("date" ,(date.substring(0,10)))
         // this.dateformate=(new Date(date))
 
         var today = new Date(date);
@@ -345,9 +342,16 @@ export class VisitListComponent  {
         // this.selectedValue=this.bsValue;
         // console.log("selectcustomer",this.selectcustomer)
     }
-    showReport(){
+    showReport(item){
         console.log("show report");
-        this.router.navigate(['/main/viewreport']);
+        console.log("jobitem ========",item);
+       let technicianName = item['technician']['profile']['displayName'];
+        let type =item['type']['title']
+        let dateTime=item['dateTime']
+        let customer=item['customer']['info']['name']                                               
+        this.router.navigate(['/main/viewreport'],{ queryParams: {"technicianName": technicianName,"type":type,"dateTime":dateTime,"customer":customer}, skipLocationChange: true });
+        
+
     }     
     goBack() {
         this.location.back();

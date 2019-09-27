@@ -51,8 +51,6 @@ export class TypeComponent {
         public apiProvider: ApiProvider
     ) {
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin", this.isAdmin);
-        console.log(this.userInfo.getUserInfo('mainadmin_id'))
 
         this.userType = 'HVAC';
         //this.refreshType();
@@ -67,9 +65,7 @@ export class TypeComponent {
             //Token: this.userInfo.getUserInfo('token'),
         }
         this.apiProvider.getEquipmentTypes(params).subscribe(response => {
-            console.log("responseindustries", response);
             this.industryData = response['types'];
-            console.log("industry data", this.industryData)
 
         })
 
@@ -94,7 +90,6 @@ export class TypeComponent {
                     type['No'] = idx + 1;
                 });
                 this.allTypeList = list;
-                console.log("TYPE LIST", this.allTypeList);
                 this.typeList = this.filterSearch();
             } else {
                 this.toast("Failed on loading types!", "failed");
@@ -119,9 +114,6 @@ export class TypeComponent {
     }
 
     addTypeToServer() {
-
-        console.log(JSON.parse(this.userInfo.getUserData('token')));
-
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
 
         let params = {
@@ -130,7 +122,6 @@ export class TypeComponent {
         }
         /// new api
         this.apiProvider.createEquipmentType(params).subscribe(response => {
-            console.log("response", response)
             if (response['status'] == "1") {
                 this.toast("Success on add type!", "success");
             }
@@ -155,7 +146,6 @@ export class TypeComponent {
         //     url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
         //     params['TypeId'] = this.info.id;
         // }
-        // console.log("PARAMS", params);
 
         // this.http.post(url, params).subscribe(response => {
         //     let result = response.json();
@@ -173,7 +163,6 @@ export class TypeComponent {
         //             this.toast("Failed on update type!", "danger");
         //         }
         //     }
-        //     console.log(result);
         // }, error => {
         //     this.toast("Error on http request!", "failed");
         // });
@@ -183,8 +172,6 @@ export class TypeComponent {
         if (value) {
             this.searchOpt[type] = value;
         }
-
-        console.log("SEARCH OPT", this.searchOpt);
 
         // Do Search function..
         this.typeList = this.filterSearch();
@@ -251,7 +238,6 @@ export class TypeComponent {
 
                 this.toast("Failed on add delete brand!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });

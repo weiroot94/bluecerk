@@ -41,7 +41,7 @@ export class HistoryComponent {
     public trainerList: Array<any> = [];
     public selTrainerIdx: any = null;
 
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -71,14 +71,13 @@ export class HistoryComponent {
         //     },
         //     events: [],
         // };
-     }
-   
+    }
+
     refreshInfo() {
 
     }
 
     eventClick(evt) {
-        console.log("EVENT CLICK", evt.date.format('YYYY-MM-DD'));
         let day = evt.date.format('YYYY-MM-DD');
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
@@ -86,20 +85,18 @@ export class HistoryComponent {
             Day: day,
             HourOffset: this.hourOffset,
         };
-        console.log("Req Param", params);
 
         $('.fc-day[data-date="' + this.selected + '"]').css('background', '');
         this.selected = day;
         $('.fc-day[data-date="' + this.selected + '"]').css('background', 'red');
-        
+
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_HISTORY;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log(result);
+            if (result.Success == true) {
                 let list = result.Data;
-                if(list) {
+                if (list) {
                     list.map((item, index) => {
                         list[index]['No'] = index + 1;
                     });
@@ -111,10 +108,9 @@ export class HistoryComponent {
                 this.toast("Failed on loading trainers!", "failed");
             }
         }, error => {
-            console.log(error);
             this.toast("Error on http request!", "failed");
         });
-        
+
     }
 
     formatDate(date) {
@@ -125,11 +121,11 @@ export class HistoryComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -142,7 +138,7 @@ export class HistoryComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

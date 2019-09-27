@@ -87,7 +87,6 @@ export class SubscribeComponent {
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
             if(result.Success == true) {
-                console.log(result);
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -129,7 +128,6 @@ export class SubscribeComponent {
     }
 
     public refreshList(value: any): void {
-        console.log("MULTI VALUE", value);
         this.exercises = '';
         for(var i = 0; i < value.length; i++) {
             let exercise = value[i].text;
@@ -140,7 +138,6 @@ export class SubscribeComponent {
                 this.exercises += exercise;
             }
         }
-        console.log("Exercises", this.exercises);
     }
 
    
@@ -159,10 +156,6 @@ export class SubscribeComponent {
         if(value) {
             this.searchOpt[type] = value;
         }
-
-        console.log(this.searchOpt);
-
-        // Do Search function..
         this.equipList = this.filterSearch();
     }
 

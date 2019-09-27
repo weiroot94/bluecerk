@@ -21,16 +21,16 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 export class InventoryComponent implements OnInit {
   public groupList: Array<any> = [];
   public InventGroupList: Array<any> = [];
-  public groupname :any;
+  public groupname: any;
   searchOpt: any = {
     name: '',
-};
+  };
 
-  inventoryName=[{name:"Asus 3090",type:"A1",group:"GroupA"},
-                  {name:"Pc Beta",type:"A3",group:"GroupB"}
-               ]
+  inventoryName = [{ name: "Asus 3090", type: "A1", group: "GroupA" },
+  { name: "Pc Beta", type: "A3", group: "GroupB" }
+  ]
 
-  constructor(     public colors: ColorsService,
+  constructor(public colors: ColorsService,
     public http: Http,
     private route: ActivatedRoute,
     private router: Router,
@@ -42,55 +42,49 @@ export class InventoryComponent implements OnInit {
     this.refreshInfo();
   }
 
-    refreshInfo() {
-      let params = {
-          UserId: this.userInfo.getUserInfo('id'),
-          Token: this.userInfo.getUserInfo('token'),
-      };
-
-      console.log("Param", params);
-      
-      let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
-      this.http.post(url, params).subscribe(response => {;
-          let result = response.json();
-          console.log(result);
-          if(result.Success == true) {
-              let list = result.Data;
-              list.map((item, index) => {
-                  list[index]['No'] = index + 1;
-              });
-              this.groupList = list;
-              this.InventGroupList =list;
-          } else {
-              this.toast("Failed on loading groups!", "failed");
-          }
-      }, error => {
-          this.toast("Error on http request!", "failed");
-      });
+  refreshInfo() {
+    let params = {
+      UserId: this.userInfo.getUserInfo('id'),
+      Token: this.userInfo.getUserInfo('token'),
+    };
+    let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
+    this.http.post(url, params).subscribe(response => {
+      ;
+      let result = response.json();
+      if (result.Success == true) {
+        let list = result.Data;
+        list.map((item, index) => {
+          list[index]['No'] = index + 1;
+        });
+        this.groupList = list;
+        this.InventGroupList = list;
+      } else {
+        this.toast("Failed on loading groups!", "failed");
+      }
+    }, error => {
+      this.toast("Error on http request!", "failed");
+    });
   }
   public toast(text, type) {
     var toast: Toast = {
-        type: type,
-        title: text,
-        showCloseButton: true
+      type: type,
+      title: text,
+      showCloseButton: true
     };
-    
     this.mdToast.pop(toast);
   }
 
   filterSearch() {
     let list = [];
     this.groupList.map(item => {
-        if(this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
-            return;
-        }
-        list.push(item);
+      if (this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+        return;
+      }
+      list.push(item);
     });
     return list;
-} 
-  addGroup(event:any){
+  }
+  addGroup(event: any) {
     this.InventGroupList = this.filterSearch();
   }
 }
-
-

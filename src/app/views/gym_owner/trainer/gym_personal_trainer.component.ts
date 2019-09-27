@@ -24,7 +24,7 @@ export class GymPersonalTrainerComponent {
 
 
     public userList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -58,7 +58,6 @@ export class GymPersonalTrainerComponent {
     }
 
     refreshInfo() {
-        console.log(this.userInfo.getUserInfo('gym_id'));
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -69,14 +68,13 @@ export class GymPersonalTrainerComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.GYM_TRAINER;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
                 });
                 this.userList = list;
-                console.log(list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -109,17 +107,17 @@ export class GymPersonalTrainerComponent {
     }
 
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
+        if (this.manager.FirstName == '') {
             this.toast("Input valid first name!", "danger");
             return;
         }
 
-        if(this.manager.LastName == '') {
+        if (this.manager.LastName == '') {
             this.toast("Input valid last name!", "danger");
             return;
         }
 
-        if(!this.validateEmail(this.manager.Email)) {
+        if (!this.validateEmail(this.manager.Email)) {
             this.toast("Input valid email!", "danger");
             return;
         }
@@ -134,11 +132,9 @@ export class GymPersonalTrainerComponent {
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_MANAGER_TRAINER;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on creating trainer!", "success");
                 this.refreshInfo();
             } else {
@@ -168,15 +164,11 @@ export class GymPersonalTrainerComponent {
             Token: this.userInfo.getUserInfo('token'),
             TrainerId: this.manager.id,
         };
-
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_MANAGER_TRAINER;
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete trainer!", "success");
                 this.refreshInfo();
             } else {
@@ -188,7 +180,7 @@ export class GymPersonalTrainerComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     formatDate(date) {
@@ -199,11 +191,11 @@ export class GymPersonalTrainerComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -216,7 +208,7 @@ export class GymPersonalTrainerComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

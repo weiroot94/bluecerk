@@ -24,7 +24,7 @@ export class TechManagerComponent {
 
 
     public userList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -62,16 +62,14 @@ export class TechManagerComponent {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
                 });
                 this.userList = list;
-                console.log(list);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -83,7 +81,7 @@ export class TechManagerComponent {
     onCreateManager() {
         this.addDlg.open();
     }
-    
+
     onChangeValue(value) {
         this.userType = value;
     }
@@ -97,17 +95,17 @@ export class TechManagerComponent {
     }
 
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
+        if (this.manager.FirstName == '') {
             this.toast("Input valid first name!", "danger");
             return;
         }
 
-        if(this.manager.LastName == '') {
+        if (this.manager.LastName == '') {
             this.toast("Input valid last name!", "danger");
             return;
         }
 
-        if(!this.validateEmail(this.manager.Email)) {
+        if (!this.validateEmail(this.manager.Email)) {
             this.toast("Input valid email!", "danger");
             return;
         }
@@ -122,11 +120,9 @@ export class TechManagerComponent {
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH_MANAGER;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on creating manager!", "success");
                 this.refreshInfo();
             } else {
@@ -156,16 +152,11 @@ export class TechManagerComponent {
             Token: this.userInfo.getUserInfo('token'),
             ManagerId: this.manager.id,
         };
-
-        console.log(params);
-
         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TECH_MANAGER;
 
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on delete manager!", "success");
                 this.refreshInfo();
             } else {
@@ -177,7 +168,7 @@ export class TechManagerComponent {
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
 
     formatDate(date) {
@@ -188,11 +179,11 @@ export class TechManagerComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -205,7 +196,7 @@ export class TechManagerComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

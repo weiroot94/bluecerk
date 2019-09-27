@@ -114,18 +114,10 @@ export class AccessComponent {
 
     getIndustries(){
         this.apiProvider.getIndustry().subscribe(response =>{
-        console.log("response", response);
         this.industryData=response['industries'];
     })
-    //subscribe(response=>{
-        // let url = "http://blueclerk-node-api.deploy.blueclerk.com:3006/api/v1/getIndustries";
-        // this.http.post(url, null).subscribe(response => {
-            // console.log("response", response);
-        //     
-        // })
     }
     onAgreeTerm() {
-
         this.termDlg.show();
         if (this.termAgreed == 0) {
             //this.termDlg.close();
@@ -230,7 +222,6 @@ export class AccessComponent {
         });
 
         function setOutcome(result) {
-            console.log("result", result);
             var successElement = document.querySelector('.success');
             var errorElement = document.querySelector('.error');
             successElement.classList.remove('visible');
@@ -298,7 +289,6 @@ export class AccessComponent {
             return false;
         }
         else {
-            console.log(this.from + " success");
             this.registerAccount();
         }
     }
@@ -311,12 +301,10 @@ export class AccessComponent {
         var promise = this.stripeObj.createToken(this.card);
         //this.stripeObj.then
         promise.then((result) => {
-            console.log("Test card result", result);
             if (result.error) {
                 this.toasterService.pop('Failed', result.error.message);
                 return false;
             }
-            console.log("CARD RESULT", result.token);
             let params = {
                 Email: this.email,
                 CardToken: result.token.id,
@@ -326,11 +314,9 @@ export class AccessComponent {
                 ZipCode: this.zipForPayment,
                 NameOnCard: this.nameOnCard
             };
-            console.log("Create Card PARAM", params);
             this.showLoadingSpinner = true;
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
-                console.log(response)
                 // let g = response;
                 // this.u.success= response['Success'];
                 this.u.code = response['code'];
@@ -340,7 +326,6 @@ export class AccessComponent {
                     this.customerId = result.customerID;
                     this.paidAccount = 1;
                     this.registerAccount();
-                    console.log("User Info", this.userInfo);
                     this.toasterService.pop('success', 'Success Toaster', 'Your membership is purchased successfully');
                     //this.toasterService.success("Your membership is purchased successfully", "success");
                 } else {
@@ -351,7 +336,6 @@ export class AccessComponent {
                         return;
                     }
                 }
-                console.log("STRIPE CUSTOMER RESULT", result);
                 this.showLoadingSpinner = false;
             }, error => {
                 this.toasterService.pop('failed', 'Error on http request!');
@@ -383,13 +367,11 @@ export class AccessComponent {
             // ZipCode: this.zipCode,
             // PaidAccount:this.paidAccount,
         }
-        console.log("payment params:", params);
         this.showLoadingSpinner = true;
         //let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
         // let url = "https://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
         // let url = "https://blueclerk-node-api.deploy.blueclerk.com/v1/signup";
         this.apiProvider.signUp(params).subscribe(response=>{
-            console.log("response", response);
             if(response['status'] == "1"){
                 this.toasterService.pop('Success', 'This account is registered');
             }
@@ -403,7 +385,6 @@ export class AccessComponent {
                     
     }
             // this.u.Success= response['user'];
-            // console.log("this.u",this.u.Success)
             // if(this.u.Success == "created!") {
             //     this.sweetalertDemo3();
             //     this.clearValues();
@@ -417,17 +398,12 @@ export class AccessComponent {
             // this.showLoadingSpinner = false;
                     // })
         // ,error => {
-        //     console.log("error",error)
-        //     this.u.code= error["error"]["error"]
-        //     console.log("this.u.code",this.u.code)
-        //     console.log("error",this.u.code.errors)//invalid
+        //     this.u.code= error["error"]["error"]valid
         //     if(this.u.code.errors == undefined)
         //     {
         //         this.toasterService.pop('Failed', 'This account is already registered');
         //     }else{
         //         for(let i in this.u.code.errors){
-        //             console.log(i)
-        //             console.log("password",this.u.code.errors[i]["message"])
         //             this.toasterService.pop('Failed', this.u.code.errors[i]["message"]);
         //         }
         //     }
@@ -436,7 +412,6 @@ export class AccessComponent {
         // });
     
     sweetalertDemo3() {
-        console.log("sweatalert");
         Swal.fire({
             type: 'success',
             title: 'Account registered successfully. Please check your email.'

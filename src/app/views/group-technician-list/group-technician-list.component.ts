@@ -14,24 +14,24 @@ import { Location } from '@angular/common';
 
 
 @Component({
-  selector: 'app-group-technician-list',
-  templateUrl: './group-technician-list.component.html',
-  styleUrls: ['./group-technician-list.component.scss']
+    selector: 'app-group-technician-list',
+    templateUrl: './group-technician-list.component.html',
+    styleUrls: ['./group-technician-list.component.scss']
 })
 export class GroupTechnicianListComponent {
 
-  @ViewChild('addDlg') addDlg: ModalComponent;
+    @ViewChild('addDlg') addDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    GroupId:'';
-    GroupName:'';
+    GroupId: '';
+    GroupName: '';
     equipmentType: any = '';
     public techList: Array<any> = [];
     public techManagerList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
     managerFrom: FormGroup;
-    techname:any;
+    techname: any;
     public items: any = [];
     public manager: any = {
         FirstName: '',
@@ -45,10 +45,10 @@ export class GroupTechnicianListComponent {
         "Manufacturer",
         "Gym Owner"
     ];
-    status=1;
-    isAdmin=0;
+    status = 1;
+    isAdmin = 0;
     techManagerDict: any = {};
-    selTechManager: any = {"first_name":""};
+    selTechManager: any = { "first_name": "" };
 
     searchOpt: any = {
         techname: '',
@@ -63,14 +63,11 @@ export class GroupTechnicianListComponent {
         private userInfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,private location: Location,
-      
+        fb: FormBuilder, private location: Location,
+
     ) {
         this.GroupId = this.route.snapshot.params.id;
-        console.log("GroupId",this.GroupId)
         this.GroupName = this.route.snapshot.params.groupName;
-        console.log("group name",this.GroupName)
-
         this.equipmentType = 'HVAC';
         this.refreshInfo();
         this.managerFrom = fb.group({
@@ -80,7 +77,6 @@ export class GroupTechnicianListComponent {
             'phoneNumber': [null],
         });
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin",this.isAdmin)
         this.refreshTechManager();
     }
 
@@ -96,18 +92,15 @@ export class GroupTechnicianListComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.firstName + ' ' + item.lastName;
-                    list[index]['phonenumber'] = item.phoneNumber ;
+                    list[index]['phonenumber'] = item.phoneNumber;
                 });
                 this.techList = list;
-                // console.log(this.techList);
-                console.log("techList========", this.techList)
-                this.technicianList=list;
-                console.log("technicianlist", this.technicianList)
+                this.technicianList = list;
             } else {
                 this.toast("Failed on loading techs!", "failed");
             }
@@ -128,20 +121,18 @@ export class GroupTechnicianListComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_MANAGER_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
                     list[index]['name'] = item.first_name + ' ' + item.last_name;
-                    list[index]['phonenumber'] = item.phone_number ;
+                    list[index]['phonenumber'] = item.phone_number;
                 });
                 this.techManagerList = list;
-                console.log("techManagerList========", this.techManagerList)
                 this.techManagerList.map(type => {
                     this.techManagerDict[type.id] = type;
                 });
                 this.onChangeType(this.techManagerList[0].id);
-                console.log("Tech Manager Dict", this.techManagerDict);
             } else {
                 this.toast("Failed on loading users!", "failed");
             }
@@ -155,7 +146,6 @@ export class GroupTechnicianListComponent {
     }
     onChangeType(id) {
         this.selTechManager = this.techManagerDict[id];
-        console.log("SELECTED TECH MANAGER", this.selTechManager);
     }
     onChangeValue(value) {
         this.equipmentType = value;
@@ -166,8 +156,7 @@ export class GroupTechnicianListComponent {
     onCancelTechnician() {
         this.addDlg.close();
     }
-    checkValidation()
-    {
+    checkValidation() {
         // for (let controller in this.managerFrom.controls) {
         //     this.managerFrom.get(controller).markAsTouched();
         //   }
@@ -176,22 +165,22 @@ export class GroupTechnicianListComponent {
         //   }
         //  else
         // {
-            //this.onSignUpNow();
-            this.onConfirmManager();
+        //this.onSignUpNow();
+        this.onConfirmManager();
         // }
     }
     onConfirmManager() {
-        if(this.manager.FirstName == '') {
+        if (this.manager.FirstName == '') {
             this.toast("Input valid first name!", "danger");
             return;
         }
 
-        if(this.manager.LastName == '') {
+        if (this.manager.LastName == '') {
             this.toast("Input valid last name!", "danger");
             return;
         }
 
-        if(!this.validateEmail(this.manager.Email)) {
+        if (!this.validateEmail(this.manager.Email)) {
             this.toast("Input valid email!", "danger");
             return;
         }
@@ -202,20 +191,18 @@ export class GroupTechnicianListComponent {
             Email: this.manager.Email,
             FirstName: this.manager.FirstName,
             LastName: this.manager.LastName,
-            PhoneNumber:this.manager.PhoneNumber,
+            PhoneNumber: this.manager.PhoneNumber,
             EquipmentType: this.equipmentType,
             TechManagerId: this.selTechManager.id,
             UserType: this.selTechManager.userType,
-            Status:1
-            
+            Status: 1
+
         };
 
         let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TECH;
-        console.log(data);
         this.http.post(url, data).subscribe(response => {
             let result = response.json();
-            console.log(result);
-            if(result.Success == true) {
+            if (result.Success == true) {
                 this.toast("Success on creating technician!", "success");
                 this.refreshInfo();
             } else {
@@ -242,23 +229,21 @@ export class GroupTechnicianListComponent {
     filterSearch() {
         let list = [];
         this.techList.map(item => {
-            if(this.searchOpt.techname.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.techname.toLowerCase()) == -1) {
+            if (this.searchOpt.techname.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.techname.toLowerCase()) == -1) {
                 return;
             }
-        list.push(item);
-    });
+            list.push(item);
+        });
         return list;
     }
     onChangeSearchValue(techname, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[techname] = value;
         }
-        console.log("SEARCH OPT", this.searchOpt);
         // Do Search function..
         this.technicianList = this.filterSearch();
-        console.log("technician list-----2",this.technicianList)
     }
-    onInfo(item){
+    onInfo(item) {
         this.router.navigate(['/main/viewgrouptechnician'])
     }
 }

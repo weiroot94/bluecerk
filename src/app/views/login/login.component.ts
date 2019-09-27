@@ -58,7 +58,6 @@ export class LoginComponent implements OnInit {
 
         let token = userInfo.getUserInfo('token');
         let gymId = userInfo.getUserInfo('gym_id');
-        console.log('Loaded User Info', userInfo.info);
 
         this.subscribe = userInfo.getUserInfo('subscribe');
         if (token != '' && token != undefined) {
@@ -103,14 +102,11 @@ export class LoginComponent implements OnInit {
             //     });
             //     let data = {email: this.valForm.value.email ,password : this.valForm.value.password}
             //     this.userInfo.setUserInfo(data, false);
-            //     console.log("emaillll",this.valForm.value.email)
             if ((this.valForm.value.email == "officeadmin@gmail.com" && this.valForm.value.password == "123456") || (this.valForm.value.email == "afrostyyul@gmail.com" && this.valForm.value.password == "abc123")) {
                 this.router.navigate(['/dashboard']);
             } else {
 
                 this.apiProvider.login(body).subscribe(response => {
-                    console.log("response ", response);
-                    console.log("response ", response['user']);
 
                     if (response['status'] == "1") {
                         this.userInfo.setUserdata(response['token'])
@@ -123,16 +119,12 @@ export class LoginComponent implements OnInit {
                         // this.y.Data=response['Data'];
 
                         // //let result = response.json();
-                        // console.log("USER INFO", this.y);
                         // if(this.y.Success != undefined || this.y.Success != null) {
                         //     this.router.navigate(['/dashboard']);
                         // this.errText = '';
                         // let info = this.y.Data;
                         // info.password = value.password;
-                        // console.log("log")
-                        // console.log( info)
                         // this.userInfo.setUserInfo(info, value.remember);
-                        // console.log("Account Type", info.accountType);
                         // if(info.accountType == 1) {
                         //     if(info.termAgreed == 0) {
                         //         //this.router.navigate(['/confirm']);
@@ -146,9 +138,7 @@ export class LoginComponent implements OnInit {
                         //     this.router.navigate(['/tech']);
                         // }
                         // else {
-                        //     console.log("Admin Info", info);
                         //     if(info.type == -1) {
-                        //         console.log("I am MAIN ADMIN");
                         //         this.router.navigate(['/brand']);
                         //     }else  if(info.type == 0 ){
                         //         // this.router.navigate(['/main']);
@@ -197,7 +187,6 @@ export class LoginComponent implements OnInit {
     //         this.valForm.controls[c].markAsTouched();
     //     }
     //     if (this.valForm.valid) {
-    //         debugger;
     //         let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
     //         let body = {
     //             Email: value.email,
@@ -218,21 +207,15 @@ export class LoginComponent implements OnInit {
     //         }else{
     //         //let options = new RequestOptions({headers:header});
     //         this.http.post(apiURL, body, options).subscribe(response => {
-    //             console.log("response",response)
-    //             debugger;
     //             this.y.Success= response['Success'];
     //             this.y.Data=response['Data'];
 
     //             //let result = response.json();
-    //             console.log("USER INFO", this.y);
     //             if(this.y.Success == true) {
     //                 this.errText = '';
     //                 let info = this.y.Data;
     //                 info.password = value.password;
-    //                 console.log("log")
-    //                 console.log( info)
     //                 this.userInfo.setUserInfo(info, value.remember);
-    //                 console.log("Account Type", info.accountType);
     //                 if(info.accountType == 1) {
     //                     if(info.termAgreed == 0) {
     //                         //this.router.navigate(['/confirm']);
@@ -246,9 +229,7 @@ export class LoginComponent implements OnInit {
     //                     this.router.navigate(['/tech']);
     //                 }
     //                 else {
-    //                     console.log("Admin Info", info);
     //                     if(info.type == -1) {
-    //                         console.log("I am MAIN ADMIN");
     //                         this.router.navigate(['/brand']);
     //                     }else  if(info.type == 0 ){
     //                         // this.router.navigate(['/main']);
@@ -292,23 +273,16 @@ export class LoginComponent implements OnInit {
     //     }
     // }
 
-
-
-
-
     ngOnInit() {
         this.route.params.forEach(params => {
             this.param = params['param'];
         });
-        console.log("NG INIT PARAM", this.param);
     }
 
     onGetAccess() {
         this.router.navigate(['/access']).then((e) => {
             if (e) {
-                console.log("Navigation is successful!");
             } else {
-                console.log("Navigation has failed!");
             }
         });
         //this.router.navigate(['/access']);
@@ -328,7 +302,6 @@ export class LoginComponent implements OnInit {
         }
         let header = new Headers({
             'Content-Type': 'application/json',
-
         });
 
         // let header = new Headers({'Content-Type':'application/json'});
@@ -336,16 +309,12 @@ export class LoginComponent implements OnInit {
         this.http.post(apiURL, body, options).subscribe(response => {
             let result = response;
             // .map((response: any) => response.json())
-            // .subscribe(response => console.log(response));
             //     this.router.navigate(['/main']);
 
         }, error => {
-            console.log("[login.component] Your account not saved!");
         });
     }
-
     getOwners() {
         this.router.navigate(['/access']);
     }
-
 }

@@ -32,7 +32,7 @@ export class ATrainerComponent {
     public trainerList: Array<any> = [];
     public selTrainerIdx: any = null;
 
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -60,8 +60,7 @@ export class ATrainerComponent {
         url = EnvVariables.SERVER_ADDR + EnvVariables.ATRAINER_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log("trainerlist", result.Data);
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((item, index) => {
                     list[index]['No'] = index + 1;
@@ -71,7 +70,6 @@ export class ATrainerComponent {
                 this.toast("Failed on loading trainers!", "failed");
             }
         }, error => {
-            console.log(error);
             this.toast("Error on http request!", "failed");
         });
     }
@@ -79,7 +77,6 @@ export class ATrainerComponent {
     displayWorkout(id) {
         localStorage.setItem('SEL_CLIENT_ID', id);
         this.router.navigate(['/trainer/workout']);
-        console.log("this is id params", id);
     }
 
     formatDate(date) {
@@ -90,11 +87,11 @@ export class ATrainerComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
@@ -107,7 +104,7 @@ export class ATrainerComponent {
             title: text,
             showCloseButton: true
         };
-        
+
         this.mdToast.pop(toast);
     }
 }

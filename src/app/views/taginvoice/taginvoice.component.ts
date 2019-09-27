@@ -11,13 +11,13 @@ import { StorageService } from '../../shared/storage/storage.service';
 declare var pdfMake: any;
 
 @Component({
-  selector: 'app-taginvoice',
-  templateUrl: './taginvoice.component.html',
-  styleUrls: ['./taginvoice.component.scss']
+    selector: 'app-taginvoice',
+    templateUrl: './taginvoice.component.html',
+    styleUrls: ['./taginvoice.component.scss']
 })
 export class TaginvoiceComponent {
-  public reportList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public reportList: Array<any> = [];
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -34,7 +34,7 @@ export class TaginvoiceComponent {
         private storage: StorageService,
         private mdToast: ToasterService,
     ) {
-        
+
     }
 
     refreshInfo(flag, id) {
@@ -47,21 +47,19 @@ export class TaginvoiceComponent {
         };
 
         let url;
-        if(flag == 'USER') {
+        if (flag == 'USER') {
             params['UserReportId'] = id;
             url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_USER;
         } else {
-            params['GymId'] = id;            
+            params['GymId'] = id;
             url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_GYM;
         }
-        console.log("REPORT PARAM", params);
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                console.log(result);
+            if (result.Success == true) {
                 let list = result.Data;
-                if(list) {
+                if (list) {
                     list.map((item, index) => {
                         list[index]['No'] = index + 1;
                     });
@@ -91,7 +89,7 @@ export class TaginvoiceComponent {
             tableRow.push(row.serial);
             rows.push(tableRow);
         });
-    
+
         var docDefinition = {
             pageSize: {
                 width: 1340,
@@ -100,7 +98,7 @@ export class TaginvoiceComponent {
             content: [{
                 table: {
                     headerRows: 1,
-                    widths: [ 200, 200, 200, 200, 200, 200 ],          
+                    widths: [200, 200, 200, 200, 200, 200],
                     body: rows
                 }
             }]
@@ -117,11 +115,11 @@ export class TaginvoiceComponent {
         let hr: any = time.getHours();
         let min: any = time.getMinutes();
         let pm = 'AM';
-        if(hr > 11) {
+        if (hr > 11) {
             pm = 'PM';
             hr = hr == 12 ? hr : hr - 12;
         }
-        
+
         hr = hr > 9 ? '' + hr : '0' + hr;
         min = min > 9 ? '' + min : '0' + min;
         let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;

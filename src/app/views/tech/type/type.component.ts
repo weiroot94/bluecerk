@@ -27,7 +27,7 @@ export class TypeComponent {
 
     @ViewChild('typeDlg') typeDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    isAdmin:any;
+    isAdmin: any;
     actionType = 0;
     info: any = {};
     name: any = '';
@@ -35,10 +35,10 @@ export class TypeComponent {
     searchOpt: any = {
         type: '',
     };
-    
+
     public allTypeList: Array<any> = [];
     public typeList: Array<any> = [];
-    public config : ToasterConfig = new ToasterConfig({
+    public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
 
@@ -52,32 +52,31 @@ export class TypeComponent {
         private storage: StorageService,
         private mdToast: ToasterService
     ) {
-    
+
         this.userType = 'HVAC';
-       
+
         this.refreshType();
     }
 
-    refreshType() {    
+    refreshType() {
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             UserType: this.userInfo.getUserInfo('userType'),
             LastId: 0,
-            Count: -1,   
+            Count: -1,
         };
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TYPE_LIST;
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
+            if (result.Success == true) {
                 let list = result.Data;
                 list.map((type, idx) => {
                     type['No'] = idx + 1;
                 });
                 this.allTypeList = list;
-                console.log("TYPE LIST", this.allTypeList);
                 this.typeList = this.filterSearch();
             } else {
                 this.toast("Failed on loading types!", "failed");
@@ -91,7 +90,7 @@ export class TypeComponent {
         let list = [];
         this.allTypeList.map(item => {
 
-            if(this.searchOpt.type.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.type.toLowerCase()) == -1) {
+            if (this.searchOpt.type.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.type.toLowerCase()) == -1) {
                 return;
             }
 
@@ -111,43 +110,38 @@ export class TypeComponent {
 
 
         let url;
-        if(this.actionType == 0) {
+        if (this.actionType == 0) {
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
             params['TypeId'] = this.info.id;
         }
-        console.log("PARAMS", params);
 
         this.http.post(url, params).subscribe(response => {
             let result = response.json();
-            if(result.Success == true) {
-                if(this.actionType == 0) {
+            if (result.Success == true) {
+                if (this.actionType == 0) {
                     this.toast("Success on add type!", "success");
                 } else {
                     this.toast("Success on update type!", "success");
                 }
                 this.refreshType();
             } else {
-                if(this.actionType == 0) {
+                if (this.actionType == 0) {
                     this.toast("Failed on add type!", "danger");
                 } else {
                     this.toast("Failed on update type!", "danger");
                 }
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onChangeSearchValue(type, value) {
-        if(value) {
+        if (value) {
             this.searchOpt[type] = value;
         }
-
-        console.log("SEARCH OPT", this.searchOpt);
-
         // Do Search function..
         this.typeList = this.filterSearch();
     }
@@ -196,38 +190,33 @@ export class TypeComponent {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             TypeId: this.info.id,
-        };   
+        };
 
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_TYPE;
 
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
-            if(result.Success == true) {
-                debugger;
+            if (result.Success == true) {
                 this.toast("Success on delete brand!", "success");
                 this.refreshType();
             } else {
                 this.toast("Failed on add delete brand!", "danger");
             }
-            console.log(result);
         }, error => {
             this.toast("Error on http request!", "failed");
         });
     }
 
     onCancelDelete() {
-        this.confirmDlg.close();        
+        this.confirmDlg.close();
     }
-
     public toast(text, type) {
         var toast: Toast = {
             type: type,
             title: text,
             showCloseButton: true
         };
-        
         this.mdToast.pop(toast);
     }
 }

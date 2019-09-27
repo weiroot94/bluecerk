@@ -36,11 +36,11 @@
         </thead>
         <tbody >
             <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="cui-file" style="font-size: 20px;" tooltip="View Report"  aria-hidden="true" (click)="showReport()" ></span> </td>   
+                <td class="text-right"><span class="cui-file" style="font-size: 20px;" tooltip="View Report"  aria-hidden="true" (click)="showReport(item)" ></span> </td>   
                 <td style="text-align: center;">1</td>
-                <td style="text-align: center;">{{item.technician}}</td>
-                <td style="text-align: center;">{{item.customer}}</td>
-                <td style="text-align: center;">{{item.type}}</td>
+                <td style="text-align: center;">{{item.technician.profile.displayName}}</td>
+                <td style="text-align: center;">{{item.customer.info.name}}</td>
+                <td style="text-align: center;">{{item.type.title}}</td>
                 <td  style="text-align: center;">{{formatDate(item.dateTime)}}</td>
                 <!-- <td  style="text-align: center;">{{mytime}}</td> -->
             </tr>

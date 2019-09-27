@@ -51,11 +51,8 @@ export class GroupComponent {
         private storage: StorageService,
         private mdToast: ToasterService
     ) {
-
         //this.refreshInfo();
-        console.log("group list111", this.storage.getValue('grouplist'))
         this.isAdmin = this.userInfo.getUserInfo('type');
-        console.log("isAdmin", this.isAdmin)
     }
 
     onCreateGroup() {
@@ -69,43 +66,31 @@ export class GroupComponent {
         // this.groupList=[ { managerName :this.groupInfo.managerName,groupName : this.groupInfo.Name }]
         this.list = { managerName: this.groupInfo.managerName, groupName: this.groupInfo.Name };
         this.groupList.push(this.list);
-        console.log("group List", this.groupList)
         this.storage.setValue("grouplist", this.groupList)
     }
     refreshInfo() {
         if (this.storage.getValue('grouplist') != undefined)
             this.groupList = this.storage.getValue('grouplist')
-        console.log("storage list", this.list)
     }
 
     onCancelAdd() {
         this.groupDlg.close();
     }
-
     //    refreshInfo()
     //    {
-    //        debugger;
     //        this.storage.setValue("grouplist",this.groupList)
 
     //       this.grouplist= this.storage.getValue('grouplist')
-    //          console.log("storage list",this.list)
     //         //  this.groupList = this.grouplist
-
-    //        console.log("group data",this.grouplist);
     //    }
-
     //     refreshInfo() {
     //         let params = {
     //             UserId: this.userInfo.getUserInfo('id'),
     //             Token: this.userInfo.getUserInfo('token'),
     //         };
-
-    //         console.log("Param", params);
-
     //         let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
     //         this.http.post(url, params).subscribe(response => {
     //             let result = response.json();
-    //             console.log(result);
     //             if(result.Success == true) {
     //                 let list = result.Data;
     //                 list.map((item, index) => {
@@ -123,7 +108,6 @@ export class GroupComponent {
 
     //     // onDetailGroup(item) {
     //     //     this.storage.setValue('SEL_GROUP', item);
-    //     //     console.log("item",item)
     //     //     this.router.navigate(['/main/group-equipment']);
     //     // }
 
@@ -138,8 +122,6 @@ export class GroupComponent {
     //         this.storage.setValue('SEL_GROUP', item);
     //         this.groupId=item.id
     //         this.groupName = item.group_name
-    //         console.log("groupId",this.groupId)
-    //         console.log("groupName",this.groupName)
     //         // this.router.navigate(['/main/group-equipment']);
     //          this.router.navigate(['/main/grouptechnicianlist',{'id':this.groupId,'groupName':this.groupName}]);
     //     }
@@ -175,7 +157,6 @@ export class GroupComponent {
     //             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_GROUP;            
     //             params['GroupId'] = this.groupInfo.Id;
     //         }
-    //         console.log(params);
     //         this.http.post(url, params).subscribe(response => {
     //             let result = response.json();
     //             if(result.Success == true) {
@@ -192,7 +173,6 @@ export class GroupComponent {
     //                     this.toast("Failed on update group!", "danger");
     //                 }
     //             }
-    //             console.log(result);
     //         }, error => {
     //             this.toast("Error on http request!", "failed");
     //         });
@@ -211,8 +191,6 @@ export class GroupComponent {
     //             GroupId: this.groupInfo.Id,
     //         };
 
-    //         console.log(params);
-
     //         let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_GROUP;
 
     //         this.http.post(url, params).subscribe(response => {
@@ -223,7 +201,6 @@ export class GroupComponent {
     //             } else {
     //                 this.toast("Failed on add delete!", "danger");
     //             }
-    //             console.log(result);
     //         }, error => {
     //             this.toast("Error on http request!", "failed");
     //         });
@@ -267,17 +244,12 @@ export class GroupComponent {
     //      if(value) {
     //          this.searchOpt[name] = value;
     //      }
-
-    //      console.log("SEARCH OPT", this.searchOpt);
-
     //      // Do Search function..
     //      this.listGroup = this.filterSearch();
-    //      console.log("grouplist------2",this.listGroup)
     //  }
     //  Inventory(item){
     //     this.storage.setValue('SEL_GROUP', item);
     //     this.groupId=item.id
-    //     console.log("groupId",this.groupId)
     //     // this.router.navigate(['/main/group-equipment']);
     //      this.router.navigate(['/main/groupinventorylist',{'id':this.groupId}]);
     //  }
