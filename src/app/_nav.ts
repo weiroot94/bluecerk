@@ -732,11 +732,11 @@ export const Menutechnician:NavData[] =[
     title: true,
     name: "Equipment"
   },
-  {
-    name: "Customer Equipment List",
-    url: "/customerlist",
-    icon: "icon-wrench"
-  },
+  // {
+  //   name: "Customer Equipment List",
+  //   url: "/customerlist",
+  //   icon: "icon-wrench"
+  // },
   {
     name: "Equipment Type",
     url: "/type",
@@ -765,17 +765,6 @@ export const Menutechnician:NavData[] =[
     name: 'Buy Blue Tag',
     url: '/buytag',
     icon: "icon-tag"
-  },
-  {
-    title: true,
-    name: "Profile"
-  },
-
-  //new api
-   {
-    name: "Company Profile",
-    url: "/company-profile",
-    icon: "icon-list"
   },
   {
     title: true,

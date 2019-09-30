@@ -10,10 +10,6 @@ import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
-import * as AWS from 'aws-sdk/global';
-import * as S3 from 'aws-sdk/clients/s3';
 import { ApiProvider } from '../../service/api';
 
 declare var pdfMake: any;
@@ -40,6 +36,18 @@ export class InvoiceComponent {
     type: any;
     dateTime: any;
     customerName: any;
+    companyData:any;
+    public companyName = '';
+    public companyStreet = '';
+    public companyCity = '';
+    public companyState = '';
+    public companyZipCode = '';
+    public companyPhone = '';
+    public companyFax = '';
+    public firstName = '';
+    public lastName = '';
+    public email = "";
+    public logoUrl = '';
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -49,70 +57,17 @@ export class InvoiceComponent {
         private storage: StorageService,
         private mdToast: ToasterService,
         private apiProvider: ApiProvider
-        // private pdfmake: PdfmakeService
     ) {
-        // //-----get timezone
-        // const timeZoneOffset = new Date().getTimezoneOffset();
-        // this.hourOffset = -(timeZoneOffset / 60);
-
-        // let id = this.storage.getValue('REPORT_ID');
-        // this.flag = this.storage.getValue('REPORT_FLAG');
-        // this.name = this.storage.getValue('REPORT_NAME');
-        // if(id && this.flag) {
-        //     this.refreshInfo(this.flag, id);
-        // } else {
-        //     this.router.navigate(['/main/gym']);
-        // }
-
         this.job_id = this.route.snapshot.queryParams["id"];
         this.technicianName = this.route.snapshot.queryParams["technicianName"];
         this.type = this.route.snapshot.queryParams['type'];
         this.dateTime = this.route.snapshot.queryParams["dateTime"];
         this.customerName = this.route.snapshot.queryParams["customer"];
-
-    }
-
-    refreshInfo(flag, id) {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            HourOffset: this.hourOffset,
-            LastId: 0,
-            Count: -1,
-        };
-
-        let url;
-        if (flag == 'USER') {
-            params['UserReportId'] = id;
-            url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_USER;
-        } else {
-            params['GymId'] = id;
-            url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_GYM;
-        }
-
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                let list = result.Data;
-                if (list) {
-                    list.map((item, index) => {
-                        list[index]['No'] = index + 1;
-                    });
-                    this.reportList = list;
-                } else {
-                    this.reportList = [];
-                }
-            } else {
-                this.toast("Failed on loading reports!", "failed");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+   
     }
 
     exportPDF() {
         let header = ['No.', this.flag == 'USER' ? 'Gym' : 'User', 'Time', 'Equipment', 'Model', 'Serial Number'];
-
         let rows = [header];
         this.reportList.map(row => {
             let tableRow = [];

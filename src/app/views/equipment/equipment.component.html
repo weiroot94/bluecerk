@@ -37,18 +37,15 @@
                 <td></td>
                 <td></td>
                 <!-- <td></td> -->
-                <td><input class="form-control" [(ngModel)]="searchOpt.typeName" (input)="onChangeValue('typeName',searchOpt.typeName)"></td>
-                <td><input class="form-control" [(ngModel)]="searchOpt.brand" (input)="onChangeValue('brand',searchOpt.brand)"></td>
+                <td><input class="form-control"></td>
+                <td><input class="form-control"></td>
                 <td></td>
                 <td></td>
             </tr>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
                 <td></td>
                 <td></td>
-                <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteEquipment(item)" title="Delete Equipment"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditEquipment(item)" title="Edit Equipment"></span></td> -->
-                <td style=" text-align: center;">{{item.No}}</td>
-                <!-- <td  style=" text-align: center;"><img src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td> -->
+                <td style=" text-align: center;">{{idx}}</td>
                 <td  style=" text-align: center;"><img style="width: 25%"src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
                 <td  style="width: 40px; text-align: center;" >{{item.type}}</td>
                 <td  style=" text-align: center;">{{item.brand}}</td>
@@ -67,24 +64,9 @@
     <toaster-container [toasterconfig]="config"></toaster-container>
 </div>
 
-<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-        <modal-header class="modelHeader">
-                <h4>Delete Equipment</h4>
-        </modal-header>
-    <modal-body style="text-align:center;padding: 15px;">
-        Are you sure you want to delete equipment?
-    </modal-body>
-    <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
-    </modal-footer>
-</modal>
-
 <modal #equipmentDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">
-    <!-- <div class="modal-header" class="text-center"> -->
-        <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment' : 'Update Equipment'}}</h2>
-    <!-- </div> -->
+        <h2 style="margin-top: 20px;">Add Equipment}</h2>
     </modal-header>
     <modal-body style="text-align:center;">
             <div class="control-caption">Equipment Image</div>
@@ -162,67 +144,6 @@
                     </div>
                 </div>
         </modal-body>
-    <!-- <modal-body style="text-align:left;">
-        <div class="control-caption">Equipment Image</div>
-        <div style="display: inline-block; width: 100%; text-align: left;">
-            <div style="width: 100%; text-align: left;">
-                <img #productImg src="{{equipmentInfo && equipmentInfo.imgUrl ? equipmentInfo.imgUrl : ''}}" 
-                    style="min-height: 100px; max-height: 100px; min-width: 100px; max-width: 300px; border: 1px solid #CCC;">
-            </div>
-            <label id="#bb" class="btn btn-primary" style="margin: 10px;"> Select File
-                <input #fileInput 
-                    type="file"
-                    size="60"
-                    (change)="chooseFile($event)"
-                    accept="image/x-png,image/gif,image/jpeg"
-                    style="display: none;">
-            </label>          
-        </div>
-
-        <div class="dropdown control-caption">Select Equipment Type Below
-            <div style="width: 100%;">
-                <button class="dropdown-toggle" type="button" data-toggle="dropdown">
-                    {{selType.name}} </button>
-                <ul class="dropdown-menu" >
-                    <li *ngFor="let item of typeList"><a   (click)="onChangeType(item.id)">{{item.name}}</a></li>
-                    
-                </ul>
-            </div>
-        </div>
-                    <div class="control-caption">Select Equipment Type Below</div>
-                    <div class="btn-group" dropdown style="width: 100%;">
-                        <button class="btn btn-default" dropdownToggle>{{selType.name}}
-                            <b class="caret" style="float: right; margin: 7px;"></b></button>
-                        <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                            <li *ngFor="let item of typeList"><a  (click)="onChangeType(item.id)">{{item.name}}</a></li>
-                        </ul>
-                    </div>
-
-          <div class="dropdown control-caption">Brand
-            <div style="width: 100%;">
-                <button class="dropdown-toggle" type="button" data-toggle="dropdown">
-                        {{selBrand.name}} </button>
-                <ul class="dropdown-menu" >
-                    <li *ngFor="let item of brandList"><a   (click)="onChangeBrand(item.id)">{{item.name}}</a></li>
-                    
-                </ul>
-            </div>
-        </div>
-                    <div class="control-caption">Brand
-                    <div class="btn-group" dropdown style="width: 100%;">
-                        <button class="btn btn-default" dropdownToggle>{{selBrand.name}}
-                                
-                        <b class="caret" style="float: right; margin: 7px;"></b></button>
-                        <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                            <li *ngFor="let item of brandList"><a  (click)="onChangeBrand(item.id)">{{item.name}}</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-        <div class="control-caption">Model</div>
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="equipmentInfo.model">    
-   
-    </modal-body> -->
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmEquipment()">OK</button>
         <button class="btn btn-danger" (click)="onCancelEquipment()">Cancel</button>

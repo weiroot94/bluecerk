@@ -1,7 +1,7 @@
 <div class="content-heading">
     <div style= "text-align: center;">
         <button class="custom-search"> 
-            <input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type',searchOpt.type)" placeholder="Search" style="text-align: center;height: 45px;">
+            <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)" placeholder="Search" style="text-align: center;height: 45px;">
         </button>
         <!-- <button class="btn btn-success" style="float: right;" *ngIf=" isAdmin == -1? true: false" (click)="onCreateType()">Add</button> -->
         <button class="btn btn-success" style="float: right;"  (click)="onCreateType()">Add</button>
@@ -10,27 +10,13 @@
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"> Number In List: <strong>{{industryData?.length}}</strong></div>
+        <div class="pull-right text-muted"> Number In List: <strong>{{industryList?.length}}</strong></div>
        <br/>
     </div>
-    <table class="table table-striped" [mfData]="industryData" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="industryList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
-            <!-- <tr>
-                <th *ngIf=" isAdmin == -1? true: false" style="width: 5%"></th>
-                <th style="width: 5%;" ></th>
-                <th style="width: 15%; text-align: center">
-                    <mfDefaultSorter by="No">No.</mfDefaultSorter>
-                </th>
-                <th style="width: 20%;text-align: center">
-                    <mfDefaultSorter by="name">Equipment Type</mfDefaultSorter>
-                </th>
-                <th *ngIf=" isAdmin == 0? true: false" ></th>
-            </tr> -->
-
-
             <!-- new api -->
             <tr>
-   
                 <th style="width: 15%; text-align: center">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -40,30 +26,9 @@
             </tr>
         </thead>
         <tbody>
-            <!-- <tr>
-                <td *ngIf=" isAdmin == -1? true: false" style="width: 5%"></td>
-                <td style="width: 5%; ;text-align: center" *ngIf=" isAdmin == 0 ? true: false" ></td>
-                <td style="width: 5%; text-align: center"  ></td>
-                <td style="width: 10%;text-align: center"><input class="form-control" [(ngModel)]="searchOpt.type" (input)="onChangeSearchValue('type',searchOpt.type)"></td>
-                <td style="width: 20%;text-align: center" *ngIf=" isAdmin == 0 ? true: false" ></td>
-                <td *ngIf=" isAdmin == 0 ? true: false"></td>
-            </tr> -->
-
-            <!-- <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                    <td *ngIf=" isAdmin ==0 ? true: false" ></td>
-                  
-                <td  *ngIf=" isAdmin == -1 ? true: false" class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteType(item)" title="Delete Type"></span></td>
-                <td *ngIf=" isAdmin == -1 ? true: false" class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditType(item)" title="Edit Type"></span></td>
-                <td style="width: 10%;text-align: center;">{{item.No}}</td>
-                <td style="width: 20%;text-align: center;">{{item.title}}</td>
-                <td></td>
-                <td></td>
-            </tr> -->
- 
              <!-- new api -->
-
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">      
-                <td style="width: 10%;text-align: center;">{{item.No}}</td>
+                <td style="width: 10%;text-align: center;">{{idx}}</td>
                 <td style="width: 20%;text-align: center;">{{item.title}}</td>
             </tr>
         </tbody>
@@ -78,39 +43,14 @@
     <toaster-container [toasterconfig]="config"></toaster-container>
 </div>
 
-<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header class="modelHeader">
-        <h4>Delete Equipment Type</h4>
-    </modal-header>
-    <modal-body style="text-align:center;padding: 15px;">
-        Are you sure you want to delete equipment type?
-    </modal-body>
-    <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
-    </modal-footer>
-</modal>
-
 <modal #typeDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-        <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment Type' : 'Update Equipment Type'}}</h2>
+        <h2 style="margin-top: 20px;">Add Equipment Type</h2>
     </modal-header>
 
     <modal-body style="text-align:center;">
         <div class="control-caption">Equipment Type Name</div>
         <input class="form-control" style="width: 100%" type="text" [(ngModel)]="title">
-        <!-- <div class="control-caption">User Type</div>
-        <div class="btn-group" dropdown style="width: 100%;">
-            <button class="btn btn-default" dropdownToggle>{{userType}}
-                <b class="caret" style="float: right; margin: 7px;"></b></button>
-            <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li><a href="#" (click)="onChangeValue('HVAC')">HVAC</a></li>
-                <li><a href="#" (click)="onChangeValue('Commercial Services')">Commercial Services</a></li>
-                <li><a href="#" (click)="onChangeValue('Roofing')">Roofing</a></li>
-                <li><a href="#" (click)="onChangeValue('Construction')">Construction</a></li>
-                <li><a href="#" (click)="onChangeValue('Restaurants')">Restaurants</a></li>
-            </ul>
-        </div> -->
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmType()">OK</button>

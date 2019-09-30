@@ -24,9 +24,6 @@
             <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="firstName">
             <div class="control-caption">Last Name</div>
             <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="lastName">
-            <!-- <div class="control-caption">Email</div>
-            <input class="form-control" style="width: 100%;font-size: 17px" type="text" [(ngModel)]="email"> -->
-
             <div class="changepassworddiv">
                 <button style="background-color: cornflowerblue;color:white;font-size: 17px" class="btn" type="button"  data-toggle="modal" data-target="#basicExampleModal" >Change Password</button>
             </div>
@@ -45,43 +42,19 @@
                     <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-
-                <!-- new api -->
                 <div class="modal-body">
                     <div style="display: inline-block; width: 100%; margin-top: 8px;">
                         <div class="col-sm-12">
-                        <div class="control-caption">Current Password (At Least 8 Characters)<span style="color:red">*</span></div>
-                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="currentPassword">
-                    
+                            <div class="control-caption">Current Password (At Least 8 Characters)<span style="color:red">*</span></div>
+                            <input class="form-control" style="width: 100%" type="password" [(ngModel)]="currentPassword">
                         </div>
                         <div class="col-sm-12">
-                        <div class="control-caption"> New Password<span style="color:red">*</span></div>
-                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="newPassword">
-                        <span *ngIf="err" class="err">{{err}}</span>   
+                            <div class="control-caption"> New Password<span style="color:red">*</span></div>
+                            <input class="form-control" style="width: 100%" type="password" [(ngModel)]="newPassword">
+                            <span *ngIf="err" class="err">{{err}}</span>   
                         </div>
                     </div>
                 </div>
-
-                <!-- <div class="modal-body">
-                    <div style="display: inline-block; width: 100%; margin-top: 8px;">
-                        <div class="col-sm-12">
-                        <div class="control-caption">Current Password (At Least 8 Characters)</div>
-                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="password">
-                    
-                        </div>
-                        <div class="col-sm-12">
-                        <div class="control-caption"> New Password</div>
-                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="passwordC">     
-                        <span *ngIf="err" class="err">{{err}}</span>   
-                        </div>
-
-                        <div class="col-sm-12">
-                        <div class="control-caption"> Confirm Password</div>
-                        <input class="form-control" style="width: 100%" type="password" [(ngModel)]="confirmPassword">
-                        <span *ngIf="err" class="err">{{err}}</span>
-                        </div>
-                    </div>
-                </div> -->
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <button class="btn btn-success"  type="button"  (click)="onUpdatePassword()">Change Password</button>

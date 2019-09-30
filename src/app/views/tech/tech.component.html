@@ -18,7 +18,7 @@
     <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th style="width: 5%"></th>
+                <!-- <th style="width: 5%"></th> -->
                 <th style="width: 5%;text-align: center" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -34,22 +34,13 @@
             </tr>
         </thead>
         <tbody>
-                <!-- <tr>
-                    <td  style="width: 5% ;text-align: center"></td>
-                    <td style="width: 5%; ;text-align: center"  ></td>
-                    <td style="width: 20%;text-align: center"><input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)"></td>
-                    <td style="width: 20%;text-align: center" ></td>
-                    <td style="width: 20%;text-align: center"></td>
-                </tr> -->
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span *ngIf=" isAdmin == -1 ? true: false" class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td>
+                <!-- <td class="text-right"><span *ngIf=" isAdmin == -1 ? true: false" class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td> -->
                 <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td> -->
-                <td style="text-align: center; ">{{item.No}}</td>
+                <td style="text-align: center; ">{{idx}}</td>
                 <td style="text-align: center; ">{{item.profile.displayName}}</td>
                 <td style="text-align: center;">{{item.auth.email}}</td>
-                <!-- <td>{{item.userType}}</td> -->
-                <td style="text-align: center;    font-size: 15px;">{{item.contact.phone}}</td>
-                <!-- <td></td> -->
+                <td style="text-align: center;">{{item.contact.phone}}</td>
             </tr>
         </tbody>
         <tfoot>
@@ -73,7 +64,6 @@
             <div class="control-caption">Email <span style="color:red">*</span></div>
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                <span class="valmsg">*Field Required</span>
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span>
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
@@ -89,12 +79,10 @@
             <div style="display: inline-block; width: 100%;">
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                    <span class="valmsg">*Field Required</span>
                     <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span>
                 </div>
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="valmsg">*Field Required</span>
                     <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span>
                 </div>
             </div>
@@ -102,61 +90,14 @@
              <div class="control-caption">Phone</div>
             <div style="display: inline-block; width: 100%;">
                 <div class="col-sm-12">
-                    <input class="form-control" id="exampleInputphone" [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phone"/>
-                    <span class="valmsg">*Field Required</span>
+                    <input class="form-control" id="exampleInputphone" maxlength="10" minlength="1" [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phone" ng-pattern="/^[7-9][0-9]{9}$/"/>
                     <span class="text-danger" *ngIf="managerFrom.controls['phone'].hasError('required') && (managerFrom.controls['phone'].dirty || managerFrom.controls['phone'].touched)">This field is required</span>
                 </div>
             </div>
         </form>
     </modal-body>
-    <!-- <modal-body style="text-align:center;">
-         <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-            <div class="control-caption">Name <span style="color:red">*</span></div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                   
-                </div>
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                   
-                </div>
-            </div>
-
-            <div class="control-caption">Phone</div>            
-            <div class="col-sm-12">
-                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-            </div>
-                
-            <div class="control-caption">Email <span style="color:red">*</span></div>
-            <div class="col-sm-12">
-                <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                <span class="valmsg">*Field Required</span>
-                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
-            </div>
-        </form>
-    </modal-body> -->
-
     <modal-footer>
         <button class="btn btn-success" (click)="checkValidation()">OK</button>
         <button class="btn btn-danger" (click)=" onCancelTechnician()">Cancel</button>
-    </modal-footer>
-</modal>
-
-<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header class="modelHeader">
-            <h4>Update Technician</h4>
-    </modal-header>
-    <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==1 " >
-            Do you want to make this technician active ?
-    </modal-body>
-    <modal-body style="text-align:center;padding: 15px;" *ngIf="manager.status==0" >
-                    Do you want to make this technician inactive ?
-    </modal-body>
-    <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
     </modal-footer>
 </modal>

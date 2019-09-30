@@ -10,32 +10,18 @@
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
         <div>
-            <!-- <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
-            type="button" (click)="refreshInfo(1)">Active</button>
-            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;" 
-            type="button" (click)="refreshInfo(0)">Inactive</button> -->
-
-
             <!-- new api -->
-                <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
-            type="button" (click)="getCustomer('true','false')">Active</button>
+            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
+            type="button"  (click)="getCustomer('true','false')">Active</button>
             <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
             type="button" (click)="getCustomer('false','true')">Inactive</button>
-            
-            <!-- <ul class="nav nav-tabs">
-            <li  (click)="refreshInfo(1)" ><a>Active Customers</a></li>
-            <li (click)="refreshInfo(0)"><a>Inactive Customers</a></li>
-            </ul>  -->
             <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{custList?.length}}</strong></div>
         </div>
-    
-
     </div>
     <br/>
     <table class="table table-striped" [mfData]="custList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <!-- <th style="width: 5%"></th> -->
                 <th style="width: 5%;text-align: center;">
                     <mfDefaultSorter by="View"> </mfDefaultSorter>
                 </th>
@@ -57,47 +43,18 @@
                 <th style="width: 20% ;text-align: center;">
                     <mfDefaultSorter by="phoneNumber">Phone Number </mfDefaultSorter>
                 </th>
-                <!-- <th style="width: 40%">
-                    <mfDefaultSorter by="street">Street </mfDefaultSorter>
-                </th>
-                <th style="width: 50%">
-                    <mfDefaultSorter by="city">City </mfDefaultSorter>
-                </th> -->
-                <!-- <th style="width: 10%">
-                    <mfDefaultSorter by="userType">User Type</mfDefaultSorter>
-                </th> -->
                 <th></th>
             </tr>
         </thead>
         <tbody >
-            <!-- <tr>
-                <td  style="width: 5% ;text-align: center"></td>
-                <td style="width: 5%; ;text-align: center"  ></td>
-                <td style="width: 5%; text-align: center"  ></td>
-                <td style="width: 5%; text-align: center"  ></td>
-                <td style="width: 10%;text-align: center" ></td>
-                <td style="width: 20%;text-align: center"><input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)"></td>
-            
-                <td style="width: 20%;text-align: center" ></td>
-                <td style="width: 20%;text-align: center"></td>
-                <td style="width: 30%;text-align: center"></td>
-                </tr> -->
-            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"   >
-                    <!-- <span class="cui-archive" aria-hidden="true"></span> -->
-
-                    <!-- <td class="text-right"><span class="cui-account-logout link"  aria-hidden="true" data-toggle="tooltip" style="font-size: 20px;"   [tooltip]="item.status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onDelete(item)"></span></td> -->
-                    <td style="text-align: center;"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
-                    <!-- <td class="text-right"><span  class="fa fa-print icon" (click)="genScan()" tooltip="reports" data-toggle="tooltip" ></span></td> -->
-                <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Customer"></span></td> -->
-                <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Edit Information" (click)="Editinfo(item)" ></span></td>
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
+                <td style="text-align: center;"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
+                <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="View equipments" (click)="Equiplist(item)"></span></td>
                 <td style="text-align: center;"><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  style="font-size: 20px;"  tooltip="Edit Customer"></span></td>
-                <td style="text-align: center;">{{item.No}}</td>
+                <td style="text-align: center;">{{idx}}</td>
                 <td style="text-align: center;">{{item.info.name}}</td>
                 <td style="text-align: center;">{{item.info.email}}</td>
                 <td style="text-align: center;">{{item.contact.phone}}</td>
-                <!-- <td>{{item.street}}</td>
-                <td>{{item.city}}</td> -->
-                <!-- <td>{{item.userType}}</td> -->
                 <td></td>
             </tr>
         </tbody>
@@ -121,9 +78,7 @@
             <h2 style="margin-top: 20px;">Add Customer</h2>
         </div>
 </modal-header>
-
     <!-- new api -->
-
     <modal-body style="text-align:center;">
         <form [formGroup]="customerFrom" class="form-validate mb-lg" role="form" name="customerFrom" novalidate="">
         <div class="control-caption">Name  
@@ -175,173 +130,9 @@
                 </div>
             </div>
         </div>
-       
-    </modal-body>
-
-
-
-
-<!-- <modal-body style="text-align:center;">
-    <div class="control-caption">Name  
-        <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-            <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="Name">
-        </div>
-    </div>
-
-    <div class="control-caption">Email  
-        <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-            <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="Email">
-        </div>
-    </div>
-
-    <div class="control-caption">Other Information
-        <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <div class="control-caption">Contact Name</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Contact Name" [(ngModel)]="ContactName">
-            </div>
-            <div class="col-sm-6">
-                <div class="control-caption">Phone Number</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Phone Number" [(ngModel)]="PhoneNumber">
-            </div>
-        </div>
-
-        <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <div class="control-caption">Street</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="Street">
-            </div>
-            <div class="col-sm-6">
-                <div class="control-caption">City</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="City">
-            </div>
-        </div>
-
-        <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <div class="control-caption">State</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="State">
-            </div>
-            <div class="col-sm-3">
-                <div class="control-caption">ZipCode</div>
-                <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="ZipCode">
-            </div>
-            <div class="col-sm-3">
-                <div class="control-caption">*</div>
-                        <button class="btn btn-success" (click)="onGetLocation()">Get Location</button>
-                </div>
-        </div>
-            
-                            <div style="display: inline-block; width: 100%;">
-                                <div class="col-sm-6">
-                                    <div class="control-caption">Suite</div>
-                                    <input class="form-control" style="width: 100%" type="text" placeholder="Suite" [(ngModel)]="Suite">
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="control-caption">Apt</div>
-                                    <input class="form-control" style="width: 100%" type="text" placeholder="Apt" [(ngModel)]="Apt">
-                                </div>
-                            </div>
-
-                            <div style="display: inline-block; width: 100%;">
-                                <div class="col-sm-6">
-                                    <div class="control-caption">Latitude</div>
-                                    <input class="form-control" style="width: 100%" type="text" placeholder="Latitude" [(ngModel)]="Lat">
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="control-caption">Longitude</div>
-                                    <input class="form-control" style="width: 100%" type="text" placeholder="Longitude" [(ngModel)]="Lng">
-                                </div>
-                            </div>
-    </div>
-</modal-body> -->
-<modal-footer>
-        
-    <button class="btn btn-success" (click)="onConfirmCustomer()">OK</button>
-    <button class="btn btn-danger" (click)="onCancelCustomer()">Cancel</button>
-</modal-footer>
-</modal>
-
-
-
-<modal #custeditDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header class="modelHeader">         
-            <div class="modal-header" class="text-center">
-                <h2 style="margin-top: 20px;">Customer Profile</h2>
-            </div>
-    </modal-header>
-    
-    <modal-body style="text-align:center;">
-        <div class="control-caption">Name  
-            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="editName">
-            </div>
-        </div>
-    
-        <div class="control-caption">Email  
-            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="editEmail">
-            </div>
-        </div>
-    
-        <div class="control-caption">Other Information
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <div class="control-caption">Contact Name</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Contact Name" [(ngModel)]="editContactName">
-                </div>
-                <div class="col-sm-6">
-                    <div class="control-caption">Phone Number</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Phone Number" [(ngModel)]="editPhoneNumber">
-                </div>
-            </div>
-    
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <div class="control-caption">Street</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="editStreet">
-                </div>
-                <div class="col-sm-6">
-                    <div class="control-caption">City</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="editCity">
-                </div>
-            </div>
-    
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <div class="control-caption">State</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="editState">
-                </div>
-                <div class="col-sm-3">
-                    <div class="control-caption">ZipCode</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="editZipCode">
-                </div>  
-            </div>
-        </div>
     </modal-body>
     <modal-footer>
-        <div style="width: 70%">
-                <button   class="btn btn-danger cui-account-logout link" aria-hidden="true" style="font-size: 10px; float: left;"  data-toggle="tooltip"    
-                [tooltip]="status==1 ? 'Make  Customer Inactive ':'Make Customer Active'" (click)="onChangeStatus(status)"></button> 
-        </div>
-
-        <button class="btn btn-success" (click)="onConfirmEditCustomer()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelEditCustomer()">Cancel</button>
+        <button class="btn btn-success" (click)="onConfirmCustomer()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelCustomer()">Cancel</button>
     </modal-footer>
-    </modal>
-    <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false" *ngFor="let item of customerList;">
-            <modal-header class="modelHeader">
-                    <h4>Update Customer</h4>
-            </modal-header>
-            
-            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.isActive==true" >
-              Do you want to make this customer inactive ?
-            </modal-body>
-            <modal-body style="text-align:center;padding: 15px;" *ngIf="item.isActive==false" >
-                    Do you want make this customer active  ?
-                 </modal-body>
-            <modal-footer>
-                <button class="btn btn-success" (click)="onConfirmStatus(item)">Yes</button>
-                <button class="btn btn-danger" (click)="onCancelStatus()">No</button>
-            </modal-footer>
-    </modal>
+</modal>

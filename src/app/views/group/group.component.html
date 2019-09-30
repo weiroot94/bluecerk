@@ -12,11 +12,9 @@
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{groupList?.length}}</strong> groups</div>
      <br/>
     </div>
-    <!-- <table class="table table-striped" [mfData]="grouplist" #mf="mfDataTable" [mfRowsOnPage]="10"> -->
             <table class="table table-striped"   [mfData]="groupList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <!-- <th style="width: 5%"></th>-->
                 <th style="width: 5%"></th> 
                 <th style="width: 5%"></th>
                 <th style="width: 5%;text-align: center;" >
@@ -32,19 +30,9 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  (click)="onDetailGroup(item)">
-                    <!-- <tr class="line-hover" (click)="onDetailGroup(item)"> -->
-                    <!-- <td ></td>
-                    <td ></td> -->
-                <!-- <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteGroup($event, item)" title="Delete Customer"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditGroup($event, item)" title="Edit Customer"></span></td> -->
-                <!-- <td class="text-right"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td> -->
                 <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="Inventory" (click)="Inventory(item)" ></span></td>
                 <td style="text-align: center;"><span class="edit-icon fa fa-users" (click)="onMembers($event, item)" tooltip=" Members"></span></td>
-<!-- dynamic -->
-                <!-- <td style="text-align: center;">{{item.No}}</td>
-                <td style="text-align: center;">{{item.group_name}}</td>
-                <td style="text-align: center;">Tester</td> -->
-                   <td style="text-align: center;">1</td>
+                <td style="text-align: center;">1</td>
                 <td style="text-align: center;">{{item.groupName}}</td>
                 <td style="text-align: center;">{{item.managerName}}</td>
             </tr>
@@ -59,17 +47,6 @@
     </table>
     <toaster-container [toasterconfig]="config"></toaster-container>
 </div>
-
-<!-- <modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-body style="text-align:center;">
-        Do you really delete it?
-    </modal-body>
-    <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
-    </modal-footer>
-</modal> -->
-
 <modal #groupDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header>
         <h3 style="margin-top: 20px;">{{actionType == 0 ? 'Add Group' : 'Update Group'}}</h3>
@@ -80,8 +57,6 @@
                 <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="groupInfo.Name">
             </div>
         </div>
-
-        <!-- dynamic -->
         <div class="control-caption"> Manager Name  
             <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
                 <input class="form-control" style="width: 100%" type="text" placeholder="Manager Name" [(ngModel)]="groupInfo.managerName">

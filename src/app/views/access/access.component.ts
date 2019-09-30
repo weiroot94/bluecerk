@@ -92,7 +92,6 @@ export class AccessComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        // private Toster: ToasterService,
         fb: FormBuilder,
         public dialog: MatDialog,
         toasterService: ToasterService,
@@ -120,11 +119,6 @@ export class AccessComponent {
     onAgreeTerm() {
         this.termDlg.show();
         if (this.termAgreed == 0) {
-            //this.termDlg.close();
-            // this.dialog.open(ConfirmationDialogComponent, {
-            //     width: '350px',
-            //     data: "Do you confirm the deletion of this data?"
-            //   });;
         }
     }
 
@@ -140,11 +134,9 @@ export class AccessComponent {
     onAgree() {
         this.termAgreed = 1;
         this.agreeBtTitle = "You agreed with terms of use and privacy"
-        // this.dialog.c.close();
     }
 
     onCancelAgree() {
-        //this.termDlg.close();
     }
 
     checkValidation() {
@@ -173,7 +165,6 @@ export class AccessComponent {
             return false;
         }
         var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
-        //var stripe = window['Stripe']('pk_test_c3llZfo2d1GqbMWwjAy24mBo00VCYUw9y7');
         this.stripeObj = stripe;
         var elements = stripe.elements();
 
@@ -187,7 +178,6 @@ export class AccessComponent {
                     fontWeight: 300,
                     fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
                     fontSize: '19px',
-
                     '::placeholder': {
                         color: '#8898AA',
                     },
@@ -227,8 +217,6 @@ export class AccessComponent {
             successElement.classList.remove('visible');
             errorElement.classList.remove('visible');
             if (result.token) {
-                // Use the token to create a charge or a customer
-                // https://stripe.com/docs/charges
                 successElement.querySelector('.token').textContent = result.token.id;
                 successElement.classList.add('visible');
             } else if (result.error) {
@@ -299,7 +287,6 @@ export class AccessComponent {
             return false;
         }
         var promise = this.stripeObj.createToken(this.card);
-        //this.stripeObj.then
         promise.then((result) => {
             if (result.error) {
                 this.toasterService.pop('Failed', result.error.message);
@@ -317,21 +304,16 @@ export class AccessComponent {
             this.showLoadingSpinner = true;
             let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             this.http.post(url, params).subscribe(response => {
-                // let g = response;
-                // this.u.success= response['Success'];
                 this.u.code = response['code'];
-                //let result = response.json();
                 if (this.u.code == 201) {
                     this.userInfo.setStripeAccountId(result.customerID);
                     this.customerId = result.customerID;
                     this.paidAccount = 1;
                     this.registerAccount();
                     this.toasterService.pop('success', 'Success Toaster', 'Your membership is purchased successfully');
-                    //this.toasterService.success("Your membership is purchased successfully", "success");
                 } else {
                     if (this.u.code == 199 || result.code == 200) {
                         this.toasterService.pop('success', 'Success Toaster', result.codeText);
-                        // this.mdToast.success(result.codeText, "failed");
                         this.showLoadingSpinner = false;
                         return;
                     }
@@ -339,7 +321,6 @@ export class AccessComponent {
                 this.showLoadingSpinner = false;
             }, error => {
                 this.toasterService.pop('failed', 'Error on http request!');
-                // this.mdToast.success("Error on http request!", "failed");
                 this.showLoadingSpinner = false;
             });
         });
@@ -351,26 +332,11 @@ export class AccessComponent {
             password: this.password,
             firstName: this.firstName,
             lastName: this.lastName,
-            // GymId: 0, 
-            // VerifyType: this.verifyType,
             industryId: this.industry,
             phone: this.phoneNumber,
-            // DocumentUrl: "",
-            // AccountId: this.customerId,
-            // Address: this.addressForPayment,
-            // NameOnCard: this.nameOnCard, 
-            // UserType: this.userType,
             companyName: this.companyName,
-            // Street: this.street,
-            // City: this.city,
-            // State: this.state,
-            // ZipCode: this.zipCode,
-            // PaidAccount:this.paidAccount,
         }
         this.showLoadingSpinner = true;
-        //let url = EnvVariables.SERVER_ADDR + EnvVariables.REGISTER_GYM_OWNER;
-        // let url = "https://blueclerk-node-api.deploy.blueclerk.com:3006/v1/signup";
-        // let url = "https://blueclerk-node-api.deploy.blueclerk.com/v1/signup";
         this.apiProvider.signUp(params).subscribe(response=>{
             if(response['status'] == "1"){
                 this.toasterService.pop('Success', 'This account is registered');
@@ -382,47 +348,15 @@ export class AccessComponent {
                 this.toasterService.pop('Failed', 'Error on http request!');
                 this.showLoadingSpinner = false;
             }
-                    
     }
-            // this.u.Success= response['user'];
-            // if(this.u.Success == "created!") {
-            //     this.sweetalertDemo3();
-            //     this.clearValues();
-            //     if(this.from == "trial")
-            //         this.router.navigate(['/login',this.from]);
-            //     else
-            //         this.router.navigate(['/login']);
-            // } else {
-            //     this.toasterService.pop('Failed', 'Error on http request!');
-            // }
-            // this.showLoadingSpinner = false;
-                    // })
-        // ,error => {
-        //     this.u.code= error["error"]["error"]valid
-        //     if(this.u.code.errors == undefined)
-        //     {
-        //         this.toasterService.pop('Failed', 'This account is already registered');
-        //     }else{
-        //         for(let i in this.u.code.errors){
-        //             this.toasterService.pop('Failed', this.u.code.errors[i]["message"]);
-        //         }
-        //     }
-        //     // this.toasterService.pop('Failed', 'Error on http request!');
-        //     this.showLoadingSpinner = false;
-        // });
     
     sweetalertDemo3() {
         Swal.fire({
             type: 'success',
             title: 'Account registered successfully. Please check your email.'
-            //title: 'Your account is registered successfully!',
-            //text: 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!!',
-            // footer: '<a href>Why do I have this issue?</a>'
         })
-        //  swal('Your account is registered successfully!', 'We will verify your account and email you after it is verified. You can login once your account is verified. Thank you!', 'success');
     }
     onCancelPaymentDialog() {
-        // this.paymentDlg.close();
     }
     goToLogin() {
         this.router.navigate(['/login']);

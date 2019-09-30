@@ -9,28 +9,20 @@
     <div class="panel panel-default custom-size" >
       <div clas="panel-body" style="margin: 20px" >
           <div style="margin: 20px;">
-            <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text"  placeholder="Full Name"> -->
             <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
           </div>
           <div style="margin: 20px;">
-            <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text"  placeholder="Full Name"> -->
             <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
           </div>
           <div style="margin: 20px;">
-            <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text" placeholder="Email Address"> -->
             <input class="form-control" id="exampleInputEmail" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
           </div>
-          <!-- <div style="margin: 20px;">
-              <input class="form-control" id="exampleInputpassword" [(ngModel)]="password" type="password" name="password" placeholder="Enter password" autocomplete="off" formControlName="password"/>
-          </div> -->
           <div style="margin: 20px;">
-            <!-- <input class="form-control" style="width: 100%;font-size: 17px" type="text" placeholder="Phone Number"> -->
             <input class="form-control" id="exampleInputphone" [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phone"/>
           </div>
       </div>
       <div style="text-align:end;margin: 20px;">
         <button class="btn btn-success"  (click)="onConfirmManager()">Add</button>
-  
       </div>
     </div>
     <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
@@ -91,55 +83,15 @@
         <div class="tab-content" style="padding: 30px;">
          
           <div id="Group" class="tab-pane fade">
-            <!-- <h3>Group1</h3> -->
-            <!-- <button style="background-color: #44a225;color:white">Add New Group</button> -->
             <div class="content-heading">
               <div style= "text-align: center;">
                   <button class="btn btn-success" (click)="addGroup()"  >Add To Group</button>
              </div>
              <br/>
           </div><br/>
-       
-          <!-- <div class="panel panel-default custom-size">
-              <div class="panel-heading">
-                  <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{techlist?.length}}</strong> technician</div>
-               <br/>
-              </div>
-                      <table class="table table-striped"   [mfData]="techlist" #mf="mfDataTable" [mfRowsOnPage]="10">
-                  <thead>
-                      <tr>
-                          <th style="width: 5%;text-align: center;" >
-                              <mfDefaultSorter by="No">No.</mfDefaultSorter>
-                          </th>
-                          <th style="width: 20%;text-align: center;">
-                              <mfDefaultSorter by="name">Technician Name</mfDefaultSorter>
-                          </th>
-                          <th style="width: 5%"></th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  >
-                          <td style="text-align: center;">{{item.No}}</td>
-                          <td style="text-align: center;">{{item.techName}}</td>
-                          <td><button class="btn btn-success"(click)="addGroup()">Add To Group</button></td>
-                      </tr>
-                  </tbody>
-                  <tfoot>
-                      <tr>
-                          <td colspan="5">
-                              <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
-                          </td>
-                      </tr>
-                  </tfoot>
-              </table>
-          </div> -->
-          
           </div>
           <div id="Permissions" class="tab-pane fade">
-            <!-- <h3>Permissions</h3> -->
             <label  type="checkbox">
-                
-                 <!-- <p> View all permissions</p> -->
                  <ul style=" border: 1px solid lightgrey;list-style: none;">
                     <li class="dropdown" style="padding: 10px">
                         <a href="#" data-toggle="dropdown" class="dropdown-toggle" style="color: black"> View all permissions</a>
@@ -192,10 +144,7 @@
     </modal-footer>
 </modal>
   <div>
-   
-    <!-- <p  style="color:#44a225"> -->
   <button style="float: right;background-color: #44a225;color:white">Save User</button>
-  <!-- </p> -->
   </div>
 </div>    
 

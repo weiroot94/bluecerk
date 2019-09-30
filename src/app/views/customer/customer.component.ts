@@ -1,19 +1,11 @@
-import { validate } from 'codelyzer/walkerFactory/walkerFn';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
-import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-import { CustomerRoutingModule } from './customer-routing.module';
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
-import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
-import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
-import { throwIfAlreadyLoaded } from '../../core/module-import-guard';
-import { consoleTestResultHandler } from 'tslint/lib/test';
 import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
 @Component({
@@ -31,17 +23,6 @@ export class CustomerComponent {
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-    editName: any;
-    editEmail: any;
-    editContactName: any;
-    editPhoneNumber: any;
-    editStreet: any;
-    editCity: any;
-    editState: any;
-    editZipCode: any;
-    teststatus: any;
-    check: boolean = true;
-    status = 1;
     // new api
     name: any;
     email: any;
@@ -52,29 +33,25 @@ export class CustomerComponent {
     state: any;
     zipCode: any;
     customer: any;
-    // includeActive = true;
-    // includeNonActive=true;
     customerdata: any;
     userdata: any;
     role: any;
     searchOpt: any = {
         name: '',
     };
+    public activeClass: string = "true"
     public custList: Array<any> = [];
     customerFrom: FormGroup;
     constructor(
         public colors: ColorsService,
         public http: Http,
-        private route: ActivatedRoute,
         private router: Router,
         private userInfo: UserService,
-        private storage: StorageService,
         private mdToast: ToasterService,
-        private location: Location,
         public apiProvider: ApiProvider,
         fb: FormBuilder
     ) {
-        this.getCustomer(true, false);
+        this.getCustomer('true', 'false');
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
         this.role = this.userdata['permissions']['role'];
         this.customerFrom = fb.group({
@@ -165,10 +142,10 @@ export class CustomerComponent {
         this.custeditDlg.close();
         this.confirmDlg.open();
     }
-    Editinfo(item) {
-        this.customer = item;
-        this.router.navigate(['/equipment']);
-    }
+    Equiplist(item) {
+        let customer_id = item['_id'];
+        this.router.navigate(['/equipment'], { queryParams: { "_id": customer_id }, skipLocationChange: true });
+      }
 }
 
 

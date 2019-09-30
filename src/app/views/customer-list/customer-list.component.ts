@@ -30,7 +30,7 @@ export class CustomerListComponent {
   state: any;
   zipCode: any;
   customer: any;
-  // includeActive = true;
+  includeActive = true;
   // includeNonActive=true;
   customerdata: any;
   userdata: any;

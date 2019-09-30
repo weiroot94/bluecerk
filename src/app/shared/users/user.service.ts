@@ -151,20 +151,16 @@ export class UserService {
         }
         return data;
     }
-    setUserdata(userData) {
-        this.clearUserInfo();
-        //this.user = userData;
+    setUserdata(key,Data) {
 
-        localStorage.setItem('token', JSON.stringify(userData));
+
+        localStorage.setItem(key, JSON.stringify(Data));
 
         // this.saveDataToGlobal();
         // this.saveDataToLocal();
     }
     getUserData(key) {
         return localStorage.getItem(key);
-    }
-    setUserinformation(userData) {
-        this.clearUserInfo();
-        localStorage.setItem('userInfo', JSON.stringify(userData));
+    
     }
 }

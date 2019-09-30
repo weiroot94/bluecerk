@@ -1,20 +1,10 @@
 
 <div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
-    <div  class="col-md-4" *ngFor="let role of roles">
-        <div class="card"  (mouseenter)="role.hovered = true" (mouseleave)="role.hovered = false"  [style.background-color]="role.hovered ? 'red' : 'white'" *ngIf= "role.name != '' ? true : false "style="width: 30rem;margin:20px" (click)="navigate(role.href)" >
+    <div  class="col-md-4"  *ngFor="let role of navItems">
+        <div class="card"  (mouseenter)="role.hovered = true" (mouseleave)="role.hovered = false"  [style.background-color]="role.hovered ? 'red' : 'white'" *ngIf= "role.name != '' ? true : false "style="width: 30rem;margin:20px" (click)="OnClick(role.click)" >
             <div class="card-header">{{role.name}}</div>
             <div class="card-body" style=" text-align: center;">
                 <i class="{{role.i}}" aria-hidden="true"></i> 
-            </div>
-        </div>
-    </div>
-</div>
-<div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
-    <div  class="col-md-4" *ngFor="let adds of add">
-        <div class="card"  (mouseenter)="adds.hovered = true" (mouseleave)="adds.hovered = false"  [style.background-color]="adds.hovered ? 'red' : 'white'" *ngIf= "adds.name != '' ? true : false "style="width: 30rem;margin:20px" (click)="OnClick(adds.click)" >
-            <div class="card-header">{{adds.name}}</div>
-            <div class="card-body" style=" text-align: center;">
-                <i class="{{adds.i}}" aria-hidden="true"></i> 
             </div>
         </div>
     </div>
@@ -94,7 +84,6 @@
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
                     <span class="valmsg"  style="margin-left: 18px;">*Field Required</span>
-                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
                 </div>
             </div>
 
@@ -110,7 +99,6 @@
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
                 <span class="valmsg">*Field Required</span>
-                <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </form>
@@ -124,18 +112,12 @@
 
 <modal #JobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-        <!-- <div class="modal-header" class="text-center"> -->
             <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Job Type' : 'Update Job Type'}}</h2>
-        <!-- </div> -->
     </modal-header>
 
     <modal-body style="text-align:center;">
         <div class="control-caption">Job Type</div>
         <input class="form-control" id="title" [(ngModel)]="title" type="text" name="title" placeholder="Title" />
-        <!-- <input class="form-control" style="width: 100%" type="text" [(ngModel)]="types"  (keyup)="addJobType($event)" list="dynmicJobTypeIds" id="autocomplete">
-        <datalist id="dynmicJobTypeIds">
-            <option *ngFor="let types of items">  {{types.name}} </option>
-        </datalist> -->
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmJobType()">OK</button>
@@ -155,12 +137,10 @@
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="tech.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
                     <span class="valmsg">*Field Required</span>
-                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span> -->
                 </div>
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleLastName" [(ngModel)]="tech.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
                     <span class="valmsg">*Field Required</span>
-                    <!-- <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span> -->
                 </div>
             </div>
 
@@ -173,7 +153,6 @@
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="tech.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
                 <span class="valmsg">*Field Required</span>
-                <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
                 <span class="text-danger" *ngIf="techFrom.controls['email'].hasError('email') && (techFrom.controls['email'].dirty || techFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </form>

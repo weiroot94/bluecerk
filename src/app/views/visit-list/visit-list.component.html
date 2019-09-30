@@ -29,9 +29,6 @@
                 <th style="width: 10% ;text-align: center;">
                     <mfDefaultSorter by="Date">Date and Time</mfDefaultSorter>
                 </th>
-                <!-- <th style="width: 10% ;text-align: center;">
-                    <mfDefaultSorter by="Time">Time</mfDefaultSorter>
-                </th> -->
             </tr>
         </thead>
         <tbody >
@@ -42,7 +39,6 @@
                 <td style="text-align: center;">{{item.customer.info.name}}</td>
                 <td style="text-align: center;">{{item.type.title}}</td>
                 <td  style="text-align: center;">{{formatDate(item.dateTime)}}</td>
-                <!-- <td  style="text-align: center;">{{mytime}}</td> -->
             </tr>
         </tbody>
         <tfoot>
@@ -68,21 +64,10 @@
     <modal-body style="text-align:center;">
         <div class="row">
             <div class="col-12" >
-                    <!-- <input id="selected" list="browsers" name="browser" [(ngModel)]="temp" (change)="select(temp)">
-                    <datalist id="browsers">
-                        <option data-value="InternetExplorer" value="1"></option>
-                        <option data-value="Firefox" value="1"></option>
-                        <option data-value="Chrome" value="3"></option>
-                        <option data-value="Opera" value="4"></option>
-                        <option data-value="Safari" value="5"></option>
-                    </datalist> -->
-
-
                 <div class="control-caption">Select Technician </div>
                 <div>
                     <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="technicianId"  (keyup)="addTech($event)" list="dynmicUserIds" id="autocomplete" (change)="select(technicianId)">
                         <datalist id="dynmicUserIds">
-                            <!-- <option *ngFor="let k of technicianData" [value]="k._id"> {{k.profile.displayName}}</option> -->
                             <option *ngFor="let k of technicianData" [value]="k.profile.displayName"></option>
                         </datalist>
                 </div>
@@ -119,76 +104,7 @@
                 </div>
             </div>
         </div>
-        
-        <!-- <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Time </div>
-                <div>
-                    <div>
-                        <input type="time"class="form-control" [(ngModel)]="dateTime">
-                    </div>
-                        <hr>
-                </div>
-            </div>
-        </div> -->
     </modal-body>
-
-    <!-- <modal-body style="text-align:center;">
-        <div class="row">
-            <div class="col-12" >
-                <div class="control-caption">Select Technician </div>
-                <div>
-                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="techname"  (keyup)="addTech($event)" list="dynmicUserIds" id="autocomplete">
-                        <datalist id="dynmicUserIds">
-                            <option *ngFor="let k of techDataList "> {{k.firstName}} {{k.lastName}}</option>
-                        </datalist>
-                </div>
-            </div>
-        </div>
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Select Customer </div>
-                <div >
-                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="customername"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete">
-                        <datalist id="dynmicCutsomerIds">
-                            <option *ngFor="let customerLists of customerDataList "> {{customerLists.name}} </option>
-                        </datalist>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-12">
-                <div  class="control-caption">Job Type</div>
-                <div class="input-group mb-3">
-                    <div class="input-group-prepend"></div>
-                    <select class="form-control" id="industry" [(ngModel)]="jobTypeData">
-                        <option *ngFor="let type of jobTypeData" [value]="type.name" selected>{{type.title}}</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Date </div>
-                <div>
-                    <input type="date"class="form-control" [(ngModel)]="bsValue">
-                </div>
-            </div>
-        </div>
-        
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Time </div>
-                <div>
-                    <div>
-                        <input type="time"class="form-control" [(ngModel)]="mytime">
-                    </div>
-                        <hr>
-                </div>
-            </div>
-        </div>
-    </modal-body> -->
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmVisitor()">OK</button>
         <button class="btn btn-danger" (click)="onCancelVisitor()">Cancel</button>

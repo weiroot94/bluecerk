@@ -1,17 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
-import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
-
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ColorsService } from '../../shared/colors/colors.service';
-import { UserService } from '../../shared/users/user.service';
-import { EnvVariables } from '../../service/env-variables';
-import { Router } from '@angular/router';
-import { StorageService } from '../../shared/storage/storage.service';
+import { UserService } from '../../shared/users/user.service';;
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { CustomValidators } from 'ng2-validation';
-import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
 @Component({
   selector: 'app-office-admin',
@@ -20,40 +14,31 @@ import { ApiProvider } from '../../service/api';
 })
 export class OfficeAdminComponent implements OnInit {
   @ViewChild('addDlg') addDlg: ModalComponent;
-
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
   });
-  officeadminname: any;
-  public officeadminList: Array<any> = [];
   public officeadmin: any = {
     FirstName: '',
     LastName: '',
     Email: '',
   };
   officeadminInfo: any = {};
-  list: any = [];
-
-  // new api
   email: '';
   password: '';
   firstName: '';
   lastName: '';
   phone: '';
-  officeadminData: '';
+  officeadminData: any;
   userdata: any;
   role: any;
+  officeadminList: any;
   constructor(public colors: ColorsService,
     public http: Http,
-    private route: ActivatedRoute,
-    private router: Router,
     private userInfo: UserService,
-    private storage: StorageService,
     private mdToast: ToasterService,
-    fb: FormBuilder, private location: Location,
+    fb: FormBuilder,
     public apiProvider: ApiProvider
   ) {
-    this.refreshInfo();
     this.getOfficeAdmin();
     this.officeadminForm = fb.group({
       'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
@@ -71,7 +56,10 @@ export class OfficeAdminComponent implements OnInit {
   adminFirstName: any;
   adminemail: any;
   officeadminForm: FormGroup;
-
+  adminList: any;
+  searchOpt: any = {
+    title: '',
+  };
   ngOnInit() {
   }
 
@@ -80,16 +68,13 @@ export class OfficeAdminComponent implements OnInit {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
     this.apiProvider.getOfficeAdmin().subscribe(response => {
       if (response['status'] == '1') {
-        this.officeadminData = response['users']
-      } else if (response['status'] == '0') {
-        this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
+        this.officeadminData = response['users'];
+        this.officeadminList = this.officeadminData;
       }
-
     })
   }
 
   onCreateOfficeAdmin() {
-
     this.officeadminInfo.FirstName = "";
     this.officeadminInfo.LastName = "";
     this.officeadminInfo.Email = "";
@@ -114,31 +99,11 @@ export class OfficeAdminComponent implements OnInit {
       if (response['status'] == '1') {
         this.toast("User created successfully!", "success");
         this.getOfficeAdmin();
-      } else
-        if (this.role == '3') {
-          if (response['status'] == '0') {
-            this.toast("Email address already registered. Please try with some other email address", "failed");
-          } else
-            if (response['status'] == '0') {
-              this.toast("You are not authorized for this action. Please contact admin for more details!", "failed");
-            }
-
-        }
-
+      } else {
+        this.toast("All parameters", "failed");
+      }
     })
-
-
-
     this.addDlg.close();
-
-    // this.list = { adminFirstName:this.officeadminInfo.FirstName, adminLastName:this.officeadminInfo.LastName,adminEmail:this.officeadminInfo.Email}
-    // this.officeadminList.push(this.list);
-    // this.storage.setValue("officeadminlist",this.officeadminList)
-
-  }
-  refreshInfo() {
-    if (this.storage.getValue('officeadminlist') != undefined)
-      this.officeadminList = this.storage.getValue('officeadminlist')
   }
 
   checkValidation() {
@@ -159,8 +124,24 @@ export class OfficeAdminComponent implements OnInit {
       title: text,
       showCloseButton: true
     };
-
     this.mdToast.pop(toast);
   }
-
+  filterSearch() {
+    let list = [];
+    this.officeadminData.map(item => {
+      if (this.searchOpt.title.length > 0 && item.profile.displayName.toLowerCase().indexOf(this.searchOpt.title.toLowerCase()) == -1) {
+        return;
+      }
+      list.push(item);
+    });
+    return list;
+  }
+  onChangeSearchValue(title, value) {
+    if (value) {
+      this.searchOpt[title] = value;
+    }
+    console.log("SEARCH OPT", this.searchOpt);
+    // Do Search function..
+    this.officeadminList = this.filterSearch();
+  }
 }

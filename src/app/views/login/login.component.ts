@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-// import { SettingsService } from '../../core/settings/settings.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -8,12 +7,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { StorageService } from '../../shared/storage/storage.service';
-//import { ToastrService, Toast, ToastrConfig } from 'ngx-toastr';
 import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
-//import { ToasterConfig } from 'angular2-toaster';
 import 'rxjs/add/operator/map';
 import { ApiProvider } from '../../service/api';
-// import { ToasterConfig } from 'angular2-toaster';
 
 @Component({
     selector: 'app-login',
@@ -28,7 +24,6 @@ export class LoginComponent implements OnInit {
     param: any;
 
     private toasterService: ToasterService;
-
     public toasterconfig: ToasterConfig =
         new ToasterConfig({
             tapToDismiss: true,
@@ -58,7 +53,6 @@ export class LoginComponent implements OnInit {
 
         let token = userInfo.getUserInfo('token');
         let gymId = userInfo.getUserInfo('gym_id');
-
         this.subscribe = userInfo.getUserInfo('subscribe');
         if (token != '' && token != undefined) {
             let type = userInfo.getUserInfo('type');
@@ -83,93 +77,20 @@ export class LoginComponent implements OnInit {
             this.valForm.controls[c].markAsTouched();
         }
         if (this.valForm.valid) {
-            // let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
-            //    let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/v1/login";
-            // let apiURL = "http://blueclerk-node-api.deploy.blueclerk.com:3006/api/v1/login";
             let body = {
                 email: value.email,
                 password: value.password,
             };
-            //     let headers = new HttpHeaders({
-            //         'Content-Type': 'application/json'
-            //      });
-            //      let options = {
-            //         headers: headers
-            //      }
-            //     let header = new Headers({
-            //         'Content-Type':'application/json',
-            //         'Access-Control-Allow-Origin': '*'
-            //     });
-            //     let data = {email: this.valForm.value.email ,password : this.valForm.value.password}
-            //     this.userInfo.setUserInfo(data, false);
             if ((this.valForm.value.email == "officeadmin@gmail.com" && this.valForm.value.password == "123456") || (this.valForm.value.email == "afrostyyul@gmail.com" && this.valForm.value.password == "abc123")) {
                 this.router.navigate(['/dashboard']);
             } else {
-
                 this.apiProvider.login(body).subscribe(response => {
 
                     if (response['status'] == "1") {
-                        this.userInfo.setUserdata(response['token'])
-                        this.userInfo.setUserinformation(response['user'])
-
-
+                        this.userInfo.setUserdata('token', response['token'])
+                        this.userInfo.setUserdata('userInfo', response['user'])
+                        console.log("userinfo", response['user'])
                         this.router.navigate(['/dashboard']);
-
-                        // this.y.Success= response['subscriber'];
-                        // this.y.Data=response['Data'];
-
-                        // //let result = response.json();
-                        // if(this.y.Success != undefined || this.y.Success != null) {
-                        //     this.router.navigate(['/dashboard']);
-                        // this.errText = '';
-                        // let info = this.y.Data;
-                        // info.password = value.password;
-                        // this.userInfo.setUserInfo(info, value.remember);
-                        // if(info.accountType == 1) {
-                        //     if(info.termAgreed == 0) {
-                        //         //this.router.navigate(['/confirm']);
-                        //         this.router.navigate(['/tech_manager']);
-                        //         return;
-                        //     } else {
-                        //         this.router.navigate(['/trainer']);
-                        //     }
-                        // }
-                        // else if(info.accountType == 2) {
-                        //     this.router.navigate(['/tech']);
-                        // }
-                        // else {
-                        //     if(info.type == -1) {
-                        //         this.router.navigate(['/brand']);
-                        //     }else  if(info.type == 0 ){
-                        //         // this.router.navigate(['/main']);
-                        //         this.router.navigate(['/dashboard']);
-                        //     } else {
-                        //         if(info.type == 2 && info.verified == 0) {
-                        //             this.errText = "You are not verified yet";
-                        //             return;
-                        //         }
-
-                        //         if(info.type == 6) {
-                        //             // this.router.navigate(['/manufacture']);
-                        //             this.router.navigate(['/dashboard']);
-                        //         } else if(info.type == 2 || info.type == 5) {
-                        //             this.router.navigate(['/dashboard']);
-                        //             // this.router.navigate(['/location']);
-                        //         } else if(info.type == 3) {
-                        //             this.router.navigate(['/personal_trainer']);
-                        //         } else if(info.type == 1) {
-                        //             if(this.subscribe == 1) {
-                        //                 this.router.navigate(['/tech_manager/unsubscribe']);
-                        //             }
-                        //             else {
-                        //                 this.router.navigate(['/tech_manager']);
-                        //             }
-                        //         } else if(info.type == 7) {
-                        //             this.router.navigate(['/data_entry']);
-                        //         }
-                        //     }
-                        // }
-
                     } else {
                         this.errText = "Invalid credentials!";
                     }
@@ -179,99 +100,6 @@ export class LoginComponent implements OnInit {
             }
         }
     }
-
-
-    // submitForm($ev, value: any) {
-    //     $ev.preventDefault();
-    //     for (let c in this.valForm.controls) {
-    //         this.valForm.controls[c].markAsTouched();
-    //     }
-    //     if (this.valForm.valid) {
-    //         let apiURL = EnvVariables.SERVER_ADDR + EnvVariables.ADMIN_LOGIN;
-    //         let body = {
-    //             Email: value.email,
-    //             Password: value.password,
-    //         };
-    //         let headers = new HttpHeaders({
-    //             'Content-Type': 'application/json'
-    //          });
-    //          let options = {
-    //             headers: headers
-    //          }
-    //         let header = new Headers({
-    //             'Content-Type':'application/json',
-    //             'Access-Control-Allow-Origin': '*'
-    //         });
-    //         if(this.valForm.value.email== "officeadmin@gmail.com"&& this.valForm.value.password=="123456"){
-    //             this.router.navigate(['/dashboard']);
-    //         }else{
-    //         //let options = new RequestOptions({headers:header});
-    //         this.http.post(apiURL, body, options).subscribe(response => {
-    //             this.y.Success= response['Success'];
-    //             this.y.Data=response['Data'];
-
-    //             //let result = response.json();
-    //             if(this.y.Success == true) {
-    //                 this.errText = '';
-    //                 let info = this.y.Data;
-    //                 info.password = value.password;
-    //                 this.userInfo.setUserInfo(info, value.remember);
-    //                 if(info.accountType == 1) {
-    //                     if(info.termAgreed == 0) {
-    //                         //this.router.navigate(['/confirm']);
-    //                         this.router.navigate(['/tech_manager']);
-    //                         return;
-    //                     } else {
-    //                         this.router.navigate(['/trainer']);
-    //                     }
-    //                 }
-    //                 else if(info.accountType == 2) {
-    //                     this.router.navigate(['/tech']);
-    //                 }
-    //                 else {
-    //                     if(info.type == -1) {
-    //                         this.router.navigate(['/brand']);
-    //                     }else  if(info.type == 0 ){
-    //                         // this.router.navigate(['/main']);
-    //                         this.router.navigate(['/dashboard']);
-    //                     } else if(info.type == 3){
-    //                             this.router.navigate(['/dashboard'])
-    //                     } else {
-    //                         if(info.type == 2 && info.verified == 0) {
-    //                             this.errText = "You are not verified yet";
-    //                             return;
-    //                         }
-
-    //                         if(info.type == 6) {
-    //                             // this.router.navigate(['/manufacture']);
-    //                             this.router.navigate(['/dashboard']);
-    //                         } else if(info.type == 2 || info.type == 5) {
-    //                             this.router.navigate(['/dashboard']);
-    //                             // this.router.navigate(['/location']);
-    //                         } else if(info.type == 3) {
-    //                             this.router.navigate(['/personal_trainer']);
-    //                         } else if(info.type == 1) {
-    //                             if(this.subscribe == 1) {
-    //                                 this.router.navigate(['/tech_manager/unsubscribe']);
-    //                             }
-    //                             else {
-    //                                 this.router.navigate(['/tech_manager']);
-    //                             }
-    //                         } else if(info.type == 7) {
-    //                             this.router.navigate(['/data_entry']);
-    //                         }
-    //                     }
-    //                 }
-
-    //             } else {
-    //                 this.errText = "Invalid credentials!";
-    //             }
-    //         }, error => {
-    //             this.errText = 'Error occurred in network! Try again later!';
-    //         });
-    //     }
-    //     }
-    // }
 
     ngOnInit() {
         this.route.params.forEach(params => {
@@ -286,33 +114,6 @@ export class LoginComponent implements OnInit {
             }
         });
         //this.router.navigate(['/access']);
-    }
-
-    checkLogin() {
-        let apiURL = EnvVariables.CHECK_LOGIN;
-        let body = {
-            Id: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-        };
-        let headers = new HttpHeaders({
-            'Content-Type': 'application/json'
-        });
-        let options = {
-            headers: headers
-        }
-        let header = new Headers({
-            'Content-Type': 'application/json',
-        });
-
-        // let header = new Headers({'Content-Type':'application/json'});
-        // let options = new RequestOptions({headers:header});
-        this.http.post(apiURL, body, options).subscribe(response => {
-            let result = response;
-            // .map((response: any) => response.json())
-            //     this.router.navigate(['/main']);
-
-        }, error => {
-        });
     }
     getOwners() {
         this.router.navigate(['/access']);
