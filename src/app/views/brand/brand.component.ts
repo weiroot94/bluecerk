@@ -44,6 +44,7 @@ export class BrandComponent {
             title: this.title
         }
         this.apiProvide.getEquipmentBrand(params).subscribe(response => {
+            console.log("Brands",response)
             if (response['status'] == '1') {
                 this.Brands = response['brands'];
                 this.brandList = this.Brands

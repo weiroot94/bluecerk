@@ -11,7 +11,8 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { any } from 'codelyzer/util/function';
+import { ApiProvider } from '../../service/api';
+
 
 @Component({
     selector: 'app-group',
@@ -26,11 +27,9 @@ export class GroupComponent {
     actionType = 0;
     groupInfo: any = {};
     isAdmin = 0;
-    searchOpt: any = {
-        name: '',
-    };
+    
     public listGroup: Array<any> = [];
-    public groupList: Array<any> = [];
+ 
     public selGroupIdx: any = null;
 
 
@@ -41,7 +40,13 @@ export class GroupComponent {
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-
+//new api
+title:any;
+groupData:any;
+public groupList: Array<any> = [];
+searchOpt: any = {
+    name: '',
+};
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -49,12 +54,26 @@ export class GroupComponent {
         private router: Router,
         private userInfo: UserService,
         private storage: StorageService,
-        private mdToast: ToasterService
+        private mdToast: ToasterService,
+        private apiProvider: ApiProvider
     ) {
-        //this.refreshInfo();
-        this.isAdmin = this.userInfo.getUserInfo('type');
+        // //this.refreshInfo();
+        // this.isAdmin = this.userInfo.getUserInfo('type');
+       this.getGroups();
     }
 
+    getGroups(){
+        this.apiProvider.apitoken =JSON.parse(this.userInfo.getUserData('token'))
+
+        this.apiProvider.getGroups().subscribe(response=>{
+            console.log("Get Group  Response",response);
+            if(response['status']== 1){
+                this.groupData = response['groups'];
+                this.groupList = this.groupData;
+
+            }
+        })
+    }
     onCreateGroup() {
         this.actionType = 0;
         this.groupInfo.Name = "";
@@ -62,11 +81,27 @@ export class GroupComponent {
         this.groupDlg.open();
     }
     onConfirmAdd() {
+        this.apiProvider.apitoken =JSON.parse(this.userInfo.getUserData('token'))
+        let param={
+            title: this.title
+        }
+        this.apiProvider.createGroup(param).subscribe(response=>{
+            console.log("Group  Response",response);
+            if(response['status']== 1){
+                this.toast("Group created successfully.",'Success');
+                this.getGroups();
+            }else{
+                this.toast("All fields required.",'Failed');
+            }
+        })
         this.groupDlg.close();
-        // this.groupList=[ { managerName :this.groupInfo.managerName,groupName : this.groupInfo.Name }]
-        this.list = { managerName: this.groupInfo.managerName, groupName: this.groupInfo.Name };
-        this.groupList.push(this.list);
-        this.storage.setValue("grouplist", this.groupList)
+
+
+        // // this.groupList=[ { managerName :this.groupInfo.managerName,groupName : this.groupInfo.Name }]
+        // this.list = { managerName: this.groupInfo.managerName, groupName: this.groupInfo.Name };
+        // this.groupList.push(this.list);
+        // this.storage.setValue("grouplist", this.groupList)
+
     }
     refreshInfo() {
         if (this.storage.getValue('grouplist') != undefined)
@@ -75,6 +110,48 @@ export class GroupComponent {
 
     onCancelAdd() {
         this.groupDlg.close();
+    }
+    public toast(text, type) {
+        var toast: Toast = {
+            type: type,
+            title: text,
+            showCloseButton: true
+        };
+        this.mdToast.pop(toast);
+    }
+    filterSearch() {
+        let list = [];
+        this.groupData.map(item => {
+
+            if(this.searchOpt.name.length > 0 && item.title.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
+                return;
+            }
+
+            list.push(item);
+        });
+
+        return list;
+    }
+    onChangeSearchValue(name, value) {
+        if(value) {
+            this.searchOpt[name] = value;
+        }
+    // Do Search function..
+        this.groupList = this.filterSearch();
+    }
+    Delete(_id){
+        this.apiProvider.apitoken =JSON.parse(this.userInfo.getUserData('token'))
+        let param={
+            groupId: _id
+        }
+        this.apiProvider.deleteGroup(param).subscribe(response=>{
+            console.log(" Delete Group  Response",response);
+            if(response['status']== 1){
+                this.toast("Group deleted successfully",'Success');
+                this.getGroups();
+            }
+        })
+
     }
     //    refreshInfo()
     //    {
@@ -227,26 +304,7 @@ export class GroupComponent {
 
     //         this.mdToast.pop(toast);
     //     }
-    //     filterSearch() {
-    //         let list = [];
-    //         this.groupList.map(item => {
 
-    //             if(this.searchOpt.name.length > 0 && item.group_name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
-    //                 return;
-    //             }
-
-    //             list.push(item);
-    //         });
-
-    //         return list;
-    //     }
-    //     onChangeSearchValue(name, value) {
-    //      if(value) {
-    //          this.searchOpt[name] = value;
-    //      }
-    //      // Do Search function..
-    //      this.listGroup = this.filterSearch();
-    //  }
     //  Inventory(item){
     //     this.storage.setValue('SEL_GROUP', item);
     //     this.groupId=item.id

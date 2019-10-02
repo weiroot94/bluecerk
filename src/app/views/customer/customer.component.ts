@@ -99,6 +99,16 @@ export class CustomerComponent {
             if (response['status'] == '1') {
                 this.toast("Customer created successfully", "success");
                 this.getCustomer(true, false);
+                this.email='';
+                this.name='';
+                this.contactName='';
+                this.phone='';
+                this.city='';
+                this.state='';
+                this.street='';
+                this.zipCode='';
+            }else{
+                this.toast(response['message'], "danger");
             }
         })
     }

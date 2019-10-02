@@ -181,6 +181,10 @@ export const routes: Routes = [
         path: 'newuser',
         loadChildren: './views/new-user/new-user.module#NewUserModule'
       },
+      {
+        path: 'companyEquipmentList',
+        loadChildren: './views/company-equipment/company-equipment.module#CompanyEquipmentModule'
+      },
       
     ]       
   }

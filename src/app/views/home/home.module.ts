@@ -45,8 +45,7 @@ import { RolemanagerlistComponent } from '../rolemanagerlist/rolemanagerlist.com
 import { GroupInventoryListComponent } from '../group-inventory-list/group-inventory-list.component';
 import {ViewGroupTechnicianComponent} from '../view-group-technician/view-group-technician.component';
 import { BillingMethodComponent } from '../billing-method/billing-method.component';
-import { CustomerComponent } from '../customer/customer.component';
-import { CustomerListComponent } from '../customer-list/customer-list.component';
+import { CompanyEquipmentComponent } from '../company-equipment/company-equipment.component';
 
 
 const routes: Routes = [
@@ -95,7 +94,7 @@ const routes: Routes = [
     Ng2TableModule,
     ToasterModule,
     Ng2Bs3ModalModule,
-    FullCalendarModule,
+    FullCalendarModule,      
     AgmCoreModule.forRoot({
       apiKey: "AIzaSyDVpFdNVfFFFLgzn_V7Zch_ZzkUiyxdxuw"
     }),

@@ -93,15 +93,6 @@ export class ApiProvider {
         };
     
 
-        // let param = new FormData();
-        // param.append('email',data.email);
-        // param.append('name',data.name);
-        // param.append('contactName',data.contactName);
-        // param.append('phone',data.phone);
-        // param.append('city',data.city);
-        // param.append('state',data.state);
-        // param.append('street',data.street);
-        // param.append('zipCode',data.zipCode);
 
         return this.http.post(this.Base_URL+"/createCustomer",data,options)
     }
@@ -274,5 +265,65 @@ export class ApiProvider {
             headers:headers
         };
         return this.http.post(this.Base_URL+"/getCustomerEquipments",param,options)
+    }
+    createGroup(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/createGroup",param,options)
+    }
+    getGroups(){
+        let headers = new HttpHeaders({
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/getGroups",null,options)
+    }
+    deleteGroup(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/deleteGroup",param,options)
+    }
+    createCompanyEquipment(data){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        
+        // let param = new FormData();
+        // param.append('model',data.model);
+        // param.append('serialNumber',data.serialNumber);
+        // param.append('typeId',data.type_Id);
+        // param.append('brandId',data.brand_Id);
+        // param.append('imageUrl',data.imageUrl);
+        // param.append('nfcTag',data.nfcTag);
+        // param.append('street',data.street);
+        // param.append('qrCode',data.qrCode);
+   
+        return this.http.post(this.Base_URL+"/createComapnyEquipment",data,options)
+    }
+    getCompanyEquipment(){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/getCompanyEquipments",null,options)
     }
 }

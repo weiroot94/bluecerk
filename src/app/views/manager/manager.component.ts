@@ -74,9 +74,7 @@ export class ManagerComponent {
             if (response['status'] == '1') {
                 this.managerData = response['users'];
                 this.managerList = this.managerData;
-            } else if (response['status'] == '0') {
-                this.toast("All Fields Required", "failed");
-            }
+            } 
         })
     }
     onCreateManager() {

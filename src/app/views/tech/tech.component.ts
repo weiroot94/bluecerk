@@ -29,11 +29,11 @@ export class TechComponent {
         techname: '',
     };
     // new api
-    email: '';
-    password: '';
-    firstName: '';
-    lastName: '';
-    phone: '';
+    email = '';
+    password = '';
+    firstName = '';
+    lastName = '';
+    phone = '';
     technicianData: any;
     userdata: any;
     role: any;
@@ -47,11 +47,11 @@ export class TechComponent {
         public apiProvider: ApiProvider
     ) {
         this.managerFrom = fb.group({
-            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
-            'firstName': [null, Validators.required, Validators.maxLength(10), Validators.minLength(1)],
-            'lastName': [null, Validators.required],
-            'password': [null, Validators.required],
-            'phone': [null, Validators.required]
+            'email': ['', Validators.compose([Validators.required, CustomValidators.email])],
+            'firstName': ['', Validators.required],
+            'lastName': ['', Validators.required],
+            'password': ['', Validators.required],
+            'phone': ['', Validators.required]
         });
         this.getTechnician();
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
@@ -86,14 +86,17 @@ export class TechComponent {
             lastName: this.lastName,
             phone: this.phone
         }
+        console.log(params);
         this.apiProvider.createTechnician(params).subscribe(response => {
             if (response['status'] == '1') {
                 this.toast("User created successfully!", "success");
                 this.getTechnician();
+            }else{
+                this.toast(response['message'], "danger");
             }
-            if (response['status'] == '0') {
-                this.toast("All fields required", "danger");
-            }
+            // if (response['status'] == '0') {
+            //     this.toast("All fields required", "danger");
+            // }
         })
         this.addDlg.close();
     }

@@ -648,6 +648,11 @@ export const MenuSubscriber: NavData[] = [
     icon: "icon-wrench"
   },
   {
+    name: "Company Equipment List",
+    url: "/companyEquipmentList",
+    icon: "icon-wrench"
+  },
+  {
     name: "Brand",
     url: "/brand",
     icon: "icon-pencil"
@@ -818,6 +823,11 @@ export const MenuGlobalAdmin:NavData[] =[
 {
   name: "Customer Equipment List",
   url: "/equipment",
+  icon: "icon-wrench"
+},
+{
+  name: "Company Equipment List",
+  url: "/main/companyEquipment",
   icon: "icon-wrench"
 },
 {
