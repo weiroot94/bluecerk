@@ -47,7 +47,7 @@
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
                 <td ><span class="cui-file"  aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
                 <td ><span  class="cui-wrench"  tooltip="View Equipment"(click)="Equiplist(item)"></span></td>
-                <td><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  tooltip="Edit Customer"></span></td>
+                <td><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  tooltip="Edit Contact Information"></span></td>
                 <td>{{idx}}</td>
                 <td>{{item?.info?.name}}</td>
                 <td>{{item?.info?.email}}</td>
@@ -71,7 +71,8 @@
 <modal #custDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
 <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
-            <h2 style="margin-top: 20px;">Add Customer</h2>
+            <h2 *ngIf="!flag" style="margin-top: 20px;">Add Customer</h2>
+            <h2 *ngIf="flag" style="margin-top: 20px;">Update Customer</h2>
         </div>
 </modal-header>
     <!-- new api -->

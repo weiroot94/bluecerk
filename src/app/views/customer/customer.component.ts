@@ -38,6 +38,7 @@ export class CustomerComponent {
     searchOpt: any = {
         name: '',
     };
+    flag:any;
     public custList: Array<any> = [];
     customerFrom: FormGroup;
     constructor(
@@ -76,10 +77,19 @@ export class CustomerComponent {
     }
 
     onCreateCustomer() {
+        this.flag = 0;
         this.custDlg.open();
     }
     onCancelCustomer() {
         this.custDlg.close();
+        this.email = '';
+        this.name = '';
+        this.contactName = '';
+        this.phone = '';
+        this.city = '';
+        this.state = '';
+        this.street = '';
+        this.zipCode = '';
     }
     addCustomerToServer() {
         //new api
@@ -112,7 +122,11 @@ export class CustomerComponent {
         })
     }
     onConfirmCustomer() {
-        this.addCustomerToServer();
+        if(this.flag){
+            this.updateProfile();
+        }else{
+            this.addCustomerToServer();
+        }
         this.custDlg.close();
     }
     public toast(text, type) {
@@ -152,5 +166,56 @@ export class CustomerComponent {
     Equiplist(item) {
         let customer_id = item['_id'];
         this.router.navigate(['/equipment'], { queryParams: { "_id": customer_id }, skipLocationChange: true });
-      }
+    }
+    onEditCustomer(item){
+        console.log(item);
+        this.email = item.info != undefined ? item.info.email : '';
+        this.name = item.info != undefined ? item.info.name : '';
+        this.contactName = item.contact != undefined ? item.contact.name : '';
+        this.phone = item.contact != undefined ? item.contact.phone : '';
+        this.city = item.address != undefined ? item.address.city : '';
+        this.state = item.address != undefined ? item.address.state : '';
+        this.street = item.address != undefined ? item.address.street : '';
+        this.zipCode  = item.address != undefined ? item.address.zipCode : '';
+        this.flag = 1;
+        this.custDlg.open();
+    }
+
+    updateProfile() {
+        //new api
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            email: this.email,
+            name: this.name,
+            contactName: this.contactName,
+            phone: this.phone,
+            city: this.city,
+            state: this.state,
+            street: this.street,
+            zipCode: this.zipCode,
+        }
+
+        this.toast("API still in progress", "success");
+
+        //Just uncomment the code and replace the api with update customer api
+
+        // this.apiProvider.updateProfile(params).subscribe(response => {
+        //     if (response['status'] == '1') {
+        //         this.toast(response['message'], "success");
+        //         this.getCustomer("true", "false");
+        //         this.email='';
+        //         this.name='';
+        //         this.contactName='';
+        //         this.phone='';
+        //         this.city='';
+        //         this.state='';
+        //         this.street='';
+        //         this.zipCode='';
+        //     }else{
+        //         this.toast(response['message'], "danger");
+        //     }
+        // })
+    }
+
+
 }
