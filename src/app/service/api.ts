@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient,HttpHeaders } from '@angular/common/http';
+import { HttpClient,HttpHeaders, HttpParams } from '@angular/common/http';
 import { StorageService } from '../shared/storage/storage.service';
 import { UserService } from '../shared/users/user.service';
 import { userInfo } from 'os';
+import { Http2SecureServer } from 'http2';
 @Injectable({
     providedIn: 'root',
   })
@@ -325,5 +326,62 @@ export class ApiProvider {
             headers:headers
         };
         return this.http.post(this.Base_URL+"/getCompanyEquipments",null,options)
+    }
+    updateJob(params){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/x-www-form-urlencoded',//'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+
+        let param = new HttpParams({
+            fromObject:{
+                jobId :params.jobId,
+                status: params.status,
+                comment:params.comment
+            }
+        });    
+
+        return this.http.post(this.Base_URL+"/updateJob",param,options)
+    }
+    addGroupManager(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/addGroupManager",param,options)
+    }
+    addGroupMember(params){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/x-www-form-urlencoded',//'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+
+        let param = new HttpParams({
+            fromObject:{
+                groupId :params.groupId,
+                memberId: params.memberId,
+            }
+        });    
+
+        return this.http.post(this.Base_URL+"/addGroupMember",param,options)
+    }
+    removeMember(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/removeGroupMember",param,options)
     }
 }

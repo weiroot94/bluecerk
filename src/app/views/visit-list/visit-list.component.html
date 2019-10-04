@@ -12,8 +12,9 @@
         <thead>
             <tr>
                 <th class="text-right" style="width: 5%;text-align: center; ">
-                    <mfDefaultSorter by="View">View</mfDefaultSorter>
+                    <!-- <mfDefaultSorter by="View">View</mfDefaultSorter> -->
                 </th>
+                <th style="width: 10%;text-align: center;" ></th>
                 <th style="width: 15%;text-align: center;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -33,11 +34,16 @@
         </thead>
         <tbody >
             <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="cui-file" style="font-size: 20px;" tooltip="View Report"  aria-hidden="true" (click)="showReport(item)" ></span> </td>   
-                <td style="text-align: center;">1</td>
-                <td style="text-align: center;">{{item.technician.profile.displayName}}</td>
+                <td class="text-right"><span class="cui-file" style="font-size: 20px;" tooltip="View Report"  aria-hidden="true" (click)="showReport(item)" ></span> </td>
+                <td style="text-align: center;"><span class="edit-icon fa fa-edit" (click)="onEditJob(item)"  style="font-size: 20px;"  tooltip="Edit Job"></span></td>   
+                <td style="text-align: center;">{{idx}}</td>
+                <!-- <td style="text-align: center;">{{item.technician.profile.displayName}}</td>
                 <td style="text-align: center;">{{item.customer.info.name}}</td>
                 <td style="text-align: center;">{{item.type.title}}</td>
+                <td  style="text-align: center;">{{formatDate(item.dateTime)}}</td> -->
+                <td style="text-align: center;">{{item.technician}}</td>
+                <td style="text-align: center;">{{item.customer}}</td>
+                <td style="text-align: center;">{{item.type}}</td>
                 <td  style="text-align: center;">{{formatDate(item.dateTime)}}</td>
             </tr>
         </tbody>
@@ -108,5 +114,52 @@
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmVisitor()">OK</button>
         <button class="btn btn-danger" (click)="onCancelVisitor()">Cancel</button>
+    </modal-footer>
+</modal>
+
+<modal #updatejobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">         
+        <div class="modal-header" class="text-center">
+            <h2 style="margin-top: 20px;">Schedule Job</h2>
+        </div>
+    </modal-header>
+
+    <!-- new api -->
+    <modal-body style="text-align:center;">
+        <div class="row">
+            <div class="col-12" >
+                <div class="control-caption">Select Job </div>
+                <div>
+                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="jobId"  (keyup)="addjob($event)" list="dynmicjobIds" id="autocomplete" (change)="selectJob(jobId)">
+                        <datalist id="dynmicjobIds">
+                            <option *ngFor="let k of jobData" [value]="k._id"></option>
+                        </datalist>
+                </div>
+            </div>
+        </div>
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Status </div>
+                <div >
+                    <input class="form-control" type="text"   style="width: 100%"  [(ngModel)]="status"  (keyup)="addstatus($event)" list="dynmicstatusIds" id="autocomplete"(change)="selectStatus(status)">
+                        <datalist id="dynmicstatusIds">
+                            <option *ngFor="let jobDatas of jobData "  [value]="jobDatas.status"> </option>
+                        </datalist>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Comment </div>
+                <div>
+                    <input type="text"class="form-control" [(ngModel)]="comment">
+                </div>
+            </div>
+        </div>
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="onConfirmJob()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelJob()">Cancel</button>
     </modal-footer>
 </modal>

@@ -1,17 +1,11 @@
-import { validate } from 'codelyzer/walkerFactory/walkerFn';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
-import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } from '@angular/router';
+import { ActivatedRoute} from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
-import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
-
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
-import { EnvVariables } from '../../service/env-variables';
-import { Router } from '@angular/router';
-import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { CustomValidators } from 'ng2-validation';
+import { ApiProvider } from '../../service/api';
 @Component({
     selector: 'app-group-manager',
     templateUrl: './group-manager.component.html',
@@ -19,381 +13,171 @@ import { CustomValidators } from 'ng2-validation';
 })
 export class GroupManagerComponent {
 
-    @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('addTechDlg') addTechDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-
-
-    public userList: Array<any> = [];
+    @ViewChild('addManagerDlg') addManagerDlg: ModalComponent;
+    @ViewChild('addMemberDlg') addMemberDlg: ModalComponent;
+    @ViewChild('deleteDlg') deleteDlg: ModalComponent;
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
+    //new api
+    groupList: any;
+    group_Id: any;
+    groupData: any;
+    manager_id: any;
+    managerData: any;
+    technicianData: any;
+    member_id: any;
+    member: any;
+    manager: any;
+    managerId: any;
+    memberId: any;
+    index: any;
+    groupName: any;
+    editable:any;
 
-    group: any;
-    searchOpt: any = {
-        name: '',
-        email: '',
-    };
-    searchOptTech: any = {
-        name: '',
-        email: '',
-    };
-    public manager: any = {
-        FirstName: '',
-        LastName: '',
-        PhoneNumber: '',
-        Email: '',
-        Type: 1,
-        list: [],
-    };
-    public allManagerList: Array<any> = [];
-    public managerList: Array<any> = [];
-    public allTechList: Array<any> = [];
-    public techList: Array<any> = [];
-    selManager: any = '';
-    seltech: any = '';
-    selGroupMember: any = '';
-    managerFrom: FormGroup;
     constructor(
         public colors: ColorsService,
         public http: Http,
         private route: ActivatedRoute,
-        private router: Router,
         private userInfo: UserService,
-        private storage: StorageService,
         private mdToast: ToasterService,
-        fb: FormBuilder,
+        public apiProvider: ApiProvider
     ) {
-        this.group = this.storage.getValue('SEL_GROUP');
-        if (this.group) {
-            this.refreshInfo();
-            this.getTechManagerList();
-            this.getTechList();
-        } else {
-            this.router.navigate(['/manager-group']);
-        }
-        this.managerFrom = fb.group({
-            'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
-            'firstName': [null, Validators.required],
-            'lastName': [null, Validators.required],
-            'phoneNumber': [null],
-        });
+        this.index = this.route.snapshot.queryParams["index"];
+        this.group_Id = this.route.snapshot.queryParams["id"]
+        console.log(this.group_Id);
+        this.groupName = this.route.snapshot.queryParams["groupName"]
+        console.log("Gorup name", this.groupName)
+        console.log(this.member)
+        console.log(this.manager)
+        this.getTechnician();
+        this.getManager();
+        this.getGroups();
     }
-
-    refreshInfo() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            GroupId: this.group.id,
-            Email: this.selManager.email,
-            Name: this.selManager.name,
-            MemberId: this.selManager.id,
-            ManagerId: this.userInfo.getUserInfo('id'),
-            LastId: 0,
-            Count: -1,
-        };
-        let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_MANAGER_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                let list = result.Data;
-                list.map((item, index) => {
-                    list[index]['No'] = index + 1;
-                    list[index]['name'] = item.firstName + ' ' + item.lastName;
-                });
-                //this.groupList = list;
-                this.userList = list;
-            } else {
-                this.toast("Failed on loading users!", "failed");
+    bindMembers(manager, member) {
+        this.groupList = member;
+        this.groupList.push(manager);
+    }
+    getManager() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getManager().subscribe(response => {
+            if (response['status'] == '1') {
+                console.log("Get manager Response", response);
+                this.managerData = response['users'];
             }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+        })
     }
-
-    getTechManagerList() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            AdminId: this.userInfo.getUserInfo('id'),
-            GroupId: this.group.id,
-            Email: this.selManager.email,
-            Name: this.selManager.name,
-            // MemberId:this.userInfo.getUserInfo('id'),
-            ManagerId: this.userInfo.getUserInfo('id'),
-            MemberId: this.selManager.id,
-
-            LastId: 0,
-            Count: -1,
-        };
-
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                let list = result.Data;
-                list.map((item, index) => {
-                    list[index]['No'] = index + 1;
-                    list[index]['name'] = item.firstName + ' ' + item.lastName;
-                });
-                this.allManagerList = list;
-                this.managerList = this.filterSearch();
-            } else {
-                this.toast("Failed on loading users!", "failed");
+    getGroups() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
+        this.apiProvider.getGroups().subscribe(response => {
+            console.log("Get Group  Response", response);
+            if (response['status'] == 1) {
+                this.groupData = response['groups'];
+                console.log("Group Data");
+                console.log(this.groupData);
+                console.log(this.index);
+                this.bindMembers(this.groupData[this.index]['manager'], this.groupData[this.index]['members']);
             }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+        })
     }
+    getTechnician() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getTechnician().subscribe(response => {
 
-    getTechList() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            AdminId: this.userInfo.getUserInfo('id'),
-            GroupId: this.group.id,
-            LastId: 0,
-            Count: -1,
-        };
-
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.COMPANY_TECH_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                let list = result.Data;
-                list.map((item, index) => {
-                    list[index]['No'] = index + 1;
-                    list[index]['name'] = item.firstName + ' ' + item.lastName;
-                });
-                this.allTechList = list;
-                this.techList = this.filterSearchTech();
-            } else {
-                this.toast("Failed on loading users!", "failed");
+            console.log("Get techncain  Response", response);
+            if (response['status'] == '1') {
+                this.technicianData = response['users'];
             }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
-
-    filterSearch() {
-        let list = [];
-        this.allManagerList.map(item => {
-            if (this.searchOpt.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.name.toLowerCase()) == -1) {
-                return;
-            }
-
-            if (this.searchOpt.email.length > 0 && item.email.toLowerCase().indexOf(this.searchOpt.email.toLowerCase()) == -1) {
-                return;
-            }
-
-            list.push(item);
-        });
-
-        return list;
-    }
-
-    filterSearchTech() {
-        let list = [];
-        this.allTechList.map(item => {
-            if (this.searchOptTech.name.length > 0 && item.name.toLowerCase().indexOf(this.searchOptTech.name.toLowerCase()) == -1) {
-                return;
-            }
-
-            if (this.searchOptTech.email.length > 0 && item.email.toLowerCase().indexOf(this.searchOptTech.email.toLowerCase()) == -1) {
-                return;
-            }
-            list.push(item);
-        });
-
-        return list;
-    }
-
-
-    onChangeValue(type, value) {
-        if (value) {
-            this.searchOpt[type] = value;
-        }
-        this.allManagerList = this.filterSearch();
-    }
-
-    onChangeValueTech(type, value) {
-        if (value) {
-            this.searchOptTech[type] = value;
-        }
-        this.allTechList = this.filterSearchTech();
-    }
-
-    onSelectManager(item) {
-        this.selManager = item;
-    }
-
-    onSelectTech(item) {
-        this.seltech = item;
+        })
     }
 
     onCreateManager() {
-        this.addDlg.open();
+        this.addManagerDlg.open()
     }
-
-    onCreateTech() {
-        this.addTechDlg.open();
-    }
-
-    onCancelManager() {
-        this.addDlg.close();
-        this.managerFrom.reset();
-    }
-
-    onCancelTech() {
-        this.addTechDlg.close();
-    }
-
     onConfirmManager() {
-        // if(this.selManager == '') {
-        //     this.toast("Input select manager!", "danger");
-        //     return;
-        // }
-        if (!this.selManager.id) {
-            this.toast("Input select manager!", "danger");
-            return;
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let param = {
+            groupId: this.group_Id,
+            managerId: this.manager_id
         }
-        let data = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            GroupId: this.group.id,
-            Email: this.selManager.email,
-            MemberId: this.selManager.id,
-            Name: this.selManager.name,
-            // MemberId:this.userInfo.getUserInfo('id')
-            ManagerId: this.userInfo.getUserInfo('id'),
-
-
-        };
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
-        this.http.post(url, data).subscribe(response => {
-            // let result = response.json();
-            let t = response.text();
-            // let result = response.json();
-            if (response.statusText == "OK") {
-                this.toast("Success on creating manager!", "success");
-                this.refreshInfo();
-                this.getTechManagerList();
-                // this.getTechList();
-            } else {
-                this.toast("Failed on creating manager!", "danger");
+        this.apiProvider.addGroupManager(param).subscribe(response => {
+            console.log("manager addd", response)
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+                this.getGroups();
             }
-        }, error => {
-            this.toast("Error on http request!", "danger");
-        });
-        this.addDlg.close();
+            this.addManagerDlg.close();
+        })
     }
+    onCancelManager() {
+        this.addManagerDlg.close();
+    }
+    addManager(event: any) {}
+    addMember(event: any) {}
 
-    onConfirmTech() {
-        if (!this.seltech.id) {
-            this.toast("Input select technicion!", "danger");
-            return;
+    selectManager(name) {
+        console.log(name);
+        var id = this.managerData.find(x => x.profile.displayName == name);
+        this.managerId = id._id;
+        console.log("manager_id", id._id);
+    }
+    selectMember(name) {
+        console.log(name);
+        var id = this.technicianData.find(x => x.profile.displayName == name);
+        this.member_id = id._id;
+        console.log("member_id", id._id);
+    }
+    onCreateMember() {
+        this.addMemberDlg.open();
+    }
+    onConfirmMember() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let param = {
+            groupId: this.group_Id,
+            memberId: this.member_id
         }
-
-        let data = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            GroupId: this.group.id,
-            ManagerId: this.userInfo.getUserInfo('id'),
-        };
-
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_GROUP_MANAGER;
-        this.http.post(url, data).subscribe(response => {
-            // let result = response.json();
-            // if(result.Success == true) {
-            if (response.statusText == "OK") {
-                this.toast("Success on creating technician!", "success");
-                this.refreshInfo();
-                // this.getTechManagerList();
-                this.getTechList();
+        this.apiProvider.addGroupMember(param).subscribe(response => {
+            console.log("memberaddd", response)
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+                this.getGroups();
             } else {
-                this.toast("Failed on creating technician!", "danger");
+                this.toast(response['message'], "success");
             }
-        }, error => {
-            this.toast("Error on http request!", "danger");
-        });
-        this.addTechDlg.close();
+            this.addMemberDlg.close();
+        })
     }
-
-    onDelete(item) {
-        this.selGroupMember = item;
-        this.confirmDlg.open();
+    onCancelMember() {
+        this.addMemberDlg.close();
     }
-
-    onConfirmDelete() {
-        this.confirmDlg.close();
-
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            GroupMemberId: this.selGroupMember.id,
-        };
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.DELETE_GROUP_MANAGER;
-
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                this.toast("Success on delete manager!", "success");
-                this.refreshInfo();
-            } else {
-                this.toast("Failed on add delete manager!", "danger");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
-
-    onCancelDelete() {
-        this.confirmDlg.close();
-    }
-
-    formatDate(date) {
-        let time = new Date(date);
-        let year = time.getFullYear();
-        let month = time.getMonth() + 1;
-        let day = time.getDate();
-        let hr: any = time.getHours();
-        let min: any = time.getMinutes();
-        let pm = 'AM';
-        if (hr > 11) {
-            pm = 'PM';
-            hr = hr == 12 ? hr : hr - 12;
-        }
-
-        hr = hr > 9 ? '' + hr : '0' + hr;
-        min = min > 9 ? '' + min : '0' + min;
-        let dateStr = month + "/" + day + "/" + year + " " + hr + ":" + min + " " + pm;
-        return dateStr;
-    }
-
     public toast(text, type) {
         var toast: Toast = {
             type: type,
             title: text,
             showCloseButton: true
         };
-
         this.mdToast.pop(toast);
     }
-    checkValidation() {
-        for (let controller in this.managerFrom.controls) {
-            this.managerFrom.get(controller).markAsTouched();
-        }
-        if (this.managerFrom.invalid) {
-            return false;
-        }
-        else {
-            //this.onSignUpNow();
-            this.onConfirmManager();
-        }
+    Opendelete() {
+        this.deleteDlg.open();
     }
-    onDetailGroup(item) {
-        this.storage.setValue('SEL_GROUP', item);
-        this.router.navigate(['/main/group-manager']);
+    onCancel() {
+        this.deleteDlg.close();
+    }
+    onDeleteGroup(member_id) {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let param = {
+            groupId: this.group_Id,
+            memberId: member_id
+        }
+        this.apiProvider.removeMember(param).subscribe(response => {
+            console.log("memberremover", response);
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+                this.getGroups();
+            } else {
+                this.toast(response['message'], "success");
+            }
+        })
     }
 }

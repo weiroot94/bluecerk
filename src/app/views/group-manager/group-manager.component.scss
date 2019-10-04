@@ -11,27 +11,6 @@
 .line-hover:hover {
     background: #fdffe0;
 }
-
-.edit-icon {
-    color: rgb(88, 106, 146);
-    cursor: pointer;
-    font-size: 20px;
-
-    &:hover {
-        color: rgb(179, 213, 241);
-    }
-}
-
-.report-icon {
-    color: rgb(88, 146, 93);
-    cursor: pointer;
-    font-size: 20px;
-
-    &:hover {
-        color: rgb(179, 241, 189);
-    }
-}
-
 .del-icon {
     color: rgb(146, 88, 88);
     cursor: pointer;
@@ -48,7 +27,40 @@
     text-align: left;
     font-weight: bold;
 }
-
 .selected {
     background: rgb(217, 239, 255) !important;
+}
+.custom-size{
+    font-size: 17px;
+}
+.content-heading{
+    text-align: center;
+   
+    .btn{
+        float: right;
+    }
+    .managerbtn{
+        margin-right: 10px;
+    }
+  }
+  table{
+    th{
+        text-align: center;
+    }
+    td{
+        text-align: center;
+    }
+    span{
+        color: brown; font-size: 20px;
+    }
+}
+h2{
+    margin-top: 20px;
+}
+modal-body{
+    text-align:center;
+}
+
+.delete{
+    text-align:center;font-size: 20px
 }

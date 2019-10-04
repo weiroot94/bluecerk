@@ -21,27 +21,6 @@
         color: rgb(179, 213, 241);
     }
 }
-
-.report-icon {
-    color: rgb(88, 146, 93);
-    cursor: pointer;
-    font-size: 20px;
-
-    &:hover {
-        color: rgb(179, 241, 189);
-    }
-}
-
-.del-icon {
-    color: rgb(146, 88, 88);
-    cursor: pointer;
-    font-size: 20px;
-
-    &:hover {
-        color: rgb(241, 179, 179);
-    }
-}
-
 .control-caption {
     padding: 5px;
     font-size: 14px;
@@ -55,8 +34,43 @@
 .custom-size{
     font-size: 17px;
 }
-.custom-search{
-    width: 30%;    
-    background: none !important;
-    border: none !important;
+
+  .content-heading{
+    text-align: center;
+    .custom-search{
+        width: 30%;    
+        background: none !important;
+        border: none !important;
+      }
+    input{
+        text-align: center;height: 45px;
+    }
+    .btn{
+        float: right;
+    }
   }
+  table{
+    th{
+        text-align: center;
+    }
+    td{
+        text-align: center;
+    }
+    span{
+        color: brown; font-size: 20px;
+    }
+}
+modal{
+    h3{
+        margin-top: 20px;
+    }
+    modal-body{
+        text-align:center;
+        control-caption{
+            div{
+                display: inline-block; width: 100%;
+                margin-right: 15px;
+            }
+        }
+    }
+}

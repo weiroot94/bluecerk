@@ -12,6 +12,7 @@ import { threadId } from 'worker_threads';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
+import { throwIfAlreadyLoaded } from '../../core/module-import-guard';
 
 @Component({
     selector: 'app-visit-list',
@@ -24,6 +25,7 @@ export class VisitListComponent {
     @ViewChild('custDlg') custDlg: ModalComponent;
     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
     @ViewChild('viewDlg') viewDlg: ModalComponent;
+    @ViewChild('updatejobDlg') updatejobDlg: ModalComponent;
     public customerList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
@@ -50,7 +52,11 @@ export class VisitListComponent {
     cust_Id: any;
     jobtype_id: any;
     dateformate: any;
-
+    job_Id:any;
+    status:any;
+    id:any;
+    comment:any;
+    jobId:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -71,6 +77,8 @@ export class VisitListComponent {
         this.apiProvider.getJob().subscribe(response => {
             console.log("response", response);
             this.jobData = response['jobs'];
+            this.job_Id = this.jobData._id
+            console.log("job iddd",this.job_Id)
         })
     }
 
@@ -78,7 +86,7 @@ export class VisitListComponent {
     getType() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJobType().subscribe(response => {
-            this.createType();
+            // this.createType();
             console.log("response", response);
             this.jobTypeData = response['types'];
         })
@@ -108,15 +116,15 @@ export class VisitListComponent {
         })
     }
 
-    createType() {
-        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
-        let params = {
-            title: this.title
-        }
-        this.apiProvider.createJobType(params).subscribe(response => {
-            console.log("jobtype", response);
-        })
-    }
+    // createType() {
+    //     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+    //     let params = {
+    //         title: this.title
+    //     }
+    //     this.apiProvider.createJobType(params).subscribe(response => {
+    //         console.log("jobtype", response);
+    //     })
+    // }
 
     onCancelVisitor() {
         this.custDlg.close();
@@ -135,6 +143,10 @@ export class VisitListComponent {
     addTech(event: any) {
     }
     addCustomer(event: any) {
+    }
+    addjob(event: any) {
+    }
+    addstatus(event: any) {
     }
     formatDate(date) {
         var today = new Date(date);
@@ -163,10 +175,10 @@ export class VisitListComponent {
         this.apiProvider.createJob(param).subscribe(response => {
             console.log("job response", response)
             if (response['status'] == '1') {
-                this.toast("Job created successfully!", "success");
+                this.toast(response['message'], "success");
                 this.getJob();
             } else {
-                this.toast("All Fields required!", "danger");
+                this.toast(response['message'], "failed");
             }
         })
         this.custDlg.close();
@@ -199,7 +211,38 @@ export class VisitListComponent {
     selectType(name) {
         console.log(name);
         var id = this.jobTypeData.find(x => x.title == name);
-        this.jobtype_id = id._id;
+        // this.jobtype_id = id._id;
         console.log(id._id);
     }
+    selectJob(id){
+        console.log("job id",id);
+        var id = this.jobData.find(x => x._id == id);
+        this.job_Id =id._id
+    }
+    selectStatus(status){
+    console.log(status)
+    status=this.jobData.find(x => x.status == status)
+    }
+    onEditJob(){
+        this.updatejobDlg.open();
+    }
+    onConfirmJob(){
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let param = {
+            jobId :this.job_Id,
+            status: this.status,
+            comment:this.comment//this.jobData['comment']
+        }
+        // let param = new FormData();
+        // param.append("jobId", this.job_Id);
+        // param.append("status",this.status);
+        // param.append("comment",this.comment);
+        this.apiProvider.updateJob(param).subscribe(response =>{
+            console.log("update joob ",response)
+        })
+    }
+    onCancelJob(){
+        this.updatejobDlg.close();
+    }
+    
 }

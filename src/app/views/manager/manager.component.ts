@@ -108,12 +108,10 @@ export class ManagerComponent {
         }
         this.apiProvider.createManager(params).subscribe(response => {
             if (response['status'] == '1') {
-                this.toast("Success on creating manager!", "success");
+                this.toast(response['message'], "success");
                 this.getManager();
-            }
-            if (response['status'] == '0') {
-                // this.toast("Parameters missing!", "danger");
-                this.toast("All Fields Required", "danger");
+            }else{
+                this.toast(response['message'], "failed");
             }
         })
         this.addDlg.close();

@@ -1,49 +1,39 @@
 <div class="content-heading">
-        <button class="btn btn-success" style="float: right;" (click)="onCreateTech()">Add Technician</button>
-    <button class="btn btn-success" style="float: right;" (click)="onCreateManager()">Add Manager</button>
-    Group Manager
-    <!-- <small>{{ 'dashboard.WELCOME' | translate }} !</small> -->
+        <button class="btn btn-success" style="float: right;" (click)="onCreateMember()">Add Members</button>
+    <button class="btn btn-success managerbtn" (click)="onCreateManager()">Add Manager</button>
+    <br/>
 </div>
 <br/>
-<div class="panel panel-default">
-    <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{userList?.length}}</strong> Managers</div>
-        Group Manager List
-    </div>
-    <table class="table table-striped" [mfData]="userList" #mf="mfDataTable" [mfRowsOnPage]="10">
+<div class="panel panel-default custom-size">
+    <table class="table table-striped" [mfData]="groupList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th style="width: 5%"></th>
-                <th style="width: 5%" class="text-right">
-                    <mfDefaultSorter by="No">No.</mfDefaultSorter>
-                </th>
-                <th style="width: 20%" class="text-left">
+                <th style="width: 5%;"></th>
+               
+                <th style="width: 20% ;">
                     <mfDefaultSorter by="name">Name</mfDefaultSorter>
                 </th>
-                <th style="width: 20%">
+                <th style="width: 20%;">
                     <mfDefaultSorter by="email">Email</mfDefaultSorter>
                 </th>
-                <th style="width: 20%">
-                    <mfDefaultSorter by="userType">User Type</mfDefaultSorter>
+                <th style="width: 20%;">
+                    <mfDefaultSorter by="role">Role</mfDefaultSorter>
+                </th>
+                <th style="width: 20%;">
+                    <mfDefaultSorter by="role">Recent Activity</mfDefaultSorter>
                 </th>
             </tr>
         </thead>
         <tbody>
-            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  (click)="onDetailGroup(item)">
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteGroup($event, item)" title="Delete Customer"></span></td>               
-                <td class="text-right">{{item.No}}</td>               
-                <td>{{item.name}}</td>
-                <td>{{item.email}}</td>
-                <td>{{item.userType}}</td>                
+            <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  >
+                <td  ><span class="del-icon fa fa-trash" (click)="Opendelete()" tooltip="Remove Member From Group"></span></td>           
+                <td >{{item?.profile?.displayName}}</td>   
+                <td >{{item?.auth?.email}}</td>              
+                <td  *ngIf="item?.permissions?.role==2">Manager</td>
+                <td  *ngIf="item?.permissions?.role!=2">Technician</td>
+                <td ><span class="del-icon fa fa-history"></span></td>
+         
             </tr>
-
-            <!-- <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Equipment"></span></td>
-                <td class="text-right">{{item.No}}</td>
-                <td>{{item.name}}</td>
-                <td>{{item.email}}</td>
-                <td>{{item.userType}}</td>
-            </tr> -->
         </tbody>
         <tfoot>
             <tr>
@@ -53,300 +43,88 @@
             </tr>
         </tfoot>
     </table>
-
     <toaster-container [toasterconfig]="config"></toaster-container>
 
 </div>
 
-<!-- <modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false"> -->
-    <!-- <modal-header class="modelHeader">
-        <h3>Add Manager</h3>
-    </modal-header> -->
-    <!-- <modal-body style="text-align:center;"> -->
-
-        <!-- <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-            <div class="control-caption">Name <span style="color:red">*</span></div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                   <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span>
-                </div>
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                     <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span>
-                </div>
-            </div>
-
-            <div class="control-caption">Phone</div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-                </div>
-                <div class="col-sm-6"></div>
-            </div>
-
-            <div class="control-caption">Email <span style="color:red">*</span></div>
-            <div class="col-sm-12">
-                <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                <span class="valmsg">*Field Required</span>
-              <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> --
-                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
-            </div>
-        </form> -->
-
-        <!-- <div class="control-caption">Name</div>
-        <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="First Name" [(ngModel)]="manager.FirstName"> 
-            </div>
-            <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Last Name" [(ngModel)]="manager.LastName"> 
-            </div>
-        </div> -->
-
-        <!-- <div class="control-caption">Phone</div>
-        <div style="display: inline-block; width: 100%;">   
-            <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Phone Name" [(ngModel)]="manager.Phone">
-            </div>
-        </div> -->
-
-        <!-- <div class="control-caption">Email</div>        
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="manager.Email"> -->
-
-        <!-- <div class="control-caption">Select Manager Type</div>
-        <div class="btn-group" dropdown style="width: 100%;">
-            <button class="btn btn-default" dropdownToggle>{{manager.Type == 1 ? 'Manufacturer' : 'Gym Owner'}}
-                <b class="caret" style="float: right; margin: 7px;"></b></button>
-            <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li><a href="#" (click)="onChangeType(1)">Manufacturer</a></li>
-                <li><a href="#" (click)="onChangeType(2)">Gym Owner</a></li>
-            </ul>
+<modal #addManagerDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">         
+        <div class="modal-header" class="text-center">
+            <h2>Add Manager</h2>
         </div>
-
-        <div class="control-caption">{{manager.Type == 1 ? 'Brand' : 'Gym'}}</div>
-        <ng-select 
-            [multiple]="manager.Type == 1" 
-            [items]="manager.Type == 1 ? brandList : gymList" 
-            (data)="refreshList($event)" 
-            placeholder="No selection">
-        </ng-select> -->
-
-    <!-- </modal-body> -->
-
-    <!-- <modal-footer>
-        <button class="btn btn-success" (click)="checkValidation()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelManager()">Cancel</button>
-    </modal-footer>
-</modal> -->
-
-
-<modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header class="modelHeader">
-        <h3>Add Manager</h3>
     </modal-header>
-    <modal-body style="text-align:center;">
-
-        <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-            <div class="control-caption">Name <span style="color:red">*</span></div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                   <span class="text-danger" *ngIf="managerFrom.controls['firstName'].hasError('required') && (managerFrom.controls['firstName'].dirty || managerFrom.controls['firstName'].touched)">This field is required</span>
-                </div>
-                <div class="col-sm-6">
-                    <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="valmsg">*Field Required</span>
-                     <span class="text-danger" *ngIf="managerFrom.controls['lastName'].hasError('required') && (managerFrom.controls['lastName'].dirty || managerFrom.controls['lastName'].touched)">This field is required</span>
+    <modal-body>
+        <div class="row">
+            <div class="col-12" >
+                <div class="control-caption">Group </div>
+                <div>
+                    <input class="form-control" type="text"  [(ngModel)]="groupName" list="dynmicgroupIds" id="autocomplete" [readonly]="!editable">
+                        <!-- <datalist id="dynmicgroupIds">
+                            <option>{{groupName}}</option>
+                        </datalist> -->
                 </div>
             </div>
-
-            <div class="control-caption">Phone</div>
-            <div style="display: inline-block; width: 100%;">
-                <div class="col-sm-6">
-                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-                </div>
-                <div class="col-sm-6"></div>
-            </div>
-
-            <div class="control-caption">Email <span style="color:red">*</span></div>
-            <div class="col-sm-12">
-                <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                <span class="valmsg">*Field Required</span>
-                <!-- <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('required') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field is required</span> -->
-                <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
-            </div>
-        </form>
-
-        <!-- <div class="control-caption">Name</div>
-        <div style="display: inline-block; width: 100%;">
-            <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="First Name" [(ngModel)]="manager.FirstName"> 
-            </div>
-            <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Last Name" [(ngModel)]="manager.LastName"> 
-            </div>
-        </div> -->
-
-        <!-- <div class="control-caption">Phone</div>
-        <div style="display: inline-block; width: 100%;">   
-            <div class="col-sm-6">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Phone Name" [(ngModel)]="manager.Phone">
-            </div>
-        </div> -->
-
-        <!-- <div class="control-caption">Email</div>        
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="manager.Email"> -->
-
-        <!-- <div class="control-caption">Select Manager Type</div>
-        <div class="btn-group" dropdown style="width: 100%;">
-            <button class="btn btn-default" dropdownToggle>{{manager.Type == 1 ? 'Manufacturer' : 'Gym Owner'}}
-                <b class="caret" style="float: right; margin: 7px;"></b></button>
-            <ul *dropdownMenu class="dropdown-menu animated fadeInDown" role="menu">
-                <li><a href="#" (click)="onChangeType(1)">Manufacturer</a></li>
-                <li><a href="#" (click)="onChangeType(2)">Gym Owner</a></li>
-            </ul>
         </div>
-
-        <div class="control-caption">{{manager.Type == 1 ? 'Brand' : 'Gym'}}</div>
-        <ng-select 
-            [multiple]="manager.Type == 1" 
-            [items]="manager.Type == 1 ? brandList : gymList" 
-            (data)="refreshList($event)" 
-            placeholder="No selection">
-        </ng-select> -->
-
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Select Manager </div>
+                <div >
+                    <input class="form-control" type="text"  [(ngModel)]="managerId"  (keyup)="addManager($event)" list="dynmicmanagerIds" id="autocomplete"(change)="selectManager(managerId)">
+                        <datalist id="dynmicmanagerIds">
+                            <option *ngFor="let managerDatas of managerData "  [value]="managerDatas?.profile?.displayName"> </option>
+                        </datalist>
+                </div>
+            </div>
+        </div>
     </modal-body>
-
     <modal-footer>
-        <button class="btn btn-success" (click)="checkValidation()">OK</button>
+        <button class="btn btn-success" (click)="onConfirmManager()">OK</button>
         <button class="btn btn-danger" (click)="onCancelManager()">Cancel</button>
     </modal-footer>
 </modal>
 
 
-<!-- <modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header>
-        <h3>Add Manager</h3>
+<modal #addMemberDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">         
+        <div class="modal-header" class="text-center">
+            <h2 >Add Member</h2>
+        </div>
     </modal-header>
-
-    <modal-body style="text-align:center;">
-    <div class="control-caption">Manager List</div>
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{managerList?.length}}</strong> managers</div>
-                Manager List
+    <modal-body>
+        <div class="row">
+            <div class="col-12" >
+                <div class="control-caption">Group </div>
+                <div>
+                    <input class="form-control" type="text" [(ngModel)]="groupName" list="dynmicgroupids" id="autocomplete"  [readonly]="!editable" >
+                        <!-- <datalist id="dynmicgroupids">
+                            <option *ngFor="let k of groupData" [value]="k.title"></option>
+                        </datalist> -->
+                </div>
             </div>
-            <table class="table table-striped" [mfData]="managerList" #mfData="mfDataTable" [mfRowsOnPage]="10">
-                <thead>
-                    <tr>
-                        <th style="width: 5%" class="text-right">No.</th>
-                        <th style="width: 10%">Name</th>
-                        <th style="width: 10%">Email</th>
-                        <th style="width: 10%">User Type</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-right"></td>
-                        <td><input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeValue('name',searchOpt.name)"></td>
-                        <td><input class="form-control" [(ngModel)]="searchOpt.email" (input)="onChangeValue('email',searchOpt.email)"></td>
-                        <td></td>
-                    </tr>
-                    <tr class="line-hover" *ngFor="let item of mfData.data; let idx=index;" (click)="onSelectManager(item)"
-                        [class.selected]="item.id == selManager.id">
-                        <td class="text-right">{{item.No}}</td>
-                        <td class="text-left">{{item.name}}</td>
-                        <td class="text-left">{{item.email}}</td>
-                        <td class="text-left">{{item.userType}}</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="5">
-                            <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
-                        </td>
-                    </tr>
-                </tfoot>
-            </table>
-        
-            <toaster-container [toasterconfig]="config"></toaster-container>
+        </div>
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Select Member </div>
+                <div >
+                    <input class="form-control" type="text" [(ngModel)]="memberId"  (keyup)="addMember($event)" list="dynmicmemberIds" id="autocomplete"(change)="selectMember(memberId)">
+                        <datalist id="dynmicmemberIds">
+                            <option *ngFor="let technicianDatas of technicianData "  [value]="technicianDatas?.profile.displayName"> </option>
+                        </datalist>
+                </div>
+            </div>
         </div>
     </modal-body>
-
     <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmManager()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelManager()">Cancel</button>
+        <button class="btn btn-success" (click)="onConfirmMember()">OK</button>
+        <button class="btn btn-danger" (click)="onCancelMember()">Cancel</button>
     </modal-footer>
-</modal> 
-
-<modal #addTechDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-        <modal-header>
-            <h3>Add Technician</h3>
-        </modal-header>
-    
-        <modal-body style="text-align:center;">
-        <div class="control-caption">Tech Manager List</div>
-            <div class="panel panel-default">
-                <div class="panel-heading">
-                    <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> technicians</div>
-                    Technician List
-                </div>
-                <table class="table table-striped" [mfData]="techList" #mfDataTech="mfDataTable" [mfRowsOnPage]="10">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%" class="text-right">No.</th>
-                            <th style="width: 10%">Name</th>
-                            <th style="width: 10%">Email</th>
-                            <th style="width: 10%">User Type</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-right"></td>
-                            <td><input class="form-control" [(ngModel)]="searchOptTech.name" (input)="onChangeValueTech('name',searchOptTech.name)"></td>
-                            <td><input class="form-control" [(ngModel)]="searchOptTech.email" (input)="onChangeValueTech('email',searchOptTech.email)"></td>
-                            <td></td>
-                        </tr>
-                        <tr class="line-hover" *ngFor="let i of mfDataTech.data; let idx=index;" (click)="onSelectTech(i)"
-                            [class.selected]="i.id == seltech.id">
-                            <td class="text-right">{{i.No}}</td>
-                            <td class="text-left">{{i.name}}</td>
-                            <td class="text-left">{{i.email}}</td>
-                            <td class="text-left">{{i.userType}}</td>
-                        </tr>
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="5">
-                                <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
-                            </td>
-                        </tr>
-                    </tfoot>
-                </table>
-            
-                <toaster-container [toasterconfig]="config"></toaster-container>
-            </div>
-        </modal-body>
-    
-        <modal-footer>
-            <button class="btn btn-success" (click)="onConfirmTech()">OK</button>
-            <button class="btn btn-danger" (click)="onCancelTech()">Cancel</button>
-        </modal-footer>
-    </modal>
-
-<modal #confirmDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-body style="text-align:center;">
-        Do you really delete it?
+</modal>
+<modal #deleteDlg data-toggle="modal" data-backdrop="static" data-keyboard="false"  *ngFor="let item of groupList">
+    <modal-body >
+        <div class="control-caption delete">Are You Sure ?</div>
     </modal-body>
     <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmDelete()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelDelete()">Cancel</button>
+        <button class="btn btn-success"(click)="onDeleteGroup(item._id)">Yes</button>
+        <button class="btn btn-danger" (click)="onCancel()">No</button>
     </modal-footer>
-</modal> 
-
-
- -->
+</modal>

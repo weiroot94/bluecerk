@@ -70,10 +70,10 @@ export class TypeComponent {
         /// new api
         this.apiProvider.createEquipmentType(params).subscribe(response => {
             if (response['status'] == "1") {
-                this.toast("Success on add type!", "success");
+                this.toast(response['message'], "success");
                 this.getIndustry();
             } else {
-                this.toast("All fields required", "failed");
+                this.toast(response['message'], "failed");
             }
         })
     }

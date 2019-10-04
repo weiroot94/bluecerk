@@ -647,11 +647,11 @@ export const MenuSubscriber: NavData[] = [
     url: "/type",
     icon: "icon-wrench"
   },
-  {
-    name: "Company Equipment List",
-    url: "/companyEquipmentList",
-    icon: "icon-wrench"
-  },
+  // {
+  //   name: "Company Equipment List",
+  //   url: "/companyEquipmentList",
+  //   icon: "icon-wrench"
+  // },
   {
     name: "Brand",
     url: "/brand",
@@ -825,11 +825,11 @@ export const MenuGlobalAdmin:NavData[] =[
   url: "/equipment",
   icon: "icon-wrench"
 },
-{
-  name: "Company Equipment List",
-  url: "/main/companyEquipment",
-  icon: "icon-wrench"
-},
+// {
+//   name: "Company Equipment List",
+//   url: "/main/companyEquipment",
+//   icon: "icon-wrench"
+// },
 {
   name: "Equipment Type",
   url: "/type",

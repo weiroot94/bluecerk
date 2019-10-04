@@ -74,13 +74,12 @@ export class NewUserComponent implements OnInit {
     }
     this.apiProvider.createManager(params).subscribe(response => {
       if (response['status'] == '1') {
-        this.toast("Success on creating manager!", "success");
+        this.toast(response['message'], "success");
         this.router.navigate(['/manager']);
         this.getManager();
       }
       else {
-        // this.toast("Parameters missing!", "danger");
-        this.toast("All Fields Required", "danger");
+        this.toast(response['message'], "failed");
       }
     })
   }

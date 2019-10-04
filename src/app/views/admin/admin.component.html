@@ -1,25 +1,26 @@
 
-<div class="row"  style="display:flex;justify-content: center; margin: 20px 0px;" >
+<div class="row carddiv" >
     <div  class="col-md-4"  *ngFor="let role of navItems">
         <div class="card"  (mouseenter)="role.hovered = true" (mouseleave)="role.hovered = false"  [style.background-color]="role.hovered ? 'red' : 'white'" *ngIf= "role.name != '' ? true : false "style="width: 30rem;margin:20px" (click)="OnClick(role.click)" >
             <div class="card-header">{{role.name}}</div>
-            <div class="card-body" style=" text-align: center;">
+            <div class="card-body cards-body">
                 <i class="{{role.i}}" aria-hidden="true"></i> 
             </div>
         </div>
     </div>
+    <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
 </div>
-<toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
+
 <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
-            <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Brand' : 'Update Brand'}}</h2>
+            <h2 >{{actionType == 0 ? 'Add Brand' : 'Update Brand'}}</h2>
         </div>
     </modal-header>
 
-    <modal-body style="text-align:center;">
-        <div class="control-caption">Brand Name <span style="color:red">*</span></div>
-        <input class="form-control" style="width: 100%" type="text"   [(ngModel)]="name" (keyup)="addBrand($event)" list="dynmicUserIds" id="autocomplete">
+    <modal-body >
+        <div class="control-caption">Brand Name <span class="error">*</span></div>
+        <input class="form-control custom_inputs" type="text"   [(ngModel)]="name" (keyup)="addBrand($event)" list="dynmicUserIds" id="autocomplete">
         <datalist id="dynmicUserIds">
             <option *ngFor="let k of brandList">  {{k.name}} </option>
             </datalist>
@@ -36,9 +37,9 @@
             <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment Type' : 'Update Equipment Type'}}</h2>
     </modal-header>
     
-    <modal-body style="text-align:center;">
+    <modal-body >
         <div class="control-caption">Equipment Type Name</div>
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="typename" (keyup)="addEquipType($event)" list="dynmicUserTypeIds" id="autocomplete">
+        <input class="form-control custom_inputs" type="text" [(ngModel)]="typename" (keyup)="addEquipType($event)" list="dynmicUserTypeIds" id="autocomplete">
         <datalist id="dynmicUserTypeIds">
             <option *ngFor="let typeLists of typeList">  {{typeLists.name}} </option>
         </datalist>
@@ -50,13 +51,13 @@
 </modal>
 
 <modal #groupDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header>
-        <h3 style="margin-top: 20px;">{{actionType == 0 ? 'Add Group' : 'Update Group'}}</h3>
+    <modal-header  class="modelHeader">
+        <h2 >{{actionType == 0 ? 'Add Group' : 'Update Group'}}</h2>
     </modal-header>
-    <modal-body style="text-align:center;">
+    <modal-body >
         <div class="control-caption">Group Name   </div>
-            <div style="display: inline-block; width: 100%;" style="margin-left: 15px; margin-right: 15px;">
-                <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="groupInfo.Name" (keyup)="addGroup($event)" list="dynmicGroupIds" id="autocomplete">
+            <div  class="modal_div group_div">
+                <input class="form-control custom_inputs" type="text" placeholder="Name" [(ngModel)]="groupInfo.Name" (keyup)="addGroup($event)" list="dynmicGroupIds" id="autocomplete">
                 <datalist id="dynmicGroupIds">
                         <option *ngFor="let listGroups of listGroup">  {{listGroups.group_name}} </option>
                 </datalist>
@@ -71,34 +72,34 @@
 
 <modal #managerDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">
-        <h3>Add Manager</h3>
+        <h2>Add Manager</h2>
     </modal-header>
     <modal-body>
         <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-            <div class="control-caption"  style="margin-left: 18px;">Name <span style="color:red">*</span></div>
-            <div style="display: inline-block; width: 100%;">
+            <div class="control-caption caption_div">Name <span class="error">*</span></div>
+            <div class="modal_div">
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="manager.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
                     <span class="valmsg">*Field Required</span>
                 </div>
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleLastName" [(ngModel)]="manager.LastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                    <span class="valmsg"  style="margin-left: 18px;">*Field Required</span>
+                    <span class="valmsg caption_div">*Field Required</span>
                 </div>
             </div>
 
-            <div class="control-caption"  style="margin-left: 18px;">Phone</div>
-            <div style="display: inline-block; width: 100%;">
+            <div class="control-caption caption_div">Phone</div>
+            <div  class="modal_div">
                 <div class="col-sm-6">
                 <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="manager.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
                 </div>
                 <div class="col-sm-6"></div>
             </div>
 
-            <div class="control-caption"  style="margin-left: 18px;">Email <span style="color:red">*</span></div>
+            <div class="control-caption caption_div">Email <span class="error">*</span></div>
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="manager.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                <span class="valmsg">*Field Required</span>
+                <span class="valmsg caption_div">*Field Required</span>
                 <span class="text-danger" *ngIf="managerFrom.controls['email'].hasError('email') && (managerFrom.controls['email'].dirty || managerFrom.controls['email'].touched)">This field must be a valid email address</span>
             </div>
         </form>
@@ -112,10 +113,10 @@
 
 <modal #JobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-            <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Job Type' : 'Update Job Type'}}</h2>
+            <h2>{{actionType == 0 ? 'Add Job Type' : 'Update Job Type'}}</h2>
     </modal-header>
 
-    <modal-body style="text-align:center;">
+    <modal-body >
         <div class="control-caption">Job Type</div>
         <input class="form-control" id="title" [(ngModel)]="title" type="text" name="title" placeholder="Title" />
     </modal-body>
@@ -128,12 +129,12 @@
 
 <modal #techDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">
-        <h3>Add Technician</h3>
+        <h2>Add Technician</h2>
     </modal-header>
-    <modal-body style="text-align:center;">
+    <modal-body >
         <form [formGroup]="techFrom" class="form-validate mb-lg" role="form" name="techFrom" novalidate="">
-            <div class="control-caption"   style="float: left;margin-left: 18px;" >Name <span style="color:red">*</span></div>
-            <div style="display: inline-block; width: 100%;">
+            <div class="control-caption caption_div" >Name <span class="error">*</span></div>
+            <div  class="modal_div">
                 <div class="col-sm-6">
                     <input class="form-control" id="exampleInputFirstName" [(ngModel)]="tech.FirstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
                     <span class="valmsg">*Field Required</span>
@@ -144,12 +145,12 @@
                 </div>
             </div>
 
-            <div class="control-caption"  style="float: left;margin-left: 18px;">Phone</div>            
+            <div class="control-caption caption_div">Phone</div>            
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="tech.PhoneNumber" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
             </div>
                 
-            <div class="control-caption"   style="float: left;margin-left: 18px;">Email <span style="color:red">*</span></div>
+            <div class="control-caption caption_div">Email <span class="error">*</span></div>
             <div class="col-sm-12">
                 <input class="form-control" id="exampleInputEmail1" [(ngModel)]="tech.Email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
                 <span class="valmsg">*Field Required</span>

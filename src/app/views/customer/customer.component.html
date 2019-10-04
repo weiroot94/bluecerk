@@ -1,9 +1,9 @@
 <div class="content-heading" >
-    <div style= "text-align: center;">
+    <div class= "header_div">
         <button class="custom-search"> 
-                <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)" placeholder="Search" style="text-align: center;height: 45px;">
+                <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)" placeholder="Search">
         </button>
-        <button class="btn btn-success" *ngIf=" role == 3 ? true: false" style="float: right;"  (click)="onCreateCustomer()">Add Customer</button>
+        <button class="btn btn-success" *ngIf=" role == 3 ? true: false"   (click)="onCreateCustomer()">Add Customer</button>
     </div>
 </div>
 <br/>
@@ -11,10 +11,8 @@
     <div class="panel-heading">
         <div>
             <!-- new api -->
-            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
-            type="button"  (click)="getCustomer('true','false')">Active</button>
-            <button class="btn btn-oval btn-default" style="background-color: #5d9cec;font-size: 15px;color: white" 
-            type="button" (click)="getCustomer('false','true')">Inactive</button>
+            <button class="btn btn-oval btn-default" type="button"  (click)="getCustomer('true','false')">Active</button>
+            <button class="btn btn-oval btn-default" type="button" (click)="getCustomer('false','true')">Inactive</button>
             <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{custList?.length}}</strong></div>
         </div>
     </div>
@@ -22,40 +20,38 @@
     <table class="table table-striped" [mfData]="custList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th style="width: 5%;text-align: center;">
+                <th style="width: 5%;">
                     <mfDefaultSorter by="View"> </mfDefaultSorter>
                 </th>
-                <th style="width: 5%;text-align: center;">
+                <th style="width: 5%;">
                         <mfDefaultSorter by="View"> </mfDefaultSorter>
                     </th>
-                <th  style="width: 5%;text-align: center;">
+                <th  style="width: 5%;">
                         <mfDefaultSorter by="View">View</mfDefaultSorter>
                 </th>
-                <th style="width: 10%;text-align: center;" >
+                <th style="width: 10%;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 20% ;text-align: center;">
+                <th style="width: 20% ;">
                     <mfDefaultSorter by="name ">Name</mfDefaultSorter>
                 </th>
-                <th style="width: 20% ;text-align: center;">
+                <th style="width: 20% ;">
                     <mfDefaultSorter by="email">Email</mfDefaultSorter> 
                 </th>
-                <th style="width: 20% ;text-align: center;">
+                <th style="width: 20% ;">
                     <mfDefaultSorter by="phoneNumber">Phone Number </mfDefaultSorter>
                 </th>
-                <th></th>
             </tr>
         </thead>
         <tbody >
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td style="text-align: center;"><span class="cui-file" style="font-size: 20px;" aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
-                <td style="text-align: center;"><span  class="cui-wrench" style="color: brown; font-size: 20px;" tooltip="View equipments" (click)="Equiplist(item)"></span></td>
-                <td style="text-align: center;"><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  style="font-size: 20px;"  tooltip="Edit Customer"></span></td>
-                <td style="text-align: center;">{{idx}}</td>
-                <td style="text-align: center;">{{item.info.name}}</td>
-                <td style="text-align: center;">{{item.info.email}}</td>
-                <td style="text-align: center;">{{item.contact.phone}}</td>
-                <td></td>
+                <td ><span class="cui-file"  aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
+                <td ><span  class="cui-wrench"  tooltip="View Equipment"(click)="Equiplist(item)"></span></td>
+                <td><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  tooltip="Edit Customer"></span></td>
+                <td>{{idx}}</td>
+                <td>{{item?.info?.name}}</td>
+                <td>{{item?.info?.email}}</td>
+                <td>{{item?.contact?.phone}}</td>
             </tr>
         </tbody>
         <tfoot>
@@ -82,14 +78,14 @@
     <modal-body style="text-align:center;">
         <form [formGroup]="customerFrom" class="form-validate mb-lg" role="form" name="customerFrom" novalidate="">
         <div class="control-caption">Name  
-            <div style="display: inline-block; width: 100%;" >
+            <div class="model_body_div" >
                 <input class="form-control" style="width: 100%" type="text" placeholder="Name" [(ngModel)]="name"  formControlName="name" required="" >
                 <span class="text-danger" *ngIf="customerFrom.controls['name'].hasError('required') && (customerFrom.controls['name'].dirty || customerFrom.controls['name'].touched)">This field is required</span>
             </div>
         </div>
     
         <div class="control-caption">Email  
-            <div style="display: inline-block; width: 100%;">
+            <div class="model_body_div">
                 <input class="form-control" style="width: 100%" type="text" placeholder="Email" [(ngModel)]="email" formControlName="email" required="" >
                 <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('required') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field is required</span>
                 <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('email') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field must be a valid email address</span>
@@ -97,36 +93,36 @@
         </div>
     </form>
         <div class="control-caption">Other Information
-            <div style="display: inline-block; width: 100%;">
+            <div class="model_body_div">
                 <div class="col-sm-6">
                     <div class="control-caption">Contact Name</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Contact Name" [(ngModel)]="contactName">
+                    <input class="form-control" type="text" placeholder="Contact Name" [(ngModel)]="contactName">
                 </div>
                 <div class="col-sm-6">
                     <div class="control-caption">Phone Number</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Phone Number" [(ngModel)]="phone">
+                    <input class="form-control"  type="text" placeholder="Phone Number" [(ngModel)]="phone">
                 </div>
             </div>
     
-            <div style="display: inline-block; width: 100%;">
+            <div class="model_body_div">
                 <div class="col-sm-6">
                     <div class="control-caption">Street</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Street" [(ngModel)]="street">
+                    <input class="form-control" type="text" placeholder="Street" [(ngModel)]="street">
                 </div>
                 <div class="col-sm-6">
                     <div class="control-caption">City</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="City" [(ngModel)]="city">
+                    <input class="form-control"  type="text" placeholder="City" [(ngModel)]="city">
                 </div>
             </div>
     
-            <div style="display: inline-block; width: 100%;">
+            <div class="model_body_div">
                 <div class="col-sm-6">
                     <div class="control-caption">State</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="State" [(ngModel)]="state">
+                    <input class="form-control"  type="text" placeholder="State" [(ngModel)]="state">
                 </div>
-                <div class="col-sm-3">
+                <div class="col-sm-6">
                     <div class="control-caption">ZipCode</div>
-                    <input class="form-control" style="width: 100%" type="text" placeholder="Zip Code" [(ngModel)]="zipCode">
+                    <input class="form-control"  type="text" placeholder="Zip Code" [(ngModel)]="zipCode">
                 </div>
             </div>
         </div>

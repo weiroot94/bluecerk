@@ -65,8 +65,8 @@ export class CustomerListComponent {
       if (response['status'] == '1') {
         this.customerdata = response['customers'];
         this.custList = this.customerdata
-      } else if (response['status'] == '0') {
-        this.toast("All Fields Required", "failed");
+      } else {
+        this.toast(response['message'], "failed");
       }
     })
   }

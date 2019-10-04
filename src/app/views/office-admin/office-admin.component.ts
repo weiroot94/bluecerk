@@ -97,10 +97,10 @@ export class OfficeAdminComponent implements OnInit {
 
     this.apiProvider.createOfficeAdmin(param).subscribe(response => {
       if (response['status'] == '1') {
-        this.toast("User created successfully!", "success");
+        this.toast(response['message'], "success");
         this.getOfficeAdmin();
       } else {
-        this.toast("All parameters", "failed");
+        this.toast(response['message'], "failed");
       }
     })
     this.addDlg.close();

@@ -89,14 +89,11 @@ export class TechComponent {
         console.log(params);
         this.apiProvider.createTechnician(params).subscribe(response => {
             if (response['status'] == '1') {
-                this.toast("User created successfully!", "success");
+                this.toast(response['message'], "success");
                 this.getTechnician();
             }else{
-                this.toast(response['message'], "danger");
+                this.toast(response['message'], "failed");
             }
-            // if (response['status'] == '0') {
-            //     this.toast("All fields required", "danger");
-            // }
         })
         this.addDlg.close();
     }

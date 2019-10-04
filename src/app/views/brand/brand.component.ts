@@ -44,7 +44,7 @@ export class BrandComponent {
             title: this.title
         }
         this.apiProvide.getEquipmentBrand(params).subscribe(response => {
-            console.log("Brands",response)
+            console.log("Brands", response)
             if (response['status'] == '1') {
                 this.Brands = response['brands'];
                 this.brandList = this.Brands
@@ -70,7 +70,7 @@ export class BrandComponent {
         }
         this.apiProvide.createEquipmentBrand(params).subscribe(response => {
             if (response['status'] == '1') {
-                this.toast("Success on add brand!", "success");
+                this.toast(response['message'], "success");
             }
             this.getBrand();
         })

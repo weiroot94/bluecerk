@@ -193,9 +193,9 @@ export class AdminComponent implements OnInit {
         }
         this.apiProvider.createJobType(params).subscribe(response => {
             if (response['status'] == '1') {
-                this.toast("Job type created successfully!", "success");
-            } else if (response['status'] == '0') {
-                this.toast("Parameters are missing!", "success");
+                this.toast(response['message'], "success");
+            } else {
+                this.toast(response['message'], "failed");
             }
             this.JobDlg.close();
         })
@@ -350,7 +350,6 @@ export class AdminComponent implements OnInit {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if (result.Success == true) {
                 let list = result.Data;
@@ -380,15 +379,12 @@ export class AdminComponent implements OnInit {
         }
         let url;
         if (this.actionType == 0) {
-            debugger;
             url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
         } else {
             url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
             params['TypeId'] = this.info.id;
         }
-
         this.http.post(url, params).subscribe(response => {
-            debugger
             let result = response.json();
             if (result.Success == true) {
                 if (this.actionType == 0) {
@@ -473,7 +469,6 @@ export class AdminComponent implements OnInit {
         this.groupDlg.close();
     }
     refreshgroupInfo() {
-        debugger;
         let params = {
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
@@ -481,7 +476,6 @@ export class AdminComponent implements OnInit {
         };
         let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if (result.Success == true) {
                 let list = result.Data;
@@ -498,7 +492,6 @@ export class AdminComponent implements OnInit {
         });
     }
     checkValidation() {
-        debugger;
         for (let controller in this.managerFrom.controls) {
             this.managerFrom.get(controller).markAsTouched();
         }
@@ -509,7 +502,6 @@ export class AdminComponent implements OnInit {
             //this.onSignUpNow();
             this.onConfirmManager();
         }
-        debugger;
 
     }
     onConfirmManager() {
@@ -585,15 +577,12 @@ export class AdminComponent implements OnInit {
     }
     checkTechValidatio() {
         for (let controller in this.techFrom.controls) {
-            debugger;
             this.techFrom.get(controller).markAsTouched();
         }
         if (this.techFrom.invalid) {
-            debugger;
             return false;
         }
         else {
-            debugger;
             //this.onSignUpNow();
             this.onConfirmTechnician();
         }
@@ -614,9 +603,7 @@ export class AdminComponent implements OnInit {
             this.toast("Input valid email!", "danger");
             return;
         }
-
         let data = {
-
             UserId: this.userInfo.getUserInfo('id'),
             Token: this.userInfo.getUserInfo('token'),
             Email: this.tech.Email,
@@ -658,7 +645,6 @@ export class AdminComponent implements OnInit {
         let url;
         url = EnvVariables.SERVER_ADDR + EnvVariables.TECH_LIST;
         this.http.post(url, params).subscribe(response => {
-            debugger;
             let result = response.json();
             if (result.Success == true) {
                 let list = result.Data;
