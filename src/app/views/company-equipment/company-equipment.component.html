@@ -45,7 +45,7 @@
           <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
               <td></td>
               <td></td>
-              <td style=" text-align: center;">{{idx}}</td>
+              <td style=" text-align: center;">{{idx + 1}}</td>
               <td  style=" text-align: center;"><img style="width: 25%"src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
               <td  style="width: 40px; text-align: center;" >{{item.type?.title}}</td>
               <td  style=" text-align: center;">{{item.brand?.title}}</td>

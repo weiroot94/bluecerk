@@ -29,7 +29,7 @@
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
                 <td><span  class="cui-wrench"  tooltip="Inventory" (click)="Inventory(item)" ></span></td>
                 <td><span class="edit-icon fa fa-users" (click)="onMembers(item,idx)" tooltip="Members"></span></td>
-                <td>{{idx}}</td>
+                <td>{{idx + 1}}</td>
                 <td>{{item.title}}</td>
             </tr>
         </tbody>

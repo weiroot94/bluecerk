@@ -30,7 +30,7 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td>{{idx}}</td>
+                <td>{{idx + 1}}</td>
                 <td>{{item.profile.displayName}}</td>
                 <td >{{item.auth.email}}</td>
             </tr>

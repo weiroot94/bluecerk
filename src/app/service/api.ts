@@ -346,6 +346,23 @@ export class ApiProvider {
 
         return this.http.post(this.Base_URL+"/updateJob",param,options)
     }
+    Inventory(params){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/x-www-form-urlencoded',//'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+        let param= new HttpParams({
+            fromObject:{
+                dateTime:params.dateTime,
+                nfcTags:params.nfcTags,
+                qrCodes:params.qrCodes
+            }
+        });
+        return this.http.post(this.Base_URL+"/takeInventory",param,options)
+    }
     addGroupManager(param){
         let headers = new HttpHeaders({
             'Content-Type':'application/json',
@@ -383,5 +400,15 @@ export class ApiProvider {
             headers:headers
         };
         return this.http.post(this.Base_URL+"/removeGroupMember",param,options)
+    }
+    updateCustomer(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options ={
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/updateCustomer",param,options)
     }
 }

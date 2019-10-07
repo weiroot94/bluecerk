@@ -22,9 +22,7 @@ export class BrandComponent {
     public brandList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
-    });
-
-    //new api
+    })
     title: '';
     Brands: any;
     constructor(
@@ -103,7 +101,7 @@ export class BrandComponent {
         };
         this.mdToast.pop(toast);
     }
-
+ 
     addBrand(event: any) {
         this.brandList = this.filterSearch();
     }

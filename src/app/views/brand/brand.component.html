@@ -14,7 +14,6 @@
     </div>
     <table class="table table-striped" [mfData]="brandList" #mf="mfDataTable" [mfRowsOnPage]="10" >
         <thead>
-            <!-- new api -->
             <tr>
                 <th style="width: 5%;text-align: center;">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
@@ -25,9 +24,8 @@
             </tr>
         </thead>
         <tbody>
-            <!-- new api -->
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td  style="width: 10%;text-align: center; ">{{idx}}</td>
+                <td  style="width: 10%;text-align: center; ">{{idx + 1}}</td>
                 <td  style="width: 10%;text-align: center;">{{item.title}}</td>
             </tr>
         </tbody>
@@ -41,8 +39,6 @@
     </table>
     <toaster-container [toasterconfig]="config"></toaster-container>
 </div>
-    <!-- new api -->
-    
 <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
             <div class="modal-header" class="text-center">

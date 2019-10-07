@@ -39,6 +39,7 @@ export class CustomerComponent {
         name: '',
     };
     flag:any;
+    customerId :any;
     public custList: Array<any> = [];
     customerFrom: FormGroup;
     constructor(
@@ -137,11 +138,7 @@ export class CustomerComponent {
         };
         this.mdToast.pop(toast);
     }
-    onCancelEditCustomer() {
-        this.custeditDlg.close();
-    }
-    onConfirmEditCustomer() {
-    }
+
     filterSearch() {
         let list = [];
         this.customerdata.map(item => {
@@ -169,6 +166,7 @@ export class CustomerComponent {
     }
     onEditCustomer(item){
         console.log(item);
+        this.customerId = item._id;
         this.email = item.info != undefined ? item.info.email : '';
         this.name = item.info != undefined ? item.info.name : '';
         this.contactName = item.contact != undefined ? item.contact.name : '';
@@ -185,6 +183,7 @@ export class CustomerComponent {
         //new api
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let params = {
+            customerId :this.customerId,
             email: this.email,
             name: this.name,
             contactName: this.contactName,
@@ -195,26 +194,26 @@ export class CustomerComponent {
             zipCode: this.zipCode,
         }
 
-        this.toast("API still in progress", "success");
+        // this.toast("API still in progress", "success");
 
         //Just uncomment the code and replace the api with update customer api
 
-        // this.apiProvider.updateProfile(params).subscribe(response => {
-        //     if (response['status'] == '1') {
-        //         this.toast(response['message'], "success");
-        //         this.getCustomer("true", "false");
-        //         this.email='';
-        //         this.name='';
-        //         this.contactName='';
-        //         this.phone='';
-        //         this.city='';
-        //         this.state='';
-        //         this.street='';
-        //         this.zipCode='';
-        //     }else{
-        //         this.toast(response['message'], "danger");
-        //     }
-        // })
+        this.apiProvider.updateCustomer(params).subscribe(response => {
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+                this.getCustomer("true", "false");
+                this.email='';
+                this.name='';
+                this.contactName='';
+                this.phone='';
+                this.city='';
+                this.state='';
+                this.street='';
+                this.zipCode='';
+            }else{
+                this.toast(response['message'], "danger");
+            }
+        })
     }
 
 

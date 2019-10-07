@@ -17,10 +17,10 @@
         <thead>
             <!-- new api -->
             <tr>
-                <th style="width: 15%; text-align: center">
+                <th style="width: 15%;">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
-                <th style="width: 20%;text-align: center">
+                <th style="width: 20%;">
                     <mfDefaultSorter by="name">Equipment Type</mfDefaultSorter>
                 </th>
             </tr>
@@ -28,8 +28,8 @@
         <tbody>
              <!-- new api -->
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">      
-                <td style="width: 10%;text-align: center;">{{idx}}</td>
-                <td style="width: 20%;text-align: center;">{{item.title}}</td>
+                <td style="width: 10%;">{{idx + 1}}</td>
+                <td style="width: 20%;">{{item.title}}</td>
             </tr>
         </tbody>
         <tfoot>
@@ -50,7 +50,7 @@
 
     <modal-body style="text-align:center;">
         <div class="control-caption">Equipment Type Name</div>
-        <input class="form-control" style="width: 100%" type="text" [(ngModel)]="title">
+        <input class="form-control"  type="text" [(ngModel)]="title">
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmType()">OK</button>
