@@ -36,9 +36,12 @@
     </div> 
 
     <div>
-        <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
+        <!-- <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" (click)="goToProfile()" /> -->
+        <img #productImg  src="{{imageUrl}}"  style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
     </div>
-</app-header>    
+    
+</app-header>
+
 <div class="app-body">
   <app-sidebar [fixed]="true" [display]="'lg'">
     <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;"></app-sidebar-nav>

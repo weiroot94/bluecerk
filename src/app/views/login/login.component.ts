@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -42,7 +42,8 @@ export class LoginComponent implements OnInit {
         private router: Router,
         private route: ActivatedRoute,
         toasterService: ToasterService,
-        public apiProvider: ApiProvider
+        public apiProvider: ApiProvider,
+        
     ) {
         this.toasterService = toasterService;
         this.valForm = fb.group({
@@ -89,6 +90,7 @@ export class LoginComponent implements OnInit {
                     if (response['status'] == "1") {
                         this.userInfo.setUserdata('token', response['token'])
                         this.userInfo.setUserdata('userInfo', response['user'])
+                         
                         console.log("userinfo", response['user'])
                         this.router.navigate(['/dashboard']);
                     } else {

@@ -46,6 +46,7 @@ import { GroupInventoryListComponent } from '../group-inventory-list/group-inven
 import {ViewGroupTechnicianComponent} from '../view-group-technician/view-group-technician.component';
 import { BillingMethodComponent } from '../billing-method/billing-method.component';
 import { CompanyEquipmentComponent } from '../company-equipment/company-equipment.component';
+import { InventoryMoreComponent } from '../inventory-more/inventory-more.component';
 
 
 const routes: Routes = [
@@ -81,6 +82,7 @@ const routes: Routes = [
   {path:"rolemanagerlist" , component: RolemanagerlistComponent},
   {path:"groupinventorylist" , component: GroupInventoryListComponent},
   {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent},
+  {path:"inventorydetails", component: InventoryMoreComponent},
   // {path:"customerList", component: CustomerListComponent}
 ];
 
@@ -130,6 +132,7 @@ const routes: Routes = [
   RolemanagerlistComponent,
   GroupInventoryListComponent,
   ViewGroupTechnicianComponent,
+  InventoryMoreComponent
   // CustomerListComponent
   ],
   providers: [UserService, StorageService],

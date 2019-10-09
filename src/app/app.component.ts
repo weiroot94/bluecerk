@@ -31,7 +31,7 @@ export class AppComponent implements OnInit {
   : { theme: '#78a300' }
     }
   })
-    ngxZendeskWebwidgetService.activate();
+    // ngxZendeskWebwidgetService.activate();
   }
 
   ngOnInit() {

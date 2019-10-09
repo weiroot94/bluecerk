@@ -1,6 +1,11 @@
 <div class="content-heading">
+    <div class= "header_div">
+        <button class="custom-search"> 
+                <input class="form-control"  placeholder="Search">
+        </button>
+    </div>
     <!-- <div class= "header_div"> -->
-        <div class="row label-row">
+        <!-- <div class="row label-row">
             <div class="col-3">
                     <label>Search</label>
             </div>
@@ -18,8 +23,8 @@
             <div class="col-2">
             </div>
                 
-        </div>
-        <div class="row">
+        </div> -->
+        <!-- <div class="row">
             <div class="col-3">
                 <button class="custom-search inner-addon left-addon"> 
                         <input class="form-control "  [(ngModel)]="searchOpt.name" placeholder="Search here">
@@ -58,12 +63,7 @@
                     </label>
                 </div>
             </div> 
-            <div class="col-2">
-                <div>
-                    <button class="btn btn-success butttonNew" (click)="goToInventory()">New</button>
-                </div>
-            </div>
-        </div>
+        </div> -->
     <!-- </div> -->
 </div>
 <br/>
@@ -71,14 +71,9 @@
     <table class="table table-striped" [mfData]="inventoryName" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
           <tr>
-            <th style="width: 10%;text-align: center;" >
-                <mfDefaultSorter by="name">Image</mfDefaultSorter>
-            </th>
+              <th style="width: 5%;text-align: center;"></th>
             <th style="width: 10%;text-align: center;" >
                 <mfDefaultSorter by="name">Product Id</mfDefaultSorter>
-            </th>
-            <th style="width: 10%;text-align: center;" >
-                <mfDefaultSorter by="name">Name</mfDefaultSorter>
             </th>
             <th style="width:10%;text-align: center;" >
                 <mfDefaultSorter by="name">Brand</mfDefaultSorter>
@@ -86,32 +81,15 @@
             <th style="width:10%;text-align: center;" >
                 <mfDefaultSorter by="name">Count</mfDefaultSorter>
             </th>
-            <th style="width:10%;text-align: center;" >
-                <mfDefaultSorter by="name">All Count</mfDefaultSorter>
-            </th>
-            <th style="width:10%;text-align: center;" >
-                <mfDefaultSorter by="name">Type</mfDefaultSorter>
-            </th>
-            <th style="width:10%;text-align: center;" >
-                <mfDefaultSorter by="name">Shelf Code </mfDefaultSorter>
-            </th>
-            <th style="width:10%;text-align: center;" >
-                <mfDefaultSorter by="name">Main Supplie</mfDefaultSorter>
-            </th>
 
           </tr>
       </thead> 
       <tbody>
           <tr  class="line-hover"  *ngFor="let i of data" > 
-               <td style=" text-align: center;"><img style="width: 25%"src="assets/img/tool.jpg" ></td>
+              <td  style=" text-align: center;"><span class="fa fa-info-circle"  aria-hidden="true" tooltip="More Info" (click)="goToMore()" ></span></td>
                <td style=" text-align: center;">2353</td>
-               <td style="text-align: center;">Test</td>
                <td style="text-align: center;">Brand 1</td>
                <td style="text-align: center;">1</td>
-               <td style="text-align: center;">12</td>
-               <td style="text-align: center;">test</td>
-               <td style="text-align: center;">122</td>
-               <td style="text-align: center;">TimeStock</td>
           </tr>
       </tbody>
       <tfoot>

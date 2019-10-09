@@ -1,8 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 
 @Injectable()
 export class UserService {
-
+    navchange: EventEmitter<any> = new EventEmitter();
     private email = '';
     private id = '';
     private userType = '';
@@ -162,5 +162,13 @@ export class UserService {
     getUserData(key) {
         return localStorage.getItem(key);
     
+    }
+
+
+    emitNavChangeEvent(number) {
+        this.navchange.emit(number);
+    }
+    getNavChangeEmitter() {
+        return this.navchange;
     }
 }

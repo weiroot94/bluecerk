@@ -88,11 +88,14 @@ Inventory(){
     };
     this.mdToast.pop(toast);
 }
+  goToMore(){
+    this.router.navigate(["/main/inventorydetails"]);
+  }
 }
 
   // refreshInfo() {
   //   let params = {
-  //     UserId: this.userInfo.getUserInfo('id'),
+  //     UserId: this.userInfo.getUserInfo('id'),      
   //     Token: this.userInfo.getUserInfo('token'),
   //   };
   //   let url = EnvVariables.SERVER_ADDR + EnvVariables.GROUP_LIST;

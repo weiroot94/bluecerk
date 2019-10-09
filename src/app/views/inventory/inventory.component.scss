@@ -16,9 +16,24 @@
     font-size: 17px;
 }
 .custom-search{  
-    width: 95%;
+    width: 30%;
     background: none !important;
     border: none !important;
+  }
+  .header_div{
+    text-align: center;
+  }
+  .table{
+    th{
+      text-align: center;
+    }
+    td{
+      text-align: center;
+    }
+    span{
+      font-size: 20px;
+      color: brown;
+    }
   }
 .label-row{
     margin-left: 1px;

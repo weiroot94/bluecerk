@@ -1,4 +1,4 @@
-import { Component, OnDestroy, Inject } from '@angular/core';
+import { Component, OnDestroy, Inject ,ViewChild, ElementRef, OnInit} from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import {
   navItems, navTech, navItemsTechManager, navItemsGym, navItemsManufacture, navItemsOfficeAdmin, MenuSubscriber, Menutechnician, MenuGlobalAdmin,/*, navMainItems*/
@@ -12,12 +12,15 @@ import { EnvVariables } from '../../service/env-variables';
 import { Http } from '@angular/http';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster'; import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
   styleUrls: ['./default-layout.component.scss'],
 })
-export class DefaultLayoutComponent implements OnDestroy {
+export class DefaultLayoutComponent implements OnDestroy{
+  
+  @ViewChild('productImg') productImg: ElementRef;
   public navItems: any;
   public sidebarMinimized = true;
   private changes: MutationObserver;
@@ -35,17 +38,29 @@ export class DefaultLayoutComponent implements OnDestroy {
   //new api
   userdata: any;
   role: any;
-  constructor(private location: Location, public router: Router, private storage: StorageService, public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
+  imageUrl:any;
+  imagestored:any;
+  fileContainer: any = null;
+  subscription: any;
+  
+  public firstName = '';
+  public lastName = '';
+  constructor(private location: Location, public router: Router, private storage: StorageService,public apiProvider: ApiProvider,public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
 
     this.password = user.getUserInfo('password');
     this.passwordC = user.getUserInfo('password');
     this.confirmPassword = user.getUserInfo('password');
-
-    //new api
-
-    this.userdata = JSON.parse(this.user.getUserData('userInfo'));
+    this.userdata = JSON.parse(user.getUserData('userInfo'));
+    this.imageUrl = this.userdata['profile']['imageUrl'];
+    console.log("image",this.imageUrl)
     this.role = this.userdata['permissions']['role'];
+
+    this.subscription = this.user.getNavChangeEmitter()
+      .subscribe(item => {
+        console.log(item);
+      });
+  
     // if(this.user.getUserInfo('type')== 1)
     // {
     //   this.navItems= navItemsTechManager;
@@ -92,6 +107,10 @@ export class DefaultLayoutComponent implements OnDestroy {
     });
   }
 
+  receiveNotification(notification: any) {
+   console.log("imageeeee")
+  }
+  
   logOut() {
     Swal.fire({
       title: '<strong>Log Out</strong>',
@@ -174,4 +193,6 @@ export class DefaultLayoutComponent implements OnDestroy {
   goBack() {
     this.location.back();
   }
+  
+
 }
