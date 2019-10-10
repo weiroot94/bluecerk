@@ -47,7 +47,6 @@ export class DefaultLayoutComponent implements OnDestroy{
   public lastName = '';
   constructor(private location: Location, public router: Router, private storage: StorageService,public apiProvider: ApiProvider,public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
-
     this.password = user.getUserInfo('password');
     this.passwordC = user.getUserInfo('password');
     this.confirmPassword = user.getUserInfo('password');
@@ -56,6 +55,17 @@ export class DefaultLayoutComponent implements OnDestroy{
     console.log("image",this.imageUrl)
     this.role = this.userdata['permissions']['role'];
 
+   // this.imagestored = this.user.getImgUrl() ? this.user.getImgUrl() : this.imageUrl;
+
+    if( this.user.profilePicture != undefined){
+
+      this.user.profilePicture.subscribe(result => { 
+        console.log("I am called");
+        this.userdata = JSON.parse(user.getUserData('userInfo'));
+        this.imageUrl = this.userdata['profile']['imageUrl'];
+      })
+    }
+ 
     this.subscription = this.user.getNavChangeEmitter()
       .subscribe(item => {
         console.log(item);
@@ -105,10 +115,6 @@ export class DefaultLayoutComponent implements OnDestroy{
       attributes: true,
       attributeFilter: ['class']
     });
-  }
-
-  receiveNotification(notification: any) {
-   console.log("imageeeee")
   }
   
   logOut() {

@@ -1,4 +1,6 @@
 import { Injectable, EventEmitter } from '@angular/core';
+import { Subject  } from 'rxjs/Subject';
+import { Observable  } from 'rxjs/Observable';
 
 @Injectable()
 export class UserService {
@@ -10,7 +12,7 @@ export class UserService {
     private stripeAccountId = '';
     info = {};
     user = {};
-
+    globalVar='';
     constructor() {
         this.loadUserInfo();
     }
@@ -171,4 +173,15 @@ export class UserService {
     getNavChangeEmitter() {
         return this.navchange;
     }
+
+    private profilePictureSource = new Subject<any>();
+
+    profilePicture = this.profilePictureSource.asObservable();
+
+    updateProfilePicture() {
+        console.log("USERTS")
+        this.profilePictureSource.next();
+    }
+
+
 }

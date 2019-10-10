@@ -37,10 +37,12 @@
 
     <div>
         <!-- <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" (click)="goToProfile()" /> -->
-        <img #productImg  src="{{imageUrl}}"  style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
+        <img #defaultImg  src="{{imageUrl}}"  style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
     </div>
     
 </app-header>
+
+<!-- <app-profile (notify)="receiveNotification($event)"></app-profile> -->
 
 <div class="app-body">
   <app-sidebar [fixed]="true" [display]="'lg'">

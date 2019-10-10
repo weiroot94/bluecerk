@@ -23,6 +23,7 @@ import { SharedModule } from '../../shared/shared.module';
     BsDropdownModule,
     ButtonsModule.forRoot()
   ],
-  declarations: [ ProfileComponent ]
+  declarations: [ ProfileComponent ],
+  exports: [ProfileComponent],
 })
 export class ProfileModule { }
