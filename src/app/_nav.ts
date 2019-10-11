@@ -509,7 +509,7 @@ export const navTech: NavData[] = [
     icon: "icon-list"
   },
   {
-    name: "Schedule",
+    name: "Schedule/Jobs",
     url: "/visitlist",
      icon: "fa fa-calendar"
 },
@@ -668,8 +668,8 @@ export const MenuSubscriber: NavData[] = [
     icon: "icon-list"
   },
   {
-    name: "Schedule",
-    url: "/visitlist",
+    name: "Schedule/Jobs",
+    url: "/schedule",
      icon: "fa fa-calendar"
   },
 
@@ -729,8 +729,8 @@ export const Menutechnician:NavData[] =[
   },
   //new api
   {
-    name: "Schedule",
-    url: "/visitlist",
+    name: "Schedule/Jobs",
+    url: "/schedule",
      icon: "fa fa-calendar"
 },
   {
@@ -812,8 +812,8 @@ export const MenuGlobalAdmin:NavData[] =[
 },
 //new api
 {
-  name: "Schedule",
-  url: "/visitlist",
+  name: "Schedule/Jobs",
+  url: "/schedule",
    icon: "fa fa-calendar"
 },
 {

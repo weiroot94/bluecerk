@@ -12,7 +12,6 @@ export class UserService {
     private stripeAccountId = '';
     info = {};
     user = {};
-    globalVar='';
     constructor() {
         this.loadUserInfo();
     }
@@ -165,23 +164,10 @@ export class UserService {
         return localStorage.getItem(key);
     
     }
-
-
-    emitNavChangeEvent(number) {
-        this.navchange.emit(number);
-    }
-    getNavChangeEmitter() {
-        return this.navchange;
-    }
-
     private profilePictureSource = new Subject<any>();
-
     profilePicture = this.profilePictureSource.asObservable();
-
     updateProfilePicture() {
         console.log("USERTS")
         this.profilePictureSource.next();
     }
-
-
 }

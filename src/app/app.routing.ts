@@ -116,7 +116,7 @@ export const routes: Routes = [
       },
 
       {
-        path: 'visitlist',
+        path: 'schedule',
         loadChildren: './views/visit-list/visit-list.module#VisitListModule'
       },
       

@@ -4,18 +4,6 @@
     [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo'}"
     [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo'}"
     [sidebarToggler]="'lg'">
-    <!-- <ul class="nav navbar-nav d-md-down-none">
-      <li class="nav-item px-3">
-        <a class="nav-link" href="#">Dashboard</a>
-      </li>
-      <li class="nav-item px-3">
-        <a class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
-      </li> -->
-      <!-- <li class="nav-item px-3">
-        <a class="nav-link" href="javascript:void(0);" (click)="logOut()">Logout</a>
-      </li>
-    
-    </ul> -->
     <div class="search-container">
       <form action="/action_page.php">
         <input type="text" placeholder="Search.." name="search">
@@ -34,24 +22,17 @@
         <li role="menuitem" class="custommenu"><a class="nav-link" href="javascript:void(0);" (click)="logOut()"><i class="fa fa-lock"></i> Logout</a></li>
       </ul> 
     </div> 
-
     <div>
-        <!-- <img src="assets/img/user.png" style="width: 33px;margin-right: 20px;" (click)="goToProfile()" /> -->
         <img #defaultImg  src="{{imageUrl}}"  style="width: 33px;margin-right: 20px;" (click)="goToProfile()" />
     </div>
-    
 </app-header>
-
-<!-- <app-profile (notify)="receiveNotification($event)"></app-profile> -->
 
 <div class="app-body">
   <app-sidebar [fixed]="true" [display]="'lg'">
     <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;"></app-sidebar-nav>
     <app-sidebar-minimizer></app-sidebar-minimizer>
   </app-sidebar>
-  <!-- Main content -->
   <main class="main">
-   <!-- Breadcrumb -->
     <cui-breadcrumb  style="font-size: 17px;">
       <button mat-button  style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;" (click)="goBack()" >Back</button>
     </cui-breadcrumb>
@@ -61,11 +42,7 @@
     </div>
   </main>
   <app-aside [fixed]="true" [display]="false"></app-aside>
-</div>   
-<!-- <app-footer>
-  <span><a href="https://coreui.io/pro/angular/">CoreUI Pro</a> &copy; 2018 creativeLabs.</span>
-  <span class="ml-auto">Powered by <a href="https://coreui.io/pro/angular">CoreUI Pro for Angular</a></span>
-</app-footer> -->
+</div>
 <app-footer>
   <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
   <span class="ml-auto" style="text-align: center">Phone:512-846-6035 </span>
