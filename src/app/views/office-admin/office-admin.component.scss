@@ -53,3 +53,12 @@ modal-body{
     display: inline-block; 
     width: 100%;
 }
+.del-icon {
+    color: rgb(146, 88, 88);
+    cursor: pointer;
+    font-size: 20px;
+
+    &:hover {
+        color: rgb(241, 179, 179);
+    }
+}

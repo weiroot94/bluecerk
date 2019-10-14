@@ -46,8 +46,8 @@
                 <td></td>
                 <td>{{idx + 1}}</td>
                 <td><img style="width: 25%"src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
-                <td  style="width: 40px;" >{{item.type}}</td>
-                <td>{{item.brand}}</td>
+                <td  style="width: 40px;" >{{item.type.title}}</td>
+                <td>{{item.brand.title}}</td>
                 <td>{{item.info.model}}</td>
                 <td>{{item.info.serialNumber}}</td>
             </tr>

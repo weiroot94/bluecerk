@@ -18,7 +18,7 @@
     <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <!-- <th style="width: 5%"></th> -->
+                <th style="width: 5%"></th>
                 <th style="width: 5%;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -36,7 +36,7 @@
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
                 <!-- <td class="text-right"><span *ngIf=" isAdmin == -1 ? true: false" class="cui-account-logout"  style="font-size: 17px;"  aria-hidden="true" [tooltip]="item.status==1 ? ' Make Active Technician':'Make Inactive Technician'" (click)="onDelete(item)"></span></td> -->
-                <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" title="Delete Technician"></span></td> -->
+                <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete Technician"></span></td>
                 <td>{{idx + 1}}</td>
                 <td>{{item.profile.displayName}}</td>
                 <td>{{item.auth.email}}</td>

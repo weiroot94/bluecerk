@@ -20,7 +20,15 @@
 .custom-size{
     font-size: 17px;
 }
+.del-icon {
+  color: rgb(146, 88, 88);
+  cursor: pointer;
+  font-size: 20px;
 
+  &:hover {
+      color: rgb(241, 179, 179);
+  }
+}
 .header_div{
     text-align: center;
     .custom-search{

@@ -178,4 +178,19 @@ export class ManagerComponent {
         // Do Search function..
         this.managerList = this.filterSearch();
     }
+    onDelete(item){
+        console.log("item",item)
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
+        let params = {
+            employeeId :item._id
+        }
+        this.apiProvider.deleteEmployee(params).subscribe(response =>{
+            console.log("delete",response)
+            if(response['status'] == '1')
+            {
+                this.toast(response['message'], "success");
+                this.getManager();
+            }
+        })
+    }
 }

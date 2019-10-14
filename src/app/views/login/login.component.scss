@@ -12,7 +12,7 @@
 }
 .btn-success {
     font-size: 16px;
-    background-color: #1e2957;
+    background-color: #23bf29;
     opacity: 0.8;
     border-color: white;
 }
@@ -37,3 +37,112 @@
 .custom-height{
     height: calc(100vh - 22px) !important;
 }
+
+
+
+
+/// access css
+.job-status {
+    border: 2px solid;
+    padding: 2px;
+    border-radius: 2px;
+}
+
+.line-hover {
+    cursor: pointer;
+}
+
+.line-hover:hover {
+    background: #fdffe0;
+}
+
+
+.control-caption {
+    padding: 5px;
+    font-size: 14px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.fileUpload {
+    position: relative;
+    overflow: hidden;
+    margin: 10px;
+}
+.fileUpload input.upload {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    cursor: pointer;
+    opacity: 0;
+    filter: alpha(opacity=0);
+}
+
+.section-header {
+    margin-bottom: 25px;
+    padding-bottom: 0px;
+    height: auto;
+    position: relative;
+}
+
+.mt-xll {
+    padding: 20px 30px;
+}
+
+.text-center {
+    text-align: center;
+}
+.row {
+    width: 100%;
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.text-bottom {
+    margin-bottom: 10px;
+}
+
+.mt-xl {
+    margin-top: 60px !important;
+}
+
+.mt-xl-1 {
+    margin-top: -40px !important;
+}
+
+.selected {
+    background: rgb(217, 239, 255) !important;
+}
+
+
+
+.Reg
+{
+    //margin-top: 10%;
+}
+.custom_tab{
+    background: transparent;
+    border: none;
+}
+
+.custom-btns{
+    text-align: center;
+}
+
+.custom-btns button{
+    width:100%;
+}
+
+.custom-btns a{
+    color: #fff;
+}
+.custom_card{
+    border: none;
+}
+
+
+
+////////////////////////////////////////////////////////////////////////////
