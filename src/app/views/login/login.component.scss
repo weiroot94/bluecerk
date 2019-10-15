@@ -9,6 +9,7 @@
     text-align: right;
     font-weight: bold;
     color: red;
+    background-color: transparent;
 }
 .btn-success {
     font-size: 16px;
@@ -146,3 +147,23 @@
 
 
 ////////////////////////////////////////////////////////////////////////////
+.content-heading{
+    height: 80px;
+    div{
+        text-align: center;
+    }
+    .btn{
+        float: right;
+    }
+}
+.middle-form{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.custom_row{
+    height: 100%;
+    .signin_col{
+        background-color: #5d9cec;
+    }
+}

@@ -68,7 +68,9 @@ export class DefaultLayoutComponent implements OnDestroy {
       cancelButtonAriaLabel: 'No',
     }).then((result) => {
       if (result.value) {
-        this.user.clearUserInfo();
+        //this.user.clearUserInfo();
+        //this.user.setUserdata('userInfo',null);
+        localStorage.removeItem('userInfo')
         //this.location.replaceState('/');
         this.router.navigate(['/login']);
       }

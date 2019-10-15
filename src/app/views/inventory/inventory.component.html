@@ -1,189 +1,37 @@
-<div class="content-heading">
-    <div class= "header_div">
-        <button class="custom-search"> 
-                <input class="form-control"  placeholder="Search">
-        </button>
-    </div>
-    <!-- <div class= "header_div"> -->
-        <!-- <div class="row label-row">
-            <div class="col-3">
-                    <label>Search</label>
-            </div>
-            <div class="col-2">
-                    <label>Store</label>
-            </div>
-            <div class="col-2">
-                    <label>Supillars</label>
-            </div>
-            <div class="col-2">
-                    <label>Product Type</label>
-            </div>
-            <div class="col-1">
-            </div>
-            <div class="col-2">
-            </div>
-                
-        </div> -->
-        <!-- <div class="row">
-            <div class="col-3">
-                <button class="custom-search inner-addon left-addon"> 
-                        <input class="form-control "  [(ngModel)]="searchOpt.name" placeholder="Search here">
-                        <span class="fa fa-search form-control-feedback" style="margin-right: 10px"></span>
-                </button>
-            </div>
-            <div class="col-2">
-                <div>
-                    <input class="form-control" type="text" list="dynmicUserIds" id="autocomplete" placeholder="Select here">
-                    <datalist id="dynmicUserIds">
-                        <option>test</option>
-                    </datalist>
-                </div>
-            </div>   
-            <div class="col-2">
-                <div>
-                    <input class="form-control" type="text" list="dynmicUserIds" id="autocomplete" placeholder="Select here">
-                    <datalist id="dynmicUserIds">
-                        <option>test</option>
-                    </datalist>
-                </div>
-            </div>  
-            <div class="col-2">
-                <div>
-                    <input class="form-control" type="text" list="dynmicUserIds" id="autocomplete" placeholder="Select here">
-                    <datalist id="dynmicUserIds">
-                        <option>test</option>
-                    </datalist>
-                </div>
-            </div>  
-            <div class="col-1">
-                <div class="checkbox c-checkbox " >
-                    <label>
-                        <input type="checkbox" value="" />
-                        <span >InActive</span>
-                    </label>
-                </div>
-            </div> 
-        </div> -->
-    <!-- </div> -->
-</div>
-<br/>
 <div class="panel panel-default custom-size">
-    <table class="table table-striped" [mfData]="inventoryName" #mf="mfDataTable" [mfRowsOnPage]="10">
-      <thead>
-          <tr>
-              <th style="width: 5%;text-align: center;"></th>
-            <th style="width: 10%;text-align: center;" >
-                <mfDefaultSorter by="name">Product Id</mfDefaultSorter>
-            </th>
-            <th style="width:10%;text-align: center;" >
-                <mfDefaultSorter by="name">Brand</mfDefaultSorter>
-            </th>
-            <th style="width:10%;text-align: center;" >
-                <mfDefaultSorter by="name">Count</mfDefaultSorter>
-            </th>
-
-          </tr>
-      </thead> 
-      <tbody>
-          <tr  class="line-hover"  *ngFor="let i of data" > 
-              <td  style=" text-align: center;"><span class="fa fa-info-circle"  aria-hidden="true" tooltip="More Info" (click)="goToMore()" ></span></td>
-               <td style=" text-align: center;">2353</td>
-               <td style="text-align: center;">Brand 1</td>
-               <td style="text-align: center;">1</td>
-          </tr>
-      </tbody>
-      <tfoot>
-          <tr>
-            <td colspan="5">
-                <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
-            </td>
-          </tr>
-      </tfoot>
-    </table>
-
-</div>
-<modal #inventDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header class="modelHeader">         
-        <div class="modal-header" class="text-center">
-            <h2 style="margin-top: 20px;">Inventory</h2>
-        </div>
-    </modal-header>
-
-    <!-- new api -->
-    <modal-body style="text-align:center;">
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">nfcTag</div>
-                <div>
-                    <input type="text"class="form-control" [(ngModel)]="nfcTags">
-                </div>
-            </div>
-        </div>
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Qr code</div>
-                <div>
-                    <input type="text"class="form-control" [(ngModel)]="qrCodes">
-                </div>
-            </div>
-        </div>
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Date and Time</div>
-                <div>
-                    <input type="datetime-local"class="form-control" [(ngModel)]="dateTime">
-                </div>
-            </div>
-        </div>
-    </modal-body>
-    <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmInventory()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelInventory()">Cancel</button>
-    </modal-footer>
-</modal>
-
-
-
-
-
-
-
-
-
-
-<!-- <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div>
-            <div class="row" >
-            <div class="col-2" style="text-align: center">
-                <div class="control-caption">Select Group</div>
-            </div>
-                <div class="col-4">
-                <input class="form-control" type="text"   [(ngModel)]="groupname"  (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete">
-                </div>
-            </div>
-        </div>
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipData?.length}}</strong> </div>
+        <br/>
     </div>
-
-    <table class="table table-striped" [mfData]="inventoryName" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="equipData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
-          <tr>
-            <th style="width: 20%;text-align: center;" >
-                <mfDefaultSorter by="name">Model</mfDefaultSorter>
-            </th>
-            <th style="width: 20%;text-align: center;" >
-                <mfDefaultSorter by="name">Type</mfDefaultSorter>
-            </th>
-            <th style="width: 20%;text-align: center;" >
-                <mfDefaultSorter by="name">Group</mfDefaultSorter>
-            </th>
-          </tr>
+            <tr>
+                <th  style="width: 5%;text-align: center;">No </th>
+                <th style="width: 20%;text-align: center;" >
+                    <mfDefaultSorter by="name">Image</mfDefaultSorter>
+                </th>
+                <th style="width: 10%;text-align: center;" >
+                    <mfDefaultSorter by="name">Brand</mfDefaultSorter>
+                </th>
+                <th style="width: 10%;text-align: center;" >
+                    <mfDefaultSorter by="name">Type</mfDefaultSorter>
+                </th>
+                <th style="width: 10%;text-align: center;" >
+                    <mfDefaultSorter by="name">Model</mfDefaultSorter>
+                </th>
+                <th style="width: 10%;text-align: center;" >
+                    <mfDefaultSorter by="name">Serial</mfDefaultSorter>
+                </th>
+            </tr>
       </thead> 
       <tbody>
-          <tr  class="line-hover"  *ngFor="let item of inventoryName " > 
-               <td style=" text-align: center;">{{item.name}}</td>
-               <td style=" text-align: center;">{{item.type}}</td>
-               <td style="text-align: center;">{{item.group}}</td>
+          <tr  class="line-hover" *ngFor="let item of mf.data; let idx=index;"> 
+                <td style=" text-align: center;">{{idx + 1}}</td>
+                <td  style=" text-align: center;"><img style="width: 25%"src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
+                <td  style=" text-align: center;">{{item.brand?.title}}</td>
+                <td  style="width: 40px; text-align: center;" >{{item.type?.title}}</td>
+                <td  style=" text-align: center;">{{item.info.model}}</td>
+                <td  style=" text-align: center;">{{item.info.serialNumber}}</td>
           </tr>
       </tbody>
       <tfoot>
@@ -194,4 +42,4 @@
           </tr>
       </tfoot>
     </table>
-</div> -->
+</div>

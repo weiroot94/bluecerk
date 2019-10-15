@@ -17,7 +17,7 @@
     <table class="table table-striped" [mfData]="managerList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th style="width: 5%;"></th>
+                <!-- <th style="width: 5%;"></th> -->
                 <th style="width: 5%;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -31,7 +31,7 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete Manager"></span></td>
+                <!-- <td ><span class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete Manager"></span></td> -->
                 <td >{{idx + 1}}</td>
                 <td>{{item.profile.displayName}}</td>
                 <td>{{item.auth.email}}</td>

@@ -18,7 +18,7 @@ import {ngxZendeskWebwidgetModule, ngxZendeskWebwidgetConfig,ngxZendeskWebwidget
 })
 export class AppComponent implements OnInit {
  
-  constructor(private router: Router,private ngxZendeskWebwidgetService: ngxZendeskWebwidgetService) { 
+  constructor(private router: Router,private ngxZendeskWebwidgetService: ngxZendeskWebwidgetService, private user:UserService) { 
     ngxZendeskWebwidgetService.identify({
       name: 'Tester',
       email: 'websitedesignanddeveloper@gmail.com'
@@ -35,6 +35,16 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
+
+    console.log("APP COMPONENT");
+
+    var isStored = this.user.getUserData('userInfo'); //this.user.getUserData('userInfo')
+    console.log(isStored);
+    if(isStored){
+      this.router.navigate(['/dashboard']);
+    }
+
+
     this.router.events.subscribe((evt) => {
       if (!(evt instanceof NavigationEnd)) {
         return;
