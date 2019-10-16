@@ -4,6 +4,7 @@ import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import dragula from 'dragula';
+import { routes } from '../../app.routing';
 @Component({
   templateUrl: 'dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
@@ -12,6 +13,7 @@ import dragula from 'dragula';
 export class DashboardComponent {
   isadmin: any;
   dashboard = [];
+
   items = [
     { name: "Group", link: "Group Link", href: "/group", i: "fa fa-users" },
     { name: "Technicians", link: "Technician List Link", href: "/tech", i: " fa fa-user" },
@@ -36,21 +38,34 @@ export class DashboardComponent {
   ]
 
   hovered: boolean;
+  userdata: any;
+  role: any;
+  constructor(private dragulaService: DragulaService, private user: UserService,public router:Router) {
+    // this.isadmin = this.user.getUserInfo('type')
+    // if (this.user.getUserInfo('email') == 'officeadmin@gmail.com') {
+    //   this.dashboard = this.adminitems;
 
-  constructor(private dragulaService: DragulaService, private user: UserService) {
-    this.isadmin = this.user.getUserInfo('type')
-    if (this.user.getUserInfo('email') == 'officeadmin@gmail.com') {
-      this.dashboard = this.adminitems;
+    // } else {
+    //   this.dashboard = this.items;
+    // }
 
-    } else {
+    // this.dragulaService.drop.subscribe(value => {
+
+    // });
+    this.userdata = JSON.parse(user.getUserData('userInfo'));
+    this.role = this.userdata['permissions']['role'];
+    console.log("role",this.role)
+    if (this.role == 3){
       this.dashboard = this.items;
+      console.log("dashboard items",this.dashboard)
+    }else if (this.role == 0 || this.role == 1 || this.role == 2){
+      this.dashboard = this.adminitems;
     }
 
-    this.dragulaService.drop.subscribe(value => {
-
-    });
   }
   navigate(url) {
-    window.location.href = url;
+    //window.location.href = url;
+    this.router.navigate([url]);
+    console.log("urlll222",url)
   }
 }

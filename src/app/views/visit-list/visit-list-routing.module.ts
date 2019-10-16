@@ -7,7 +7,7 @@ const routes: Routes = [
     path: '',
     component: VisitListComponent,
     data: {
-      title: 'Schedule Job'
+      title: 'Schedule/Jobs'
     }
   }
 ];

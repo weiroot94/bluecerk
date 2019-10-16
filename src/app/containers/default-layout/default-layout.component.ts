@@ -69,7 +69,6 @@ export class DefaultLayoutComponent implements OnDestroy {
     }).then((result) => {
       if (result.value) {
         //this.user.clearUserInfo();
-        //this.user.setUserdata('userInfo',null);
         localStorage.removeItem('userInfo')
         //this.location.replaceState('/');
         this.router.navigate(['/login']);

@@ -1,5 +1,5 @@
 <div class="content-heading">
-    <button class="btn btn-success" style="float: right;" (click)=" goToVisitList()">Add Schedule Job</button>
+    <button class="btn btn-success" style="float: right;" (click)=" goToVisitList()">New Job</button>
     <br/>
 </div>
 <br/>
@@ -15,7 +15,7 @@
                     <!-- <mfDefaultSorter by="View">View</mfDefaultSorter> -->
                 </th>
                 <th style="width: 10%;" ></th>
-                <th style="width: 15%;" >
+                <th style="width: 5%;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
                 <th style="width: 20% ;">
@@ -24,12 +24,21 @@
                 <th style="width: 20%;">
                     <mfDefaultSorter by="Customer">Customer</mfDefaultSorter> 
                 </th>
-                <th style="width: 20%;">
+                <th style="width: 10%;">
                     <mfDefaultSorter by="Type">Type</mfDefaultSorter>
                 </th>
-                <th style="width: 10%;">
-                    <mfDefaultSorter by="Date">Date and Time</mfDefaultSorter>
+                <th style="width: 20%;">
+                    <mfDefaultSorter by="Date">Date</mfDefaultSorter>
                 </th>
+                <th style="width: 20%;">
+                    <mfDefaultSorter by="Date">Schedule Time</mfDefaultSorter>
+                </th>
+                <th style="width: 20%;">
+                    <mfDefaultSorter by="Date">Actual Time</mfDefaultSorter>
+                </th>
+                <!-- <th style="width: 10%;">
+                    <mfDefaultSorter by="Date">Date and Time</mfDefaultSorter>
+                </th> -->
             </tr>
         </thead>
         <tbody >
@@ -37,14 +46,14 @@
                 <td ><span class="cui-file" tooltip="View Report"  aria-hidden="true" (click)="showReport(item)" ></span> </td>
                 <td ><span class="edit-icon fa fa-edit" (click)="onEditJob(item)" tooltip="Edit Job"></span></td>   
                 <td >{{idx + 1}}</td>
-                <!-- <td style="text-align: center;">{{item.technician.profile.displayName}}</td>
-                <td style="text-align: center;">{{item.customer.info.name}}</td>
-                <td style="text-align: center;">{{item.type.title}}</td>
-                <td  style="text-align: center;">{{formatDate(item.dateTime)}}</td> -->
                 <td>{{item.technician.profile.displayName}}</td>
                 <td>{{item.customer.info.name}}</td>
-                <td>{{item.type}}</td>
+                <td>{{item.type.title}}</td>
                 <td>{{formatDate(item.dateTime)}}</td>
+                <td>{{ formatTime(item.dateTime)}}</td>
+                <td *ngIf="item.status==0">--</td>
+                <td *ngIf="item.status==1">Started</td>
+                <td *ngIf="item.status==2">Finished</td>
             </tr>
         </tbody>
         <tfoot>
@@ -110,6 +119,7 @@
                 </div>
             </div>
         </div>
+        
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmVisitor()">OK</button>
@@ -120,7 +130,7 @@
 <modal #updatejobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
-            <h2>Schedule Job</h2>
+            <h2>Update Scheduled Job</h2>
         </div>
     </modal-header>
 
@@ -128,16 +138,17 @@
     <modal-body>
         <div class="row">
             <div class="col-12" >
-                <div class="control-caption">Select Job </div>
+                <div class="control-caption">Selected Job </div>
                 <div>
-                    <input class="form-control" type="text" [(ngModel)]="jobId"  (keyup)="addjob($event)" list="dynmicjobIds" id="autocomplete" (change)="selectJob(jobId)">
+                        <input class="form-control" type="text"  [(ngModel)]="job_Id" list="dynmicjobIds" id="autocomplete" [readonly]="!editable">
+                    <!-- <input class="form-control" type="text" [(ngModel)]="jobId"  (keyup)="addjob($event)" list="dynmicjobIds" id="autocomplete" (change)="selectJob(jobId)">
                         <datalist id="dynmicjobIds">
                             <option *ngFor="let k of jobData" [value]="k._id"></option>
-                        </datalist>
+                        </datalist> -->
                 </div>
             </div>
         </div>
-        <div class="row">         
+        <!-- <div class="row">         
             <div class="col-12" >
                 <div class="control-caption">Status </div>
                 <div >
@@ -147,7 +158,29 @@
                         </datalist>
                 </div>
             </div>
-        </div>
+        </div> -->
+        <div class="row">
+                <div class="col-md-12">
+                    <div  class="control-caption">Status</div>
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend"></div>
+                        <select class="form-control" id="statusName" [(ngModel)]="status" (change)="selectStatus(status)">
+                                <option *ngFor="let status of statusName "  [value]="status.name">{{status.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        <!-- <div class="row">         
+                <div class="col-12" >
+                    <div class="control-caption">Status </div>
+                    <div >
+                        <input class="form-control" type="text" [(ngModel)]="status"  (keyup)="addstatus($event)" list="dynmicstatus" id="autocomplete"(change)="selectStatus(status)">
+                            <datalist id="dynmicstatus">
+                                <option *ngFor="let status of statusName "  [value]="status.name"></option>
+                            </datalist>
+                    </div>
+                </div>
+            </div> -->
 
         <div class="row">         
             <div class="col-12" >

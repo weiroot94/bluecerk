@@ -217,15 +217,35 @@ export class ApiProvider {
         };
         return this.http.post(this.Base_URL+"/getJobTypes",null,options)
     }
-    createJob(param){
+    createJob(params){
+    //     let headers = new HttpHeaders({
+    //         // 'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8',
+    //         'Content-Type':'application/json',
+    //         "Authorization":this.apitoken
+    //     })
+    //     let options ={
+    //         headers:headers
+    //     };
+        
+    //     return this.http.post(this.Base_URL+"/createJob",param,options)
+    // }
         let headers = new HttpHeaders({
-            // 'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8',
-            'Content-Type':'application/json',
+            'Content-Type':'application/x-www-form-urlencoded',//'application/json',
             "Authorization":this.apitoken
         })
-        let options ={
+        let options = {
             headers:headers
         };
+
+        let param = new HttpParams({
+            fromObject:{
+                dateTime :params.dateTime,
+                technicianId: params.technicianId,
+                customerId :params.customerId,
+                jobTypeId: params.jobTypeId,
+            }
+        });    
+
         return this.http.post(this.Base_URL+"/createJob",param,options)
     }
     getJob(){

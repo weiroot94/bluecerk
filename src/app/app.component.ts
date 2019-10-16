@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd,CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot  } from '@angular/router';
 import { UserService} from './shared/users/user.service';
 import { StorageService } from './shared/storage/storage.service';
 import { ColorsService } from '../app/shared/colors/colors.service';
@@ -33,9 +33,22 @@ export class AppComponent implements OnInit {
   })
     // ngxZendeskWebwidgetService.activate();
   }
+//   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    
+//     var saveData =this.user.getUserData('userInfo')
+//     var token =this.user.getUserData('token')
+//     if (saveData ) {
+//         // logged in so return true
+//         return true;
+//     }
 
+//     // not logged in so redirect to login page with the return url
+//     this.router.navigate(['/dashboard'], { queryParams: { returnUrl: state.url }});
+//     console.log("returnUrl: state.url",)
+//     return false;
+// }
   ngOnInit() {
-
+   
     console.log("APP COMPONENT");
 
     var isStored = this.user.getUserData('userInfo'); //this.user.getUserData('userInfo')

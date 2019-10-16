@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ToasterService} from 'angular2-toaster';
 import { FormGroup} from '@angular/forms';
 import { Location } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-billing',
@@ -17,12 +18,13 @@ export class BillingComponent implements OnInit {
     {name :"Billing Methods",href: "/main/billingmethod" ,i:"fa fa-money"},
     {name :"History",href: "/main/billinghistory", i:"cui-task"} ,
 ]
-  constructor(private location: Location,) { }
+  constructor(private location: Location,public router:Router) { }
 
   ngOnInit() {
   }
   navigate(url){
-    window.location.href=url;
+    // window.location.href=url;
+    this.router.navigate([url]);
    }
    goBack() {
     this.location.back();

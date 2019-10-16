@@ -142,6 +142,7 @@
 }
 .custom_card{
     border: none;
+   
 }
 
 
@@ -166,4 +167,18 @@
     .signin_col{
         background-color: #5d9cec;
     }
+}
+.signin_card{
+    height: 485px;
+   // width: 75%;
+}
+.password_div{  
+      margin-top: 9px;
+}
+.login_btn{
+    margin-top: 35px;
+}
+.card_div{
+    transform: translateX(50%);
+    width: 70%;
 }

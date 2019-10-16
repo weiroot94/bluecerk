@@ -2,47 +2,50 @@
 <div class="app-body">
     <main class="main d-flex align-items-center custom-height">
       <div class="row custom_row">
- <div class="col-4 signin_col">
-      <div class="container middle-form">
-          <div class="row Reg">
-          <div class="card p-4 custom_card">
-          <img class="block-center img-rounded" style="width: 75%; padding-top: 20px; margin: 0 auto;" src="assets/img/logo.jpg" alt="Image" />
-          <div class="card-body">
-            <form [formGroup]="valForm" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm.value)">
-              <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
-              <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                          <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+        <div class="col-6 signin_col">
+            <div class=" middle-form">
+              <div class="row Reg">
+                <!-- <div class="col-md-6 mx-auto"> -->
+                  <div class="card mx-4 card_div">
+                    <div class="cardp-4  custom_card signin_card">
+                      <img class="block-center img-rounded" style="width: 90%; padding-top: 20px; margin: 0 auto;" src="assets/img/logo.jpg" alt="Image" />
+                      <div class="card-body">
+                      <form [formGroup]="valForm" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm.value)">
+                        <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
+                        <div class="input-group mb-5">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                          </div>
+                          <input class="form-control" id="exampleInputEmail1" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                          <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field is required</span>
+                          <span class="text-danger" *ngIf="valForm.controls['email'].hasError('email') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field must be a valid email address</span>
+                        </div>
+                        <div class="input-group mb-5">
+                          <div class="input-group-prepend">
+                              <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                          </div>
+                          <input class="form-control" id="exampleInputPassword1" type="password" name="password" placeholder="Password" formControlName="password" required="" />
+                          <span class="text-danger" *ngIf="valForm.controls['password'].hasError('required') && (valForm.controls['password'].dirty || valForm.controls['password'].touched)">This field is required</span>
+                        </div>
+                        <div class="clearfix">
+                          <div class="checkbox c-checkbox pull-left mt0 ">
+                            <label>
+                              <input type="checkbox" value="" name="account_remember" formControlName='remember'/>
+                              <span class="fa fa-check"></span>Remember Me
+                            </label>
+                          </div>
+                          <div class="pull-right password_div"><a class="text-muted" [routerLink]="'/recover'">Forgot your password?</a>
+                          </div>
+                        </div>
+                        <button class="btn btn-block btn-primary mt-lg login_btn" >Login</button>
+                      </form>
                       </div>
-                      <input class="form-control" id="exampleInputEmail1" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                      <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field is required</span>
-                      <span class="text-danger" *ngIf="valForm.controls['email'].hasError('email') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field must be a valid email address</span>
-              </div>
-
-              <div class="input-group mb-3">
-                      <div class="input-group-prepend">
-                          <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                      </div>
-                      <input class="form-control" id="exampleInputPassword1" type="password" name="password" placeholder="Password" formControlName="password" required="" />
-                      <span class="text-danger" *ngIf="valForm.controls['password'].hasError('required') && (valForm.controls['password'].dirty || valForm.controls['password'].touched)">This field is required</span>
-              </div>
-
-              <div class="clearfix">
-                  <div class="checkbox c-checkbox pull-left mt0">
-                      <label>
-                          <input type="checkbox" value="" name="account_remember" formControlName='remember'/>
-                          <span class="fa fa-check"></span>Remember Me</label>
+                    <!-- </div> -->
                   </div>
-                  <div class="pull-right"><a class="text-muted" [routerLink]="'/recover'">Forgot your password?</a>
-                  </div>
+                </div>
               </div>
-              <button class="btn btn-block btn-primary mt-lg" >Login</button>
-            </form>
           </div>
-      </div>
-      </div>
-    </div>
- </div>
+        </div>
       <!-- <div class="container">
         <div style="margin-bottom: 40px;">
             <form [formGroup]="valForm" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm.value)">
@@ -78,8 +81,8 @@
         </div>
       </div> -->
  
-      <div class="col-8">
-        <div class="container middle-form">
+      <div class="col-6">
+        <div class=" middle-form">
             <div class="row Reg">
               <div class="col-md-6 mx-auto">
                   <div class="card mx-4 ">

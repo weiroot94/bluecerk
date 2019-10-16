@@ -16,13 +16,12 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import 'sweetalert2/src/sweetalert2.scss';
-
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss']
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit{
     officeAdminUser: any;
     officeAdminPassword: any;
     valForm: FormGroup;
@@ -140,6 +139,7 @@ export class LoginComponent implements OnInit {
             }
         }
     }
+  
 
     submitForm($ev, value: any) {
         $ev.preventDefault();
@@ -176,6 +176,7 @@ export class LoginComponent implements OnInit {
         this.route.params.forEach(params => {
             this.param = params['param'];
         });
+        
     }
 
     onGetAccess() {

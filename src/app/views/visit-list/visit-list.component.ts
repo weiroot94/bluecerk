@@ -57,6 +57,12 @@ export class VisitListComponent {
     id:any;
     comment:any;
     jobId:any;
+    statusName=[{name:"Pending",status:"0"},
+    {name:"Started",status:"1"},
+    {name:"Finished",status:"2"}]
+    statusTitle:any;
+    status_id:any;
+    editable:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -77,8 +83,9 @@ export class VisitListComponent {
         this.apiProvider.getJob().subscribe(response => {
             console.log("response", response);
             this.jobData = response['jobs'];
-            this.job_Id = this.jobData._id
-            console.log("job iddd",this.job_Id)
+            console.log("job Data",this.jobData)
+            // this.job_Id = this.jobData._id
+            // console.log("job iddd",this.job_Id)
         })
     }
 
@@ -154,14 +161,20 @@ export class VisitListComponent {
         var mm = today.getMonth() + 1;
         var yyyy = today.getFullYear();
         var HH = today.getHours();
-        var MM = today.getMinutes();
-        var hh = HH % 12;
-        var ampm = HH > 12 ? 'PM' : 'AM';
         if (dd < 10)
             dd = 0 + dd
         if (mm < 10)
             mm = 0 + mm
-        return mm + '/' + dd + '/' + yyyy + ' ' + ' ' + hh + ':' + MM + ' ' + ampm
+        return mm + '/' + dd + '/' + yyyy
+    }
+    formatTime(time) {
+        var today = new Date(time);
+        var HH = today.getHours();
+        var MM = today.getMinutes();
+        var hh = HH % 12;
+        var ampm = HH > 12 ? 'PM' : 'AM';
+        
+        return hh + ':' + MM + ' ' + ampm
     }
     onConfirmVisitor() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
@@ -211,26 +224,33 @@ export class VisitListComponent {
     selectType(name) {
         console.log(name);
         var id = this.jobTypeData.find(x => x.title == name);
-        // this.jobtype_id = id._id;
+        this.jobtype_id = id._id;
         console.log(id._id);
     }
-    selectJob(id){
-        console.log("job id",id);
-        var id = this.jobData.find(x => x._id == id);
-        this.job_Id =id._id
+    // selectJob(id){
+    //     console.log("job id",id);
+    //     var id = this.jobData.find(x => x._id == id);
+    //     this.job_Id =id._id
+    // }
+    selectStatus(name){
+    console.log(name)
+    var statusTitle=this.statusName.find(x => x.name == name)
+    console.log("statusTitle",statusTitle)
+    this.status_id =statusTitle.status
+    console.log("status",this.status_id)
     }
-    selectStatus(status){
-    console.log(status)
-    status=this.jobData.find(x => x.status == status)
-    }
-    onEditJob(){
+
+    onEditJob(item){
+      
         this.updatejobDlg.open();
+        this.job_Id=item._id
+        console.log("job iddd",this.job_Id)
     }
     onConfirmJob(){
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let param = {
             jobId :this.job_Id,
-            status: this.status,
+            status: this.status_id,
             comment:this.comment//this.jobData['comment']
         }
         // let param = new FormData();
@@ -239,7 +259,14 @@ export class VisitListComponent {
         // param.append("comment",this.comment);
         this.apiProvider.updateJob(param).subscribe(response =>{
             console.log("update joob ",response)
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+                this.getJob();
+            } else {
+                this.toast(response['message'], "failed");
+            }
         })
+        this.updatejobDlg.close();
     }
     onCancelJob(){
         this.updatejobDlg.close();

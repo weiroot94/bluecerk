@@ -147,7 +147,8 @@ export class AdminComponent implements OnInit {
     ngOnInit() {
     }
     navigate(url) {
-        window.location.href = url;
+        // window.location.href = url;
+        this.router.navigate([url]);
     }
 
     onCreateManager() {
@@ -236,7 +237,8 @@ export class AdminComponent implements OnInit {
             this.onCreateTechnician();
         }
         else {
-            window.location.href = click;
+            // window.location.href = click;
+            this.router.navigate([click]);
         }
     }
     addBrand(event: any) {

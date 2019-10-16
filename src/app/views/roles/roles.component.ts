@@ -1,5 +1,6 @@
 
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-roles',
@@ -13,10 +14,11 @@ export class RolesComponent {
       {name :"Roles",body:"Click Here To Edit The Permissions For An Individual User",href:"/viewuser"} ,
      
     ]
-    constructor(
+    constructor(public router:Router
     ) {
     }
     navigate(url){
-        window.location.href=url;
+        // window.location.href=url;
+        this.router.navigate([url]);
     }
 }
