@@ -50,7 +50,7 @@
                 <td>{{item.customer.info.name}}</td>
                 <td>{{item.type.title}}</td>
                 <td>{{formatDate(item.dateTime)}}</td>
-                <td>{{ formatTime(item.dateTime)}}</td>
+                <td>{{formatTime(item.dateTime)}}</td>
                 <td *ngIf="item.status==0">--</td>
                 <td *ngIf="item.status==1">Started</td>
                 <td *ngIf="item.status==2">Finished</td>

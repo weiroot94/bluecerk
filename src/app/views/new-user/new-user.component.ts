@@ -31,6 +31,16 @@ export class NewUserComponent implements OnInit {
   phone: '';
   managerData: '';
   managerFrom: FormGroup;
+  technicianData: any;
+  officeadminData: any;
+  Users =[
+    {id:"0",name:"Technician"},
+    {id:"1",name:"Manager"},
+    {id:"2",name:"Office admin"}
+  ]
+ 
+  user_id:any;
+  id:any;
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
 
     this.managerFrom = fb.group({
@@ -40,10 +50,28 @@ export class NewUserComponent implements OnInit {
       'password': [null, Validators.required],
       'phone': [null, Validators.required],
     });
+    
   }
 
   ngOnInit() {
   }
+  selectUser(name){
+    console.log(name)
+    var Name=this.Users.find(x => x.name == name)
+    console.log("Name",Name)
+    this.user_id =Name.id
+    console.log("user_id",this.user_id)
+    }
+    onConfirmUser(){
+     if(this.user_id=="0"){
+       this.onConfirmTechnician();
+     }else if(this.user_id== "1"){
+       this.onConfirmManager();
+     }else{
+       this.onConfirmOfficeAdmin();
+     }
+      
+    }
   addGroup() {
     this.groupDlg.open();
   }
@@ -62,17 +90,33 @@ export class NewUserComponent implements OnInit {
 
     })
   }
-
+  getTechnician() {
+    this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+    this.apiProvider.getTechnician().subscribe(response => {
+        if (response['status'] == '1') {
+            this.technicianData = response['users'];
+        }
+    })
+}
+getOfficeAdmin() {
+  this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+  this.apiProvider.getOfficeAdmin().subscribe(response => {
+    if (response['status'] == '1') {
+      this.officeadminData = response['users'];
+    }
+  })
+}
   onConfirmManager() {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
     let params = {
       email: this.email,
-      password: this.password,
+      password: 123456,
       firstName: this.firstName,
       lastName: this.lastName,
       phone: this.phone
     }
     this.apiProvider.createManager(params).subscribe(response => {
+      console.log("manager data",response)
       if (response['status'] == '1') {
         this.toast(response['message'], "success");
         this.router.navigate(['/manager']);
@@ -83,6 +127,48 @@ export class NewUserComponent implements OnInit {
       }
     })
   }
+  onConfirmTechnician() {
+    this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+    let params = {
+        email: this.email,
+        password: 12345,
+        firstName: this.firstName,
+        lastName: this.lastName,
+        phone: this.phone
+    }
+    console.log(params);
+    this.apiProvider.createTechnician(params).subscribe(response => {
+      console.log("technnician data",response)
+        if (response['status'] == '1') {
+            this.toast(response['message'], "success");
+            this.getTechnician();
+        }else{
+            this.toast(response['message'], "failed");
+        }
+    })
+}
+onConfirmOfficeAdmin() {
+  //new api
+  this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+  let param = {
+    email: this.email,
+    password: 123456,
+    firstName: this.firstName,
+    lastName: this.lastName,
+    phone: this.phone
+  }
+
+  this.apiProvider.createOfficeAdmin(param).subscribe(response => {
+    console.log("admin data",response)
+   
+    if (response['status'] == '1') {
+      this.toast(response['message'], "success");
+      this.getOfficeAdmin();
+    } else {
+      this.toast(response['message'], "failed");
+    }
+  })
+}
   public toast(text, type) {
     var toast: Toast = {
       type: type,

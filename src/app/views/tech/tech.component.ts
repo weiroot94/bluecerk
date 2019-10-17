@@ -74,10 +74,10 @@ export class TechComponent {
         this.addDlg.close();
     }
     checkValidation() {
-        this.onConfirmManager();
+        this.onConfirmTechnician();
     }
 
-    onConfirmManager() {
+    onConfirmTechnician() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let params = {
             email: this.email,

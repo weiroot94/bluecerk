@@ -27,7 +27,7 @@ export class DefaultLayoutComponent implements OnDestroy {
   constructor(private location: Location, public router: Router, private storage: StorageService, public apiProvider: ApiProvider, public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
     this.userdata = JSON.parse(user.getUserData('userInfo'));
-    this.imageUrl = this.userdata['profile']['imageUrl'];
+    this.imageUrl = this.userdata['profile']['imageUrl']== "" ? "assets/img/user_avatar.png" : this.userdata['profile']['imageUrl'];
     console.log("image", this.imageUrl)
     this.role = this.userdata['permissions']['role'];
 

@@ -158,9 +158,16 @@
     }
 }
 .middle-form{
+    // position: absolute;
+    // top: 50%;
+    // transform: translateY(-50%);
+
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    width: 100%;
+    left: 0;
+    right: 0;
 }
 .custom_row{
     height: 100%;
@@ -173,12 +180,17 @@
    // width: 75%;
 }
 .password_div{  
-      margin-top: 9px;
-}
+    margin-top: 10px;
+    text-align: end;
 .login_btn{
-    margin-top: 35px;
+    margin-top: 20px;
 }
 .card_div{
     transform: translateX(50%);
     width: 70%;
+}
+
+.custom_remember{
+margin-top: 10px;
+}
 }

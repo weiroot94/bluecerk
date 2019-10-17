@@ -5,9 +5,22 @@
   <div class="panel-heading" style="background-color:#0885c5 !important;color: #ffff !important;font-size: 17px">
     Personal Info
   </div>
-  <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
+  
+ 
     <div class="panel panel-default custom-size" >
-      <div clas="panel-body" style="margin: 20px" >
+      <div clas="panel-body"  >
+          <div class="row"style="margin-left: 4px; margin-top: 10px;">
+              <div class="col-md-3">
+                  <div  class="control-caption">Select User</div>
+                  <div class="input-group mb-3">
+                      <div class="input-group-prepend"></div>
+                      <select class="form-control" id="id" [(ngModel)]="id" (change)=" selectUser(id)">
+                              <option *ngFor="let User of Users "  [value]="User.name">{{User.name}}</option>
+                      </select>
+                  </div>
+              </div>
+          </div>
+          <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
           <div style="margin: 20px;">
             <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
           </div>
@@ -20,13 +33,14 @@
           <div style="margin: 20px;">
             <input class="form-control" id="exampleInputphone" [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phone"/>
           </div>
+        </form>
       </div>
       <div style="text-align:end;margin: 20px;">
-        <button class="btn btn-success"  (click)="onConfirmManager()">Add</button>
+        <button class="btn btn-success"  (click)="onConfirmUser()">Add</button>
       </div>
     </div>
     <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
-  </form>
+ 
 
   <div class="panel-heading" style="background-color:#0885c5 !important;color: #ffff !important;font-size: 17px">
       Permissions

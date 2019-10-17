@@ -63,6 +63,7 @@ export class VisitListComponent {
     statusTitle:any;
     status_id:any;
     editable:any;
+    check_date:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -166,20 +167,35 @@ export class VisitListComponent {
         if (mm < 10)
             mm = 0 + mm
         return mm + '/' + dd + '/' + yyyy
+        
     }
     formatTime(time) {
-        var today = new Date(time);
-        var HH = today.getHours();
-        var MM = today.getMinutes();
-        var hh = HH % 12;
-        var ampm = HH > 12 ? 'PM' : 'AM';
+        var dateTime=time.substring(11,16);
+        var hourEnd = dateTime.indexOf(":");
+        var H = +dateTime.substr(0, hourEnd);
+        var h = H % 12 || 12;
+        var ampm = H < 12 ? " AM" : " PM";
+        time = h + dateTime.substr(hourEnd,3) + ampm;
+        // time = h  + ampm;
         
-        return hh + ':' + MM + ' ' + ampm
+
+        console.log("AMPMmmmmmmmmmmmmmmmm",time)
+        return  time;
+        // var today = new Date(time);
+        // console.log("dateeeeeeeeeeeeeeeeeeeee",time)
+        // console.log("today",today)
+        // var HH = today.getHours();
+        // var MM = today.getMinutes();
+        // // var hh = HH % 12;
+        // var ampm = HH > 12 ? 'PM' : 'AM';
+        // return HH + ':' + MM + ' ' + ampm
+
+    
     }
     onConfirmVisitor() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let param = {
-            dateTime: this.dateTime,
+            dateTime:this.dateTime,
             technicianId: this.tech_Id,
             customerId: this.cust_Id,
             jobTypeId: this.jobtype_id

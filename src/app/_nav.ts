@@ -721,13 +721,6 @@ export const Menutechnician:NavData[] =[
     url: "/dashboard",
     icon: "icon-speedometer",
   },
-  //new api
-  {
-    name: "New User",
-    url: "/newuser",
-    icon: "icon-user"
-  },
-  //new api
   {
     name: "Schedule/Jobs",
     url: "/schedule",
@@ -804,13 +797,6 @@ export const MenuGlobalAdmin:NavData[] =[
   url: "/dashboard",
   icon: "icon-speedometer",
 },
-//new api
-{
-  name: "New User",
-  url: "/newuser",
-  icon: "icon-user"
-},
-//new api
 {
   name: "Schedule/Jobs",
   url: "/schedule",
@@ -820,16 +806,6 @@ export const MenuGlobalAdmin:NavData[] =[
   title: true,
   name: "Equipment"
 },
-{
-  name: "Customer Equipment List",
-  url: "/equipment",
-  icon: "icon-wrench"
-},
-// {
-//   name: "Company Equipment List",
-//   url: "/main/companyEquipment",
-//   icon: "icon-wrench"
-// },
 {
   name: "Equipment Type",
   url: "/type",
@@ -857,13 +833,6 @@ export const MenuGlobalAdmin:NavData[] =[
 {
   title: true,
   name: "Profile"
-},
-
-//new api
- {
-  name: "Company Profile",
-  url: "/company-profile",
-  icon: "icon-list"
 },
 {
   title: true,
