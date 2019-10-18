@@ -9,8 +9,9 @@
  
     <div class="panel panel-default custom-size" >
       <div clas="panel-body"  >
-          <div class="row"style="margin-left: 4px; margin-top: 10px;">
-              <div class="col-md-3">
+          <div class="row required_div">
+          <p class="star">*</p><span> All Fields Required </span> 
+              <!-- <div class="col-md-3">
                   <div  class="control-caption">Select User</div>
                   <div class="input-group mb-3">
                       <div class="input-group-prepend"></div>
@@ -18,31 +19,31 @@
                               <option *ngFor="let User of Users "  [value]="User.name">{{User.name}}</option>
                       </select>
                   </div>
-              </div>
+              </div> -->
           </div>
           <form [formGroup]="managerFrom" class="form-validate mb-lg" role="form" name="managerForm" novalidate="">
-          <div style="margin: 20px;">
+          <div class="form_div">
             <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
           </div>
-          <div style="margin: 20px;">
+          <div class="form_div">
             <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
           </div>
-          <div style="margin: 20px;">
-            <input class="form-control" id="exampleInputEmail" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+          <div class="form_div">
+            <input class="form-control" id="exampleInputEmail" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required=""  />
           </div>
-          <div style="margin: 20px;">
-            <input class="form-control" id="exampleInputphone" [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phone"/>
+          <div class="form_div">
+            <input class="form-control" id="exampleInputphone"  [(ngModel)]="phone" type="text" name="phoneNumber" placeholder="Enter phone Number {{error}} " autocomplete="off" formControlName="phone"/>
           </div>
         </form>
       </div>
-      <div style="text-align:end;margin: 20px;">
+      <!-- <div style="text-align:end;margin: 20px;">
         <button class="btn btn-success"  (click)="onConfirmUser()">Add</button>
-      </div>
+      </div> -->
     </div>
     <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
  
 
-  <div class="panel-heading" style="background-color:#0885c5 !important;color: #ffff !important;font-size: 17px">
+  <div class="panel-heading header_div" >
       Permissions
       <div class="checkbox c-checkbox pull-right " style="margin-top: 0px !important">
           <label>
@@ -56,23 +57,22 @@
         <div>
           What level of permission would you like this user to have?
         </div>
-        <div class="row" style="margin-top: 20px;">
-            <div class="col-3" style="border-right: 1px solid #e4e4e4;border-top: 1px solid #e4e4e4;">
-              <p style="font-weight: bold;margin-top: 20px;">Technician</p>
+        <div class="row" style="margin-top: 20px;" >
+            <div class="col-3 user col_div" *ngFor="let user of Users" (click)="onClick(user)" [ngClass]="{ 'selected': user == selectedItem }">
+              <p style="font-weight: bold;margin-top: 20px;">{{user.name}}</p>
                 <p> Can View their schedule,mark work complete </p> 
                 <div>
-                  <button style="background-color: #55cb19;color:white;margin: 13px;" >Selected</button>
+                  <button style="background-color: #55cb19;color:white;margin: 13px;">Selected</button>
                 </div>
-                
             </div>
-            <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;background-color: lightgray">
+            <!-- <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;">
               <p  style="font-weight: bold;margin-top: 20px;">Manager</p>
                 <p> Can View their schedule,mark work complete      </p> 
                 <div >
                 <button  class="btn btn-outline-success" style="border: 1px solid;margin: 13px;" >Select</button>
               </div>
             </div>
-            <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;background-color: lightgray">
+            <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;">
               <p  style="font-weight: bold;margin-top: 20px;">Office/Dispatch</p>
                 <p> Can View their schedule,mark work complete </p> 
                 <div >
@@ -80,13 +80,13 @@
               </div>
               <p> (only has web access) </p> 
             </div>
-            <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;background-color: lightgray">
+            <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;">
               <p  style="font-weight: bold;margin-top: 20px;">Administrator</p>
                 <p> Can View their schedule,mark work complete</p>
                 <div >
                 <button  class="btn btn-outline-success" style="border: 1px solid;margin: 13px;" >Select</button>
               </div>
-            </div>
+            </div> -->
           </div>
       </div>
       <div>
@@ -158,7 +158,7 @@
     </modal-footer>
 </modal>
   <div>
-  <button style="float: right;background-color: #44a225;color:white">Save User</button>
+  <button style="float: right;background-color: #44a225;color:white"(click)="onConfirmUser()">Add</button>
   </div>
 </div>    
 

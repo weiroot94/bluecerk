@@ -36,11 +36,15 @@ export class NewUserComponent implements OnInit {
   Users =[
     {id:"0",name:"Technician"},
     {id:"1",name:"Manager"},
-    {id:"2",name:"Office admin"}
+    {id:"2",name:"Office/Dispatch"},
+    {id:"3",name:"Administrator"}
   ]
- 
+
   user_id:any;
   id:any;
+  selectedItem:any;
+  error: string = '*';
+  
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
 
     this.managerFrom = fb.group({
@@ -53,15 +57,26 @@ export class NewUserComponent implements OnInit {
     
   }
 
+  setStyles() {
+    let styles = {
+      'color':  this.error ? 'red' : 'black',
+    };
+    return styles;
+  }
   ngOnInit() {
   }
-  selectUser(name){
-    console.log(name)
-    var Name=this.Users.find(x => x.name == name)
-    console.log("Name",Name)
-    this.user_id =Name.id
-    console.log("user_id",this.user_id)
-    }
+  // selectUser(name){
+  //   console.log(name)
+  //   var Name=this.Users.find(x => x.name == name)
+  //   console.log("Name",Name)
+  //   this.user_id =Name.id
+  //   console.log("user_id",this.user_id)
+  //   }
+  onClick(item) {
+    this.selectedItem = item;
+    this.user_id = item.id;
+    console.log("userId",this.user_id)
+  }
     onConfirmUser(){
      if(this.user_id=="0"){
        this.onConfirmTechnician();
