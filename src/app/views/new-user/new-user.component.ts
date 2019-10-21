@@ -44,6 +44,7 @@ export class NewUserComponent implements OnInit {
   id:any;
   selectedItem:any;
   error: string = '*';
+  btnSelect:string='Selected';
   
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
 
@@ -75,14 +76,22 @@ export class NewUserComponent implements OnInit {
   onClick(item) {
     this.selectedItem = item;
     this.user_id = item.id;
+
     console.log("userId",this.user_id)
+   
+     
   }
     onConfirmUser(){
+  
      if(this.user_id=="0"){
+       this.btnSelect='selected'
        this.onConfirmTechnician();
+
      }else if(this.user_id== "1"){
+      this.btnSelect='selected'
        this.onConfirmManager();
      }else{
+      this.btnSelect='selected'
        this.onConfirmOfficeAdmin();
      }
       

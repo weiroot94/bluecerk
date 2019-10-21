@@ -83,8 +83,8 @@ export class AccessComponent {
     city = "";
     state = "";
     zipCode = "";
-    industryData:any;
-    industryId:"";
+    industryData: any;
+    industryId: "";
     constructor(
         public colors: ColorsService,
         public http: HttpClient,
@@ -95,7 +95,7 @@ export class AccessComponent {
         fb: FormBuilder,
         public dialog: MatDialog,
         toasterService: ToasterService,
-        public apiProvider:ApiProvider
+        public apiProvider: ApiProvider
     ) {
         this.toasterService = toasterService;
         this.valForm1 = fb.group({
@@ -111,10 +111,10 @@ export class AccessComponent {
         this.getIndustries();
     }
 
-    getIndustries(){
-        this.apiProvider.getIndustry().subscribe(response =>{
-        this.industryData=response['industries'];
-    })
+    getIndustries() {
+        this.apiProvider.getIndustry().subscribe(response => {
+            this.industryData = response['industries'];
+        })
     }
     onAgreeTerm() {
         this.termDlg.show();
@@ -337,19 +337,19 @@ export class AccessComponent {
             companyName: this.companyName,
         }
         this.showLoadingSpinner = true;
-        this.apiProvider.signUp(params).subscribe(response=>{
-            if(response['status'] == "1"){
+        this.apiProvider.signUp(params).subscribe(response => {
+            if (response['status'] == "1") {
                 this.toasterService.pop('Success', 'This account is registered');
             }
-            if(response['status'] == "0"){
+            if (response['status'] == "0") {
                 this.toasterService.pop('Failed', 'This account is already registered');
             }
-        }),error => {
-                this.toasterService.pop('Failed', 'Error on http request!');
-                this.showLoadingSpinner = false;
-            }
+        }), error => {
+            this.toasterService.pop('Failed', 'Error on http request!');
+            this.showLoadingSpinner = false;
+        }
     }
-    
+
     sweetalertDemo3() {
         Swal.fire({
             type: 'success',

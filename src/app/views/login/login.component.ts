@@ -7,7 +7,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../shared/users/user.service';
 import { EnvVariables } from '../../service/env-variables';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToasterModule, ToasterService, ToasterConfig } from 'angular2-toaster/angular2-toaster';
+import { ToasterModule, ToasterService, ToasterConfig ,Toast} from 'angular2-toaster/angular2-toaster';
 import 'rxjs/add/operator/map';
 import { ApiProvider } from '../../service/api';
 
@@ -418,15 +418,25 @@ export class LoginComponent implements OnInit{
         this.showLoadingSpinner = true;
         this.apiProvider.signUp(params).subscribe(response=>{
             if(response['status'] == "1"){
-                this.toasterService.pop('Success', 'This account is registered');
+                // this.toasterService.pop('Success', 'This account is registered');
+                this.toast("This account is registered successfully","success");
             }
             if(response['status'] == "0"){
-                this.toasterService.pop('Failed', 'This account is already registered');
+                // this.toasterService.pop('Failed', 'This account is already registered');
+                 this.toast(response['message'], "success");
             }
         }),error => {
                 this.toasterService.pop('Failed', 'Error on http request!');
                 this.showLoadingSpinner = false;
             }
+    }
+    public toast(text, type) {
+        var toast: Toast = {
+            type: type,
+            title: text,
+            showCloseButton: true
+        };
+        this.toasterService.pop(toast);
     }
     
     sweetalertDemo3() {

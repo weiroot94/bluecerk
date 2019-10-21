@@ -62,7 +62,7 @@
               <p style="font-weight: bold;margin-top: 20px;">{{user.name}}</p>
                 <p> Can View their schedule,mark work complete </p> 
                 <div>
-                  <button style="background-color: #55cb19;color:white;margin: 13px;">Selected</button>
+                  <button *ngIf="user == selectedItem " style="background-color: #55cb19;color:white;margin: 13px;"  >{{btnSelect}}</button>
                 </div>
             </div>
             <!-- <div class="col-3"  style="border-right: 1px solid #e8e8e8;border-top: 1px solid #e8e8e8;">
@@ -158,7 +158,7 @@
     </modal-footer>
 </modal>
   <div>
-  <button style="float: right;background-color: #44a225;color:white"(click)="onConfirmUser()">Add</button>
+  <button style="float: right;background-color: #44a225;color:white;font-size: 19px;padding: 3px 15px;border-radius: 4px;"(click)="onConfirmUser()">Add</button>
   </div>
 </div>    
 

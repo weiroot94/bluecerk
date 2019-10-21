@@ -5,10 +5,10 @@
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipmentData?.length}}</strong> </div>
+        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipmentList?.length}}</strong> </div>
         <br/>
     </div>
-    <table class="table table-striped" [mfData]="equipmentData" #mf="mfDataTable" [mfRowsOnPage]="10">
+    <table class="table table-striped" [mfData]="equipmentList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
                 <th style="width: 3%"></th>
@@ -27,6 +27,7 @@
                     <mfDefaultSorter by="model">Model</mfDefaultSorter>
                 </th>
                 <th style="width: 15%;">Serial Number</th>
+                <th style="width: 15%; text-align: center;">Location of Unit</th>
             </tr>
         </thead>
         <tbody>
@@ -36,8 +37,21 @@
                 <td></td>
                 <td></td>
                 <!-- <td></td> -->
-                <td><input class="form-control"></td>
-                <td><input class="form-control"></td>
+                <td *ngFor="let item of typeList">
+                    <button class="custom-search"> 
+                            <input class="form-control" [(ngModel)]="searchOpt.typename" (input)="onChangeSearchValue('typename',searchOpt.typename)" placeholder="Search">
+                       
+                    </button></td>
+                <td>
+                    <button class="custom-search"> 
+                    <input class="form-control" [(ngModel)]="searchOpt.brandname" (input)="onChangeSearchValue('brandname',searchOpt.brandname)" placeholder="Search">
+                </button>
+            </td>
+                <td>
+                    <button class="custom-search"> 
+                        <input class="form-control" [(ngModel)]="searchOpt.modelname" (input)="onChangeSearchValue('modelname',searchOpt.modelname)" placeholder="Search">
+                </button>
+            </td>
                 <td></td>
                 <td></td>
             </tr>
@@ -50,6 +64,7 @@
                 <td>{{item.brand.title}}</td>
                 <td>{{item.info.model}}</td>
                 <td>{{item.info.serialNumber}}</td>
+                <td  style=" text-align: center;"></td>
             </tr>
         </tbody>
         <tfoot>
