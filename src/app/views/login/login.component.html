@@ -2,171 +2,171 @@
 <div class="app-body">
     <main class="main d-flex align-items-center custom-height">
       <div class="row custom_row">
-      <div class="col-6  signin_col">
-        <div class=" middle-form">
-          <div class="row Reg">
-            <div class="col-md-8 mx-auto">
-              <div class="card mx-6">
-                <div class="card-body p-4 custom_card signin_card">
-                    <form [formGroup]="valForm" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm.value)">
-                        <img class="block-center img-rounded" style="width: 90%; margin: 0 auto;" src="assets/img/logo.jpg" alt="Image" />
-                        <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
-                        <div class="row text-bottom">
-                          <div class="col-md-12">
-                            <div class="input-group mb-3">
-                              <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                              </div>
-                              <input class="form-control" id="exampleInputEmail1" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                              <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field is required</span>
-                              <span class="text-danger" *ngIf="valForm.controls['email'].hasError('email') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field must be a valid email address</span>
+        <div class="col-6  signin_col">
+          <div class=" middle-form">
+            <div class="row Reg">
+              <div class="col-md-8 mx-auto">
+                <div class="card mx-6">
+                  <div class="card-body p-4 custom_card signin_card">
+                  <form [formGroup]="valForm" class="form-validate mb-lg" role="form" name="loginForm" novalidate="" (submit)="submitForm($event, valForm.value)">
+                      <img class="block-center img-rounded" style="width: 90%; margin: 0 auto;" src="assets/img/logo.jpg" alt="Image" />
+                      <div class="error-text" *ngIf="errText != ''">{{errText}}</div>
+                      <div class="row text-bottom">
+                        <div class="col-md-12">
+                          <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text"><i class="fa fa-envelope"></i></span>
                             </div>
+                            <input class="form-control" id="exampleInputEmail1" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                            <span class="text-danger" *ngIf="valForm.controls['email'].hasError('required') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field is required</span>
+                            <span class="text-danger" *ngIf="valForm.controls['email'].hasError('email') && (valForm.controls['email'].dirty || valForm.controls['email'].touched)">This field must be a valid email address</span>
                           </div>
+                        </div>
 
-                          <div class="col-md-12">
-                            <div class="input-group mb-3">
-                              <div class="input-group-prepend">
-                                  <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                              </div>
-                              <input class="form-control" id="exampleInputPassword1" type="password" name="password" placeholder="Password" formControlName="password" required="" />
-                              <span class="text-danger" *ngIf="valForm.controls['password'].hasError('required') && (valForm.controls['password'].dirty || valForm.controls['password'].touched)">This field is required</span>
+                        <div class="col-md-12">
+                          <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-lock"></i></span>
                             </div>
-                          </div> 
-                          <div class=" row custom_remember">
-                            
-                            <div class=" col -6 checkbox c-checkbox pull-left mt0">
-                              <label>
-                                <input type="checkbox" value="" name="account_remember" formControlName='remember'/>
-                                <span class="fa fa-check"></span>Remember Me
-                              </label>
-                            </div>
-                            <div class=" col-6 pull-right password_div">
-                              <span ><a class="text-muted" [routerLink]="'/recover'">Forgot your password?</a></span>
-                            </div>
+                            <input class="form-control" id="exampleInputPassword1" type="password" name="password" placeholder="Password" formControlName="password" required="" />
+                            <span class="text-danger" *ngIf="valForm.controls['password'].hasError('required') && (valForm.controls['password'].dirty || valForm.controls['password'].touched)">This field is required</span>
                           </div>
-                        </div>   
-                        <div >
-                            <div class="row">
-                              <div class="col-12">
-                                  <button class="btn btn-block btn-primary mt-lg login_btn" >Login</button>
-                              </div>
-                            </div>
-                          </div>  
-                      </form> 
+                        </div> 
+                        <div class=" row custom_remember">
+                          <div class=" col -6 checkbox c-checkbox pull-left mt0">
+                            <label>
+                              <input type="checkbox" value="" name="account_remember" formControlName='remember'/>
+                              <span class="fa fa-check"></span>Remember Me
+                            </label>
+                          </div>
+                          <div class=" col-6 pull-right password_div">
+                            <span ><a class="text-muted" [routerLink]="'/recover'">Forgot your password?</a></span>
+                          </div>
+                        </div>
+                      </div>   
+                      <div>
+                        <div class="row">
+                          <div class="col-12">
+                            <button class="btn btn-block btn-primary mt-lg login_btn" >Login</button>
+                          </div>
+                        </div>
+                      </div>  
+                    </form> 
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
      
-      <div class="col-6">
-        <div class=" middle-form">
-            <div class="row Reg">
-              <div class="col-md-8 mx-auto">
-                  <div class="card mx-6 ">
-                    <div class="card-body p-4 custom_card">
-                      <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="">
-                        <h1 class="sign-up-plans" style="text-align: center;">Create An Account</h1>
-                        <p class="text-muted" style="text-align: center;">Please fill in below form to create an account with us</p>
-                        <div class="row text-bottom">
-                          <div class="col-md-6">
+        <div class="col-6">
+            <toaster-container   class="custom-toast" [toasterconfig]="toasterconfig"></toaster-container>
+          <div class=" middle-form">
+              <div class="row Reg">
+                <div class="col-md-8 mx-auto">
+                    <div class="card mx-6 ">
+                      <div class="card-body p-4 custom_card">
+                        <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="">
+                          <h1 class="sign-up-plans" style="text-align: center;">Create An Account</h1>
+                          <p class="text-muted" style="text-align: center;">Please fill in below form to create an account with us</p>
+                          <div class="row text-bottom">
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                    </div>
+                                    <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
+                                    <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">*This field is required</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
                               <div class="input-group mb-3">
-                                  <div class="input-group-prepend">
-                                      <span class="input-group-text"><i class="fa fa-user"></i></span>
-                                  </div>
-                                  <input class="form-control" id="exampleInputFirstName" [(ngModel)]="firstName" type="text" name="firstName" placeholder="First Name" formControlName="firstName" required="" />
-                                  <span class="text-danger" *ngIf="valForm1.controls['firstName'].hasError('required') && (valForm1.controls['firstName'].dirty || valForm1.controls['firstName'].touched)">*This field is required</span>
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                </div>
+                                <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
+                                <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">*This field is required</span>
                               </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="input-group mb-3">
-                              <div class="input-group-prepend">
-                                  <span class="input-group-text"><i class="fa fa-user"></i></span>
-                              </div>
-                              <input class="form-control" id="exampleLastName" [(ngModel)]="lastName" type="text" name="lastName" placeholder="Last Name" formControlName="lastName" required="" />
-                              <span class="text-danger" *ngIf="valForm1.controls['lastName'].hasError('required') && (valForm1.controls['lastName'].dirty || valForm1.controls['lastName'].touched)">*This field is required</span>
                             </div>
-                          </div>
-                          <div class="col-md-6">
-                            <div class="input-group mb-3">
-                              <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                            <div class="col-md-6">
+                              <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                  <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                </div>
+                                  <input class="form-control" id="exampleInputEmail1" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
+                                  <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">*This field is required</span>
+                                  <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('email') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field must be a valid email address</span>
                               </div>
-                                <input class="form-control" id="exampleInputEmail1" [(ngModel)]="email" type="email" name="email" placeholder="Enter email" autocomplete="off" formControlName="email" required="" />
-                                <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('required') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">*This field is required</span>
-                                <span class="text-danger" *ngIf="valForm1.controls['email'].hasError('email') && (valForm1.controls['email'].dirty || valForm1.controls['email'].touched)">This field must be a valid email address</span>
                             </div>
-                          </div>
 
-                          <div class="col-md-6">
-                            <div class="input-group mb-3">
-                              <div class="input-group-prepend">
-                                  <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                              </div>
-                              <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
-                              <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">*This field is required</span>
-                            </div>
-                          </div> 
-                          <div class="col-md-6">
-                            <div class="input-group mb-3">
-                              <div class="input-group-prepend">
-                                  <span class="input-group-text"><i class="fa fa-phone"></i></span>
-                              </div>
-                              <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="phoneNumber" type="text" [textMask]="{mask: phoneMask}" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
-                              <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('required') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">*This field is required</span>
-                              <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('phoneNumber') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field must be a valid phoneNumber </span>
-                            </div>
-                          </div>
-                                                
-                          <div class="col-md-6">
+                            <div class="col-md-6">
                               <div class="input-group mb-3">
-                                  <div class="input-group-prepend">
-                                      <span class="input-group-text"><i class="fa fa-industry"></i></span>
-                                  </div>
-                                  <select class="form-control" id="industry" formControlName="industry" [(ngModel)]="industry">
-                                      <option *ngFor="let industry of industryData; let i=index;" [value]="industry._id" selected>{{industry.title}}</option>
-                                      <!-- <option value="1" selected>HVAC</option>
-                                      <option value="2">Commercial Services</option>
-                                      <option value="3">Exercise Equipment</option>
-                                      <option value="4">Roofing</option> -->
-                                  </select>
-                                  <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">*This field is required</span>
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                </div>
+                                <input class="form-control" id="exampleInputPassword1" [(ngModel)]="password" type="password" name="password" placeholder="Password" formControlName="password" required="" />
+                                <span class="text-danger" *ngIf="valForm1.controls['password'].hasError('required') && (valForm1.controls['password'].dirty || valForm1.controls['password'].touched)">*This field is required</span>
                               </div>
-                          </div>
+                            </div> 
+                            <div class="col-md-6">
+                              <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                </div>
+                                <input class="form-control" id="exampleInputphoneNumber" [(ngModel)]="phoneNumber" type="text" [textMask]="{mask: phoneMask}" name="phoneNumber" placeholder="Enter phone Number" autocomplete="off" formControlName="phoneNumber"/>
+                                <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('required') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">*This field is required</span>
+                                <span class="text-danger" *ngIf="valForm1.controls['phoneNumber'].hasError('phoneNumber') && (valForm1.controls['phoneNumber'].dirty || valForm1.controls['phoneNumber'].touched)">This field must be a valid phoneNumber </span>
+                              </div>
+                            </div>
+                                                  
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-industry"></i></span>
+                                    </div>
+                                    <select class="form-control" id="industry" formControlName="industry" [(ngModel)]="industry">
+                                        <option *ngFor="let industry of industryData; let i=index;" [value]="industry._id" selected>{{industry.title}}</option>
+                                        <!-- <option value="1" selected>HVAC</option>
+                                        <option value="2">Commercial Services</option>
+                                        <option value="3">Exercise Equipment</option>
+                                        <option value="4">Roofing</option> -->
+                                    </select>
+                                    <span class="text-danger" *ngIf="valForm1.controls['industry'].hasError('required') && (valForm1.controls['industry'].dirty || valForm1.controls['industry'].touched)">*This field is required</span>
+                                </div>
+                            </div>
 
-                          <div class="col-md-6">
-                              <div class="input-group mb-3">
-                                  <input class="form-control" id="exampleInputCompanyName" [(ngModel)]="companyName" type="text" name="companyName" placeholder="Company Name" formControlName="companyName" required="" />
-                                  <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">*This field is required</span>
+                            <div class="col-md-6">
+                                <div class="input-group mb-3">
+                                    <input class="form-control" id="exampleInputCompanyName" [(ngModel)]="companyName" type="text" name="companyName" placeholder="Company Name" formControlName="companyName" required="" />
+                                    <span class="text-danger" *ngIf="valForm1.controls['companyName'].hasError('required') && (valForm1.controls['companyName'].dirty || valForm1.controls['companyName'].touched)">*This field is required</span>
+                                </div>
+                            </div>
+                          </div>    
+                          <div style="margin-bottom: 16px;">
+                              <div style="margin-left: 15px; margin-right: 15px;">
+                                  <input type="checkbox" (change)="AgreecheckboxChange($event)"> &nbsp;<a href="javascript:void(0);" (click)="onAgreeTerm()">{{agreeBtTitle}}</a>
                               </div>
                           </div>
-                        </div>    
-                        <div style="margin-bottom: 16px;">
-                            <div style="margin-left: 15px; margin-right: 15px;">
-                                <input type="checkbox" (change)="AgreecheckboxChange($event)"> &nbsp;<a href="javascript:void(0);" (click)="onAgreeTerm()">{{agreeBtTitle}}</a>
-                            </div>
-                        </div>
-                      </form>      
-                    </div>
-                    <div class="card-footer p-4">
-                      <div class="row">
-                        <div class="col-6">
-                            <button class="btn btn-block btn-success payment-btn" type="button" (click)="checkValidation()">Sign Up Now</button>
-                        </div>
-                        <div class="col-6">
-                            <button class="btn btn-block btn-success payment-btn" type="button" (click)="onFreeTrial()">Free Trial</button>
+                        </form>      
+                      </div>
+                      <div class="card-footer p-4">
+                        <div class="row">
+                          <div class="col-6">
+                              <button class="btn btn-block btn-success payment-btn" type="button" (click)="checkValidation()">Sign Up Now</button>
+                          </div>
+                          <div class="col-6">
+                              <button class="btn btn-block btn-success payment-btn" type="button" (click)="onFreeTrial()">Free Trial</button>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+        </div>
       </div>
-    </div>
     </main>
-    <toaster-container [toasterconfig]="toasterconfig"></toaster-container>
+   
   </div>
   <app-footer>
     <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2018 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>

@@ -162,7 +162,9 @@ export class CustomerComponent {
     }
     Equiplist(item) {
         let customer_id = item['_id'];
-        this.router.navigate(['/equipment'], { queryParams: { "_id": customer_id }, skipLocationChange: true });
+        let customer_name =item['info']['name'];
+        console.log("info",customer_name)
+        this.router.navigate(['/equipment'], { queryParams: { "_id": customer_id,"customer_name":customer_name }, skipLocationChange: true });
     }
     onEditCustomer(item){
         console.log(item);
@@ -214,6 +216,10 @@ export class CustomerComponent {
                 this.toast(response['message'], "danger");
             }
         })
+    }
+    goToVisitList(item){
+        let customer_id = item['_id'];
+        this.router.navigate(['/schedule'], { queryParams: { "_id": customer_id }, skipLocationChange: true });
     }
 
 

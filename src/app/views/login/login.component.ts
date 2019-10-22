@@ -31,7 +31,9 @@ export class LoginComponent implements OnInit{
     private toasterService: ToasterService;
     public toasterconfig: ToasterConfig =
         new ToasterConfig({
-            tapToDismiss: true,
+            // positionClass: 'toast-middle',
+            positionClass : "toast-top-center",
+            // tapToDismiss: true,
             timeout: 5000
         });
 

@@ -44,7 +44,7 @@
         </thead>
         <tbody >
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;">
-                <td ><span class="cui-file"  aria-hidden="true" tooltip="View Job List" (click)="goToVisitList()" ></span> </td>
+                <td ><span class="cui-file"  aria-hidden="true" tooltip="View Job List" (click)="goToVisitList(item)" ></span> </td>
                 <td ><span  class="cui-wrench"  tooltip="View Equipment"(click)="Equiplist(item)"></span></td>
                 <td><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  tooltip="Edit Contact Information"></span></td>
                 <td>{{idx + 1}}</td>

@@ -16,7 +16,7 @@ import { CKEditorModule } from "ng2-ckeditor";
 import { GymComponent } from "../gym/gym.component";
 //import { GroupComponent } from "../group/group.component";
 //import { UserComponent } from "../user/user.component";
-//import { EquipmentComponent } from "../equipment/equipment.component";
+// import { EquipmentComponent } from "../equipment/equipment.component";
 //import { BrandComponent } from "../brand/brand.component";
 //import { TypeComponent } from "../type/type.component";
 
@@ -60,7 +60,7 @@ const routes: Routes = [
   { path: "group-manager", component: GroupManagerComponent },
   { path:"taginvoice", component: TaginvoiceComponent },
   //{ path: "user", component: UserComponent },
-  //{ path: "equipment", component: EquipmentComponent },
+  // { path: "equipment", component: EquipmentComponent },
  // { path: "brand", component: BrandComponent },
  // { path: "type", component: TypeComponent },
   { path: "report", component: ReportComponent },
@@ -116,7 +116,7 @@ const routes: Routes = [
   BillingInvoiceComponent,
   BillingMethodComponent,
     //UserComponent,
-    //EquipmentComponent,
+    // EquipmentComponent,
   ReportComponent,
 //  BrandComponent,
   //TypeComponent,

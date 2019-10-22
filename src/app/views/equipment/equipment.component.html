@@ -1,6 +1,16 @@
 <div class="content-heading">
     <!-- <button class="btn btn-success" style="float: right;"(click)="onCreateEquipment()">Add</button> -->
-   <br/>
+
+    <div class="customerName row"> 
+        <div class="col-4">
+                <p class="control-caption">Viewing :</p>
+        </div>
+        <div class="col-8">
+                <input class="form-control" type="text"  [(ngModel)]="customer_name" list="dynmicgroupIds" id="autocomplete" [readonly]="!editable">
+            </div>
+        </div>
+          
+
 </div>
 <br/>
 <div class="panel panel-default custom-size">

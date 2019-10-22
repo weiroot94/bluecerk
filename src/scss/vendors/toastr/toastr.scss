@@ -246,3 +246,10 @@ div[toast].ng-leave.ng-leave-active,
 .toaster-icon.icon-info {
   display: none;
 }
+.custom-toast #toast-container{
+  position: absolute;
+
+  div{
+    height: 100px;
+  }
+}
