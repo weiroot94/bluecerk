@@ -64,6 +64,7 @@ export class VisitListComponent {
     status_id:any;
     editable:any;
     check_date:any;
+    customer_name = "";
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -71,8 +72,15 @@ export class VisitListComponent {
         private userInfo: UserService,
         private mdToast: ToasterService,
         private location: Location,
-        public apiProvider: ApiProvider
+        public apiProvider: ApiProvider,
+        public route: ActivatedRoute
     ) {
+
+        this.customer_name = this.route.snapshot.queryParams["customer"];
+
+        console.log("#########")
+        console.log(this.customer_name);
+
         this.getType();
         this.getTechnician();
         this.getJob();
@@ -179,7 +187,7 @@ export class VisitListComponent {
         // time = h  + ampm;
         
 
-        console.log("AMPMmmmmmmmmmmmmmmmm",time)
+     
         return  time;
         // var today = new Date(time);
         // console.log("dateeeeeeeeeeeeeeeeeeeee",time)
@@ -220,7 +228,8 @@ export class VisitListComponent {
         let type = item['type']['title']
         let dateTime = item['dateTime']
         let customer = item['customer']['info']['name']
-        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer }, skipLocationChange: true });
+        let comment = item['comment'];
+        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment":comment }, skipLocationChange: true });
     }
     goBack() {
         this.location.back();

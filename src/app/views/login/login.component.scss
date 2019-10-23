@@ -173,6 +173,7 @@
     height: 100%;
     .signin_col{
         background-color: #5d9cec;
+       
     }
 }
 .signin_card{
@@ -206,4 +207,9 @@ margin-top: 10px;
 .custom_toast{
     position: absolute !important;
 }
+}
+
+div #toast-container {
+    position: absolute !important;
+    top: 50% !important;
 }

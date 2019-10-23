@@ -219,7 +219,8 @@ export class CustomerComponent {
     }
     goToVisitList(item){
         let customer_id = item['_id'];
-        this.router.navigate(['/schedule'], { queryParams: { "_id": customer_id }, skipLocationChange: true });
+        let customer = item['info']['name'];
+        this.router.navigate(['/schedule'], { queryParams: { "_id": customer_id, "customer":customer }, skipLocationChange: true });
     }
 
 
