@@ -32,9 +32,9 @@ export class LoginComponent implements OnInit{
     public toasterconfig: ToasterConfig =
         new ToasterConfig({
             // positionClass: 'toast-middle',
-            positionClass : "toast-top-center",
+            positionClass : "toast-center",
             // tapToDismiss: true,
-            timeout: 5000
+            timeout: 500000
         });
 
     subscribe = 0;

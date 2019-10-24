@@ -200,7 +200,7 @@ margin-top: 10px;
 //         position: absolute;
 //     }
 // }
-.toast-top-center{
+.toast-center{
     position: absolute !important;
 }
 
@@ -209,7 +209,33 @@ margin-top: 10px;
 }
 }
 
-div #toast-container {
-    position: absolute !important;
-    top: 50% !important;
-}
+// div #toast-container {
+//     position: absolute !important;
+//     top: 50% !important;
+// }
+.payment-btn{
+    padding: 5px !important;
+} 
+
+@media only screen and (max-width: 768px)
+{
+
+    .custom-height
+    {
+        height: auto !important;
+
+        .middle-form
+        {
+            position: relative;
+            top: 0%;
+            transform: none;
+        }
+        .signin_card{
+            height: auto ;
+        }
+    }
+    
+}   
+.payment-btn{
+    padding: 0px ;
+} 

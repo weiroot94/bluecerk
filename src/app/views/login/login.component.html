@@ -2,7 +2,8 @@
 <div class="app-body">
     <main class="main d-flex align-items-center custom-height">
       <div class="row custom_row">
-        <div class="col-6  signin_col">
+        <div class="col-sm-12 col-md-6
+          signin_col">
           <div class=" middle-form">
             <div class="row Reg">
               <div class="col-md-8 mx-auto">
@@ -36,7 +37,8 @@
                           <div class=" col -6 checkbox c-checkbox pull-left mt0">
                             <label>
                               <input type="checkbox" value="" name="account_remember" formControlName='remember'/>
-                              <span class="fa fa-check"></span>Remember Me
+                              <!-- <span class="fa fa-check"></span>Remember Me -->
+                              <span></span>Remember Me
                             </label>
                           </div>
                           <div class=" col-6 pull-right password_div">
@@ -63,11 +65,11 @@
          
   
         
-        <div class="col-6">
+        <div class="col-sm-12 col-md-6">
             <!-- <toaster-container   class="custom-toast" [toasterconfig]="toasterconfig"></toaster-container> -->
           <div class=" middle-form">
               <div class="row Reg">
-                <div class="col-md-8 mx-auto">
+                <div class="col-md-10 mx-auto">
                     <div class="card mx-6 ">
                       <div class="card-body p-4 custom_card">
                         <form [formGroup]="valForm1" class="form-validate mb-lg" role="form" name="loginForm" novalidate="">

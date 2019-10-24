@@ -65,6 +65,9 @@ export class VisitListComponent {
     editable:any;
     check_date:any;
     customer_name = "";
+   
+       customername: '';
+    jobList: Array<any> = [];
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -76,25 +79,31 @@ export class VisitListComponent {
         public route: ActivatedRoute
     ) {
 
-        this.customer_name = this.route.snapshot.queryParams["customer"];
+        //this.customer_name = this.route.snapshot.queryParams["customer"];
 
         console.log("#########")
         console.log(this.customer_name);
 
+        this.getJob(this.route.snapshot.queryParams["customer"]);
         this.getType();
         this.getTechnician();
-        this.getJob();
         this.getCustomer('true', 'false')
 
     }
-    getJob() {
+    getJob(name) {
+        this.customer_name = name;
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJob().subscribe(response => {
             console.log("response", response);
-            this.jobData = response['jobs'];
-            console.log("job Data",this.jobData)
-            // this.job_Id = this.jobData._id
-            // console.log("job iddd",this.job_Id)
+
+            if(this.customer_name != undefined){
+                this.jobData = response['jobs'];
+              this.jobList= this.filterSearch()
+                console.log("job Data",this.jobData)
+            }else{
+                this.jobList = response['jobs'];
+                console.log("jobLisst ",this.jobList)
+            } 
         })
     }
 
@@ -213,7 +222,7 @@ export class VisitListComponent {
             console.log("job response", response)
             if (response['status'] == '1') {
                 this.toast(response['message'], "success");
-                this.getJob();
+                this.getJob(this.route.snapshot.queryParams["customer"]);
             } else {
                 this.toast(response['message'], "failed");
             }
@@ -224,6 +233,7 @@ export class VisitListComponent {
     showReport(item) {
         console.log("show report");
         console.log("jobitem ========", item);
+      
         let technicianName = item['technician']['profile']['displayName'];
         let type = item['type']['title']
         let dateTime = item['dateTime']
@@ -286,7 +296,7 @@ export class VisitListComponent {
             console.log("update joob ",response)
             if (response['status'] == '1') {
                 this.toast(response['message'], "success");
-                this.getJob();
+                this.getJob(this.route.snapshot.queryParams["customer"]);
             } else {
                 this.toast(response['message'], "failed");
             }
@@ -296,5 +306,25 @@ export class VisitListComponent {
     onCancelJob(){
         this.updatejobDlg.close();
     }
-    
+    filterSearch(){
+        console.log("customer",this.customer_name.toLowerCase())
+        let list=[]
+        list = this.jobData.filter((item) => {
+            return (item.customer.info.name.toLowerCase() === this.customer_name.toLowerCase());
+        })
+        
+        console.log("dataa",this.jobData)
+        console.log("list",list)
+        return list;
+        
+        }
+    //    this.jobData.map(item=>{
+            
+    //         if (this.searchOpt.customername.length > 0 && item.customer.info.name.toLowerCase().indexOf(this.searchOpt.customername.toLowerCase()) == -1) {
+    //             return;
+    //         }
+    //         list.push(item);
+    //     });
+    //     return list;
+    // }
 }
