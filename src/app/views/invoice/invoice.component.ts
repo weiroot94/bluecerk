@@ -65,6 +65,7 @@ export class InvoiceComponent {
         this.dateTime = this.route.snapshot.queryParams["dateTime"];
         this.customerName = this.route.snapshot.queryParams["customer"];
         this.comment = this.route.snapshot.queryParams["comment"];
+        this.companyName = this.route.snapshot.queryParams["companyName"];
    
     }
 

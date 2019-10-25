@@ -68,6 +68,9 @@ export class VisitListComponent {
    
        customername: '';
     jobList: Array<any> = [];
+    Employeedata:any;
+    employee_id:any;
+    flag:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -88,7 +91,7 @@ export class VisitListComponent {
         this.getType();
         this.getTechnician();
         this.getCustomer('true', 'false')
-
+        this.getAllEmployee()
     }
     getJob(name) {
         this.customer_name = name;
@@ -106,7 +109,14 @@ export class VisitListComponent {
             } 
         })
     }
-
+    getAllEmployee(){
+        this.apiProvider.getAllEmployee().subscribe(response=>{
+            console.log("All employee",response['employees'])
+            if (response['status'] == '1') {
+                this.Employeedata = response['employees']
+            }
+        })
+    }
     //new api
     getType() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
@@ -152,9 +162,14 @@ export class VisitListComponent {
     // }
 
     onCancelVisitor() {
+        this.dateTime='';
+        this.technicianId='';
+        this.customerId='';
+        this.jobId='';
         this.custDlg.close();
     }
     goToVisitList() {
+        this.flag = 0;
         this.custDlg.open();
     }
     public toast(text, type) {
@@ -172,6 +187,9 @@ export class VisitListComponent {
     addjob(event: any) {
     }
     addstatus(event: any) {
+    }
+    addEmployee(event:any){
+
     }
     formatDate(date) {
         var today = new Date(date);
@@ -210,23 +228,28 @@ export class VisitListComponent {
     
     }
     onConfirmVisitor() {
-        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
-        let param = {
-            dateTime:this.dateTime,
-            technicianId: this.tech_Id,
-            customerId: this.cust_Id,
-            jobTypeId: this.jobtype_id
+        // this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        // let param = {
+        //     dateTime:this.dateTime,
+        //     technicianId: this.employee_id,
+        //     customerId: this.cust_Id,
+        //     jobTypeId: this.jobtype_id
+        // }
+        // console.log("datetime", this.dateTime)
+        // this.apiProvider.createJob(param).subscribe(response => {
+        //     console.log("job response", response)
+        //     if (response['status'] == '1') {
+        //         this.toast(response['message'], "success");
+        //         this.getJob(this.route.snapshot.queryParams["customer"]);
+        //     } else {
+        //         this.toast(response['message'], "failed");
+        //     }
+        // })
+        if(this.flag){
+            this.updateJob();
+        }else{
+            this.addJobToServer();
         }
-        console.log("datetime", this.dateTime)
-        this.apiProvider.createJob(param).subscribe(response => {
-            console.log("job response", response)
-            if (response['status'] == '1') {
-                this.toast(response['message'], "success");
-                this.getJob(this.route.snapshot.queryParams["customer"]);
-            } else {
-                this.toast(response['message'], "failed");
-            }
-        })
         this.custDlg.close();
     }
 
@@ -239,7 +262,8 @@ export class VisitListComponent {
         let dateTime = item['dateTime']
         let customer = item['customer']['info']['name']
         let comment = item['comment'];
-        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment":comment }, skipLocationChange: true });
+        let companyName =item['company']['info']['companyName'];
+        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment":comment ,"companyName":companyName}, skipLocationChange: true });
     }
     goBack() {
         this.location.back();
@@ -274,13 +298,28 @@ export class VisitListComponent {
     this.status_id =statusTitle.status
     console.log("status",this.status_id)
     }
+    selectEmployee(name)
+    {
+        console.log(name);
+        var id = this.Employeedata.find(x => x.profile.displayName == name);
+        this.employee_id = id._id;
+        console.log(id._id);
+    }
 
     onEditJob(item){
-      
-        this.updatejobDlg.open();
+        console.log(item);
+        // this.updatejobDlg.open();
         this.job_Id=item._id
         console.log("job iddd",this.job_Id)
+        this.dateTime =  item.dateTime.toString().substring(0, 16);
+        this.technicianId =item.technician != undefined ?item.technician.profile.displayName : '';
+        this.employee_id = item.technician._id;
+        this.customerId = item.customer!= undefined ? item.customer.info.name : '';
+        this.jobTypeId = item.type!= undefined ? item.type.title : '';
+        this.flag = 1;
+        this.custDlg.open();
     }
+    
     onConfirmJob(){
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let param = {
@@ -318,13 +357,54 @@ export class VisitListComponent {
         return list;
         
         }
-    //    this.jobData.map(item=>{
+        addJobToServer() {
+                this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+            let param = {
+                dateTime:this.dateTime,
+                technicianId: this.employee_id,
+                customerId: this.cust_Id,
+                jobTypeId: this.jobtype_id
+            }
+            console.log("datetime", this.dateTime)
+            this.apiProvider.createJob(param).subscribe(response => {
+                console.log("job response", response)
+                if (response['status'] == '1') {
+                    this.toast(response['message'], "success");
+                    this.getJob(this.route.snapshot.queryParams["customer"]);
+                } else {
+                    this.toast(response['message'], "failed");
+                }
+            })
+        }
+        
+    updateJob() {
+        //new api
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let param = {
+            dateTime:this.dateTime,
+            technicianId: this.employee_id,
+            jobId: this.job_Id
+        }
+    
+
+        this.apiProvider.editJob(param).subscribe(response => {
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+                this.getCustomer("true", "false");
+                //this.toast(response['message'], "danger");
+                this.getJob(this.route.snapshot.queryParams["customer"]);
+            }else{
+                this.toast(response['message'], "danger");
+            }
+
             
-    //         if (this.searchOpt.customername.length > 0 && item.customer.info.name.toLowerCase().indexOf(this.searchOpt.customername.toLowerCase()) == -1) {
-    //             return;
-    //         }
-    //         list.push(item);
-    //     });
-    //     return list;
-    // }
+            this.dateTime='';
+            this.technicianId='';
+            this.customerId='';
+            this.jobId='';
+        })
+    }
+    onEditCustomer(item){
+      
+    }
 }

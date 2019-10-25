@@ -64,8 +64,20 @@
               Card Information
            </div>
           <div class="custom_form">
+
               <div class="row content_row" >
-                  <div class="col-md-12" style="flex: 19px;" >
+                <div class="col-md-12">
+                  <!-- <label  class="custom_select">
+                      <span><span> Name  on card</span></span>
+                      <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
+                  </label> -->
+                  <label  class="custom_select">Name  on card</label>
+                  <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
+                </div>
+              </div>  
+
+              <div class="row content_row" >
+                  <div class="col-md-12">
                     <div class="control-caption custom_select" >
                         <span><span>Select Card </span></span>
                         <select class="form-control" id="industry" [(ngModel)]="cardInfo.card">
@@ -73,67 +85,56 @@
                         </select>
                       </div>
                   </div>   
-                </div>
+              </div>
 
               <div class="row content_row" >
-                  <div class="col-md-12" style="flex: 19px;" >
-                      <label class="custom_select">
-                          <span><span>Billing Address</span></span>
+                <div class="col-md-12">
+                    <!-- <label class="custom_select">
+                        <span><span>Card number</span></span>
+                        <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
+                    </label> -->
+                    <label class="custom_select">Card number</label>
+                    <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
+                    
+                </div>
+              </div>
+
+              <div class="row content_row" >
+                <div class="col-md-6 ">
+                  <label class="custom_select" >Expiration date</label>
+                      <input type="date"  class="form-control" [(ngModel)]="cardInfo.bsValue">
+                </div>   
+                <div class="col-md-6">
+                  <label class="custom_select">CVV</label>
+                      <input name="cvv" type="number" [(ngModel)]="cardInfo.cvv" class="form-control" placeholder="Cvv" />
+                </div>
+              </div>
+
+              <div class="row content_row" >
+                  <div class="col-md-6">
+                      <label class="custom_select">Billing Address</label>
                           <input name="address" type="text"  [(ngModel)]="cardInfo.address" class="form-control" placeholder="Address"/>
-                      </label>
                   </div>
-                  <div class="col-md-6"  style=" max-width: 60%;" >
-                      <label class="custom_select">
-                          <span><span>City</span></span>
+                  <div class="col-md-6">
+                      <label class="custom_select">City</label>
                           <input name="city" type="text"  [(ngModel)]="cardInfo.city" class="form-control" placeholder="City"/>
-                      </label>
                   </div>
                 </div>
 
                 <div class="row content_row" >
-                    <div class="col-md-12" style="flex: 19px;" >
-                      <label  class="custom_select">
-                          <span><span>State</span></span>
+                    <div class="col-md-6">
+                      <label  class="custom_select">State</label>
                           <input name="state" type="text" [(ngModel)]="cardInfo.state"  class="form-control" placeholder="State" />
-                      </label>
                     </div>
-                    <div class="col-md-6"  style=" max-width: 60%;" >
-                        <label class="custom_select">
-                            <span><span>Zip code</span></span>
+                    <div class="col-md-6">
+                        <label class="custom_select">Zip code</label>
                             <input name="zipcode" type="number"  [(ngModel)]="cardInfo.zipcode" class="form-control" placeholder="Zip Code"/>
-                        </label>
                     </div>
                   </div>
                   
-                  <div class="row content_row" >
-                      <div class="col-md-12 " style="flex: 19px;" >
-                        <label class="custom_select" >
-                            <span><span>Expiration date</span></span>
-                            <input type="date"class="form-control" [(ngModel)]="cardInfo.bsValue">
-                        </label>
-                      </div>   
-                      <div class="col-md-6" style=" max-width: 60%;" >
-                        <label class="custom_select">
-                            <span><span>CVV</span></span>
-                            <input name="cvv" type="number" [(ngModel)]="cardInfo.cvv" class="form-control" placeholder="Cvv" />
-                        </label>
-                      </div>
-                    </div>
+                  
               
-                  <div class="row content_row" >
-                    <div class="col-md-12" style="flex: 19px;" >
-                      <label  class="custom_select">
-                          <span><span> Name  on card</span></span>
-                          <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
-                      </label>
-                    </div>
-                    <div class="col-md-6"  style=" max-width: 60%;" >
-                        <label class="custom_select">
-                            <span><span>Card number</span></span>
-                            <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
-                        </label>
-                    </div>
-                  </div>
+                  
                
                 <!-- <div class="row" >
                   <div class="col-md-12" style="flex: 19px;" >

@@ -441,4 +441,24 @@ export class ApiProvider {
         };
         return this.http.post(this.Base_URL+"/deleteEmployee",param,options)
     }
+    getAllEmployee(){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/getAllEmployees",null,options)
+    }
+    editJob(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/editJob",param,options)
+    }
 }

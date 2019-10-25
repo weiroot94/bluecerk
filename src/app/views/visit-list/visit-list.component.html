@@ -1,8 +1,8 @@
 <div class="content-heading">
     <span *ngIf="customer_name != undefined" style="font-size: 17px;"><strong> Viewing : </strong>{{customer_name}}</span>
 
-    <button class="btn btn-success" style="float: right;" (click)=" goToVisitList()">New Job</button>
-    <button  *ngIf="customer_name != undefined" class="btn btn-success" style="float: right;margin-right: 10px;" (click)=" getJob(undefined)">Show all</button>
+    <button class="btn btn-success" style="float: right;" (click)="goToVisitList()">New Job</button>
+    <button  *ngIf="customer_name != undefined" class="btn btn-success" style="float: right;margin-right: 10px; " (click)=" getJob(undefined)">Show all</button>
     <br/>
 </div>
 <br/>
@@ -74,7 +74,9 @@
 <modal #custDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
-            <h2>Schedule Job</h2>
+            <!-- <h2>Schedule Job</h2> -->
+            <h2 *ngIf="!flag" style="margin-top: 20px;">Add Scheduled Job</h2>
+            <h2 *ngIf="flag" style="margin-top: 20px;">Update Scheduled Job</h2>
         </div>
     </modal-header>
 
@@ -82,20 +84,31 @@
     <modal-body >
         <div class="row">
             <div class="col-12" >
-                <div class="control-caption">Select Technician </div>
+                <div class="control-caption">Select Employee </div>
                 <div>
-                    <input class="form-control" type="text" [(ngModel)]="technicianId"  (keyup)="addTech($event)" list="dynmicUserIds" id="autocomplete" (change)="select(technicianId)">
-                        <datalist id="dynmicUserIds">
-                            <option *ngFor="let k of technicianData" [value]="k.profile.displayName"></option>
-                        </datalist>
+                    <input class="form-control" type="text" [(ngModel)]="technicianId"  (keyup)="addEmployee($event)" list="dynmicUserIds" id="autocomplete" (change)="selectEmployee(technicianId)">
+                    <datalist id="dynmicUserIds">
+                        <option *ngFor="let k of Employeedata" [value]="k.profile.displayName"></option>
+                    </datalist>
                 </div>
             </div>
         </div>
+        <!-- <div class="row">
+            <div class="col-12" >
+                <div class="control-caption">Select Technician </div>
+                <div>
+                    <input class="form-control" type="text" [(ngModel)]="technicianId"  (keyup)="addTech($event)" list="dynmicUserIds" id="autocomplete" (change)="select(technicianId)">
+                    <datalist id="dynmicUserIds">
+                        <option *ngFor="let k of technicianData" [value]="k.profile.displayName"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div> -->
         <div class="row">         
             <div class="col-12" >
                 <div class="control-caption">Select Customer </div>
                 <div >
-                    <input class="form-control" type="text" [(ngModel)]="customerId"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
+                    <input class="form-control" type="text" [(ngModel)]="customerId" [disabled]="flag"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
                         <datalist id="dynmicCutsomerIds">
                             <option *ngFor="let customerLists of customerdata "  [value]="customerLists.info.name"> </option>
                         </datalist>
@@ -108,7 +121,7 @@
                 <div  class="control-caption">Job Type</div>
                 <div class="input-group mb-3">
                     <div class="input-group-prepend"></div>
-                    <select class="form-control" id="industry" [(ngModel)]="jobTypeId" (change)="selectType(jobTypeId)">
+                    <select class="form-control" id="industry" [disabled]="flag" [(ngModel)]="jobTypeId" (change)="selectType(jobTypeId)">
                         <option *ngFor="let type of jobTypeData" [value]="type.title" >{{type.title}}</option>
                     </select>
                 </div>
@@ -133,7 +146,10 @@
 <modal #updatejobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
-            <h2>Update Scheduled Job</h2>
+            <!-- <h2>Update Scheduled Job</h2> -->
+                    <h2 *ngIf="!flag" style="margin-top: 20px;">Add Scheduled Job</h2>
+                    <h2 *ngIf="flag" style="margin-top: 20px;">Update Scheduled Job</h2>
+             
         </div>
     </modal-header>
 

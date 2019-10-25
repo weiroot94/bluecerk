@@ -34,7 +34,7 @@ export class LoginComponent implements OnInit{
             // positionClass: 'toast-middle',
             positionClass : "toast-center",
             // tapToDismiss: true,
-            timeout: 500000
+            timeout: 5000
         });
 
     subscribe = 0;
