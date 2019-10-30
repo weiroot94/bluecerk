@@ -79,7 +79,7 @@
               <div class="row content_row" >
                   <div class="col-md-12">
                     <div class="control-caption custom_select" >
-                        <span><span>Select Card </span></span>
+                        <span><span>Type of Card </span></span>
                         <select class="form-control" id="industry" [(ngModel)]="cardInfo.card">
                             <option *ngFor="let card of items" [value]="card.name" selected>{{card.name}}</option>
                         </select>
@@ -100,9 +100,22 @@
               </div>
 
               <div class="row content_row" >
-                <div class="col-md-6 ">
+                <div class="col-md-6">
                   <label class="custom_select" >Expiration date</label>
-                      <input type="date"  class="form-control" [(ngModel)]="cardInfo.bsValue">
+                      <!-- <input type="date"  class="form-control"  [(ngModel)]="cardInfo.bsValue"> -->
+                      <div class="row monthdiv">
+                        <div class="col-3 monthcol">      
+                            <select class="form-control"  required aria-placeholder="MM">
+                                    <option  *ngFor="let p of months"  [selected]="mm === p.val ">{{p.val}}</option>    
+                            </select>
+                        </div>
+                        
+                        <div class="col-4 yearcol">      
+                          <select class="form-control "  required aria-placeholder="YYYY">
+                                  <option  *ngFor="let y of years"  [selected]="yy === y ">{{y}}</option>    
+                          </select>
+                        </div>
+                      </div>
                 </div>   
                 <div class="col-md-6">
                   <label class="custom_select">CVV</label>
@@ -144,8 +157,13 @@
                     </label>
                   </div>   
                 </div> -->
-            </div>
       <!-- </modal-body> -->
+      <div>
+
+         
+          </div>
+      
+          </div>
       <modal-footer>
           <button class="mb-sm btn btn-success btn-outline" (click)="onConfirmCard()">OK</button>
           <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelCard()">Cancel</button>

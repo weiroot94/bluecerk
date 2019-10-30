@@ -233,6 +233,7 @@ export class LoginComponent implements OnInit{
     }
 
     onSignUpNow() {
+        
         this.paymentType = this.industry;
         if (this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Please select user type!');
@@ -360,6 +361,7 @@ export class LoginComponent implements OnInit{
         else {
             this.registerAccount();
         }
+        
     }
 
     onPay() {
@@ -422,6 +424,11 @@ export class LoginComponent implements OnInit{
             if(response['status'] == "1"){
                 // this.toasterService.pop('Success', 'This account is registered');
                 this.toast("This account is registered successfully","success");
+                //this.router.navigate(['/access']);
+                
+                setTimeout(()=>{
+                    this.router.navigate(['/']);
+                },5000);
             }
             if(response['status'] == "0"){
                 // this.toasterService.pop('Failed', 'This account is already registered');

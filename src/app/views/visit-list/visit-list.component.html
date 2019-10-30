@@ -88,7 +88,7 @@
                 <div>
                     <input class="form-control" type="text" [(ngModel)]="technicianId"  (keyup)="addEmployee($event)" list="dynmicUserIds" id="autocomplete" (change)="selectEmployee(technicianId)">
                     <datalist id="dynmicUserIds">
-                        <option *ngFor="let k of Employeedata" [value]="k.profile.displayName"></option>
+                        <option *ngFor="let k of AllGroupData" [value]="k.profile.displayName"></option>
                     </datalist>
                 </div>
             </div>
@@ -111,6 +111,20 @@
                     <input class="form-control" type="text" [(ngModel)]="customerId" [disabled]="flag"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
                         <datalist id="dynmicCutsomerIds">
                             <option *ngFor="let customerLists of customerdata "  [value]="customerLists.info.name"> </option>
+                        </datalist>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Select Customer Equipment</div>
+                <div >
+                    <input class="form-control" type="text" list="dynmicCutsomerEquipmentIds" id="autocomplete">
+                        <datalist id="dynmicCutsomerEquipmentIds">
+                            <option value="Equipment 1"> </option>
+                            <option value="Equipment 2"> </option>
+                            <option value="Equipment 3"> </option>
                         </datalist>
                 </div>
             </div>

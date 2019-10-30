@@ -58,3 +58,19 @@ width: 100%;
     font-size: 17px;
     font-weight: 600;
 }
+.monthcol{
+    padding: 0px !important;
+    select{
+        padding: 0px;
+    }
+}
+.yearcol{
+    padding: 0px !important;
+    select{
+        padding: 0px;
+        margin-left: 10px;
+    }
+}
+.monthdiv{
+margin-left: 0px;
+}

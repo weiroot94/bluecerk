@@ -35,15 +35,53 @@ export class BillingMethodComponent implements OnInit {
   items = [
     { 'id': 1, 'name': 'Visa' },
     { 'id': 2, 'name': 'Mastercard' },
-    { 'id': 3, 'name': 'Rupee' },
-    { 'id': 4, 'name': 'SBI' },
+    { 'id': 3, 'name': 'Discover' },
+    { 'id': 4, 'name': ' American Express' },
   ];
   public cardList: Array<any> = [];
+  public mm : any ;
+  months = [
+        { val: '01' , name: 'Jan' },
+        { val: '02'  ,name: 'Feb' },
+        { val: '03' , name: 'Mar' },
+        { val: '04' , name: 'Apr' },
+        { val: '05' , name: 'May' },
+        { val: '06' , name: 'Jun' },
+        { val: '07' , name: 'Jul' },
+        { val: '08'  ,name: 'Aug' },
+        { val: '09'  ,name: 'Sep' },
+        { val: '10'  ,name: 'Oct' },
+        { val: '11'  ,name: 'Nov' },
+        { val: '12'  ,name: 'Dec' }
+    ];
+    
+
+  public years: number[] =[];
+  public yy : number;
+
   constructor(private storage: StorageService, ) {
+    
   }
 
   ngOnInit() {
+    this.getMonth();
+    this.getYear();
   }
+  getMonth(){
+    var today = new Date();
+    this.mm = today.getMonth()+1;     
+    if(this.mm<10) {
+    this.mm='0'+this.mm
+  }
+  }
+  getYear(){
+    var today = new Date();
+    this.yy = today.getFullYear();        
+    for(var i = this.yy ; i <= this.yy + 100; i++){
+    this.years.push(i);}
+}
+
+
   onCreateCard() {
     this.cardDlg.open();
     this.cardInfo.cardname = "";
@@ -94,4 +132,12 @@ export class BillingMethodComponent implements OnInit {
   onDelete(item) {
     this.cardList.pop();
   }
+  // formatDate(date) {
+  //   var today = new Date(date);
+  //   var mm = today.getMonth() + 1;
+  //   var yyyy = today.getFullYear() + 10;
+  //   if (mm < 10)
+  //       mm = 0 + mm
+  //   return mm + '/' + yyyy
+  // }
 }

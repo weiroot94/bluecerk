@@ -99,7 +99,7 @@
           <div id="Group" class="tab-pane fade">
             <div class="content-heading">
               <div style= "text-align: center;">
-                  <button class="btn btn-success" (click)="addGroup()"  >Add To Group</button>
+                  <button class="btn btn-success" (click)="addgroup()"  >Add To Group</button>
              </div>
              <br/>
           </div><br/>
@@ -143,12 +143,16 @@
         <div class="control-caption">Select Group  </div>
       </div>
       <div>
-        <input class="form-control" type="text"   [(ngModel)]="Group" list="UserIds" id="autocomplete">
+          <input class="form-control" type="text"  (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete" (change)="selectGroup('')">
+          <datalist id="dynmicUserIds">
+              <option *ngFor="let k of groupData" [value]="k.title"></option>
+          </datalist>
+        <!-- <input class="form-control" type="text"   [(ngModel)]="Group" list="UserIds" id="autocomplete">
         <datalist id="UserIds">
             <option>Group a </option>
             <option> Group b</option>
             <option> Group c</option>
-        </datalist>
+        </datalist> -->
       </div>
     </modal-body>
 

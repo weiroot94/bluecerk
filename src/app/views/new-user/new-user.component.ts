@@ -46,6 +46,8 @@ export class NewUserComponent implements OnInit {
   error: string = '*';
   btnSelect:string='Selected';
   
+  group_Id: any;
+  groupData: any;
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
 
     this.managerFrom = fb.group({
@@ -55,7 +57,7 @@ export class NewUserComponent implements OnInit {
       'password': [null, Validators.required],
       'phone': [null, Validators.required],
     });
-    
+    this.getGroups()
   }
 
   setStyles() {
@@ -81,6 +83,16 @@ export class NewUserComponent implements OnInit {
    
      
   }
+  
+  getGroups() {
+    this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
+    this.apiProvider.getGroups().subscribe(response => {
+        console.log("Get Group  Response", response);
+        if (response['status'] == 1) {
+            this.groupData = response['groups'];
+        }
+    })
+  }
     onConfirmUser(){
   
      if(this.user_id=="0"){
@@ -96,8 +108,18 @@ export class NewUserComponent implements OnInit {
      }
       
     }
-  addGroup() {
+  addGroup(event: any) {
+    // this.groupDlg.open();
+  }
+  addgroup() {
     this.groupDlg.open();
+  }
+  selectGroup(name)
+  {
+      console.log("employee bnameeee",name);
+      var id = this.groupData.find(x => x.title == name);
+      this.group_Id = id._id;
+      console.log("group iIDdddddd",this.group_Id);
   }
   onConfirmAdd() {
     this.groupDlg.close();

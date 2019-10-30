@@ -132,7 +132,7 @@ const routes: Routes = [
   RolemanagerlistComponent,
   GroupInventoryListComponent,
   ViewGroupTechnicianComponent,
-  InventoryMoreComponent
+  InventoryMoreComponent,
   // CustomerListComponent
   ],
   providers: [UserService, StorageService],

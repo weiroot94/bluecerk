@@ -71,6 +71,7 @@ export class VisitListComponent {
     Employeedata:any;
     employee_id:any;
     flag:any;
+    AllGroupData:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -91,7 +92,8 @@ export class VisitListComponent {
         this.getType();
         this.getTechnician();
         this.getCustomer('true', 'false')
-        this.getAllEmployee()
+        this.getAllEmployee();
+        this.getAllEmployeeForJob();
     }
     getJob(name) {
         this.customer_name = name;
@@ -109,12 +111,23 @@ export class VisitListComponent {
             } 
         })
     }
+    getAllEmployeeForJob(){
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getAllEmployeeForJob().subscribe(response => {
+            console.log("employee",response);
+            if (response['status'] == '1') {
+                this.AllGroupData = response['employees']
+            }
+            
+        })
+    }
     getAllEmployee(){
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getAllEmployee().subscribe(response=>{
             console.log("All employee",response['employees'])
-            if (response['status'] == '1') {
+            // if (response['status'] == '1') {
                 this.Employeedata = response['employees']
-            }
+            // }
         })
     }
     //new api
@@ -300,10 +313,10 @@ export class VisitListComponent {
     }
     selectEmployee(name)
     {
-        console.log(name);
+        console.log("employee bnameeee",name);
         var id = this.Employeedata.find(x => x.profile.displayName == name);
         this.employee_id = id._id;
-        console.log(id._id);
+        console.log("employeeee iIDdddddd",id._id);
     }
 
     onEditJob(item){
@@ -312,6 +325,7 @@ export class VisitListComponent {
         this.job_Id=item._id
         console.log("job iddd",this.job_Id)
         this.dateTime =  item.dateTime.toString().substring(0, 16);
+        console.log("date time edit",this.dateTime)
         this.technicianId =item.technician != undefined ?item.technician.profile.displayName : '';
         this.employee_id = item.technician._id;
         this.customerId = item.customer!= undefined ? item.customer.info.name : '';
@@ -364,8 +378,8 @@ export class VisitListComponent {
                 technicianId: this.employee_id,
                 customerId: this.cust_Id,
                 jobTypeId: this.jobtype_id
-            }
-            console.log("datetime", this.dateTime)
+            }   
+            console.log("datetime addd" , this.dateTime)
             this.apiProvider.createJob(param).subscribe(response => {
                 console.log("job response", response)
                 if (response['status'] == '1') {
@@ -389,15 +403,15 @@ export class VisitListComponent {
 
         this.apiProvider.editJob(param).subscribe(response => {
             if (response['status'] == '1') {
+                debugger;
                 this.toast(response['message'], "success");
                 this.getCustomer("true", "false");
                 //this.toast(response['message'], "danger");
                 this.getJob(this.route.snapshot.queryParams["customer"]);
+            
             }else{
                 this.toast(response['message'], "danger");
             }
-
-            
             this.dateTime='';
             this.technicianId='';
             this.customerId='';

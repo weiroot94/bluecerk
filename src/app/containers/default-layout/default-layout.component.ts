@@ -39,9 +39,9 @@ export class DefaultLayoutComponent implements OnDestroy {
       })
     }
     if (this.role == 3) {
-      this.navItems = MenuSubscriber;;
+      this.navItems = MenuSubscriber;
     } else if (this.role == 0 || this.role == 1 || this.role == 2) {
-      this.navItems = Menutechnician;
+      this.navItems = MenuSubscriber;//Menutechnician;
     } else if (this.role == 4) {
       this.navItems = MenuGlobalAdmin
     }
