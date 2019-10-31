@@ -9,19 +9,18 @@
 <div class="panel panel-default custom-size">
   <div class="panel-heading">
       <div>
-          <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{cardList?.length}}</strong></div>
+          <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{cardData?.length}}</strong></div>
       </div>
         <br/>
   </div>
 
-  <table class="table table-striped" [mfData]="cardList" #mf="mfDataTable" [mfRowsOnPage]="10">
+  <table class="table table-striped" [mfData]="cardData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
           <tr>
-              <!-- <th style="width: 5%"></th> -->
-              <th style="width: 5%;text-align: center;">
+              <th style="width: 10%;text-align: center;">
                 <mfDefaultSorter by="View"> </mfDefaultSorter>
               </th>
-              <th style="width: 5%;text-align: center;">
+              <th style="width: 10%;text-align: center;">
                 <mfDefaultSorter by="View"> </mfDefaultSorter>
               </th>
               <th style="width: 10%;text-align: center;" >
@@ -33,18 +32,15 @@
               <th style="width: 25% ;text-align: center;">
                   <mfDefaultSorter by="cardnumber">Card Number</mfDefaultSorter> 
               </th>
-              <th></th>
           </tr>
       </thead>
       <tbody>
           <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"   >
             <td style="text-align: center;"><span class="cui-file" style="color: brown; font-size: 20px;" aria-hidden="true" tooltip="View card" (click)="viewcard(item)"></span> </td>
             <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete card"></span></td>
-            <td style="text-align: center;">{{item.No}}</td>
+            <td style="text-align: center;">{{idx + 1}}</td>
             <td style="text-align: center;">{{item.cardname}}</td>
-            <td style="text-align: center;">{{lastDigit}}</td>
-         <td></td>
-       
+            <td style="text-align: center;">{{item.ending}}</td>
           </tr>
       </tbody>
       <tfoot>
@@ -57,119 +53,140 @@
   </table> 
 </div>
 
-<modal #cardDlg data-toggle="modal" data-backdrop="static" data-keyboard="false" class="">
-  <!-- <div class="model-div"> -->
-      <!-- <modal-body style="text-align:center;  "> -->
-          <div class="panel-heading " style="background-color:#0885c5 !important;color: #ffff !important;font-size: 17px">
-              Card Information
-           </div>
-          <div class="custom_form">
+<div bsModal #cardDlg="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="cardDlgLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Payment Details</h4>
+          <button type="button" class="close" (click)="cardDlg.hide()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+<div class="card-body">
+<form class="stripe-form">
+<div class="form-group row">
+        <div class="col-md-12">
+            <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fa fa-credit-card"></i></span>
+            </div>
+            <input type="text" id="nameOnCard" name="nameOnCard" [(ngModel)]="nameOnCard" class="form-control field is-empty" placeholder="Name On Card">
+            </div>
+        </div>
+<!-- <div class="col-md-12">
+    <div class="input-group">
+    <div class="input-group-prepend">
+        <span class="input-group-text"><i class="fa fa-address-card"></i></span>
+    </div>
+    <input type="text" id="input1-group1" name="address" [(ngModel)]="addressForPayment" class="form-control field is-empty" placeholder="Address">
+    </div>
+</div> -->
+</div>
 
-              <div class="row content_row" >
+<!-- <div class="form-group row">
+<div class="col-md-12">
+    <div class="input-group">
+    <div class="input-group-prepend">
+        <span class="input-group-text"><i class="fa fa-building-o"></i></span>
+    </div>
+    <input type="text" id="city" name="city" [(ngModel)]="cityForPayment" class="form-control field is-empty"  placeholder="City">
+    </div>
+</div>
+</div> -->
+
+<!-- <div class="form-group row">
+<div class="col-md-12">
+    <div class="input-group">
+    <div class="input-group-prepend">
+        <span class="input-group-text"><i class="fa fa-flag"></i></span>
+    </div>
+    <input type="text" id="state" name="state" [(ngModel)]="stateForPayment" class="form-control field is-empty" placeholder="State">
+    </div>
+</div>
+</div> -->
+
+<!-- <div class="form-group row">
+    <div class="col-md-12">
+        <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="input-group-text"><i class="fa fa-file-archive-o"></i></span>
+        </div>
+        <input type="text" id="zip" name="zip" [(ngModel)]="zipForPayment" class="form-control field is-empty" placeholder="Zip">
+        </div>
+    </div>
+    </div> -->
+
+   
+
+        <div class="form-group row monthdiv">
+            <label>Credit or debit card </label>
                 <div class="col-md-12">
-                  <!-- <label  class="custom_select">
-                      <span><span> Name  on card</span></span>
-                      <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
-                  </label> -->
-                  <label  class="custom_select">Name  on card</label>
-                  <input name="cardname" type="text" [(ngModel)]="cardInfo.cardname"  class="form-control" placeholder="Name" />
-                </div>
-              </div>  
+                        <div id="card-element" class="field is-empty"></div>
+                    </div>
 
-              <div class="row content_row" >
-                  <div class="col-md-12">
-                    <div class="control-caption custom_select" >
-                        <span><span>Type of Card </span></span>
-                        <select class="form-control" id="industry" [(ngModel)]="cardInfo.card">
-                            <option *ngFor="let card of items" [value]="card.name" selected>{{card.name}}</option>
-                        </select>
-                      </div>
-                  </div>   
-              </div>
-
-              <div class="row content_row" >
+                    <div class="outcome">
+                            <div class="error" role="alert"></div>
+                                <div class="success" >
+                                Success! Your Stripe token is <span class="token"></span>
+                            </div>
+                        </div>
+                </div>  
+                <div class="form-group row">
                 <div class="col-md-12">
-                    <!-- <label class="custom_select">
-                        <span><span>Card number</span></span>
-                        <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
-                    </label> -->
-                    <label class="custom_select">Card number</label>
-                    <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
-                    
+                    <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fa fa-address-card"></i></span>
+                    </div>
+                    <input type="text" id="input1-group1" name="address" [(ngModel)]="addressForPayment" class="form-control field is-empty" placeholder="Address">
+                    </div>
                 </div>
-              </div>
-
-              <div class="row content_row" >
-                <div class="col-md-6">
-                  <label class="custom_select" >Expiration date</label>
-                      <!-- <input type="date"  class="form-control"  [(ngModel)]="cardInfo.bsValue"> -->
-                      <div class="row monthdiv">
-                        <div class="col-3 monthcol">      
-                            <select class="form-control"  required aria-placeholder="MM">
-                                    <option  *ngFor="let p of months"  [selected]="mm === p.val ">{{p.val}}</option>    
-                            </select>
-                        </div>
-                        
-                        <div class="col-4 yearcol">      
-                          <select class="form-control "  required aria-placeholder="YYYY">
-                                  <option  *ngFor="let y of years"  [selected]="yy === y ">{{y}}</option>    
-                          </select>
-                        </div>
-                      </div>
                 </div>   
-                <div class="col-md-6">
-                  <label class="custom_select">CVV</label>
-                      <input name="cvv" type="number" [(ngModel)]="cardInfo.cvv" class="form-control" placeholder="Cvv" />
+                            <div class="form-group row">
+            <div class="col-md-12">
+                <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fa fa-building-o"></i></span>
                 </div>
+                <input type="text" id="city" name="city" [(ngModel)]="cityForPayment" class="form-control field is-empty"  placeholder="City">
+                </div>
+            </div>
+            </div>
+
+          <div class="form-group row">
+          <div class="col-md-12">
+              <div class="input-group">
+              <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-flag"></i></span>
               </div>
+              <input type="text" id="state" name="state" [(ngModel)]="stateForPayment" class="form-control field is-empty" placeholder="State">
+              </div>
+          </div>
+          </div>
 
-              <div class="row content_row" >
-                  <div class="col-md-6">
-                      <label class="custom_select">Billing Address</label>
-                          <input name="address" type="text"  [(ngModel)]="cardInfo.address" class="form-control" placeholder="Address"/>
-                  </div>
-                  <div class="col-md-6">
-                      <label class="custom_select">City</label>
-                          <input name="city" type="text"  [(ngModel)]="cardInfo.city" class="form-control" placeholder="City"/>
-                  </div>
+        <div class="form-group row">
+            <div class="col-md-12">
+                <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fa fa-file-archive-o"></i></span>
                 </div>
-
-                <div class="row content_row" >
-                    <div class="col-md-6">
-                      <label  class="custom_select">State</label>
-                          <input name="state" type="text" [(ngModel)]="cardInfo.state"  class="form-control" placeholder="State" />
-                    </div>
-                    <div class="col-md-6">
-                        <label class="custom_select">Zip code</label>
-                            <input name="zipcode" type="number"  [(ngModel)]="cardInfo.zipcode" class="form-control" placeholder="Zip Code"/>
-                    </div>
-                  </div>
-                  
-                  
-              
-                  
-               
-                <!-- <div class="row" >
-                  <div class="col-md-12" style="flex: 19px;" >
-                    <label lass="custom_labels">
-                        <span><span>Card number</span></span>
-                        <input type="number" class="form-control" [(ngModel)]="cardInfo.cardnumber">
-                    </label>
-                  </div>   
-                </div> -->
-      <!-- </modal-body> -->
-      <div>
-
-         
-          </div>
-      
-          </div>
-      <modal-footer>
-          <button class="mb-sm btn btn-success btn-outline" (click)="onConfirmCard()">OK</button>
-          <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelCard()">Cancel</button>
-      </modal-footer>
-  <!-- </div> -->
-</modal>
+                <input type="text" id="zip" name="zip" [(ngModel)]="zipForPayment" class="form-control field is-empty" placeholder="Zip">
+                </div>
+            </div>
+            </div>                                                    
+                </form>
+                </div>
+        </div>
+        <div class="modal-footer">
+                <img class="block-center img-rounded" src="assets/img/stripe_img/outd_powered_by_stripe.png" style="position: absolute; left:10px;" alt="Image" />
+          <button type="button" class="btn btn-secondary" (click)="cardDlg.hide()">Close</button>
+          <button type="button" class="btn btn-primary" (click)="onPay()" >Pay</button>
+        </div>
+      </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+  </div>
+  
+ 
 
 
 <modal #viewCard data-toggle="modal" data-backdrop="static" data-keyboard="false" class="">

@@ -80,7 +80,6 @@
         </div>
     </modal-header>
 
-    <!-- new api -->
     <modal-body >
         <div class="row">
             <div class="col-12" >
@@ -122,9 +121,7 @@
                 <div >
                     <input class="form-control" type="text" list="dynmicCutsomerEquipmentIds" id="autocomplete">
                         <datalist id="dynmicCutsomerEquipmentIds">
-                            <option value="Equipment 1"> </option>
-                            <option value="Equipment 2"> </option>
-                            <option value="Equipment 3"> </option>
+                            <option *ngFor="let equipmentDatas of equipmentData "  [value]="equipmentDatas.info.name"> </option>
                         </datalist>
                 </div>
             </div>
@@ -149,83 +146,9 @@
                 </div>
             </div>
         </div>
-        
     </modal-body>
     <modal-footer>
         <button class="btn btn-success" (click)="onConfirmVisitor()">OK</button>
         <button class="btn btn-danger" (click)="onCancelVisitor()">Cancel</button>
-    </modal-footer>
-</modal>
-
-<modal #updatejobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-    <modal-header class="modelHeader">         
-        <div class="modal-header" class="text-center">
-            <!-- <h2>Update Scheduled Job</h2> -->
-                    <h2 *ngIf="!flag" style="margin-top: 20px;">Add Scheduled Job</h2>
-                    <h2 *ngIf="flag" style="margin-top: 20px;">Update Scheduled Job</h2>
-             
-        </div>
-    </modal-header>
-
-    <!-- new api -->
-    <modal-body>
-        <div class="row">
-            <div class="col-12" >
-                <div class="control-caption">Selected Job </div>
-                <div>
-                        <input class="form-control" type="text"  [(ngModel)]="job_Id" list="dynmicjobIds" id="autocomplete" [readonly]="!editable">
-                    <!-- <input class="form-control" type="text" [(ngModel)]="jobId"  (keyup)="addjob($event)" list="dynmicjobIds" id="autocomplete" (change)="selectJob(jobId)">
-                        <datalist id="dynmicjobIds">
-                            <option *ngFor="let k of jobData" [value]="k._id"></option>
-                        </datalist> -->
-                </div>
-            </div>
-        </div>
-        <!-- <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Status </div>
-                <div >
-                    <input class="form-control" type="text" [(ngModel)]="status"  (keyup)="addstatus($event)" list="dynmicstatusIds" id="autocomplete"(change)="selectStatus(status)">
-                        <datalist id="dynmicstatusIds">
-                            <option *ngFor="let jobDatas of jobData "  [value]="jobDatas.status"> </option>
-                        </datalist>
-                </div>
-            </div>
-        </div> -->
-        <div class="row">
-                <div class="col-md-12">
-                    <div  class="control-caption">Status</div>
-                    <div class="input-group mb-3">
-                        <div class="input-group-prepend"></div>
-                        <select class="form-control" id="statusName" [(ngModel)]="status" (change)="selectStatus(status)">
-                                <option *ngFor="let status of statusName "  [value]="status.name">{{status.name}}</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        <!-- <div class="row">         
-                <div class="col-12" >
-                    <div class="control-caption">Status </div>
-                    <div >
-                        <input class="form-control" type="text" [(ngModel)]="status"  (keyup)="addstatus($event)" list="dynmicstatus" id="autocomplete"(change)="selectStatus(status)">
-                            <datalist id="dynmicstatus">
-                                <option *ngFor="let status of statusName "  [value]="status.name"></option>
-                            </datalist>
-                    </div>
-                </div>
-            </div> -->
-
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Comment </div>
-                <div>
-                    <input type="text"class="form-control" [(ngModel)]="comment">
-                </div>
-            </div>
-        </div>
-    </modal-body>
-    <modal-footer>
-        <button class="btn btn-success" (click)="onConfirmJob()">OK</button>
-        <button class="btn btn-danger" (click)="onCancelJob()">Cancel</button>
     </modal-footer>
 </modal>

@@ -16,6 +16,8 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import 'sweetalert2/src/sweetalert2.scss';
+import {publishable_key, secret_key} from '../../../Stripe_config'
+
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
@@ -246,7 +248,8 @@ export class LoginComponent implements OnInit{
             this.toasterService.pop('Failed', 'Please agree with terms of use and privacy');
             return false;
         }
-        var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
+        // var stripe = window['Stripe']('pk_live_MPLi1v7ycIIsC32QQukmtj9T');
+        var stripe = window['Stripe'](publishable_key);
         this.stripeObj = stripe;
         var elements = stripe.elements();
 
@@ -384,28 +387,29 @@ export class LoginComponent implements OnInit{
                 ZipCode: this.zipForPayment,
                 NameOnCard: this.nameOnCard
             };
-            this.showLoadingSpinner = true;
-            let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
-            this.http.post(url, params).subscribe(response => {
-                this.u.code = response['code'];
-                if (this.u.code == 201) {
-                    this.userInfo.setStripeAccountId(result.customerID);
-                    this.customerId = result.customerID;
-                    this.paidAccount = 1;
-                    this.registerAccount();
-                    this.toasterService.pop('success', 'Success Toaster', 'Your membership is purchased successfully');
-                } else {
-                    if (this.u.code == 199 || result.code == 200) {
-                        this.toasterService.pop('success', 'Success Toaster', result.codeText);
-                        this.showLoadingSpinner = false;
-                        return;
-                    }
-                }
-                this.showLoadingSpinner = false;
-            }, error => {
-                this.toasterService.pop('failed', 'Error on http request!');
-                this.showLoadingSpinner = false;
-            });
+            console.log("stripe result",result)
+            // this.showLoadingSpinner = true;
+            // let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
+            // this.http.post(url, params).subscribe(response => {
+            //     this.u.code = response['code'];
+            //     if (this.u.code == 201) {
+            //         this.userInfo.setStripeAccountId(result.customerID);
+            //         this.customerId = result.customerID;
+            //         this.paidAccount = 1;
+            //         this.registerAccount();
+            //         this.toasterService.pop('success', 'Success Toaster', 'Your membership is purchased successfully');
+            //     } else {
+            //         if (this.u.code == 199 || result.code == 200) {
+            //             this.toasterService.pop('success', 'Success Toaster', result.codeText);
+            //             this.showLoadingSpinner = false;
+            //             return;
+            //         }
+            //     }
+            //     this.showLoadingSpinner = false;
+            // }, error => {
+            //     this.toasterService.pop('failed', 'Error on http request!');
+            //     this.showLoadingSpinner = false;
+            // });
         });
     }
 
