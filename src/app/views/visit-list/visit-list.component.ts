@@ -51,7 +51,8 @@ export class VisitListComponent {
     flag: any;
     AllGroupData: any;
     customer_id: any;
-    
+    equipment_id: any;
+    EquipmentId:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -62,28 +63,22 @@ export class VisitListComponent {
         public apiProvider: ApiProvider,
         public route: ActivatedRoute
     ) {
-
         //this.customer_name = this.route.snapshot.queryParams["customer"];
-
         console.log("#########")
         console.log(this.customer_name);
-
         this.getJob(this.route.snapshot.queryParams["customer"]);
-
-
-
         this.getType();
         this.getTechnician();
         this.getCustomer('true', 'false');
         this.getAllEmployee();
         this.getAllEmployeeForJob();
     }
+
     getJob(name) {
         this.customer_name = name;
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJob().subscribe(response => {
             console.log("response", response);
-
             if (this.customer_name != undefined) {
                 this.jobData = response['jobs'];
                 this.jobList = this.filterSearch()
@@ -91,12 +86,10 @@ export class VisitListComponent {
             } else {
                 this.jobList = response['jobs'];
                 console.log("jobLisst ", this.jobList)
-
-
             }
-
         })
     }
+
     getCustomerEquipment() {
         console.log("customerr iddd", this.customer_id)
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
@@ -108,6 +101,7 @@ export class VisitListComponent {
             this.equipmentData = response['equipments'];
         })
     }
+
     getAllEmployeeForJob() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getAllEmployeeForJob().subscribe(response => {
@@ -115,7 +109,6 @@ export class VisitListComponent {
             if (response['status'] == '1') {
                 this.AllGroupData = response['employees']
             }
-
         })
     }
     getAllEmployee() {
@@ -127,7 +120,6 @@ export class VisitListComponent {
             // }
         })
     }
-    //new api
     getType() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJobType().subscribe(response => {
@@ -170,7 +162,6 @@ export class VisitListComponent {
     //         console.log("jobtype", response);
     //     })
     // }
-
     onCancelVisitor() {
         this.dateTime = '';
         this.technicianId = '';
@@ -309,6 +300,12 @@ export class VisitListComponent {
         var id = this.Employeedata.find(x => x.profile.displayName == name);
         this.employee_id = id._id;
         console.log("employeeee iIDdddddd", id._id);
+    }
+    selectEquipment(name) {
+        console.log("equipment nameeee", name);
+        var id = this.equipmentData.find(x => x.info.location == name);
+        this.equipment_id = id._id;
+        console.log("equipment iIDdddddd", id._id);
     }
 
     onEditJob(item) {

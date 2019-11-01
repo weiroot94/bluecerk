@@ -1,67 +1,49 @@
-import { Component, OnInit, ViewChild, ElementRef, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Headers } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../shared/users/user.service';
-import { EnvVariables } from '../../service/env-variables';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToasterModule, ToasterService, ToasterConfig ,Toast} from 'angular2-toaster/angular2-toaster';
+import {ToasterService, ToasterConfig, Toast } from 'angular2-toaster/angular2-toaster';
 import 'rxjs/add/operator/map';
 import { ApiProvider } from '../../service/api';
-
 import { MatDialog } from '@angular/material';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-
 import Swal from 'sweetalert2/dist/sweetalert2.js';
 import 'sweetalert2/src/sweetalert2.scss';
-import {publishable_key, secret_key} from '../../../Stripe_config'
+import { publishable_key, secret_key } from '../../../Stripe_config'
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.scss']
 })
-export class LoginComponent implements OnInit{
-    officeAdminUser: any;
-    officeAdminPassword: any;
-    valForm: FormGroup;
+export class LoginComponent implements OnInit {
+  
     errText: String = "";
     param: any;
-
     private toasterService: ToasterService;
     public toasterconfig: ToasterConfig =
         new ToasterConfig({
             // positionClass: 'toast-middle',
-            positionClass : "toast-center",
+            positionClass: "toast-center",
             // tapToDismiss: true,
             timeout: 5000
         });
 
     subscribe = 0;
     y: any = {};
-
-
-    @ViewChild('productImg') productImg: ElementRef;
-    @ViewChild('productImg1') productImg1: ElementRef;
     @ViewChild('myModal') public myModal: ModalDirective;
     @ViewChild('termDlg') termDlg: ModalDirective;
-    searchOpt: any = {
-        type: 'All',
-        name: '',
-        address: '',
-    };
-    u: any = {};
     valForm1: FormGroup;
-    curMembership = 0;
+    valForm: FormGroup;
     showLoadingSpinner = false;
     stripeObj: any;
     card: any;
     firstName = "";
     lastName = "";
     companyName = "";
-    // industry = -1;
     industry = 1;
     email = "";
     password = "";
@@ -79,22 +61,14 @@ export class LoginComponent implements OnInit{
     termAgreed = 0;
     agreeBtTitle = "Agree with terms of use and privacy";
     phoneMask = ['(', /[1-9]/, /\d/, /\d/, ')', ' ', /\d/, /\d/, /\d/, '-', /\d/, /\d/, /\d/, /\d/];
-
-    countries = [{ 'id': 1, 'name': 'HVAC' },
-    { 'id': 2, 'name': 'Commercial Services' },
-    { 'id': 3, 'name': 'Roofing' },
-    { 'id': 4, 'name': 'Construction' },
-    { 'id': 5, 'name': 'Restaurants' }];
-
     from = "";
     street = "";
     city = "";
     state = "";
     zipCode = "";
-    industryData:any;
-    industryId:"";
+    industryData: any;
+    industryId: "";
     constructor(
-        //public settings: SettingsService,
         fb: FormBuilder,
         private http: HttpClient,
         private userInfo: UserService,
@@ -104,7 +78,7 @@ export class LoginComponent implements OnInit{
         toasterService: ToasterService,
         public apiProvider: ApiProvider,
         public dialog: MatDialog,
-        
+
     ) {
         this.toasterService = toasterService;
         this.valForm = fb.group({
@@ -143,7 +117,6 @@ export class LoginComponent implements OnInit{
             }
         }
     }
-  
 
     submitForm($ev, value: any) {
         $ev.preventDefault();
@@ -163,7 +136,7 @@ export class LoginComponent implements OnInit{
                     if (response['status'] == "1") {
                         this.userInfo.setUserdata('token', response['token'])
                         this.userInfo.setUserdata('userInfo', response['user'])
-                         
+
                         console.log("userinfo", response['user'])
                         this.router.navigate(['/dashboard']);
                     } else {
@@ -180,7 +153,6 @@ export class LoginComponent implements OnInit{
         this.route.params.forEach(params => {
             this.param = params['param'];
         });
-        
     }
 
     onGetAccess() {
@@ -194,10 +166,10 @@ export class LoginComponent implements OnInit{
     getOwners() {
         this.router.navigate(['/access']);
     }
-    getIndustries(){
-        this.apiProvider.getIndustry().subscribe(response =>{
-        this.industryData=response['industries'];
-    })
+    getIndustries() {
+        this.apiProvider.getIndustry().subscribe(response => {
+            this.industryData = response['industries'];
+        })
     }
     onAgreeTerm() {
         this.termDlg.show();
@@ -235,7 +207,7 @@ export class LoginComponent implements OnInit{
     }
 
     onSignUpNow() {
-        
+
         this.paymentType = this.industry;
         if (this.paymentType == -1) {
             this.toasterService.pop('Failed', 'Please select user type!');
@@ -364,7 +336,7 @@ export class LoginComponent implements OnInit{
         else {
             this.registerAccount();
         }
-        
+
     }
 
     onPay() {
@@ -387,7 +359,7 @@ export class LoginComponent implements OnInit{
                 ZipCode: this.zipForPayment,
                 NameOnCard: this.nameOnCard
             };
-            console.log("stripe result",result)
+            console.log("stripe result", result)
             // this.showLoadingSpinner = true;
             // let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_CUSTOMER;
             // this.http.post(url, params).subscribe(response => {
@@ -424,24 +396,24 @@ export class LoginComponent implements OnInit{
             companyName: this.companyName,
         }
         this.showLoadingSpinner = true;
-        this.apiProvider.signUp(params).subscribe(response=>{
-            if(response['status'] == "1"){
+        this.apiProvider.signUp(params).subscribe(response => {
+            if (response['status'] == "1") {
                 // this.toasterService.pop('Success', 'This account is registered');
-                this.toast("This account is registered successfully","success");
+                this.toast("This account is registered successfully", "success");
                 //this.router.navigate(['/access']);
-                
-                setTimeout(()=>{
+
+                setTimeout(() => {
                     this.router.navigate(['/']);
-                },5000);
+                }, 5000);
             }
-            if(response['status'] == "0"){
+            if (response['status'] == "0") {
                 // this.toasterService.pop('Failed', 'This account is already registered');
-                 this.toast(response['message'], "success");
+                this.toast(response['message'], "success");
             }
-        }),error => {
-                this.toasterService.pop('Failed', 'Error on http request!');
-                this.showLoadingSpinner = false;
-            }
+        }), error => {
+            this.toasterService.pop('Failed', 'Error on http request!');
+            this.showLoadingSpinner = false;
+        }
     }
     public toast(text, type) {
         var toast: Toast = {
@@ -451,7 +423,7 @@ export class LoginComponent implements OnInit{
         };
         this.toasterService.pop(toast);
     }
-    
+
     sweetalertDemo3() {
         Swal.fire({
             type: 'success',
@@ -480,5 +452,5 @@ export class LoginComponent implements OnInit{
     getHelp() {
         window.open("http://dasolgroup.freshdesk.com/", "_blank");
     }
-  
+
 }

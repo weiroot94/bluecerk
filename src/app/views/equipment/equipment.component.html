@@ -71,12 +71,14 @@
                 
                 <td>{{idx + 1}}</td>
                 <td><img style="width: 25%"src="{{item.info.imageUrl}}" (click)="onDetailImg(item.imgUrl)"></td>
-                <td  >{{item.type.title}}</td>
-                <td>{{item.brand.title}}</td>
+                <td  *ngIf="item.type ==null"></td>
+                <td  *ngIf="item.type !=null">{{item.type.title}}</td>
+                <!-- <td  *ngIf="item.type ==null ? '' :'item.type.title'">{{item.type.title}}</td> -->
+                <td >{{item.brand.title}}</td>
                 <td>{{item.info.model}}</td>
                 <td>{{item.info.serialNumber}}</td>
                 <td>{{item.info.location}}</td>
-                <td></td>
+                <td> </td>
             </tr>
         </tbody>
         <tfoot>

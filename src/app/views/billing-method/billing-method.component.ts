@@ -3,9 +3,9 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ApiProvider } from '../../service/api';
 import { UserService } from '../../shared/users/user.service';
-import { ToasterModule, ToasterService, ToasterConfig ,Toast} from 'angular2-toaster/angular2-toaster';
+import { ToasterService, Toast } from 'angular2-toaster/angular2-toaster';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-import {publishable_key, secret_key} from '../../../Stripe_config'
+import { publishable_key, secret_key } from '../../../Stripe_config'
 @Component({
   selector: 'app-billing-method',
   templateUrl: './billing-method.component.html',
@@ -15,16 +15,7 @@ export class BillingMethodComponent implements OnInit {
   @ViewChild('cardDlg') cardDlg: ModalDirective;
   @ViewChild('viewCard') viewCard: ModalComponent;
   private toasterService: ToasterService;
-  address: any;
-  bsValue: any;
-  cvv: any;
-  city; any;
-  state: any;
-  zipcode: any;
-  cardInfo: any = {};
-  list: any = [];
-  cardname: any;
-  cardnumber: any;
+
   Viewname: any;
   Viewcardnumber: any;
   Viewbsvalue: any;
@@ -36,15 +27,14 @@ export class BillingMethodComponent implements OnInit {
   ViewCard: any;
   lastDigit: any;
   card: any;
-
   addressForPayment = "";
   cityForPayment = "";
   stateForPayment = "";
   zipForPayment = "";
   nameOnCard = "";
   stripeObj: any;
-  token:any;
-  ending:any;
+  token: any;
+  ending: any;
   items = [
     { 'id': 1, 'name': 'Visa' },
     { 'id': 2, 'name': 'Mastercard' },
@@ -52,28 +42,28 @@ export class BillingMethodComponent implements OnInit {
     { 'id': 4, 'name': ' American Express' },
   ];
   public cardList: Array<any> = [];
-  public mm : any ;
+  public mm: any;
   months = [
-        { val: '01' , name: 'Jan' },
-        { val: '02'  ,name: 'Feb' },
-        { val: '03' , name: 'Mar' },
-        { val: '04' , name: 'Apr' },
-        { val: '05' , name: 'May' },
-        { val: '06' , name: 'Jun' },
-        { val: '07' , name: 'Jul' },
-        { val: '08'  ,name: 'Aug' },
-        { val: '09'  ,name: 'Sep' },
-        { val: '10'  ,name: 'Oct' },
-        { val: '11'  ,name: 'Nov' },
-        { val: '12'  ,name: 'Dec' }
-    ];
-    
+    { val: '01', name: 'Jan' },
+    { val: '02', name: 'Feb' },
+    { val: '03', name: 'Mar' },
+    { val: '04', name: 'Apr' },
+    { val: '05', name: 'May' },
+    { val: '06', name: 'Jun' },
+    { val: '07', name: 'Jul' },
+    { val: '08', name: 'Aug' },
+    { val: '09', name: 'Sep' },
+    { val: '10', name: 'Oct' },
+    { val: '11', name: 'Nov' },
+    { val: '12', name: 'Dec' }
+  ];
 
-  public years: number[] =[];
-  public yy : number;
-  cardData:any;
 
-  constructor(private storage: StorageService, public apiProvider : ApiProvider,public userinfo:UserService,toasterService: ToasterService,) {
+  public years: number[] = [];
+  public yy: number;
+  cardData: any;
+
+  constructor(private storage: StorageService, public apiProvider: ApiProvider, public userinfo: UserService, toasterService: ToasterService, ) {
     this.getCompanyCards();
   }
 
@@ -81,24 +71,23 @@ export class BillingMethodComponent implements OnInit {
     this.getMonth();
     this.getYear();
   }
-  getMonth(){
+  getMonth() {
     var today = new Date();
-    this.mm = today.getMonth()+1;     
-    if(this.mm<10) {
-    this.mm='0'+this.mm
+    this.mm = today.getMonth() + 1;
+    if (this.mm < 10) {
+      this.mm = '0' + this.mm
+    }
   }
-  }
-  getYear(){
+  getYear() {
     var today = new Date();
-    this.yy = today.getFullYear();        
-    for(var i = this.yy ; i <= this.yy + 100; i++){
-    this.years.push(i);}
-}
-
+    this.yy = today.getFullYear();
+    for (var i = this.yy; i <= this.yy + 100; i++) {
+      this.years.push(i);
+    }
+  }
 
   onCreateCard() {
     this.onConfirmCard();
-    
     // this.cardDlg.open();
     // this.cardInfo.cardname = "";
     // this.cardInfo.cardnumber = "";
@@ -119,97 +108,97 @@ export class BillingMethodComponent implements OnInit {
     var elements = stripe.elements();
 
     var card = elements.create('card', {
-        iconStyle: 'solid',
-        style: {
-            base: {
-                iconColor: '#8898AA',
-                color: 'black',
-                lineHeight: '36px',
-                fontWeight: 300,
-                fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
-                fontSize: '19px',
-                '::placeholder': {
-                    color: '#8898AA',
-                },
-            },
-            invalid: {
-                iconColor: '#e85746',
-                color: '#e85746',
-            }
+      iconStyle: 'solid',
+      style: {
+        base: {
+          iconColor: '#8898AA',
+          color: 'black',
+          lineHeight: '36px',
+          fontWeight: 300,
+          fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
+          fontSize: '19px',
+          '::placeholder': {
+            color: '#8898AA',
+          },
         },
-        classes: {
-            focus: 'is-focused',
-            empty: 'is-empty',
-        },
+        invalid: {
+          iconColor: '#e85746',
+          color: '#e85746',
+        }
+      },
+      classes: {
+        focus: 'is-focused',
+        empty: 'is-empty',
+      },
     });
     this.card = card;
     card.mount('#card-element');
     var inputs = document.querySelectorAll('input.field');
     Array.prototype.forEach.call(inputs, function (input) {
-        input.addEventListener('focus', function () {
-            input.classList.add('is-focused');
-        });
-        input.addEventListener('blur', function () {
-            input.classList.remove('is-focused');
-        });
-        input.addEventListener('keyup', function () {
-            if (input.value.length === 0) {
-                input.classList.add('is-empty');
-            } else {
-                input.classList.remove('is-empty');
-            }
-        });
+      input.addEventListener('focus', function () {
+        input.classList.add('is-focused');
+      });
+      input.addEventListener('blur', function () {
+        input.classList.remove('is-focused');
+      });
+      input.addEventListener('keyup', function () {
+        if (input.value.length === 0) {
+          input.classList.add('is-empty');
+        } else {
+          input.classList.remove('is-empty');
+        }
+      });
     });
 
     function setOutcome(result) {
-        var successElement = document.querySelector('.success');
-        var errorElement = document.querySelector('.error');
-        successElement.classList.remove('visible');
-        errorElement.classList.remove('visible');
-        if (result.token) {
-            successElement.querySelector('.token').textContent = result.token.id;
-            successElement.classList.add('visible');
-        } else if (result.error) {
-            errorElement.textContent = result.error.message;
-            errorElement.classList.add('visible');
-        }
+      var successElement = document.querySelector('.success');
+      var errorElement = document.querySelector('.error');
+      successElement.classList.remove('visible');
+      errorElement.classList.remove('visible');
+      if (result.token) {
+        successElement.querySelector('.token').textContent = result.token.id;
+        successElement.classList.add('visible');
+      } else if (result.error) {
+        errorElement.textContent = result.error.message;
+        errorElement.classList.add('visible');
+      }
     }
     card.addEventListener('change', function (event) {
-        setOutcome(event);
+      setOutcome(event);
     });
     document.querySelector('form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var form = document.querySelector('form');
-        var extraDetails = {
-            name: form.querySelector('input[name=cardholder-name]').innerHTML,
-        };
-        stripe.createToken(card, extraDetails).then(setOutcome);
+      e.preventDefault();
+      var form = document.querySelector('form');
+      var extraDetails = {
+        name: form.querySelector('input[name=cardholder-name]').innerHTML,
+      };
+      stripe.createToken(card, extraDetails).then(setOutcome);
     });
     this.cardDlg.show();
 
   }
-  
+
   onPay() {
     if (this.addressForPayment == "" || this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
-        this.toasterService.pop('Failed', 'Please input your information');
-        return false;
+      this.toasterService.pop('Failed', 'Please input your information');
+      return false;
     }
     var promise = this.stripeObj.createToken(this.card);
     promise.then((result) => {
-        if (result.error) {
-            this.toasterService.pop('Failed', result.error.message);
-            return false;
-        }
-        console.log("stripe result",result)
-        // if(result=="token"){
-          this.token = result.token.id;
-          this.ending=result.token.card.last4;
-          console.log("token idddd",this.token)
-          console.log("ending",this.ending)
-          this.addCompanyCard();
-        // }
-      });
-    }
+      if (result.error) {
+        this.toasterService.pop('Failed', result.error.message);
+        return false;
+      }
+      console.log("stripe result", result)
+      // if(result=="token"){
+      this.token = result.token.id;
+      this.ending = result.token.card.last4;
+      console.log("token idddd", this.token)
+      console.log("ending", this.ending)
+      this.addCompanyCard();
+      // }
+    });
+  }
   // onConfirmCard() {
   //   this.cardDlg.close();
   //   this.list = {
@@ -224,14 +213,14 @@ export class BillingMethodComponent implements OnInit {
   // onCancelCard() {
   //   this.cardDlg.close();
   // }
-  addCompanyCard(){
-    this.apiProvider.apitoken=JSON.parse(this.userinfo.getUserData('token'));
-    let param={
-     token:this.token,
-      ending :this.ending
+  addCompanyCard() {
+    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
+    let param = {
+      token: this.token,
+      ending: this.ending
     }
-    this.apiProvider.addCompanyCard(param).subscribe(response =>{
-      console.log("cardsss",response)
+    this.apiProvider.addCompanyCard(param).subscribe(response => {
+      console.log("cardsss", response)
     })
   }
   viewcard(item) {
@@ -257,24 +246,21 @@ export class BillingMethodComponent implements OnInit {
   onDelete(item) {
     this.cardList.pop();
   }
-  getCompanyCards(){
-    this.apiProvider.apitoken=JSON.parse(this.userinfo.getUserData('token'))
-    this.apiProvider.getCompanyCards().subscribe(response =>{
-      console.log("cards",response)
-      if(response['status']=="1"){
-        this.cardData=response['cards'];
-        this.ending
-        
-        
+  getCompanyCards() {
+    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'))
+    this.apiProvider.getCompanyCards().subscribe(response => {
+      console.log("cards", response)
+      if (response['status'] == "1") {
+        this.cardData = response['cards'];
       }
     })
   }
   public toast(text, type) {
     var toast: Toast = {
-        type: type,
-        title: text,
-        showCloseButton: true
+      type: type,
+      title: text,
+      showCloseButton: true
     };
     this.toasterService.pop(toast);
-}
+  }
 }

@@ -118,7 +118,7 @@ export class GroupManagerComponent {
     selectManager(name) {
         console.log(name);
         var id = this.managerData.find(x => x.profile.displayName == name);
-        this.managerId = id._id;
+        this.manager_id = id._id;
         console.log("manager_id", id._id);
     }
     selectMember(name) {

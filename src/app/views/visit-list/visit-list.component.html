@@ -51,7 +51,7 @@
                 <td >{{idx + 1}}</td>
                 <td>{{item.technician.profile.displayName}}</td>
                 <td>{{item.customer.info.name}}</td>
-                <td>{{item.type.title}}</td>
+                <td  >{{item.type.title}}</td>
                 <td>{{formatDate(item.dateTime)}}</td>
                 <td>{{formatTime(item.dateTime)}}</td>
                 <td *ngIf="item.status==0">--</td>
@@ -81,7 +81,29 @@
     </modal-header>
 
     <modal-body >
-        <div class="row">
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Select Customer </div>
+                <div >
+                    <input class="form-control" type="text" [(ngModel)]="customerId" [disabled]="flag"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
+                    <datalist id="dynmicCutsomerIds">
+                        <option *ngFor="let customerLists of customerdata "  [value]="customerLists.info.name"> </option>
+                    </datalist>
+                </div>
+            </div>
+            </div>
+          <div class="row">
+            <div class="col-12" >
+                <div class="control-caption">Select Employee </div>
+                <div>
+                    <input class="form-control" type="text" [(ngModel)]="technicianId"  (keyup)="addEmployee($event)" list="dynmicUserIds" id="autocomplete" (change)="selectEmployee(technicianId)">
+                    <datalist id="dynmicUserIds">
+                        <option *ngFor="let k of Employeedata" [value]="k.profile.displayName"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row">
             <div class="col-12" >
                 <div class="control-caption">Select Employee </div>
                 <div>
@@ -91,7 +113,7 @@
                     </datalist>
                 </div>
             </div>
-        </div>
+        </div> -->
         <!-- <div class="row">
             <div class="col-12" >
                 <div class="control-caption">Select Technician </div>
@@ -103,25 +125,15 @@
                 </div>
             </div>
         </div> -->
-        <div class="row">         
-            <div class="col-12" >
-                <div class="control-caption">Select Customer </div>
-                <div >
-                    <input class="form-control" type="text" [(ngModel)]="customerId" [disabled]="flag"  (keyup)="addCustomer($event)" list="dynmicCutsomerIds" id="autocomplete"(change)="selectCustomer(customerId)">
-                        <datalist id="dynmicCutsomerIds">
-                            <option *ngFor="let customerLists of customerdata "  [value]="customerLists.info.name"> </option>
-                        </datalist>
-                </div>
-            </div>
-        </div>
+  
 
         <div class="row">         
             <div class="col-12" >
                 <div class="control-caption">Select Customer Equipment</div>
                 <div >
-                    <input class="form-control" type="text" list="dynmicCutsomerEquipmentIds" id="autocomplete">
+                    <input class="form-control" type="text" list="dynmicCutsomerEquipmentIds" id="autocomplete"  [(ngModel)]="EquipmentId" (change)="selectEquipment(EquipmentId)">
                         <datalist id="dynmicCutsomerEquipmentIds">
-                            <option *ngFor="let equipmentDatas of equipmentData "  [value]="equipmentDatas.info.name"> </option>
+                            <option *ngFor="let equipmentDatas of equipmentData "  [value]="equipmentDatas.info.location"> {{equipmentDatas.brand.title}} {{equipmentDatas.type.title}} </option>
                         </datalist>
                 </div>
             </div>
