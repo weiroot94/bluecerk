@@ -52,3 +52,24 @@
         }
     }
 }
+.button-border{
+    border: 1px solid lightgrey;
+}
+
+.cal-open-day-events {
+    background-color: #000;
+}
+.cal-open {
+    background-color: #ededed;
+}
+
+// calender
+
+// Import variables
+@import "./../../../scss/variables";
+
+@import"../../../scss/vendors/angular-calendar/day-view";
+@import"../../../scss/vendors/angular-calendar/month-view";
+@import"../../../scss/vendors/angular-calendar/week-view";
+
+

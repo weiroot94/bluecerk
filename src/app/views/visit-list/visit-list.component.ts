@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild,ChangeDetectionStrategy,  ViewEncapsulation, ElementRef, Renderer2 } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
@@ -9,15 +9,41 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
 
+import {
+    startOfDay,
+    endOfDay,
+    subDays,
+    addDays,
+    endOfMonth,
+    isSameDay,
+    isSameMonth,
+    addWeeks,
+    subWeeks,
+    addMonths,
+    subMonths,
+    addHours,
+    setHours,
+    setMinutes
+  } from 'date-fns';
+  import { Subject } from 'rxjs';
+  import {
+    CalendarEvent,
+    CalendarView,
+    CalendarEventAction,
+    CalendarEventTimesChangedEvent,
+  } from 'angular-calendar'; // import should be from `angular-calendar` in your app
 @Component({
     selector: 'app-visit-list',
     templateUrl: './visit-list.component.html',
     styleUrls: ['./visit-list.component.scss'],
-    encapsulation: ViewEncapsulation.None
+    
+    changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None
 })
 export class VisitListComponent {
 
     @ViewChild('custDlg') custDlg: ModalComponent;
+    @ViewChild('elem') elem: ElementRef;
     public customerList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
@@ -53,6 +79,18 @@ export class VisitListComponent {
     customer_id: any;
     equipment_id: any;
     EquipmentId:any;
+
+    events: CalendarEvent[];
+    // view: CalendarView = CalendarView.Month;
+    viewDate: Date = new Date();
+    view: string = 'month';
+    refresh: Subject<any> = new Subject();
+    activeDayIsOpen: boolean = true;
+
+
+    public show:boolean = false;
+    public buttonName:any = 'View List';
+
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -61,7 +99,8 @@ export class VisitListComponent {
         private mdToast: ToasterService,
         private location: Location,
         public apiProvider: ApiProvider,
-        public route: ActivatedRoute
+        public route: ActivatedRoute,
+        private renderer2: Renderer2
     ) {
         //this.customer_name = this.route.snapshot.queryParams["customer"];
         console.log("#########")
@@ -72,23 +111,33 @@ export class VisitListComponent {
         this.getCustomer('true', 'false');
         this.getAllEmployee();
         this.getAllEmployeeForJob();
+        
     }
 
     getJob(name) {
         this.customer_name = name;
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJob().subscribe(response => {
+            debugger;
             console.log("response", response);
             if (this.customer_name != undefined) {
                 this.jobData = response['jobs'];
                 this.jobList = this.filterSearch()
                 console.log("job Data", this.jobData)
+               
             } else {
                 this.jobList = response['jobs'];
-                console.log("jobLisst ", this.jobList)
+                this.getJobEvents();
+
+            //    this.addEvent();
+            //     console.log("jobLisst ", this.jobList)
+            //     this.view = CalendarView.Week;
+              
             }
         })
     }
+
+   
 
     getCustomerEquipment() {
         console.log("customerr iddd", this.customer_id)
@@ -405,4 +454,139 @@ export class VisitListComponent {
             this.customer_id = '';
         })
     }
+
+    getJobEvents = () => {
+        debugger;
+        /*let jobEvents = [];
+        this.jobList.map(job=> {
+            console.log("jobs", job)
+            jobEvents.push({
+                start: subDays(startOfDay(new Date(this.formatDate(job.dateTime))), 0),
+                end: addDays(new Date(this.formatDate(job.dateTime)), 0),
+                title: job.type.title,
+                // color: colors.red,
+                //actions: this.actions,
+                allDay: true,
+                resizable: {
+                    beforeStart: true,
+                    afterEnd: true
+                },
+                draggable: true
+            })
+        })
+        return jobEvents;*/
+        this.events = this.jobList.map(job => {
+            const jobEventToAdd: CalendarEvent = {
+              start: new Date(this.formatDate(job.dateTime)),
+              end: new Date(this.formatDate(job.dateTime)),
+              title: job.type.title ,
+            };
+            return jobEventToAdd;
+          });
+          
+    }
+
+
+
+    
+
+  /*actions: CalendarEventAction[] = [{
+    label: '<i class="fa fa-fw fa-pencil"></i>',
+    onClick: ({event}: {event: CalendarEvent}): void => {
+    }
+  }, {
+    label: '<i class="fa fa-fw fa-times"></i>',
+    onClick: ({event}: {event: CalendarEvent}): void => {
+      this.events = this.events.filter(iEvent => iEvent !== event);
+    }
+  }];*/
+
+  //refresh: Subject<any> = new Subject();
+ 
+
+  //events: CalendarEvent[] = this.getJobEvents();
+
+  //activeDayIsOpen: boolean = true;
+
+  increment(): void {
+
+    const addFn: any = {
+      day: addDays,
+      week: addWeeks,
+      month: addMonths
+    }[this.view];
+
+    this.viewDate = addFn(this.viewDate, 1);
+
+  }
+
+  decrement(): void {
+
+    const subFn: any = {
+      day: subDays,
+      week: subWeeks,
+      month: subMonths
+    }[this.view];
+
+    this.viewDate = subFn(this.viewDate, 1);
+
+  }
+
+  today(): void {
+    this.viewDate = new Date();
+  }
+
+  dayClicked({date, events}: {date: Date, events: CalendarEvent[]}): void {
+      console.log("on start")
+      console.log(events);
+
+    if (isSameMonth(date, this.viewDate)) {
+      this.viewDate = date;
+      if (
+        (isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
+        events.length === 0
+      ) {
+        this.activeDayIsOpen = false;
+      } else {
+        this.activeDayIsOpen = true;
+      }
+    }
+  }
+
+  eventTimesChanged({
+    event,
+    newStart,
+    newEnd
+  }: CalendarEventTimesChangedEvent): void {
+    event.start = newStart;
+    event.end = newEnd;
+    this.refresh.next();
+  }
+
+  addEvent(): void {
+    this.events.push({
+      title: 'New event',
+      start: startOfDay(new Date()),
+      end: endOfDay(new Date()),
+    //   color: colors.red,
+      draggable: true,
+      resizable: {
+        beforeStart: true,
+        afterEnd: true
+      }
+ 
+
+    });
+    console.log("Event added")
+    this.refresh.next();
+  }
+  
+  toggle() {
+    this.show = !this.show;
+    if(this.show)  
+      this.buttonName = "View Calender";
+    else
+      
+    this.buttonName = "View List";
+  }
 }

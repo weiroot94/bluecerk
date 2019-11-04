@@ -2,11 +2,21 @@
     <span *ngIf="customer_name != undefined" style="font-size: 17px;"><strong> Viewing : </strong>{{customer_name}}</span>
 
     <button class="btn btn-success" style="float: right;" (click)="goToVisitList()">New Job</button>
-    <button  *ngIf="customer_name != undefined" class="btn btn-success" style="float: right;margin-right: 10px; " (click)=" getJob(undefined)">Show all</button>
+    <button   class="btn btn-success" style="float: right;margin-right: 10px; " (click)="toggle()">{{buttonName}}</button>
     <br/>
 </div>
 <br/>
-<div class="panel panel-default custom-size">
+
+<!-- 
+<div class="content-heading">
+    <span *ngIf="customer_name != undefined" style="font-size: 17px;"><strong> Viewing : </strong>{{customer_name}}</span>
+
+    <button class="btn btn-success" style="float: right;" (click)="goToVisitList()">New Job</button>
+    <button  *ngIf="customer_name != undefined" class="btn btn-success" style="float: right;margin-right: 10px; " (click)=" getJob(undefined)">Show all</button>
+    <br/>
+</div>
+<br/> -->
+<div  *ngIf="show"  class="panel panel-default custom-size">
     <div class="panel-heading">
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{jobList?.length}}</strong></div>
         <br/>
@@ -51,7 +61,8 @@
                 <td >{{idx + 1}}</td>
                 <td>{{item.technician.profile.displayName}}</td>
                 <td>{{item.customer.info.name}}</td>
-                <td  >{{item.type.title}}</td>
+                <td  *ngIf="item.type ==null"></td>
+                <td  *ngIf="item.type !=null">{{item.type.title}}</td>
                 <td>{{formatDate(item.dateTime)}}</td>
                 <td>{{formatTime(item.dateTime)}}</td>
                 <td *ngIf="item.status==0">--</td>
@@ -133,7 +144,7 @@
                 <div >
                     <input class="form-control" type="text" list="dynmicCutsomerEquipmentIds" id="autocomplete"  [(ngModel)]="EquipmentId" (change)="selectEquipment(EquipmentId)">
                         <datalist id="dynmicCutsomerEquipmentIds">
-                            <option *ngFor="let equipmentDatas of equipmentData "  [value]="equipmentDatas.info.location"> {{equipmentDatas.brand.title}} {{equipmentDatas.type.title}} </option>
+                            <option *ngFor="let equipmentDatas of equipmentData"  [value]="equipmentDatas.info.location"> {{equipmentDatas.brand?.title}} {{equipmentDatas.type?.title}} </option>
                         </datalist>
                 </div>
             </div>
@@ -164,3 +175,62 @@
         <button class="btn btn-danger" (click)="onCancelVisitor()">Cancel</button>
     </modal-footer>
 </modal>
+<div [hidden] = "show"  class="animated fadeIn">
+    <div class="card">
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-md-4">
+            <div class="btn-group">
+              <div class="btn btn-outline-secondary" (click)="decrement()">
+                Previous
+              </div>
+              <div class="btn btn-primary" (click)="today()">
+                Today
+              </div>
+              <div class="btn btn-outline-secondary" (click)="increment()">
+                Next
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>
+          </div>
+          <div class="col-md-4">
+            <div class="btn-group float-right">
+              <div class="btn btn-primary" (click)="view = 'month'" [class.active]="view === 'month'">Month</div>
+              <div class="btn btn-primary" (click)="view = 'week'" [class.active]="view === 'week'">Week</div>
+              <div class="btn btn-primary" (click)="view = 'day'" [class.active]="view === 'day'">Day</div>
+            </div>
+          </div>
+        </div>
+        <br>
+        <div [ngSwitch]="view">
+          <mwl-calendar-month-view
+            *ngSwitchCase="'month'"
+            [viewDate]="viewDate"
+            [events]="events"
+            [activeDayIsOpen]="activeDayIsOpen"
+            (dayClicked)="dayClicked($event.day)"
+            (eventTimesChanged)="eventTimesChanged($event)">
+          </mwl-calendar-month-view>
+          <mwl-calendar-week-view
+            *ngSwitchCase="'week'"
+            [viewDate]="viewDate"
+            [events]="events"
+            [refresh]="refresh"
+            (eventTimesChanged)="eventTimesChanged($event)">
+          </mwl-calendar-week-view>
+          <mwl-calendar-day-view
+            #elem
+            *ngSwitchCase="'day'"
+            [viewDate]="viewDate"
+            [events]="events"
+            [refresh]="refresh"
+            (eventTimesChanged)="eventTimesChanged($event)">
+          </mwl-calendar-day-view>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  

@@ -15,6 +15,10 @@ import { TimepickerModule } from 'ngx-bootstrap';
 // Datepicker
 import { BsDatepickerModule } from 'ngx-bootstrap';
 
+// Calendar
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+
 @NgModule({
   imports: [
     FormsModule,
@@ -28,7 +32,11 @@ import { BsDatepickerModule } from 'ngx-bootstrap';
     BsDropdownModule,
     TimepickerModule.forRoot(),
     BsDatepickerModule.forRoot(),
-    ButtonsModule.forRoot()
+    ButtonsModule.forRoot(),
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory
+    })
   ],
   declarations: [ VisitListComponent ]
 })
