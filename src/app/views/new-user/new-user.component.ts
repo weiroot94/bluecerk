@@ -48,6 +48,7 @@ export class NewUserComponent implements OnInit {
   
   group_Id: any;
   groupData: any;
+  title:any;
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
 
     this.managerFrom = fb.group({
@@ -122,8 +123,21 @@ export class NewUserComponent implements OnInit {
       console.log("group iIDdddddd",this.group_Id);
   }
   onConfirmAdd() {
+    this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
+    let param = {
+        title: this.title
+    }
+    this.apiProvider.createGroup(param).subscribe(response => {
+        console.log("Group  Response", response);
+        if (response['status'] == 1) {
+            this.toast(response['message'], "success");
+            this.getGroups();
+        } else {
+            this.toast(response['message'], "Failed");
+        }
+    })
     this.groupDlg.close();
-  }
+}
   onCancelAdd() {
     this.groupDlg.close();
   }

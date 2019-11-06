@@ -11,7 +11,8 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
 declare var Stripe: any;
-
+import { publishable_key, secret_key } from '../../../Stripe_config'
+import { ApiProvider } from '../../service/api';
 @Component({
     selector: 'app-buytag',
     templateUrl: './buytag.component.html',
@@ -30,107 +31,104 @@ export class BuyTagComponent {
     zipForPayment = "";
     curTagCnt = 0;
     buyTagCnt = 0;
+    tax:any;
     isAdmin = 0;
 
+    cardId: any;
+    stripeObj: any;
+    cardData:any;
+    card_id:any;
+    sales:any;
+    tagData:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
         private route: ActivatedRoute,
         private router: Router,
-        private userInfo: UserService,
+        public apiProvider:ApiProvider,
+        public userinfo: UserService,
         private storage: StorageService,
         private mdToast: ToasterService,
         private location: Location
     ) {
-        this.getPurchasedTags();
-        this.isAdmin = this.userInfo.getUserInfo('type');
+        this.getTags();
+        this.getCompanyCards();
     }
 
     ngOnInit() {
-        this.addressForPayment = this.userInfo.getUserInfo('card_street');
-        this.cityForPayment = this.userInfo.getUserInfo('card_city');
-        this.stateForPayment = this.userInfo.getUserInfo('card_state');
-        this.zipForPayment = this.userInfo.getUserInfo('card_zip_code');
+        // this.addressForPayment = this.userInfo.getUserInfo('card_street');
+        // this.cityForPayment = this.userInfo.getUserInfo('card_city');
+        // this.stateForPayment = this.userInfo.getUserInfo('card_state');
+        // this.zipForPayment = this.userInfo.getUserInfo('card_zip_code');
         this.buyTagCnt = 0;
+        
     }
 
-    getPurchasedTags() {
-        this.curTagCnt = 0;
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-        };
-
-        let url = EnvVariables.SERVER_ADDR + EnvVariables.GET_PURCHAED_TAGS;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            let list = result.Data;
-            list.map((tag, idx) => {
-                tag['No'] = idx + 1;
-                tag['shippingAddress'] = tag['street'] + ', ' + tag['city'] + ', ' + tag['state'] + ', ' + tag['zipCode'];
-                this.curTagCnt += parseInt(tag['tagCnt']);
-            });
-            this.tagList = list;
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
-
+    getCompanyCards() {
+        this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'))
+        this.apiProvider.getCompanyCards().subscribe(response => {
+          console.log("cards", response)
+          if (response['status'] == "1") {
+            this.cardData = response['cards'];
+          }
+        })
+      }
+      getTags(){
+        this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'))
+        this.apiProvider.getTags().subscribe(response => {
+          console.log("cardtagss", response)
+          if (response['status'] == "1") {
+            this.tagData = response['orders'];
+          }
+        })
+      }
     onBuyTag() {
-        var inputs = document.querySelectorAll('input.field');
-        Array.prototype.forEach.call(inputs, function (input) {
-            input.addEventListener('focus', function () {
-                input.classList.add('is-focused');
-            });
-            input.addEventListener('blur', function () {
-                input.classList.remove('is-focused');
-            });
-            input.addEventListener('keyup', function () {
-                if (input.value.length === 0) {
-                    input.classList.add('is-empty');
-                } else {
-                    input.classList.remove('is-empty');
-                }
-            });
-        });
         this.buyDlg.open();
     }
 
     onConfirmBuy() {
-        var customerId = this.userInfo.getUserInfo('account_id');
-        if (customerId == '') {
-            this.toast("Please attach your card first!", "failed");
-            return;
-        }
+        this.addTags()
+    }
+    addCard(event:any){
 
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Customer: customerId,
-            TagCnt: this.buyTagCnt,
-            TotalPrice: (this.buyTagCnt * 5 * 1.0825).toFixed(2),
-            Description: 'Payment for tag purchase',
-            Street: this.addressForPayment,
-            City: this.cityForPayment,
-            State: this.stateForPayment,
-            ZipCode: this.zipForPayment,
-        };
-
-        let url = EnvVariables.PAYMENT_SERVER_ADDR + EnvVariables.STRIPE_TAG_CHARGE;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.code == 201) {
-                this.toast("Success on purchase tag!", "success");
-                this.buyDlg.close();
-                this.getPurchasedTags();
-            } else {
-                this.toast("Failed on purchase tag!", "failed");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+    }
+    selectCard(name){
+        console.log("card ", name);
+        var id = this.cardData.find(x => x.ending == name);
+        this.card_id = id._id;
+        console.log("card iIDdddddd", id._id);
+        // var id = this.cardData.find(x => x.ending == value);
+        // this.card_id = id._id;
+        // console.log("card iIDdddddd", id._id);
+    }
+    setSales()
+    {
+        this.sales=(this.buyTagCnt * 5).toFixed(2);
+        this.tax = (this.buyTagCnt * 5 * 0.0825).toFixed(2)
     }
 
+    addTags(){
+        this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
+        let param = {
+            noOfTags: this.buyTagCnt,
+            total: this.sales,
+            tax:this.tax,
+            cardId :this.card_id ,
+            street:this.addressForPayment,
+            city :this.cityForPayment,
+            state:this.stateForPayment,
+            zipCode:this.zipForPayment,
+        }
+        console.log("param",param)
+        this.apiProvider.placeOrder(param).subscribe(response => {
+          console.log("cardsss", response)
+          if (response['status'] == "1") {
+            this.toast(response['message'], "success");
+            this.getTags();
+          }
+          this.buyDlg.close();
+        })
+      }
     onCancelBuy() {
         this.buyDlg.close();
     }

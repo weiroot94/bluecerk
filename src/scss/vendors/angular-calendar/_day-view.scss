@@ -52,10 +52,10 @@
     position: absolute;
     cursor: pointer;
 
-    &.resize-active {
-      z-index: 1;
-      pointer-events: none;
-    }
+    // &.resize-active {
+    //   z-index: 1;
+    //   pointer-events: none;
+    // }
   }
 
   .cal-event {

@@ -79,6 +79,7 @@ export class VisitListComponent {
     customer_id: any;
     equipment_id: any;
     EquipmentId:any;
+    note:any;
 
     events: CalendarEvent[];
     // view: CalendarView = CalendarView.Month;
@@ -414,9 +415,11 @@ export class VisitListComponent {
             dateTime: this.dateTime,
             technicianId: this.employee_id,
             customerId: this.cust_Id,
-            jobTypeId: this.jobtype_id
+            jobTypeId: this.jobtype_id,
+            description:this.note,
+            equipmentId:this.equipment_id
         }
-        console.log("datetime addd", this.dateTime)
+        console.log("params",param)
         this.apiProvider.createJob(param).subscribe(response => {
             console.log("job response", response)
             if (response['status'] == '1') {
@@ -452,6 +455,7 @@ export class VisitListComponent {
             this.jobId = '';
             this.jobTypeId = '';
             this.customer_id = '';
+            this.note ='';
         })
     }
 

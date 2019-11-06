@@ -63,7 +63,7 @@ export class BillingMethodComponent implements OnInit {
   public yy: number;
   cardData: any;
 
-  constructor(private storage: StorageService, public apiProvider: ApiProvider, public userinfo: UserService, toasterService: ToasterService, ) {
+  constructor(private storage: StorageService, public apiProvider: ApiProvider, public userinfo: UserService,  private mdToast: ToasterService, ) {
     this.getCompanyCards();
   }
 
@@ -180,13 +180,13 @@ export class BillingMethodComponent implements OnInit {
 
   onPay() {
     if (this.addressForPayment == "" || this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
-      this.toasterService.pop('Failed', 'Please input your information');
+      this.toast('Failed', 'Please input your information');
       return false;
     }
     var promise = this.stripeObj.createToken(this.card);
     promise.then((result) => {
       if (result.error) {
-        this.toasterService.pop('Failed', result.error.message);
+        this.toast('Failed', result.error.message);
         return false;
       }
       console.log("stripe result", result)
@@ -261,6 +261,6 @@ export class BillingMethodComponent implements OnInit {
       title: text,
       showCloseButton: true
     };
-    this.toasterService.pop(toast);
+    this.mdToast.pop(toast);
   }
 }

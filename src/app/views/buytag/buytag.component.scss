@@ -56,7 +56,7 @@
 }
 .model-div{
     width: 786px;
-    height: 350px;
+    height: auto;
     background-color: white;
 }
 .labeltext {
@@ -72,4 +72,8 @@
 } 
 .custom-size{
     font-size: 17px;
+}
+.cardDiv{
+    padding: 10px;
+    margin:10px
 }

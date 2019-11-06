@@ -10,6 +10,10 @@ import { EquipmentComponent } from './equipment.component';
 import { EquipmentRoutingModule } from './equipment-routing.module';
 import { SharedModule } from '../../shared/shared.module';
 import { SelectModule} from 'ng-select';
+import { AppSidebarModule } from '@coreui/angular';
+import {  MatSidenavModule,MatSliderModule,MatSlideToggleModule,   MatToolbarModule,MatIconModule,MatListModule, MatTabsModule,MatMenuModule} from '@angular/material';
+import {SidebarModule} from 'ng-sidebar';
+
 @NgModule({
   imports: [
     FormsModule,
@@ -22,7 +26,18 @@ import { SelectModule} from 'ng-select';
     SharedModule,
     SelectModule,
     BsDropdownModule,
-    ButtonsModule.forRoot()
+    AppSidebarModule,
+    MatSidenavModule,
+    MatSliderModule,
+    MatSlideToggleModule,
+    MatIconModule,
+    MatToolbarModule,
+    MatListModule,
+    MatTabsModule,
+  MatMenuModule,
+ 
+    ButtonsModule.forRoot(),
+    SidebarModule
   ],
   declarations: [ EquipmentComponent ]
 })

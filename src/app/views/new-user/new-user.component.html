@@ -143,7 +143,7 @@
         <div class="control-caption">Select Group  </div>
       </div>
       <div>
-          <input class="form-control" type="text"  (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete" (change)="selectGroup('')">
+          <input class="form-control" type="text" [(ngModel)]="title"   (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete" (change)="selectGroup('')">
           <datalist id="dynmicUserIds">
               <option *ngFor="let k of groupData" [value]="k.title"></option>
           </datalist>

@@ -1,21 +1,17 @@
-<div class="content-heading">
-    <!-- <button class="btn btn-success" style="float: right;"(click)="onCreateEquipment()">Add</button> -->
 
+
+<div class="content-heading">
     <div class="customerName row"> 
-        <!-- <div class="col-3">
-                <p class="control-caption">Viewing</p>
-        </div>
-        <div class="col-8">
-                <p class="control-caption">{{customer_name}}</p> -->
-                <!-- <input class="form-control" type="text"  [(ngModel)]="customer_name" list="dynmicgroupIds" id="autocomplete" [readonly]="!editable"> -->
-            <!-- </div> -->
             <div class="col-12">
                 <div> <strong> Viewing :</strong>{{customer_name}}</div>
             </div><!--/.col-->
-    
+   
         </div>
-          
 
+        <div>
+            <button class="btn btn-success viewButton" (click)="toggleSidebar()">View More</button>
+        </div>
+    <br/>
 </div>
 <br/>
 <div class="panel panel-default custom-size">

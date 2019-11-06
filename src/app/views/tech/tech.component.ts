@@ -37,7 +37,9 @@ export class TechComponent {
     technicianData: any;
     userdata: any;
     role: any;
-
+    isCollapsed: boolean = false;
+    collapseId:any= -1;
+    expandedId:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -57,6 +59,36 @@ export class TechComponent {
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
         this.role = this.userdata['permissions']['role'];
     }
+    collapsed(id): void {
+    //    console.log("id",id);
+    //   this.collapsedId = id;
+      
+    }
+
+    customCollapse(id){
+
+
+        if(this.collapseId != -1){
+
+            if(this.collapseId == id){
+                this.isCollapsed = !this.isCollapsed;
+                
+            }else{
+                this.isCollapsed = true;
+            }
+        }else{
+            this.isCollapsed = !this.isCollapsed;
+
+        }
+        this.collapseId = id;
+        
+        console.log(this.collapseId);
+    }
+    
+      expanded(id): void {
+        // console.log(" expand id",id);
+        // this.expandedId = id;
+      }
     getTechnician() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getTechnician().subscribe(response => {
