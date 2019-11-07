@@ -166,3 +166,20 @@
   </div>
 </div>    
 
+<modal #addDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader" >
+        <div class="modal-header" style="border-bottom: none !important;" >
+            <h2  style="margin-top: 20px;">Add User</h2>
+        </div>
+    </modal-header>
+<modal-body>
+  <div class="modalDiv">
+    <p>Agree to terms, you will be charged for this</p>
+  </div>
+</modal-body>
+<modal-footer>
+    <button class="btn btn-success" (click)="onAddUser()">OK</button>
+    <button class="btn btn-danger" (click)="onCancelUser()">Cancel</button>
+</modal-footer>
+</modal>
+

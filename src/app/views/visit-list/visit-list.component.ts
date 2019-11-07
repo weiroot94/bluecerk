@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild,ChangeDetectionStrategy,  ViewEncapsulation, ElementRef, Renderer2 } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy, ViewEncapsulation, ElementRef, Renderer2 } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
@@ -24,21 +24,21 @@ import {
     addHours,
     setHours,
     setMinutes
-  } from 'date-fns';
-  import { Subject } from 'rxjs';
-  import {
+} from 'date-fns';
+import { Subject } from 'rxjs';
+import {
     CalendarEvent,
     CalendarView,
     CalendarEventAction,
     CalendarEventTimesChangedEvent,
-  } from 'angular-calendar'; // import should be from `angular-calendar` in your app
+} from 'angular-calendar'; // import should be from `angular-calendar` in your app
 @Component({
     selector: 'app-visit-list',
     templateUrl: './visit-list.component.html',
     styleUrls: ['./visit-list.component.scss'],
-    
+
     changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None
 })
 export class VisitListComponent {
 
@@ -78,19 +78,17 @@ export class VisitListComponent {
     AllGroupData: any;
     customer_id: any;
     equipment_id: any;
-    EquipmentId:any;
-    note:any;
-
+    EquipmentId: any;
+    note: any;
     events: CalendarEvent[];
-    // view: CalendarView = CalendarView.Month;
     viewDate: Date = new Date();
     view: string = 'month';
     refresh: Subject<any> = new Subject();
     activeDayIsOpen: boolean = true;
 
 
-    public show:boolean = false;
-    public buttonName:any = 'View List';
+    public show: boolean = false;
+    public buttonName: any = 'View List';
 
     constructor(
         public colors: ColorsService,
@@ -103,8 +101,6 @@ export class VisitListComponent {
         public route: ActivatedRoute,
         private renderer2: Renderer2
     ) {
-        //this.customer_name = this.route.snapshot.queryParams["customer"];
-        console.log("#########")
         console.log(this.customer_name);
         this.getJob(this.route.snapshot.queryParams["customer"]);
         this.getType();
@@ -112,33 +108,23 @@ export class VisitListComponent {
         this.getCustomer('true', 'false');
         this.getAllEmployee();
         this.getAllEmployeeForJob();
-        
     }
 
     getJob(name) {
         this.customer_name = name;
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJob().subscribe(response => {
-            debugger;
             console.log("response", response);
             if (this.customer_name != undefined) {
                 this.jobData = response['jobs'];
                 this.jobList = this.filterSearch()
                 console.log("job Data", this.jobData)
-               
             } else {
                 this.jobList = response['jobs'];
-                this.getJobEvents();
-
-            //    this.addEvent();
-            //     console.log("jobLisst ", this.jobList)
-            //     this.view = CalendarView.Week;
-              
+                this.getJobEvents();;
             }
         })
     }
-
-   
 
     getCustomerEquipment() {
         console.log("customerr iddd", this.customer_id)
@@ -202,16 +188,6 @@ export class VisitListComponent {
             }
         })
     }
-
-    // createType() {
-    //     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
-    //     let params = {
-    //         title: this.title
-    //     }
-    //     this.apiProvider.createJobType(params).subscribe(response => {
-    //         console.log("jobtype", response);
-    //     })
-    // }
     onCancelVisitor() {
         this.dateTime = '';
         this.technicianId = '';
@@ -258,38 +234,9 @@ export class VisitListComponent {
         var h = H % 12;
         var ampm = H < 12 ? " AM" : " PM";
         time = h + dateTime.substr(hourEnd, 3) + ampm;
-        // time = h  + ampm;
         return time;
-
-        // var today = new Date(time);
-        // console.log("dateeeeeeeeeeeeeeeeeeeee",time)
-        // console.log("today",today)
-        // var HH = today.getHours();
-        // var MM = today.getMinutes();
-        // // var hh = HH % 12;
-        // var ampm = HH > 12 ? 'PM' : 'AM';
-        // return HH + ':' + MM + ' ' + ampm
-
-
     }
     onConfirmVisitor() {
-        // this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
-        // let param = {
-        //     dateTime:this.dateTime,
-        //     technicianId: this.employee_id,
-        //     customerId: this.cust_Id,
-        //     jobTypeId: this.jobtype_id
-        // }
-        // console.log("datetime", this.dateTime)
-        // this.apiProvider.createJob(param).subscribe(response => {
-        //     console.log("job response", response)
-        //     if (response['status'] == '1') {
-        //         this.toast(response['message'], "success");
-        //         this.getJob(this.route.snapshot.queryParams["customer"]);
-        //     } else {
-        //         this.toast(response['message'], "failed");
-        //     }
-        // })
         if (this.flag) {
             this.updateJob();
         } else {
@@ -308,7 +255,8 @@ export class VisitListComponent {
         let customer = item['customer']['info']['name']
         let comment = item['comment'];
         let companyName = item['company']['info']['companyName'];
-        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment": comment, "companyName": companyName }, skipLocationChange: true });
+        let description = item['description'];
+        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment": comment, "companyName": companyName, "description": description }, skipLocationChange: true });
     }
     goBack() {
         this.location.back();
@@ -333,11 +281,6 @@ export class VisitListComponent {
         this.jobtype_id = id._id;
         console.log(id._id);
     }
-    // selectJob(id){
-    //     console.log("job id",id);
-    //     var id = this.jobData.find(x => x._id == id);
-    //     this.job_Id =id._id
-    // }
     selectStatus(name) {
         console.log(name)
         var statusTitle = this.statusName.find(x => x.name == name)
@@ -403,7 +346,6 @@ export class VisitListComponent {
         list = this.jobData.filter((item) => {
             return (item.customer.info.name.toLowerCase() === this.customer_name.toLowerCase());
         })
-
         console.log("dataa", this.jobData)
         console.log("list", list)
         return list;
@@ -416,10 +358,10 @@ export class VisitListComponent {
             technicianId: this.employee_id,
             customerId: this.cust_Id,
             jobTypeId: this.jobtype_id,
-            description:this.note,
-            equipmentId:this.equipment_id
+            description: this.note,
+            equipmentId: this.equipment_id
         }
-        console.log("params",param)
+        console.log("params", param)
         this.apiProvider.createJob(param).subscribe(response => {
             console.log("job response", response)
             if (response['status'] == '1') {
@@ -445,7 +387,6 @@ export class VisitListComponent {
                 this.getCustomer("true", "false");
                 //this.toast(response['message'], "danger");
                 this.getJob(this.route.snapshot.queryParams["customer"]);
-
             } else {
                 this.toast(response['message'], "danger");
             }
@@ -455,142 +396,93 @@ export class VisitListComponent {
             this.jobId = '';
             this.jobTypeId = '';
             this.customer_id = '';
-            this.note ='';
+            this.note = '';
         })
     }
 
     getJobEvents = () => {
-        debugger;
-        /*let jobEvents = [];
-        this.jobList.map(job=> {
-            console.log("jobs", job)
-            jobEvents.push({
-                start: subDays(startOfDay(new Date(this.formatDate(job.dateTime))), 0),
-                end: addDays(new Date(this.formatDate(job.dateTime)), 0),
-                title: job.type.title,
-                // color: colors.red,
-                //actions: this.actions,
-                allDay: true,
-                resizable: {
-                    beforeStart: true,
-                    afterEnd: true
-                },
-                draggable: true
-            })
-        })
-        return jobEvents;*/
         this.events = this.jobList.map(job => {
             const jobEventToAdd: CalendarEvent = {
-              start: new Date(this.formatDate(job.dateTime)),
-              end: new Date(this.formatDate(job.dateTime)),
-              title: job.type.title ,
+                start: new Date(this.formatDate(job.dateTime)),
+                end: new Date(this.formatDate(job.dateTime)),
+                title: job.type.title,
             };
             return jobEventToAdd;
-          });
-          
+        });
+
     }
 
-
-
-    
-
-  /*actions: CalendarEventAction[] = [{
-    label: '<i class="fa fa-fw fa-pencil"></i>',
-    onClick: ({event}: {event: CalendarEvent}): void => {
+    increment(): void {
+        const addFn: any = {
+            day: addDays,
+            week: addWeeks,
+            month: addMonths
+        }[this.view];
+        this.viewDate = addFn(this.viewDate, 1);
     }
-  }, {
-    label: '<i class="fa fa-fw fa-times"></i>',
-    onClick: ({event}: {event: CalendarEvent}): void => {
-      this.events = this.events.filter(iEvent => iEvent !== event);
+
+    decrement(): void {
+        const subFn: any = {
+            day: subDays,
+            week: subWeeks,
+            month: subMonths
+        }[this.view];
+        this.viewDate = subFn(this.viewDate, 1);
+
     }
-  }];*/
 
-  //refresh: Subject<any> = new Subject();
- 
-
-  //events: CalendarEvent[] = this.getJobEvents();
-
-  //activeDayIsOpen: boolean = true;
-
-  increment(): void {
-
-    const addFn: any = {
-      day: addDays,
-      week: addWeeks,
-      month: addMonths
-    }[this.view];
-
-    this.viewDate = addFn(this.viewDate, 1);
-
-  }
-
-  decrement(): void {
-
-    const subFn: any = {
-      day: subDays,
-      week: subWeeks,
-      month: subMonths
-    }[this.view];
-
-    this.viewDate = subFn(this.viewDate, 1);
-
-  }
-
-  today(): void {
-    this.viewDate = new Date();
-  }
-
-  dayClicked({date, events}: {date: Date, events: CalendarEvent[]}): void {
-      console.log("on start")
-      console.log(events);
-
-    if (isSameMonth(date, this.viewDate)) {
-      this.viewDate = date;
-      if (
-        (isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
-        events.length === 0
-      ) {
-        this.activeDayIsOpen = false;
-      } else {
-        this.activeDayIsOpen = true;
-      }
+    today(): void {
+        this.viewDate = new Date();
     }
-  }
 
-  eventTimesChanged({
-    event,
-    newStart,
-    newEnd
-  }: CalendarEventTimesChangedEvent): void {
-    event.start = newStart;
-    event.end = newEnd;
-    this.refresh.next();
-  }
+    dayClicked({ date, events }: { date: Date, events: CalendarEvent[] }): void {
+        console.log("on start")
+        console.log(events);
 
-  addEvent(): void {
-    this.events.push({
-      title: 'New event',
-      start: startOfDay(new Date()),
-      end: endOfDay(new Date()),
-    //   color: colors.red,
-      draggable: true,
-      resizable: {
-        beforeStart: true,
-        afterEnd: true
-      }
- 
+        if (isSameMonth(date, this.viewDate)) {
+            this.viewDate = date;
+            if (
+                (isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
+                events.length === 0
+            ) {
+                this.activeDayIsOpen = false;
+            } else {
+                this.activeDayIsOpen = true;
+            }
+        }
+    }
 
-    });
-    console.log("Event added")
-    this.refresh.next();
-  }
-  
-  toggle() {
-    this.show = !this.show;
-    if(this.show)  
-      this.buttonName = "View Calender";
-    else
-      
-    this.buttonName = "View List";
-  }
+    eventTimesChanged({
+        event,
+        newStart,
+        newEnd
+    }: CalendarEventTimesChangedEvent): void {
+        event.start = newStart;
+        event.end = newEnd;
+        this.refresh.next();
+    }
+
+    addEvent(): void {
+        this.events.push({
+            title: 'New event',
+            start: startOfDay(new Date()),
+            end: endOfDay(new Date()),
+            //   color: colors.red,
+            draggable: true,
+            resizable: {
+                beforeStart: true,
+                afterEnd: true
+            }
+        });
+        console.log("Event added")
+        this.refresh.next();
+    }
+
+    toggle() {
+        this.show = !this.show;
+        if (this.show)
+            this.buttonName = "View Calender";
+        else
+            this.buttonName = "View List";
+    }
 }

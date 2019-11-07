@@ -195,12 +195,13 @@ export class CustomerComponent {
             street: this.street,
             zipCode: this.zipCode,
         }
-
+            console.log("update params",params)
         // this.toast("API still in progress", "success");
 
         //Just uncomment the code and replace the api with update customer api
 
         this.apiProvider.updateCustomer(params).subscribe(response => {
+            console.log("updated data",response)
             if (response['status'] == '1') {
                 this.toast(response['message'], "success");
                 this.getCustomer("true", "false");

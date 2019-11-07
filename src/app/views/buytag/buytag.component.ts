@@ -25,6 +25,7 @@ export class BuyTagComponent {
         positionClass: 'toast-bottom-right'
     });
     public tagList: Array<any> = [];
+    Name="";
     addressForPayment = "";
     cityForPayment = "";
     stateForPayment = "";
@@ -40,6 +41,7 @@ export class BuyTagComponent {
     card_id:any;
     sales:any;
     tagData:any;
+    name:any;
     constructor(
         public colors: ColorsService,
         public http: Http,

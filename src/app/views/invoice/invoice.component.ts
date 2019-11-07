@@ -49,6 +49,7 @@ export class InvoiceComponent {
     public email = "";
     public logoUrl = '';
     public comment = "";
+    public description = "";
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -66,7 +67,7 @@ export class InvoiceComponent {
         this.customerName = this.route.snapshot.queryParams["customer"];
         this.comment = this.route.snapshot.queryParams["comment"];
         this.companyName = this.route.snapshot.queryParams["companyName"];
-   
+        this.description = this.route.snapshot.queryParams["description"];
     }
 
     exportPDF() {

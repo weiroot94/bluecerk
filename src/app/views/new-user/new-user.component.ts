@@ -14,6 +14,8 @@ import { CustomValidators } from 'ng2-validation';
 })
 export class NewUserComponent implements OnInit {
   @ViewChild('groupDlg') groupDlg: ModalComponent;
+  @ViewChild('addDlg') addDlg: ModalComponent;
+
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
   });
@@ -94,21 +96,27 @@ export class NewUserComponent implements OnInit {
         }
     })
   }
-    onConfirmUser(){
-  
-     if(this.user_id=="0"){
-       this.btnSelect='selected'
-       this.onConfirmTechnician();
+  onConfirmUser(){
 
-     }else if(this.user_id== "1"){
+    this.addDlg.open();
+    
+  }
+  onAddUser(){
+    if(this.user_id=="0"){
       this.btnSelect='selected'
-       this.onConfirmManager();
-     }else{
-      this.btnSelect='selected'
-       this.onConfirmOfficeAdmin();
-     }
-      
+      this.onConfirmTechnician();
+
+    }else if(this.user_id== "1"){
+    this.btnSelect='selected'
+      this.onConfirmManager();
+    }else{
+    this.btnSelect='selected'
+      this.onConfirmOfficeAdmin();
     }
+  }
+  onCancelUser(){
+    this.addDlg.close();
+  }
   addGroup(event: any) {
     // this.groupDlg.open();
   }

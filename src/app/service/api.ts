@@ -243,6 +243,8 @@ export class ApiProvider {
                 technicianId: params.technicianId,
                 customerId :params.customerId,
                 jobTypeId: params.jobTypeId,
+                description: params.description,
+                equipmentId: params.equipmentId
             }
         });    
 

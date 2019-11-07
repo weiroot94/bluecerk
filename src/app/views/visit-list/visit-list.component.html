@@ -24,10 +24,10 @@
     <table class="table table-striped" [mfData]="jobList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <th  style="width: 5%;; ">
+                <th  style="width: 5%; ">
                     <!-- <mfDefaultSorter by="View">View</mfDefaultSorter> -->
                 </th>
-                <th style="width: 10%;" ></th>
+                <th style="width: 5%;" ></th>
                 <th style="width: 5%;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -61,8 +61,7 @@
                 <td >{{idx + 1}}</td>
                 <td>{{item.technician.profile.displayName}}</td>
                 <td>{{item.customer.info.name}}</td>
-                <td  *ngIf="item.type ==null"></td>
-                <td  *ngIf="item.type !=null">{{item.type.title}}</td>
+                <td>{{item.type?.title}}</td>
                 <td>{{formatDate(item.dateTime)}}</td>
                 <td>{{formatTime(item.dateTime)}}</td>
                 <td *ngIf="item.status==0">--</td>
@@ -163,15 +162,15 @@
         </div>
         <div class="row">         
             <div class="col-12" >
-                <div class="control-caption">Discription </div>
+                <div class="control-caption">Notes/Special Instructions</div>
                 <div>
-                    <input type="text" class="form-control" [(ngModel)]="note">
+                    <textarea type="text" class="form-control" [(ngModel)]="note"></textarea>
                 </div>
             </div>
         </div>
         <div class="row">         
             <div class="col-12" >
-                <div class="control-caption">Date </div>
+                <div class="control-caption">Scheduled Date/Time </div>
                 <div>
                     <input type="datetime-local"class="form-control" [(ngModel)]="dateTime">
                 </div>

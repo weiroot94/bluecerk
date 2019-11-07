@@ -88,7 +88,7 @@ export class LoginComponent implements OnInit {
         });
         this.valForm1 = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])],
-            'password': [null, Validators.required],
+            'password': [null, Validators.required ],
             'firstName': [null, Validators.required],
             'lastName': [null, Validators.required],
             'verified method': [],
