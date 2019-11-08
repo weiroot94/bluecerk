@@ -3,7 +3,7 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ApiProvider } from '../../service/api';
 import { UserService } from '../../shared/users/user.service';
-import { ToasterService, Toast } from 'angular2-toaster/angular2-toaster';
+import { ToasterService, Toast ,ToasterConfig} from 'angular2-toaster/angular2-toaster';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { publishable_key, secret_key } from '../../../Stripe_config'
 @Component({
@@ -14,8 +14,10 @@ import { publishable_key, secret_key } from '../../../Stripe_config'
 export class BillingMethodComponent implements OnInit {
   @ViewChild('cardDlg') cardDlg: ModalDirective;
   @ViewChild('viewCard') viewCard: ModalComponent;
-  private toasterService: ToasterService;
-
+  
+  public config: ToasterConfig = new ToasterConfig({
+    positionClass: 'toast-bottom-right'
+});
   Viewname: any;
   Viewcardnumber: any;
   Viewbsvalue: any;
@@ -35,6 +37,7 @@ export class BillingMethodComponent implements OnInit {
   stripeObj: any;
   token: any;
   ending: any;
+  card_id:any;
   items = [
     { 'id': 1, 'name': 'Visa' },
     { 'id': 2, 'name': 'Mastercard' },
@@ -221,6 +224,9 @@ export class BillingMethodComponent implements OnInit {
     }
     this.apiProvider.addCompanyCard(param).subscribe(response => {
       console.log("cardsss", response)
+      if (response['status'] == '1') {
+        this.toast(response['message'], "success");
+      }
     })
   }
   viewcard(item) {
@@ -244,7 +250,21 @@ export class BillingMethodComponent implements OnInit {
     this.viewCard.close();
   }
   onDelete(item) {
-    this.cardList.pop();
+    console.log("item",item)
+    this.card_id = item._id
+    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
+    let param ={
+      cardId: this.card_id
+    }
+    this.apiProvider.removeCard(param).subscribe(response =>{
+      console.log("delete cards",response)
+      if (response['status'] == '1') {
+        this.toast(response['message'], "success");
+      }else   if (response['status'] == '0'){
+        this.toast(response['message'], "failed");
+      }
+       
+    })
   }
   getCompanyCards() {
     this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'))
@@ -252,6 +272,7 @@ export class BillingMethodComponent implements OnInit {
       console.log("cards", response)
       if (response['status'] == "1") {
         this.cardData = response['cards'];
+       
       }
     })
   }

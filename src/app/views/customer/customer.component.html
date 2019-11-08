@@ -23,10 +23,10 @@
                     <mfDefaultSorter by="View"> </mfDefaultSorter>
                 </th>
                 <th style="width: 5%;">
-                        <mfDefaultSorter by="View"> </mfDefaultSorter>
-                    </th>
+                    <mfDefaultSorter by="View"> </mfDefaultSorter>
+                </th>
                 <th  style="width: 5%;">
-                        <mfDefaultSorter by="View">View</mfDefaultSorter>
+                    <mfDefaultSorter by="View">View</mfDefaultSorter>
                 </th>
                 <th style="width: 10%;" >
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
@@ -61,37 +61,35 @@
             </tr>
         </tfoot>
     </table> 
-
     <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
-
 </div>
 
 
 <modal #custDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
-<modal-header class="modelHeader">         
+    <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
             <h2 *ngIf="!flag" style="margin-top: 20px;">Add Customer</h2>
             <h2 *ngIf="flag" style="margin-top: 20px;">Update Customer</h2>
         </div>
-</modal-header>
-    <!-- new api -->
+    </modal-header>
+
     <modal-body style="text-align:center;">
         <form [formGroup]="customerFrom" class="form-validate mb-lg" role="form" name="customerFrom" novalidate="">
-        <div class="control-caption">Name  
-            <div class="model_body_div" >
-                <input class="form-control"  type="text" placeholder="Name" [(ngModel)]="name"  formControlName="name" required="" >
-                <span class="text-danger" *ngIf="customerFrom.controls['name'].hasError('required') && (customerFrom.controls['name'].dirty || customerFrom.controls['name'].touched)">This field is required</span>
+            <div class="control-caption">Name  
+                <div class="model_body_div" >
+                    <input class="form-control"  type="text" placeholder="Name" [(ngModel)]="name"  formControlName="name" required="" >
+                    <span class="text-danger" *ngIf="customerFrom.controls['name'].hasError('required') && (customerFrom.controls['name'].dirty || customerFrom.controls['name'].touched)">This field is required</span>
+                </div>
             </div>
-        </div>
-    
-        <div class="control-caption">Email  
-            <div class="model_body_div">
-                <input class="form-control"  type="text" placeholder="Email" [(ngModel)]="email" formControlName="email" required="" >
-                <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('required') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field is required</span>
-                <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('email') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field must be a valid email address</span>
+        
+            <div class="control-caption">Email  
+                <div class="model_body_div">
+                    <input class="form-control"  type="text" placeholder="Email" [(ngModel)]="email" formControlName="email" required="" >
+                    <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('required') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field is required</span>
+                    <span class="text-danger" *ngIf="customerFrom.controls['email'].hasError('email') && (customerFrom.controls['email'].dirty || customerFrom.controls['email'].touched)">This field must be a valid email address</span>
+                </div>
             </div>
-        </div>
-    </form>
+        </form>
         <div class="control-caption">Other Information
             <div class="model_body_div">
                 <div class="col-sm-6">

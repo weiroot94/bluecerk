@@ -243,7 +243,7 @@ export class ApiProvider {
                 technicianId: params.technicianId,
                 customerId :params.customerId,
                 jobTypeId: params.jobTypeId,
-                description: params.description,
+                description:params.description,
                 equipmentId: params.equipmentId
             }
         });    
@@ -512,5 +512,15 @@ export class ApiProvider {
             headers:headers
         };
         return this.http.post(this.Base_URL+"/getOrders",null,options)
+    }
+    removeCard(param){
+        let headers = new HttpHeaders ({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/removeCompanyCard",param,options)
     }
 }

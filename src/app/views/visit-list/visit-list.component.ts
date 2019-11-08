@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ChangeDetectionStrategy, ViewEncapsulation, ElementRef, Renderer2 } from '@angular/core';
+import { Component,ViewChild, ChangeDetectionStrategy, ViewEncapsulation, ElementRef, Renderer2 } from '@angular/core';
 import { Http } from '@angular/http';
 import { ActivatedRoute } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
@@ -14,24 +14,16 @@ import {
     endOfDay,
     subDays,
     addDays,
-    endOfMonth,
     isSameDay,
     isSameMonth,
     addWeeks,
     subWeeks,
     addMonths,
     subMonths,
-    addHours,
-    setHours,
-    setMinutes
 } from 'date-fns';
 import { Subject } from 'rxjs';
-import {
-    CalendarEvent,
-    CalendarView,
-    CalendarEventAction,
-    CalendarEventTimesChangedEvent,
-} from 'angular-calendar'; // import should be from `angular-calendar` in your app
+import {CalendarEvent, CalendarEventTimesChangedEvent} from 'angular-calendar'; // import should be from `angular-calendar` in your app
+
 @Component({
     selector: 'app-visit-list',
     templateUrl: './visit-list.component.html',
@@ -40,6 +32,7 @@ import {
     changeDetection: ChangeDetectionStrategy.OnPush,
     encapsulation: ViewEncapsulation.None
 })
+
 export class VisitListComponent {
 
     @ViewChild('custDlg') custDlg: ModalComponent;
@@ -48,6 +41,7 @@ export class VisitListComponent {
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
+
     jobTypeData: any;
     dateTime: any;
     technicianId: any;
@@ -85,8 +79,6 @@ export class VisitListComponent {
     view: string = 'month';
     refresh: Subject<any> = new Subject();
     activeDayIsOpen: boolean = true;
-
-
     public show: boolean = false;
     public buttonName: any = 'View List';
 

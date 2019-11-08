@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component,ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { ColorsService } from '../../shared/colors/colors.service';
@@ -6,7 +6,7 @@ import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { ApiProvider } from '../../service/api';
-import { FormGroup, FormBuilder, Validators, EmailValidator } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators} from '@angular/forms';
 import { CustomValidators } from 'ng2-validation';
 @Component({
     selector: 'app-customer',
@@ -22,7 +22,6 @@ export class CustomerComponent {
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-    // new api
     name: any;
     email: any;
     contactName: any;
@@ -59,7 +58,6 @@ export class CustomerComponent {
             'name': [null, Validators.required],
         });
     }
-    //new api
     getCustomer(includeActive, includeNonActive) {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let params = {
@@ -93,7 +91,6 @@ export class CustomerComponent {
         this.zipCode = '';
     }
     addCustomerToServer() {
-        //new api
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let params = {
             email: this.email,
@@ -195,11 +192,7 @@ export class CustomerComponent {
             street: this.street,
             zipCode: this.zipCode,
         }
-            console.log("update params",params)
-        // this.toast("API still in progress", "success");
-
-        //Just uncomment the code and replace the api with update customer api
-
+        console.log("update params",params)
         this.apiProvider.updateCustomer(params).subscribe(response => {
             console.log("updated data",response)
             if (response['status'] == '1') {
@@ -224,6 +217,4 @@ export class CustomerComponent {
         let customer = item['info']['name'];
         this.router.navigate(['/schedule'], { queryParams: { "_id": customer_id, "customer":customer }, skipLocationChange: true });
     }
-
-
 }

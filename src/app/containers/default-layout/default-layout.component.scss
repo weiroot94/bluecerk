@@ -113,7 +113,9 @@ padding: 6px;
     
   }
 
-  
+  app-footer{
+    position: fixed;
+  }
   @media screen and (max-width: 600px) {
   .search-container {
       float: none;
