@@ -32,12 +32,20 @@
                 <td  *ngIf="item?.permissions?.role==2">Manager</td>
                 <td  *ngIf="item?.permissions?.role!=2">Technician</td>
                 <td ><span class="del-icon fa fa-history"></span></td>
-         
             </tr>
+            <!-- <tr *ngIf="mf.data.length == 0">
+                <td></td>
+                <td></td>
+                <td>No Data Found</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr> -->
         </tbody>
         <tfoot>
             <tr>
                 <td colspan="5">
+                    <!-- <p *ngIf="mf.data.length == 0" style="margin: 100%;">No Data Found</p> -->
                     <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
                 </td>
             </tr>

@@ -47,7 +47,7 @@ export class GroupManagerComponent {
         this.group_Id = this.route.snapshot.queryParams["id"]
         console.log(this.group_Id);
         this.groupName = this.route.snapshot.queryParams["groupName"]
-        console.log("Gorup name", this.groupName)
+        console.log("Group name", this.groupName)
         console.log(this.member)
         console.log(this.manager)
         this.getTechnician();
@@ -55,8 +55,19 @@ export class GroupManagerComponent {
         this.getGroups();
     }
     bindMembers(manager, member) {
+
+        console.log("Manager", manager);
+
+        console.log("Member", member);
+
         this.groupList = member;
-        this.groupList.push(manager);
+
+        if(manager != undefined){
+            this.groupList.push(manager);
+        }
+        
+        
+        console.log("GROUP LIST ", this.groupList);
     }
     getManager() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
