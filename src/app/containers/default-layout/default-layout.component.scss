@@ -1,0 +1,135 @@
+
+.search-container {
+  margin: 0 auto;
+}
+  
+input[type=text] {
+padding: 6px;
+  .search-container {
+      float: left;
+      margin: 0 auto;
+      width: 500px;
+  }
+  input[type=text] {
+    padding: 6px;
+    margin-top: 8px;
+    font-size: 17px;
+    border: none;
+  }
+  .search-container button {
+  // float: right;
+    padding: 6px 10px;
+    margin-top: 8px;
+    margin-right: 16px;
+    background: #ddd;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+  }   
+  .search-container button:hover {
+      background: #ccc;
+  }
+  button.navbar-toggler.d-md-down-none.ng-star-inserted {
+    display: none !important;
+  }
+  .custom_header{
+      .navbar-toggler{
+      background: none !important;
+      display: none !important;
+    }
+  }
+  .custom{
+    .navbar-toggler-icon{
+      background-image: none !important;
+    }
+  }
+  a{
+    font-size: 16px;
+  }
+  
+  @media screen and (max-width: 600px) {
+    .search-container {
+        float: none;
+    }
+    .search-container input[type=text], .topnav .search-container button {
+      float: none;
+      display: block;
+      text-align: left;
+      width: 100%;
+      margin: 0;
+      padding: 14px;
+    }
+    .search-container input[type=text] {
+      border: 1px solid #ccc;  
+    }
+  }
+  margin-top: 8px;
+  font-size: 17px;
+  border: none;
+}
+  .search-container button {
+    // float: right;
+    padding: 6px 10px;
+    margin-top: 8px;
+    margin-right: 16px;
+    background: #ddd;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+  }
+  
+.search-container button:hover {
+    background: #ccc;
+}
+  button.navbar-toggler.d-md-down-none.ng-star-inserted {
+    display: none !important;
+}
+
+  .navbar-toggler{
+    display: none !important;
+  }
+  a{
+    font-size: 16px;
+  }
+  .dropdown-toggle::after{
+    border: none;
+  }
+  .custommenu{
+    left: auto;
+    right: 0px;
+    margin-right: 10px;
+    top: 100%;
+    transform: translateY(0px);
+    bottom: auto;
+    margin-right: 10px;
+  }
+  .cui-breadcrumb {
+    padding: 12px 15px;
+    margin-bottom: 21px;
+    list-style: none;
+    background-color: #fafafa;
+    border-radius: 4px;
+    font-size: 17px;
+    
+  }
+
+  app-footer{
+    position: fixed;
+  }
+  @media screen and (max-width: 600px) {
+  .search-container {
+      float: none;
+    }
+   .search-container input[type=text], .topnav .search-container button {
+      float: none;
+      display: block;
+      text-align: left;
+      width: 100%;
+      margin: 0;
+      padding: 14px;
+    }
+    .search-container input[type=text] {
+      border: 1px solid #ccc;  
+    }
+   
+}

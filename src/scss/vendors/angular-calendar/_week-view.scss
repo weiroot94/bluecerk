@@ -24,7 +24,7 @@
 
   .cal-day-headers .cal-header:hover,
   .cal-day-headers .cal-drag-over {
-    background-color: $gray-100;
+    background-color: "gray";
   }
 
   .cal-day-headers span {
@@ -120,7 +120,7 @@
   }
 
   .cal-header.cal-today {
-    background-color: lighten(theme-color("success"), 25%);
+    background-color: "green"
   }
 
   .cal-header.cal-weekend span {
@@ -155,7 +155,7 @@
 
       &:not(.cal-resize-active) {
         .cal-hour-segment:hover {
-          background-color: $gray-100;
+          background-color: "gray";
         }
       }
     }
@@ -210,7 +210,7 @@
   }
 
   .cal-drag-over .cal-hour-segment {
-    background-color: $gray-100;
+    background-color: "gray";
   }
 
   /* stylelint-disable-next-line selector-type-no-unknown */

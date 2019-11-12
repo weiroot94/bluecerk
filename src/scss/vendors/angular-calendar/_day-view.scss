@@ -7,7 +7,7 @@
   }
 
   .cal-hour:nth-child(odd) {
-    background-color: $gray-100;
+    background-color: "gray";
   }
 
   /* stylelint-disable-next-line selector-type-no-unknown */
@@ -41,7 +41,7 @@
 
   .cal-hour-segment:hover,
   .cal-drag-over .cal-hour-segment {
-    background-color: $gray-200;
+    background-color: "gray";
   }
 
   .cal-drag-active .cal-hour-segment {
@@ -52,10 +52,10 @@
     position: absolute;
     cursor: pointer;
 
-    &.resize-active {
-      z-index: 1;
-      pointer-events: none;
-    }
+    // &.resize-active {
+    //   z-index: 1;
+    //   pointer-events: none;
+    // }
   }
 
   .cal-event {

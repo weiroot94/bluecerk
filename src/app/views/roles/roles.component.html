@@ -1,0 +1,13 @@
+
+<div>
+    <div layout="row" flex style="display:flex;justify-content: center; margin: 20px 0px;" >
+        <div  *ngFor="let role of roles">
+            <div class="card"style="width: 18rem;margin:20px"(click)="navigate(role.href)"  >
+                <div class="card-header">{{role.name}}</div>
+                <div class="card-body"style=" min-height: 125px;">
+                    <p class="card-text" style="color: cornflowerblue;font-size: 16px;">{{role.body}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

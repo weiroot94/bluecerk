@@ -4,12 +4,33 @@ import { Routes, RouterModule } from '@angular/router';
 // Import Containers
 import { DefaultLayoutComponent } from './containers';
 
+import { LoginComponent } from './views/login/login.component';
+import { AccessComponent } from './views/access/access.component';
+import { RecoverComponent } from './views/recover/recover.component';
+
 export const routes: Routes = [
+  
+  {    
+    path: '',    
+    redirectTo: 'login/',    
+    pathMatch: 'full',    
+  },  
   {
-    path: '',
-    redirectTo: 'dashboard',
-    pathMatch: 'full',
+    path: 'login',
+    component: LoginComponent,
+    data: {
+      title: 'Login Page'
+    }
+  },  
+  {
+    path: 'login/:from',
+    component: LoginComponent,
+    data: {
+      title: 'Login Page'
+    }
   },
+  { path: 'access', pathMatch: 'full', component: AccessComponent} ,
+  { path: 'recover', pathMatch: 'full', component: RecoverComponent} ,
   {
     path: '',
     component: DefaultLayoutComponent,
@@ -20,8 +41,152 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadChildren: './views/dashboard/dashboard.module#DashboardModule'
-      }
-    ]
+      },
+      {
+        path: 'main',
+        loadChildren: './views/home/home.module#HomeModule'
+      },
+      {
+        path: 'location',
+        loadChildren: './views/gym_owner/gym.module#GymModule'
+      },
+      {
+        path: 'manufacture',
+        loadChildren: './views/manufacture/manufacture.module#ManufactureModule'
+      },
+      {
+        path: 'user',
+        loadChildren: './views/user/user.module#UserJSModule'
+      },
+      {
+        path: 'home',
+        loadChildren: './views/home/home.module#HomeModule'    
+      },
+      {
+        path: 'tech_manager',
+        loadChildren: './views/tech-manager/tech-manager.module#TechManagerModule'
+      },
+      {
+        path: 'group',
+        loadChildren: './views/group/group.module#GroupModule'
+      },
+      //    {
+      //   path: 'manager-group',
+      //   loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
+      // },
+      {
+        path: 'manager-group',
+        loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
+      },
+      {
+        path: 'tech',
+        loadChildren: './views/tech/tech.module#TechModule'
+      },
+      {
+        path: 'manager',
+        loadChildren: './views/manager/manager.module#ManagerModule'
+      },
+      {
+        path: 'officeadmin',
+        loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
+      },
+      {
+        path: 'pastinvoice',
+        loadChildren: './views/past-invoice/past-invoice.module#PastInvoiceModule'
+      },
+      {
+        path: 'buytag',
+        loadChildren: './views/buytag/buytag.module#BuytagModule'
+      },
+      {
+        path: 'purchasedtag',
+        loadChildren: './views/purchased-tag/purchased-tag.module#PurchasedTagModule'
+      },
+      {
+        path: 'equipment',
+        loadChildren: './views/equipment/equipment.module#EquipmentModule'
+      },
+      {
+        path: 'customerlist',
+        loadChildren: './views/customer-list/customer-list.module#CustomerListModule'
+      },
+      {
+        path: 'generate-invoice',
+        loadChildren: './views/generate-invoice/generate-invoice.module#GenerateInvoiceModule'
+      },
+
+      {
+        path: 'schedule',
+        loadChildren: './views/visit-list/visit-list.module#VisitListModule'
+      },
+      
+      {
+        path: 'type',
+        loadChildren: './views/type/type.module#TypeModule'
+      },
+      {
+        path: 'brand',
+        loadChildren: './views/brand/brand.module#BrandModule' 
+      },
+      {
+        path: 'assignbrand',
+        loadChildren: './views/assignbrand/assignbrand.module#AssignBrandModule' 
+      },
+      {
+        path: 'profile',
+        loadChildren: './views/profile/profile.module#ProfileModule'
+      },
+      // {
+      //   path: 'group',
+      //   loadChildren: './views/group/group.module#GroupModule'
+      // },
+      {
+        path: 'customer',
+        loadChildren: './views/customer/customer.module#CustomerModule'
+      },
+      // {
+      //   path: 'group',
+      //   loadChildren: './views/group/group.module#GroupModule'
+      // },
+      // {
+      //   path: 'email-schedule',
+      //   loadChildren: './views/email-schedule/email-schedule.module#EmailScheduleModule'
+      // },
+      {
+        path: 'inventory',
+        loadChildren: './views/inventory/inventory.module#InventoryModule'
+      },
+
+      {
+        path: 'roles',
+        loadChildren: './views/roles/roles.module#RolesModule'   
+      },
+      {
+        path: 'company-profile',
+        loadChildren: './views/company-profile/company-profile.module#CompanyProfileModule'   
+      },
+      {
+        path: 'setting',
+        loadChildren: './views/setting/setting.module#SettingModule'   
+      },
+      {
+        path: 'viewuser',
+        loadChildren: './views/viewuser/viewuser.module#ViewuserModule'   
+      },
+      {
+        path: 'admin',
+        loadChildren: './views/admin/admin.module#AdminModule'   
+      },
+      {
+        path: 'newuser',
+        loadChildren: './views/new-user/new-user.module#NewUserModule'
+      },
+      {
+        path: 'companyEquipmentList',
+        loadChildren: './views/company-equipment/company-equipment.module#CompanyEquipmentModule'
+      },
+      
+    ]       
   }
 ];
 

@@ -1,0 +1,36 @@
+<div class="content-heading">
+    <button class="btn btn-success" style="float: right;" (click)="exportPDF()">Export To PDF</button>
+    Report
+    <small>{{ 'dashboard.WELCOME' | translate }} !</small>
+</div>
+<br/>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        Report List
+    </div>
+    <table style="width: 100%;">
+        <thead style="background: #7b7b7b; color: white;">
+            <tr>
+                <th style="width: 5%">No.</th>
+                <th style="width: 20%">{{flag == 'USER' ? 'GYM' : 'User'}}</th>
+                <th style="width: 20%">Time</th>
+                <th style="width: 15%">Equipment</th>
+                <th style="width: 20%">Model</th>
+                <th style="width: 15%">Serial Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr [class.odd]="idx % 2 == 1" *ngFor="let item of reportList; let idx=index;">
+                <td>{{item.No}}</td>
+                <td>{{flag == 'USER' ? item.gymName : item.userName}}</td>
+                <td>{{item.use_date}}</td>
+                <td>{{item.machineType}}</td>
+                <td>{{item.model}}</td>
+                <td>{{item.serial}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <toaster-container [toasterconfig]="config"></toaster-container>
+
+</div>

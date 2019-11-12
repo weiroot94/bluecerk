@@ -110,6 +110,7 @@ button.toast-close-button {
   opacity: 0.9;
   -ms-filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=90);
   filter: alpha(opacity=90);
+  font-size: larger;
 }
 #toast-container .toast:hover {
   @include box-shadow(0 0 12px #999999);
@@ -131,7 +132,11 @@ button.toast-close-button {
   float: left;
   margin: 13px 0 0 -35px;
 }
+#toast-container .icon-success {
 
+  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR…0CWuABKgnRki9lLseS7g2AlqwHWQSKH4oKLrILpRGhEQCw2LiRUIa4lwAAAABJRU5ErkJggg==) !important;
+
+}
 #toast-container .toast-warning:before {
   content: "\e01c";
 }
@@ -240,4 +245,19 @@ div[toast].ng-leave.ng-leave-active,
 
 .toaster-icon.icon-info {
   display: none;
+}
+.custom-toast #toast-container{
+  // position: absolute;
+  // // top: 50%;
+  // left: 50%;
+  transform: translate(-50%, -50%);
+  left: 42%;
+  width: 14%;
+  div{
+    height: 250px;
+    width: 95%;
+    font-size: 18px;
+    left: 43%;
+    transform: translateY(15%);
+  }
 }

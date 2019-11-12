@@ -1,0 +1,84 @@
+<div class="card">
+    <div class="card-header">
+        Work report <strong>#90-98792</strong>
+        <!-- <a href="https://coreui.io/pro/angular/" class="badge badge-danger ml-2">CoreUI Pro Component</a> -->
+        <a href="#" class="btn btn-sm btn-secondary float-right mr-1 d-print-none" onclick="javascript:window.print();"><i class="fa fa-print"></i> Print</a>
+        <!-- <a href="#" class="btn btn-sm btn-info float-right mr-1 d-print-none"><i class="fa fa-save"></i> Save</a> -->
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-sm-4">
+                    <h6 class="mb-3">From:</h6>
+                    <div><strong>{{companyName}}</strong></div>
+                    <div>Konopnickiej 42</div>
+                    <div>43-190 Mikolow, Poland</div>
+                    <div>Email: lukasz@bootstrapmaster.com</div>
+                    <div>Phone: +48 123 456 789</div>
+            </div><!--/.col-->
+    
+            <div class="col-sm-4">
+                <h6 class="mb-3">To:</h6>
+                <div><strong>{{customerName}}</strong></div>
+                <div>Konopnickiej 42</div>
+                <div>43-190 Mikolow, Poland</div>
+                <div>Email: lukasz@bootstrapmaster.com</div>
+                <div>Phone: +48 123 456 789</div>
+            </div><!--/.col-->
+    
+            <div class="col-sm-4">
+                <h6 class="mb-3">Details:</h6>
+                <div>Job Type :  <strong> {{type}}</strong></div>
+                <div>Date :<strong>{{formatDate(dateTime)}}</strong></div>
+                <div>Technician :<strong> {{technicianName}}</strong></div>
+            </div><!--/.col-->
+        </div><!--/.row-->
+    
+        <div class="table-responsive-sm">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <!-- <th  style="text-align: center">#</th> -->
+                        <th style="text-align: center">Unit (equipment info) </th>
+                        <!-- <th  style="text-align: center">Completed (Y/N )</th> -->
+                        <th style="text-align: center">Note</th>
+                        <th  style="text-align: center">Technician name</th>
+                        <th  style="text-align: center">Date</th>
+                        <th  style="text-align: center">Time of scan</th>                  
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <!-- <td style="text-align: center">1</td> -->
+                        <td style="text-align: center">Test</td>
+                        <!-- <td style="text-align: center">Y</td> -->
+                        <td style="text-align: center">{{comment}}</td>
+                        <td style="text-align: center">{{technicianName}}</td>
+                        <td style="text-align: center">{{formatDate(dateTime)}}</td>
+                        <td style="text-align: center">5:00 AM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card_div">
+        <div class="card">
+            <div class="card-header">
+                <strong>Dispatch Notes</strong>
+            </div>
+            <div class="card-body">
+                {{comment}}
+            </div>
+        </div>
+    </div>
+    <div class="card_div">
+        <div class="card">
+            <div class="card-header">
+                <strong>Job Details</strong>
+            </div>
+            <div class="card-body">
+                {{description}}
+            </div>
+        </div>
+    </div>
+</div>
+    
