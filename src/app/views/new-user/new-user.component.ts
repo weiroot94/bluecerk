@@ -178,14 +178,16 @@ getOfficeAdmin() {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'))
     let params = {
       email: this.email,
-      password: 123456,
+      //password: 123456,
       firstName: this.firstName,
       lastName: this.lastName,
       phone: this.phone
     }
     this.apiProvider.createManager(params).subscribe(response => {
       console.log("manager data",response)
+      this.addDlg.close();
       if (response['status'] == '1') {
+        this.formInitialize();
         this.toast(response['message'], "success");
         this.router.navigate(['/manager']);
         this.getManager();
@@ -199,7 +201,7 @@ getOfficeAdmin() {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
     let params = {
         email: this.email,
-        password: 12345,
+        //password: 12345,
         firstName: this.firstName,
         lastName: this.lastName,
         phone: this.phone
@@ -207,7 +209,9 @@ getOfficeAdmin() {
     console.log(params);
     this.apiProvider.createTechnician(params).subscribe(response => {
       console.log("technnician data",response)
+      this.addDlg.close();
         if (response['status'] == '1') {
+            this.formInitialize();
             this.toast(response['message'], "success");
             this.getTechnician();
         }else{
@@ -220,7 +224,7 @@ onConfirmOfficeAdmin() {
   this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
   let param = {
     email: this.email,
-    password: 123456,
+    //password: 123456,
     firstName: this.firstName,
     lastName: this.lastName,
     phone: this.phone
@@ -228,8 +232,9 @@ onConfirmOfficeAdmin() {
 
   this.apiProvider.createOfficeAdmin(param).subscribe(response => {
     console.log("admin data",response)
-   
+    this.addDlg.close();
     if (response['status'] == '1') {
+      this.formInitialize();
       this.toast(response['message'], "success");
       this.getOfficeAdmin();
     } else {
@@ -245,4 +250,12 @@ onConfirmOfficeAdmin() {
     };
     this.mdToast.pop(toast);
   }
+
+  formInitialize(){
+    this.email = '';
+    this.firstName = '';
+    this.lastName = '';
+    this.phone = '';
+  }
+
 }

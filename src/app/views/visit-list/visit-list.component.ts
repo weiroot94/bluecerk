@@ -34,7 +34,7 @@ import {CalendarEvent, CalendarEventTimesChangedEvent} from 'angular-calendar'; 
 })
 
 export class VisitListComponent {
-
+    @ViewChild('cancelDlg') cancelDlg: ModalComponent;
     @ViewChild('custDlg') custDlg: ModalComponent;
     @ViewChild('elem') elem: ElementRef;
     public customerList: Array<any> = [];
@@ -81,7 +81,7 @@ export class VisitListComponent {
     activeDayIsOpen: boolean = true;
     public show: boolean = false;
     public buttonName: any = 'View List';
-
+    cancel_comment = '';
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -112,10 +112,22 @@ export class VisitListComponent {
                 this.jobList = this.filterSearch()
                 console.log("job Data", this.jobData)
             } else {
-                this.jobList = response['jobs'];
+                this.jobList = this.removeCancelFromJobList(response['jobs'])//response['jobs'];
                 this.getJobEvents();;
             }
         })
+    }
+
+    removeCancelFromJobList(allJobs){
+
+        let list = []
+        list = allJobs.filter((item) => {
+            return (item.status != 2);
+        })
+        // console.log("dataa", this.jobData)
+        // console.log("list", list)
+        return list;
+
     }
 
     getCustomerEquipment() {
@@ -331,6 +343,9 @@ export class VisitListComponent {
     }
     onCancelJob() {
         //this.updatejobDlg.close();
+        this.onCancelVisitor();
+        this.cancelDlg.open();
+        //cancelJob
     }
     filterSearch() {
         console.log("customer", this.customer_name.toLowerCase())
@@ -468,6 +483,34 @@ export class VisitListComponent {
         });
         console.log("Event added")
         this.refresh.next();
+    }
+
+    cancelJob(){
+
+
+
+        let param = { jobId :this.job_Id, status:2, comment:this.cancel_comment}
+
+        this.apiProvider.updateJob(param).subscribe(data=>{
+            console.log(data);
+            if (data['status'] == '1') {
+                this.dismissView();
+                this.toast(data['message'], "success");
+                this.getCustomer("true", "false");
+                //this.toast(response['message'], "danger");
+                this.getJob(this.route.snapshot.queryParams["customer"]);
+            } else {
+                this.toast(data['message'], "danger");
+            }
+            this.cancel_comment = '';
+            // this.dismissView();
+        })
+
+
+    }
+
+    dismissView(){
+        this.cancelDlg.close();
     }
 
     toggle() {

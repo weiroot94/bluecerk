@@ -7,6 +7,7 @@ import { Http, RequestOptions, Headers } from '@angular/http';
 import { Router } from '@angular/router';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import Swal from 'sweetalert2/dist/sweetalert2.js';
+import { ApiProvider } from '../../service/api';
 
 @Component({
     selector: 'app-recover',
@@ -20,8 +21,7 @@ export class RecoverComponent implements OnInit {
 
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
-    });
-
+      });
 
     constructor(
         //public settings: SettingsService,
@@ -29,6 +29,7 @@ export class RecoverComponent implements OnInit {
         private http: Http,
         private router: Router,
         private mdToast: ToasterService,
+        private api: ApiProvider
     ) {
         this.valForm = fb.group({
             'email': [null, Validators.compose([Validators.required, CustomValidators.email])]
@@ -41,7 +42,19 @@ export class RecoverComponent implements OnInit {
             this.valForm.controls[c].markAsTouched();
         }
         if (this.valForm.valid) {
-            this.sendLink(value.email);
+            //this.sendLink(value.email);
+            let body = { email: value.email };
+            this.api.forgotPassword(body).subscribe(data=>{
+                    debugger;
+                console.log("@@@@@@@@@@@@@@");   
+                console.log(data);
+                if(data['status'] == 0){
+                    this.toast(data['message'], "error");
+                }else{
+                    this.toast(data['message'], "success");
+                }
+
+            })
         }
     }
 
@@ -79,6 +92,6 @@ export class RecoverComponent implements OnInit {
             showCloseButton: true
         };
 
-        this.mdToast.pop(toast);
+        this.mdToast.pop(toast); 
     }
 }

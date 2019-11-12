@@ -6,7 +6,8 @@ import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
 import { Http } from '@angular/http';
 import { StorageService } from '../../shared/storage/storage.service';
-import { ToasterService} from 'angular2-toaster'; import { Location } from '@angular/common';
+import { ToasterService} from 'angular2-toaster';
+ import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
 @Component({
   selector: 'app-dashboard',
@@ -82,6 +83,7 @@ export class DefaultLayoutComponent implements OnDestroy {
     this.router.navigate(['/profile']);
   }
   goBack() {
-    this.location.back();
+     this.location.back();
+
   }
 }

@@ -56,7 +56,7 @@
         </thead>
         <tbody >
             <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;">
-                <td ><span class="cui-file" tooltip="View Report"  aria-hidden="true" (click)="showReport(item)" ></span> </td>
+                <td ><span class="cui-file" tooltip=""  aria-hidden="true" (click)="showReport(item)" ></span> </td>
                 <td ><span class="edit-icon fa fa-edit" (click)="onEditJob(item)" tooltip="Edit Job"></span></td>   
                 <!-- <td >{{idx + 1}}</td> -->
                 <td>{{item.technician.profile.displayName}}</td>
@@ -102,7 +102,7 @@
                 </div>
             </div>
             </div>
-          <div class="row">
+          <!-- <div class="row">
             <div class="col-12" >
                 <div class="control-caption">Select Employee </div>
                 <div>
@@ -112,8 +112,8 @@
                     </datalist>
                 </div>
             </div>
-        </div>
-        <!-- <div class="row">
+        </div> -->
+        <div class="row">
             <div class="col-12" >
                 <div class="control-caption">Select Employee </div>
                 <div>
@@ -123,7 +123,7 @@
                     </datalist>
                 </div>
             </div>
-        </div> -->
+        </div>
         <!-- <div class="row">
             <div class="col-12" >
                 <div class="control-caption">Select Technician </div>
@@ -178,10 +178,48 @@
         </div>
     </modal-body>
     <modal-footer>
+        <button *ngIf="flag" class="btn btn-danger" (click)="onCancelJob()">Click here to cancel this job</button>
         <button class="btn btn-success" (click)="onConfirmVisitor()">OK</button>
         <button class="btn btn-danger" (click)="onCancelVisitor()">Cancel</button>
     </modal-footer>
 </modal>
+
+
+<modal #cancelDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader" >
+        <div class="modal-header" style="border-bottom: none !important;" >
+            <h2  style="margin-top: 20px;">Cancel Job</h2>
+        </div>
+    </modal-header>
+    <modal-body>
+        <div class="modalDiv">
+        <p class="agreeTxt">Are you sure you want to cancel this job?</p>
+        </div>
+        <div class="row">         
+            <div class="col-12" >
+                <div class="control-caption">Comment</div>
+                <div>
+                    <textarea type="text" class="form-control" [(ngModel)]="cancel_comment"></textarea>
+                </div>
+            </div>
+        </div>
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="cancelJob()">Confirm</button>
+        <button class="btn btn-danger" (click)="dismissView()">Cancel</button>
+    </modal-footer>
+</modal>
+
+
+
+
+
+
+
+
+
+
+
 <div [hidden] = "show"  class="animated fadeIn">
     <div class="card">
       <div class="card-body">
