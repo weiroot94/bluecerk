@@ -37,6 +37,7 @@ export class InvoiceComponent {
     dateTime: any;
     customerName: any;
     companyData:any;
+    jobInfo:any;
     public companyName = '';
     public companyStreet = '';
     public companyCity = '';
@@ -60,14 +61,29 @@ export class InvoiceComponent {
         private mdToast: ToasterService,
         private apiProvider: ApiProvider
     ) {
-        this.job_id = this.route.snapshot.queryParams["id"];
-        this.technicianName = this.route.snapshot.queryParams["technicianName"];
-        this.type = this.route.snapshot.queryParams['type'];
-        this.dateTime = this.route.snapshot.queryParams["dateTime"];
-        this.customerName = this.route.snapshot.queryParams["customer"];
-        this.comment = this.route.snapshot.queryParams["comment"];
-        this.companyName = this.route.snapshot.queryParams["companyName"];
+        // this.job_id = this.route.snapshot.queryParams["id"];
+        // this.technicianName = this.route.snapshot.queryParams["technicianName"];
+        // this.type = this.route.snapshot.queryParams['type'];
+        // this.dateTime = this.route.snapshot.queryParams["dateTime"];
+        // this.customerName = this.route.snapshot.queryParams["customer"];
+        // this.comment = this.route.snapshot.queryParams["comment"];
+        // this.companyName = this.route.snapshot.queryParams["companyName"];
+        // this.description = this.route.snapshot.queryParams["description"];
+
+        this.job_id = this.route.snapshot.queryParams["jobId"];
         this.description = this.route.snapshot.queryParams["description"];
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getJobDetails(this.job_id).subscribe(data=>{
+            console.log(data);
+            console.log(data['job']);
+            if(data['status'] == 1){
+                this.jobInfo = data['job'];
+            }else{
+                this.toast(data['message'], "failed");
+            }
+        });
+
+
     }
 
     exportPDF() {
@@ -100,22 +116,48 @@ export class InvoiceComponent {
         pdfMake.createPdf(docDefinition).download(this.name + ' report.pdf');
     }
 
+    // formatDate(date) {
+    //     let time = new Date(date);
+    //     let year = time.getFullYear();
+    //     let month = time.getMonth() + 1;
+    //     let day = time.getDate();
+    //     let hr: any = time.getHours();
+    //     let min: any = time.getMinutes();
+    //     let pm = 'AM';
+    //     if (hr > 11) {
+    //         pm = 'PM';
+    //         hr = hr == 12 ? hr : hr - 12;
+    //     }
+    //     hr = hr > 9 ? '' + hr : '0' + hr;
+    //     min = min > 9 ? '' + min : '0' + min;
+    //     let dateStr = month + "/" + day + "/" + year
+    //     return dateStr;
+    // }
+
     formatDate(date) {
-        let time = new Date(date);
-        let year = time.getFullYear();
-        let month = time.getMonth() + 1;
-        let day = time.getDate();
-        let hr: any = time.getHours();
-        let min: any = time.getMinutes();
-        let pm = 'AM';
-        if (hr > 11) {
-            pm = 'PM';
-            hr = hr == 12 ? hr : hr - 12;
+
+        if(date != null){
+            var dateTime = date.substring(0, 10);
+            var d = dateTime.split('-');
+            return d[1] +'/'+ d[2] +'/'+ d[0];
+        }else{
+            return;
         }
-        hr = hr > 9 ? '' + hr : '0' + hr;
-        min = min > 9 ? '' + min : '0' + min;
-        let dateStr = month + "/" + day + "/" + year
-        return dateStr;
+        
+
+    }
+    formatTime(time) {
+        if(time != null){
+            var dateTime = time.substring(11, 16);
+            var hourEnd = dateTime.indexOf(":");
+            var H = +dateTime.substr(0, hourEnd);
+            var h = H % 12;
+            var ampm = H < 12 ? " AM" : " PM";
+            time = h + dateTime.substr(hourEnd, 3) + ampm;
+            return time;
+        }else{
+            return;
+        }
     }
 
     public toast(text, type) {

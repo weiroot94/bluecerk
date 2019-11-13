@@ -244,7 +244,7 @@ export class ApiProvider {
                 customerId :params.customerId,
                 jobTypeId: params.jobTypeId,
                 description:params.description,
-                equipmentId: params.equipmentId
+                //equipmentId: params.equipmentId
             }
         });    
 
@@ -260,6 +260,27 @@ export class ApiProvider {
         };
         return this.http.post(this.Base_URL+"/getJobs",null,options)
     }
+
+    getJobDetails(jobId){
+
+        let headers = new HttpHeaders({
+            'Content-Type':'application/x-www-form-urlencoded',//'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+
+        let param = new HttpParams({
+            fromObject:{
+                jobId
+            }
+        });
+
+        return this.http.post(this.Base_URL+"/getJobDetails",param,options)
+
+    }
+
     getImage(param){
         let headers = new HttpHeaders({
             "Authorization":this.apitoken

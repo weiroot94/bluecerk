@@ -224,11 +224,14 @@ export class VisitListComponent {
     }
     formatDate(date) {
         var dateTime = date.substring(0, 10);
-        var today = new Date(dateTime);
-        var dd = today.getDate();
-        var mm = today.getMonth() + 1;
-        var yyyy = today.getFullYear();
-        return mm + '/' + dd + '/' + yyyy
+        // var today = new Date(dateTime);
+        // var dd = today.getDate();
+        // var mm = today.getMonth() + 1;
+        // var yyyy = today.getFullYear();
+        //return mm + '/' + dd + '/' + yyyy
+
+        var d = dateTime.split('-');
+        return d[1] +'/'+ d[2] +'/'+ d[0];
 
     }
     formatTime(time) {
@@ -252,15 +255,15 @@ export class VisitListComponent {
     showReport(item) {
         console.log("show report");
         console.log("jobitem ========", item);
-
-        let technicianName = item['technician']['profile']['displayName'];
-        let type = item['type']['title']
-        let dateTime = item['dateTime']
-        let customer = item['customer']['info']['name']
-        let comment = item['comment'];
-        let companyName = item['company']['info']['companyName'];
-        let description = item['description'];
-        this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment": comment, "companyName": companyName, "description": description }, skipLocationChange: true });
+        this.router.navigate(['/main/viewreport'], { queryParams: {"jobId": item._id, "description": item.description}, skipLocationChange: true});
+        // let technicianName = item['technician']['profile']['displayName'];
+        // let type = item['type']['title']
+        // let dateTime = item['dateTime']
+        // let customer = item['customer']['info']['name']
+        // let comment = item['comment'];
+        // let companyName = item['company']['info']['companyName'];
+        // let description = item['description'];
+        // this.router.navigate(['/main/viewreport'], { queryParams: { "technicianName": technicianName, "type": type, "dateTime": dateTime, "customer": customer, "comment": comment, "companyName": companyName, "description": description }, skipLocationChange: true });
     }
     goBack() {
         this.location.back();
@@ -377,6 +380,16 @@ export class VisitListComponent {
             } else {
                 this.toast(response['message'], "failed");
             }
+
+            this.dateTime = '';
+            this.technicianId = '';
+            this.customerId = '';
+            this.jobId = '';
+            this.jobTypeId = '';
+            this.customer_id = '';
+            this.note = '';
+            this.EquipmentId = '';
+
         })
     }
 
@@ -404,6 +417,7 @@ export class VisitListComponent {
             this.jobTypeId = '';
             this.customer_id = '';
             this.note = '';
+            this.EquipmentId = '';
         })
     }
 
