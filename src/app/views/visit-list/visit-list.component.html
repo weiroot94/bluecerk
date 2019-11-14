@@ -172,7 +172,7 @@
             <div class="col-12" >
                 <div class="control-caption">Notes/Special Instructions</div>
                 <div>
-                    <textarea type="text" class="form-control" [(ngModel)]="note"></textarea>
+                    <textarea type="text" class="form-control"[disabled]="flag" [(ngModel)]="note"></textarea>
                 </div>
             </div>
         </div>

@@ -137,9 +137,9 @@ export class AdminComponent implements OnInit {
         });
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
         this.role = this.userdata['permissions']['role'];
-        if (this.role == 3) {
+        if (this.role == 3 || this.role == 2) {
             this.navItems = this.subscriberrole;
-        } else if (this.role == 0 || this.role == 1 || this.role == 2) {
+        } else if (this.role == 0 || this.role == 1 ) {
             this.navItems = this.roles;
         }
     }

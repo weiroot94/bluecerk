@@ -22,9 +22,9 @@
               <th style="width: 10%;text-align: center;">
                 <mfDefaultSorter by="View"> </mfDefaultSorter>
               </th>
-              <th style="width: 10%;text-align: center;" >
+              <!-- <th style="width: 10%;text-align: center;" >
                   <mfDefaultSorter by="No">No.</mfDefaultSorter>
-              </th>
+              </th> -->
               <th style="width: 25% ;text-align: center;">
                   <mfDefaultSorter by="cardname ">CardHolder Name</mfDefaultSorter>
               </th>
@@ -37,7 +37,7 @@
           <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"   >
             <td style="text-align: center;"><span class="cui-file" style="color: brown; font-size: 20px;" aria-hidden="true" tooltip="View card" (click)="viewcard(item)"></span> </td>
             <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete card"></span></td>
-            <td style="text-align: center;">{{idx + 1}}</td>
+            <!-- <td style="text-align: center;">{{idx + 1}}</td> -->
             <td style="text-align: center;">{{item.cardname}}</td>
             <td style="text-align: center;">{{item.ending}}</td>
           </tr>
