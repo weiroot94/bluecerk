@@ -39,7 +39,9 @@ export class VisitListComponent {
     @ViewChild('elem') elem: ElementRef;
     public customerList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
-        positionClass: 'toast-bottom-right'
+       // positionClass: "toast-center",
+        // tapToDismiss: true,
+        timeout: 5000
     });
 
     jobTypeData: any;
@@ -310,7 +312,7 @@ export class VisitListComponent {
 
     onEditJob(item) {
         console.log("item data", item);
-
+        debugger;
         // this.updatejobDlg.open();
         this.customer_id = item.customer._id;
         console.log("customer idddd", this.customer_id)
@@ -323,6 +325,7 @@ export class VisitListComponent {
         this.employee_id = item.technician._id;
         this.customerId = item.customer != undefined ? item.customer.info.name : '';
         this.jobTypeId = item.type != undefined ? item.type.title : '';
+        this.note =item != undefined ? item.description :'';
         this.flag = 1;
         this.custDlg.open();
     }
@@ -401,14 +404,21 @@ export class VisitListComponent {
             jobId: this.job_Id
         }
         this.apiProvider.editJob(param).subscribe(response => {
+            // if (response['status'] == '1') {
+            //     debugger;
+            //     this.toast(response['message'], "success");
+            //    // this.getCustomer("true", "false");
+            //     //this.toast(response['message'], "danger");
+            //     this.getJob(this.route.snapshot.queryParams["customer"]);
+            //     this.getCustomer("true", "false");
+            // } else {
+            //     this.toast(response['message'], "danger");
+            // }
             if (response['status'] == '1') {
-                debugger;
                 this.toast(response['message'], "success");
-                this.getCustomer("true", "false");
-                //this.toast(response['message'], "danger");
                 this.getJob(this.route.snapshot.queryParams["customer"]);
             } else {
-                this.toast(response['message'], "danger");
+                this.toast(response['message'], "failed");
             }
             this.dateTime = '';
             this.technicianId = '';

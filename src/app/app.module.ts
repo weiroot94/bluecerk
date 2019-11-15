@@ -7,7 +7,7 @@ import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { ToasterModule, ToasterService} from 'angular2-toaster/angular2-toaster';
+import { ToasterModule, ToasterService} from 'angular2-toaster';
 import { ToastrComponent } from './toastr.component';
 import{ToasterContainerComponent} from "angular2-toaster";
 import { HttpClientModule } from '@angular/common/http';
