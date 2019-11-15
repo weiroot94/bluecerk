@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
+import Swal from 'sweetalert2/dist/sweetalert2.js';
 
 import {
     startOfDay,
@@ -39,11 +40,11 @@ export class VisitListComponent {
     @ViewChild('elem') elem: ElementRef;
     public customerList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
-       // positionClass: "toast-center",
+        positionClass: 'toast-bottom-right',
         // tapToDismiss: true,
-        timeout: 5000
+        //timeout: 500000
     });
-
+    msg = '';
     jobTypeData: any;
     dateTime: any;
     technicianId: any;
@@ -195,24 +196,18 @@ export class VisitListComponent {
         })
     }
     onCancelVisitor() {
+        this.custDlg.close();
         this.dateTime = '';
         this.technicianId = '';
         this.customerId = '';
         this.jobId = '';
-        this.custDlg.close();
+      
     }
     goToVisitList() {
         this.flag = 0;
         this.custDlg.open();
     }
-    public toast(text, type) {
-        var toast: Toast = {
-            type: type,
-            title: text,
-            showCloseButton: true
-        };
-        this.mdToast.pop(toast);
-    }
+    
     addTech(event: any) {
     }
     addCustomer(event: any) {
@@ -225,33 +220,53 @@ export class VisitListComponent {
 
     }
     formatDate(date) {
-        var dateTime = date.substring(0, 10);
-        // var today = new Date(dateTime);
-        // var dd = today.getDate();
-        // var mm = today.getMonth() + 1;
-        // var yyyy = today.getFullYear();
-        //return mm + '/' + dd + '/' + yyyy
+        if(date != null){
+            var dateTime = date.substring(0, 10);
+            var d = dateTime.split('-');
+            return d[1] +'/'+ d[2] +'/'+ d[0];
+        }else{
+            return;
+        }
+        // var dateTime = date.substring(0, 10);
+        // // var today = new Date(dateTime);
+        // // var dd = today.getDate();
+        // // var mm = today.getMonth() + 1;
+        // // var yyyy = today.getFullYear();
+        // //return mm + '/' + dd + '/' + yyyy
 
-        var d = dateTime.split('-');
-        return d[1] +'/'+ d[2] +'/'+ d[0];
+        // var d = dateTime.split('-');
+        // return d[1] +'/'+ d[2] +'/'+ d[0];
 
     }
     formatTime(time) {
-        var dateTime = time.substring(11, 16);
-        var hourEnd = dateTime.indexOf(":");
-        var H = +dateTime.substr(0, hourEnd);
-        var h = H % 12;
-        var ampm = H < 12 ? " AM" : " PM";
-        time = h + dateTime.substr(hourEnd, 3) + ampm;
-        return time;
+        if(time != null){
+            var dateTime = time.substring(11, 16);
+            var hourEnd = dateTime.indexOf(":");
+            var H = +dateTime.substr(0, hourEnd);
+            var h = H % 12;
+            var ampm = H < 12 ? " AM" : " PM";
+            time = h + dateTime.substr(hourEnd, 3) + ampm;
+            return time;
+        }else{
+            return;
+        }
     }
+    // formatTime(time) {
+    //     var dateTime = time.substring(11, 16);
+    //     var hourEnd = dateTime.indexOf(":");
+    //     var H = +dateTime.substr(0, hourEnd);
+    //     var h = H % 12;
+    //     var ampm = H < 12 ? " AM" : " PM";
+    //     time = h + dateTime.substr(hourEnd, 3) + ampm;
+    //     return time;
+    // }
     onConfirmVisitor() {
         if (this.flag) {
             this.updateJob();
         } else {
             this.addJobToServer();
         }
-        this.custDlg.close();
+        this.custDlg.close();  
     }
 
     showReport(item) {
@@ -319,7 +334,10 @@ export class VisitListComponent {
         this.getCustomerEquipment()
         this.job_Id = item._id
         console.log("job iddd", this.job_Id)
-        this.dateTime = item.dateTime.toString().substring(0, 16);
+        if(item.dateTime != null){
+            this.dateTime = item.dateTime.substring(0, 16);
+        }
+        
         console.log("date time edit", this.dateTime)
         this.technicianId = item.technician != undefined ? item.technician.profile.displayName : '';
         this.employee_id = item.technician._id;
@@ -330,26 +348,28 @@ export class VisitListComponent {
         this.custDlg.open();
     }
 
-    onConfirmJob() {
-        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
-        let param = {
-            jobId: this.job_Id,
-            status: this.status_id,
-            comment: this.comment//this.jobData['comment']
-        }
-        this.apiProvider.updateJob(param).subscribe(response => {
-            console.log("update joob ", response)
-            if (response['status'] == '1') {
-                this.toast(response['message'], "success");
-                this.getJob(this.route.snapshot.queryParams["customer"]);
-            } else {
-                this.toast(response['message'], "failed");
-            }
-        })
-    }
+    // onConfirmJob() {
+    //     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+    //     let param = {
+    //         jobId: this.job_Id,
+    //         status: this.status_id,
+    //         comment: this.comment//this.jobData['comment']
+    //     }
+    //     this.apiProvider.updateJob(param).subscribe(response => {
+    //         console.log("update joob ", response)
+    //         if (response['status'] == 1) {
+                
+    //             this.getJob(this.route.snapshot.queryParams["customer"]);
+    //             this.toast(response['message'], "success");
+    //         } else {
+    //             this.toast(response['message'], "failed");
+    //         }
+    //     })
+    // }
     onCancelJob() {
         //this.updatejobDlg.close();
-        this.onCancelVisitor();
+       // this.onCancelVisitor();
+       this.custDlg.close();
         this.cancelDlg.open();
         //cancelJob
     }
@@ -365,6 +385,7 @@ export class VisitListComponent {
 
     }
     addJobToServer() {
+ 
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let param = {
             dateTime: this.dateTime,
@@ -374,14 +395,29 @@ export class VisitListComponent {
             description: this.note,
             equipmentId: this.equipment_id
         }
-        console.log("params", param)
+        console.log("params", param);
         this.apiProvider.createJob(param).subscribe(response => {
             console.log("job response", response)
+            
+            // alert(response['message']);
+
+            // Swal.fire({
+            //     type: 'success',
+            //     title: 'Link sent successfully.  Please check your email.'
+            // })
+
             if (response['status'] == '1') {
-                this.toast(response['message'], "success");
+                this.msg = response['message'];
+                document.getElementById("custToast").click();
+                //this.toast(response['message'], "success");
+
                 this.getJob(this.route.snapshot.queryParams["customer"]);
-            } else {
-                this.toast(response['message'], "failed");
+              
+                
+            } else {   
+                this.msg = response['message'];
+                document.getElementById("custToast").click();
+                //this.toast(response['message'], "success");
             }
 
             this.dateTime = '';
@@ -404,6 +440,8 @@ export class VisitListComponent {
             jobId: this.job_Id
         }
         this.apiProvider.editJob(param).subscribe(response => {
+            debugger;
+            console.log("update job response", response)
             // if (response['status'] == '1') {
             //     debugger;
             //     this.toast(response['message'], "success");
@@ -415,20 +453,53 @@ export class VisitListComponent {
             //     this.toast(response['message'], "danger");
             // }
             if (response['status'] == '1') {
-                this.toast(response['message'], "success");
+            //    this.toast(response['message'], "success");
+                this.msg = response['message'];
+                document.getElementById("custToast").click();
+                this.getCustomer("true", "false");
+                this.getJob(this.route.snapshot.queryParams["customer"]);
+              
+            }
+             else {
+                this.msg = response['message'];
+                document.getElementById("custToast").click();
+                //this.toast(response['message'], "error");
+            }
+                this.dateTime = '';
+                this.technicianId = '';
+                this.customerId = '';
+                this.jobId = '';
+                this.jobTypeId = '';
+                this.customer_id = '';
+                this.note = '';
+                this.EquipmentId = '';
+          
+        })
+    }
+    
+    cancelJob(){
+
+        let param = { jobId :this.job_Id, status:2, comment:this.cancel_comment}
+
+        this.apiProvider.updateJob(param).subscribe(data=>{
+            console.log(data);
+            debugger
+            if (data['status'] == '1') {
+                this.dismissView();
+                // this.toast(data['message'], "success");
+                this.msg = data['message'];
+                document.getElementById("custToast").click();
+                this.getCustomer("true", "false");
+                //this.toast(response['message'], "danger");
                 this.getJob(this.route.snapshot.queryParams["customer"]);
             } else {
-                this.toast(response['message'], "failed");
+                this.toast(data['message'], "danger");
             }
-            this.dateTime = '';
-            this.technicianId = '';
-            this.customerId = '';
-            this.jobId = '';
-            this.jobTypeId = '';
-            this.customer_id = '';
-            this.note = '';
-            this.EquipmentId = '';
+            this.cancel_comment = '';
+            // this.dismissView();
         })
+
+
     }
 
     getJobEvents = () => {
@@ -509,39 +580,29 @@ export class VisitListComponent {
         this.refresh.next();
     }
 
-    cancelJob(){
-
-
-
-        let param = { jobId :this.job_Id, status:2, comment:this.cancel_comment}
-
-        this.apiProvider.updateJob(param).subscribe(data=>{
-            console.log(data);
-            if (data['status'] == '1') {
-                this.dismissView();
-                this.toast(data['message'], "success");
-                this.getCustomer("true", "false");
-                //this.toast(response['message'], "danger");
-                this.getJob(this.route.snapshot.queryParams["customer"]);
-            } else {
-                this.toast(data['message'], "danger");
-            }
-            this.cancel_comment = '';
-            // this.dismissView();
-        })
-
-
-    }
-
+ 
     dismissView(){
         this.cancelDlg.close();
     }
 
-    toggle() {
+    toggle(){
         this.show = !this.show;
         if (this.show)
             this.buttonName = "View Calender";
-        else
+        else 
             this.buttonName = "View List";
-    }
+        }
+            
+        public toast(text, type) {
+            var toast: Toast = {
+                type: type,
+                title: text,
+                showCloseButton: true
+            };
+            this.mdToast.pop(toast);
+        }
+
+        beforeToast(){
+            this.toast(this.msg,'success');
+        }
 }

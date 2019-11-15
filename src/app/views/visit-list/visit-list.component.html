@@ -2,7 +2,8 @@
     <span *ngIf="customer_name != undefined" style="font-size: 17px;"><strong> Viewing : </strong>{{customer_name}}</span>
 
     <button class="btn btn-success" style="float: right;" (click)="goToVisitList()">New Job</button>
-    <button   class="btn btn-success" style="float: right;margin-right: 10px; " (click)="toggle()">{{buttonName}}</button>
+    <button   class="btn btn-success" style="float: right;margin-right: 10px;" (click)="toggle()" >{{buttonName}}</button>
+    <button id="custToast" class="btn btn-success" style="float: right;visibility: hidden;" (click)="beforeToast()">Toast</button>
     <br/>
 </div>
 <br/>
@@ -85,11 +86,71 @@
             </tr>
         </tfoot>
     </table> 
-    <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
+    <!-- <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container> -->
+    <!-- <toaster-container [toasterconfig]="config" class="toaster-icon"></toaster-container> -->
 </div>
 
+<toaster-container [toasterconfig]="config" class="toaster-icon"></toaster-container>
 
-<modal #custDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+<div [hidden]="show"  class="animated fadeIn">
+    <div class="card">
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-md-4">
+            <div class="btn-group">
+              <div class="btn btn-outline-secondary" (click)="decrement()">
+                Previous
+              </div>
+              <div class="btn btn-primary" (click)="today()">
+                Today
+              </div>
+              <div class="btn btn-outline-secondary" (click)="increment()">
+                Next
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>
+          </div>
+          <div class="col-md-4">
+            <div class="btn-group float-right">
+              <div class="btn btn-primary" (click)="view = 'month'" [class.active]="view === 'month'">Month</div>
+              <div class="btn btn-primary" (click)="view = 'week'" [class.active]="view === 'week'">Week</div>
+              <div class="btn btn-primary" (click)="view = 'day'" [class.active]="view === 'day'">Day</div>
+            </div>
+          </div>
+        </div>
+        <br>
+        <div [ngSwitch]="view">
+          <mwl-calendar-month-view
+            *ngSwitchCase="'month'"
+            [viewDate]="viewDate"
+            [events]="events"
+            [activeDayIsOpen]="activeDayIsOpen"
+            (dayClicked)="dayClicked($event.day)"
+            (eventTimesChanged)="eventTimesChanged($event)">
+          </mwl-calendar-month-view>
+          <mwl-calendar-week-view
+            *ngSwitchCase="'week'"
+            [viewDate]="viewDate"
+            [events]="events"
+            [refresh]="refresh"
+            (eventTimesChanged)="eventTimesChanged($event)">
+          </mwl-calendar-week-view>
+          <mwl-calendar-day-view
+            #elem
+            *ngSwitchCase="'day'"
+            [viewDate]="viewDate"
+            [events]="events"
+            [refresh]="refresh"
+            (eventTimesChanged)="eventTimesChanged($event)">
+          </mwl-calendar-day-view>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <modal #custDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
         <div class="modal-header" class="text-center">
             <!-- <h2>Schedule Job</h2> -->
@@ -192,7 +253,6 @@
     </modal-footer>
 </modal>
 
-
 <modal #cancelDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader" >
         <div class="modal-header" style="border-bottom: none !important;" >
@@ -217,73 +277,3 @@
         <button class="btn btn-danger" (click)="dismissView()">Cancel</button>
     </modal-footer>
 </modal>
-
-
-
-
-
-
-
-
-
-
-
-<div [hidden] = "show"  class="animated fadeIn">
-    <div class="card">
-      <div class="card-body">
-        <div class="row text-center">
-          <div class="col-md-4">
-            <div class="btn-group">
-              <div class="btn btn-outline-secondary" (click)="decrement()">
-                Previous
-              </div>
-              <div class="btn btn-primary" (click)="today()">
-                Today
-              </div>
-              <div class="btn btn-outline-secondary" (click)="increment()">
-                Next
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 text-center">
-            <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>
-          </div>
-          <div class="col-md-4">
-            <div class="btn-group float-right">
-              <div class="btn btn-primary" (click)="view = 'month'" [class.active]="view === 'month'">Month</div>
-              <div class="btn btn-primary" (click)="view = 'week'" [class.active]="view === 'week'">Week</div>
-              <div class="btn btn-primary" (click)="view = 'day'" [class.active]="view === 'day'">Day</div>
-            </div>
-          </div>
-        </div>
-        <br>
-        <div [ngSwitch]="view">
-          <mwl-calendar-month-view
-            *ngSwitchCase="'month'"
-            [viewDate]="viewDate"
-            [events]="events"
-            [activeDayIsOpen]="activeDayIsOpen"
-            (dayClicked)="dayClicked($event.day)"
-            (eventTimesChanged)="eventTimesChanged($event)">
-          </mwl-calendar-month-view>
-          <mwl-calendar-week-view
-            *ngSwitchCase="'week'"
-            [viewDate]="viewDate"
-            [events]="events"
-            [refresh]="refresh"
-            (eventTimesChanged)="eventTimesChanged($event)">
-          </mwl-calendar-week-view>
-          <mwl-calendar-day-view
-            #elem
-            *ngSwitchCase="'day'"
-            [viewDate]="viewDate"
-            [events]="events"
-            [refresh]="refresh"
-            (eventTimesChanged)="eventTimesChanged($event)">
-          </mwl-calendar-day-view>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  
