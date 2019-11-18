@@ -63,8 +63,8 @@
         </thead>
         <tbody >
             <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;">
-                <td ><span class="cui-file" tooltip=""  aria-hidden="true" (click)="showReport(item)" ></span> </td>
-                <td ><span class="edit-icon fa fa-edit" (click)="onEditJob(item)" tooltip="Edit Job"></span></td>   
+                <td ><span class="cui-file" tooltip="Show Report"  aria-hidden="true" (click)="showReport(item)" ></span> </td>
+                <td ><span *ngIf="item.status == 0" class="edit-icon fa fa-edit" (click)="onEditJob(item)" tooltip="Edit Job"></span></td>   
                 <!-- <td >{{idx + 1}}</td> -->
                 <td>{{item.technician.profile.displayName}}</td>
                 <td>{{item.customer.info.name}}</td>

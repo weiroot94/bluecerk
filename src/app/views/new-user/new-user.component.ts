@@ -139,6 +139,7 @@ export class NewUserComponent implements OnInit {
         console.log("Group  Response", response);
         if (response['status'] == 1) {
             this.toast(response['message'], "success");
+             this.router.navigate(['/group']);
             this.getGroups();
         } else {
             this.toast(response['message'], "Failed");
@@ -213,6 +214,7 @@ getOfficeAdmin() {
         if (response['status'] == '1') {
             this.formInitialize();
             this.toast(response['message'], "success");
+            this.router.navigate(['/tech']);
             this.getTechnician();
         }else{
             this.toast(response['message'], "failed");
@@ -236,6 +238,7 @@ onConfirmOfficeAdmin() {
     if (response['status'] == '1') {
       this.formInitialize();
       this.toast(response['message'], "success");
+      this.router.navigate(['/officeadmin']);
       this.getOfficeAdmin();
     } else {
       this.toast(response['message'], "failed");

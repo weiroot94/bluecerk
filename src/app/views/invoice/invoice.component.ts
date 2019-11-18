@@ -151,7 +151,7 @@ export class InvoiceComponent {
             var dateTime = time.substring(11, 16);
             var hourEnd = dateTime.indexOf(":");
             var H = +dateTime.substr(0, hourEnd);
-            var h = H % 12;
+            var h = H != 12 ? H % 12 : H;
             var ampm = H < 12 ? " AM" : " PM";
             time = h + dateTime.substr(hourEnd, 3) + ampm;
             return time;
