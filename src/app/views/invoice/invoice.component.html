@@ -33,6 +33,7 @@
                 <h6 class="mb-3">Details:</h6>
                 <div>Job Type :  <strong>{{jobInfo?.type?.title}}</strong></div>
                 <div>Date :<strong>{{formatDate(jobInfo?.dateTime)}}</strong></div>
+                <div>Time :<strong>{{formatTime(jobInfo?.dateTime)}}</strong></div>
                 <div>Technician :<strong> {{jobInfo?.technician.profile.displayName}}</strong></div>
             </div><!--/.col-->
         </div><!--/.row-->
@@ -48,25 +49,26 @@
                         <th  style="text-align: center">Technician name</th>
                         <th  style="text-align: center">Date</th>
                         <th  style="text-align: center">Time of scan</th>    
-                        <th  style="text-align: center">Scan Tags</th>               
+                        <!-- <th  style="text-align: center">Scan Tags</th>                -->
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <!-- <td style="text-align: center">1</td> -->
-                        <td style="text-align: center">Test</td>
+                        <td style="text-align: center">--</td>
                         <!-- <td style="text-align: center">Y</td> -->
-                        <td style="text-align: center">{{jobInfo?.comment}}</td>
+                        <td style="text-align: center" *ngIf="jobInfo?.comment != ''">{{jobInfo?.comment}}</td>
+                        <td style="text-align: center" *ngIf="jobInfo?.comment == ''">--</td>
                         <td style="text-align: center">{{jobInfo?.technician.profile.displayName}}</td>
-                        <td style="text-align: center">{{formatDate(jobInfo?.dateTime)}}</td>
-                        <td style="text-align: center">{{formatTime(jobInfo?.dateTime)}}</td>
-                        <td style="text-align: center">123</td>
+                        <td style="text-align: center">--</td>
+                        <td style="text-align: center">--</td>
+                        <!-- <td style="text-align: center">123</td> -->
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
-    <div class="card_div">
+    <!-- <div class="card_div">
         <div class="card">
             <div class="card-header">
                 <strong>Dispatch Notes</strong>
@@ -75,7 +77,7 @@
                 {{jobInfo?.comment}}
             </div>
         </div>
-    </div>
+    </div> -->
     <div class="card_div">
         <div class="card">
             <div class="card-header">

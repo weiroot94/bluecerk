@@ -92,6 +92,7 @@ export class TechComponent {
     getTechnician() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getTechnician().subscribe(response => {
+            console.log("tech response",response)
             if (response['status'] == '1') {
                 this.technicianData = response['users'];
                 this.techList = this.technicianData;
