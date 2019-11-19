@@ -555,4 +555,20 @@ export class ApiProvider {
         };
         return this.http.post(this.Base_URL+"/forgotPassword",param,options)
     }
+
+    buySubscription(param){
+
+        //this.apitoken = JSON.parse(this.userInfo.getUserData());
+
+        let headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            "Authorization":this.apitoken//JSON.parse(this.userInfo.getUserData())
+        });
+        let options = {
+            headers: headers
+        }
+        return this.http.post(this.Base_URL+"/buySubscriptions",param,options)
+    }
+
+
 }

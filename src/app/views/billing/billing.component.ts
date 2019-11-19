@@ -17,6 +17,7 @@ export class BillingComponent implements OnInit {
   history=[
     {name :"Billing Methods",href: "/main/billingmethod" ,i:"fa fa-money"},
     {name :"History",href: "/main/billinghistory", i:"cui-task"} ,
+    {name :"Subscriptions",href: "/main/subscibeuser" ,i:"fa fa-users"},
 ]
   constructor(private location: Location,public router:Router) { }
 
