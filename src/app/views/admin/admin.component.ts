@@ -26,7 +26,10 @@ export class AdminComponent implements OnInit {
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-
+    Brands:any;
+    typeData:any;
+    brandtitle:any;
+    typetitle:any;
     custom_add: any;
 
     subscriberrole = [
@@ -111,6 +114,7 @@ export class AdminComponent implements OnInit {
     typename: any = '';
     //new api
     title: any;
+   
     jobTypeData: any;
     userdata: any;
     role: any;
@@ -204,7 +208,34 @@ export class AdminComponent implements OnInit {
     onCancelJobType() {
         this.JobDlg.close();
     }
-
+    getBrand() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            title: this.title
+        }
+        this.apiProvider.getEquipmentBrand(params).subscribe(response => {
+            console.log("Brands", response)
+            if (response['status'] == '1') {
+                this.Brands = response['brands'];
+                this.brandList = this.Brands
+            }
+        })
+    }
+    addBrandToServer() {
+        //new api
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            title: this.brandtitle
+        }
+        this.apiProvider.createEquipmentBrand(params).subscribe(response => {
+            debugger;
+            console.log("brands",response)
+            if (response['status'] == '1') {
+                this.toast(response['message'], "success");
+            }
+            this.getBrand();
+        })
+    }
     onCreateTechnician() {
         this.techDlg.open();
     }
@@ -302,138 +333,41 @@ export class AdminComponent implements OnInit {
         this.addBrandToServer();
         this.brandDlg.close();
     }
-    addBrandToServer() {
-        let params = {
-
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Name: this.name,
-        }
-        let url;
-        if (this.actionType == 0) {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_BRAND;
-        } else {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_BRAND;
-            params['BrandId'] = this.info.id;
-        }
-
-        this.http.post(url, params).subscribe(response => {
-
-            let result = response.json();
-            if (result.Success == true) {
-                if (this.actionType == 0) {
-                    this.toast("Success on add brand!", "success");
-
-                } else {
-                    this.toast("Success on update brand!", "success");
-                }
-                this.refreshBrand();
-
-            } else {
-                if (this.actionType == 0) {
-                    this.toast("Failed on add brand!", "danger");
-                } else {
-                    this.toast("Failed on update brand!", "danger");
-                }
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
-    refreshBrand() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Type: this.userInfo.getUserInfo('type'),
-            Mainadmin_id: this.userInfo.getUserInfo('mainadmin_id'),
-            LastId: 0,
-            Count: -1,
-        };
-        let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.BRAND_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                let list = result.Data;
-                list.map((brand, idx) => {
-                    brand['No'] = idx + 1;
-                });
-                this.allBrandList = list;
-                this.brandList = list;
-
-            } else {
-                this.toast("Failed on loading brands!", "failed");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
+  
     onConfirmType() {
         this.addTypeToServer();
         this.typeDlg.close();
     }
+    getIndustry() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let params = {
+            title: this.title,
+        }
+        this.apiProvider.getEquipmentTypes(params).subscribe(response => {
+            if (response['status'] == '1') {
+                this.typeData = response['types'];
+                console.log(this.typeData)
+                
+            }
+        })
+    }
     addTypeToServer() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Name: this.name,
-            UserType: this.userType,
-        }
-        let url;
-        if (this.actionType == 0) {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.ADD_TYPE;
-        } else {
-            url = EnvVariables.SERVER_ADDR + EnvVariables.UPDATE_TYPE;
-            params['TypeId'] = this.info.id;
-        }
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                if (this.actionType == 0) {
-                    this.toast("Success on add type!", "success");
-                } else {
-                    this.toast("Success on update type!", "success");
-                }
-                this.refreshType();
-            } else {
-                if (this.actionType == 0) {
-                    this.toast("Failed on add type!", "danger");
-                } else {
-                    this.toast("Failed on update type!", "danger");
-                }
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
-    }
-    refreshType() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            Type: this.userInfo.getUserInfo('type'),
-            Mainadmin_id: this.userInfo.getUserInfo('mainadmin_id'),
-            LastId: 0,
-            Count: -1,
-        };
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
 
-        let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.ALL_TYPE_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if (result.Success == true) {
-                let list = result.Data;
-                list.map((type, idx) => {
-                    type['No'] = idx + 1;
-                });
-                this.allTypeList = list;
-                this.typeList = list;
+        let params = {
+            title: this.typetitle,
+        }
+        /// new api
+        this.apiProvider.createEquipmentType(params).subscribe(response => {
+            if (response['status'] == "1") {
+                this.toast(response['message'], "success");
+                this.getIndustry();
             } else {
-                this.toast("Failed on loading types!", "failed");
+                this.toast(response['message'], "failed");
             }
-        }, error => {
-            this.toast("Error on http request!", "failed");
-        });
+        })
     }
+
     onConfirmGroupAdd() {
 
         let params = {

@@ -10,20 +10,18 @@
     </div>
     <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
 </div>
-
 <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-        <div class="modal-header" class="text-center">
-            <h2 >{{actionType == 0 ? 'Add Brand' : 'Update Brand'}}</h2>
-        </div>
+            <div class="modal-header" class="text-center">
+                <h2 >Add Brand</h2>
+            </div>
     </modal-header>
-
     <modal-body >
-        <div class="control-caption">Brand Name <span class="error">*</span></div>
-        <input class="form-control custom_inputs" type="text"   [(ngModel)]="name" (keyup)="addBrand($event)" list="dynmicUserIds" id="autocomplete">
+        <div class="control-caption">Brand Name <span style="color:red">*</span></div>
+        <input class="form-control" style="width: 100%" type="text"   [(ngModel)]="brandtitle" (keyup)="addBrand($event)" list="dynmicUserIds" id="autocomplete">
         <datalist id="dynmicUserIds">
-            <option *ngFor="let k of brandList">  {{k.name}} </option>
-            </datalist>
+            <option *ngFor="let k of Brands">  {{k.title}} </option>
+         </datalist>
         <span class="valmsg">*Field Required</span>
     </modal-body>
     <modal-footer>
@@ -34,14 +32,14 @@
 
 <modal #typeDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-            <h2 style="margin-top: 20px;">{{actionType == 0 ? 'Add Equipment Type' : 'Update Equipment Type'}}</h2>
+            <h2 style="margin-top: 20px;">Add Equipment Type</h2>
     </modal-header>
     
     <modal-body >
         <div class="control-caption">Equipment Type Name</div>
-        <input class="form-control custom_inputs" type="text" [(ngModel)]="typename" (keyup)="addEquipType($event)" list="dynmicUserTypeIds" id="autocomplete">
+        <input class="form-control custom_inputs" type="text" [(ngModel)]="typetitle" (keyup)="addEquipType($event)" list="dynmicUserTypeIds" id="autocomplete">
         <datalist id="dynmicUserTypeIds">
-            <option *ngFor="let typeLists of typeList">  {{typeLists.name}} </option>
+            <option *ngFor="let typeLists of typeData">  {{typeLists.name}} </option>
         </datalist>
     </modal-body>
     <modal-footer>
