@@ -51,6 +51,9 @@ export class NewUserComponent implements OnInit {
   group_Id: any;
   groupData: any;
   title:any;
+  isEditable = false;
+  linear=true;
+  
   constructor(private router: Router, private userInfo: UserService, private storage: StorageService, public apiProvider: ApiProvider, private mdToast: ToasterService, fb: FormBuilder, ) {
 
     this.managerFrom = fb.group({
@@ -68,6 +71,9 @@ export class NewUserComponent implements OnInit {
       'color':  this.error ? 'red' : 'black',
     };
     return styles;
+  }
+  Next(){
+    this.linear= false;
   }
   ngOnInit() {
   }

@@ -47,7 +47,8 @@ import {ViewGroupTechnicianComponent} from '../view-group-technician/view-group-
 import { BillingMethodComponent } from '../billing-method/billing-method.component';
 import { CompanyEquipmentComponent } from '../company-equipment/company-equipment.component';
 import { InventoryMoreComponent } from '../inventory-more/inventory-more.component';
-import { SubscribeUserComponent } from '../subscribe-user/subscribe-user.component';
+import { SubscriptionComponent } from '../subscription/subscription.component';
+//import { SubscribeUserComponent } from '../subscribe-user/subscribe-user.component';
 
 
 const routes: Routes = [
@@ -84,7 +85,7 @@ const routes: Routes = [
   {path:"groupinventorylist" , component: GroupInventoryListComponent},
   {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent},
   {path:"inventorydetails", component: InventoryMoreComponent},
-  {path:"subscibeuser", component: SubscribeUserComponent},
+  {path:"subscribeuser", component: SubscriptionComponent},
   // {path:"customerList", component: CustomerListComponent}
 ];
 
@@ -135,7 +136,8 @@ const routes: Routes = [
   GroupInventoryListComponent,
   ViewGroupTechnicianComponent,
   InventoryMoreComponent,
-  SubscribeUserComponent
+  SubscriptionComponent
+  //SubscribeUserComponent
   // CustomerListComponent
   ],
   providers: [UserService, StorageService],

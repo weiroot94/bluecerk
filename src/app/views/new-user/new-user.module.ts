@@ -9,6 +9,8 @@ import { Ng2Bs3ModalModule } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { SharedModule } from '../../shared/shared.module';
 import { NewUserRoutingModule } from './new-user-routing.module';
 import { NewUserComponent } from './new-user.component';
+import { CdkStep } from '@angular/cdk/stepper';
+import { MatStepper, MatStepperModule, MatInputModule,MatIconModule } from '@angular/material';
 
 @NgModule({
   imports: [
@@ -21,6 +23,9 @@ import { NewUserComponent } from './new-user.component';
     Ng2Bs3ModalModule,
     SharedModule,
     BsDropdownModule,
+    MatStepperModule,
+    MatInputModule,
+    MatIconModule,
     ButtonsModule.forRoot()
   ],
   declarations: [ NewUserComponent ]
