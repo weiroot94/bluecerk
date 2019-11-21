@@ -10,6 +10,7 @@ import { CustomerRoutingModule } from './customer-routing.module';
 import { Ng2Bs3ModalModule } from 'ng2-bs3-modal';
 import { SharedModule } from '../../shared/shared.module';
 
+
 @NgModule({
   imports: [
     FormsModule,
@@ -21,7 +22,7 @@ import { SharedModule } from '../../shared/shared.module';
     ToasterModule,
     BsDropdownModule,
     Ng2Bs3ModalModule,
-    SharedModule,
+   SharedModule,
     ButtonsModule.forRoot()
   ],
   declarations: [ CustomerComponent ]

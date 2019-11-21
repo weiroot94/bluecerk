@@ -399,63 +399,60 @@ export const navTech: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    // badge: {
-    //   variant: "info",
-    //   text: "NEW"
-    // }
+  },
+  {
+    name: 'People',
+    url: '/people',
+    icon: "icon-user",
+    children: [
+      {
+          name: "Groups",
+          url: "/people/group",
+          icon: "fa fa-users"
+      },
+      {
+        name: "Technicians",
+        url: "/people/tech",
+        icon: "icon-user"
+        
+      },
+      {
+        name: "Managers",
+        url: "/people/manager",
+        icon: "icon-user-follow"
+      },
+      {
+        name: "Office Admin",
+        url: "/people/officeadmin",
+        icon: "icon-user-follow"
+      },
+    ]
   },
   // {
   //   title: true,
-  //   name: "Admin"
+  //   name: "People"
   // },
   // {
-  //   name: "Roles",
-  //   url: "/roles",
-  //   icon: "icon-user"
+  //   name: "Groups",
+  //   url: "/group",
+  //   icon: "fa fa-users"
   // },
-
+  
   // {
-  //   name: "Roles",
-  //   url: "/roles",
-  //   icon: "icon-user"
-  // },
-  {
-// <<<<<<< HEAD
-// =======
-    title: true,
-    name: "People"
-  },
-  {
-// >>>>>>> f545aec7c828cca1c5bbf390e9f5db75b928f1b6
-    name: "Groups",
-    url: "/group",
-    icon: "fa fa-users"
-  },
-  // {
-  //   name: "Manager Groups",
-  //   url: "/manager-group",
+  //   name: "Technicians",
+  //   url: "/tech",
   //   icon: "icon-user"
   // },
   // {
-  //   name: "Manager Groups",
-  //   url: "/group-manager",
-  //   icon: "icon-user"
+  //   name: "Managers",
+  //   url: "/manager",
+  //   icon: "icon-user-follow"
   // },
-  {
-    name: "Technicians",
-    url: "/tech",
-    icon: "icon-user"
-  },
-  {
-    name: "Managers",
-    url: "/manager",
-    icon: "icon-user-follow"
-  },
-  {
-    name: "Office Admin",
-    url: "/officeadmin",
-    icon: "icon-user-follow"
-  },
+  // {
+  //   name: "Office Admin",
+  //   url: "/officeadmin",
+  //   icon: "icon-user-follow"
+  // },
 
  
   // {
@@ -615,29 +612,57 @@ export const MenuSubscriber: NavData[] = [
     icon: "icon-speedometer",
   },
   {
-    title: true,
-    name: "People"
+    name: 'People',
+    url: '/people',
+    icon: "icon-user",
+    children: [
+      {
+          name: "Groups",
+          url: "/people/group",
+          icon: "fa fa-users"
+      },
+      {
+        name: "Technicians",
+        url: "/people/tech",
+        icon: "icon-user"
+        
+      },
+      {
+        name: "Managers",
+        url: "/people/manager",
+        icon: "icon-user-follow"
+      },
+      {
+        name: "Office Admin",
+        url: "/people/officeadmin",
+        icon: "icon-user-follow"
+      },
+    ]
   },
-  {
-    name: "Groups",
-    url: "/group",
-    icon: "fa fa-users"
-  },
-  {
-    name: "Technicians",
-    url: "/tech",
-    icon: "icon-user"
-  },
-  {
-    name: "Managers",
-    url: "/manager",
-    icon: "icon-user-follow"
-  },
-  {
-    name: "Office Admin",
-    url: "/officeadmin",
-    icon: "icon-user-follow"
-  },
+  // {
+  //   title: true,
+  //   name: "People"
+  // },
+  // {
+  //   name: "Groups",
+  //   url: "/group",
+  //   icon: "fa fa-users"
+  // },
+  // {
+  //   name: "Technicians",
+  //   url: "/tech",
+  //   icon: "icon-user"
+  // },
+  // {
+  //   name: "Managers",
+  //   url: "/manager",
+  //   icon: "icon-user-follow"
+  // },
+  // {
+  //   name: "Office Admin",
+  //   url: "/officeadmin",
+  //   icon: "icon-user-follow"
+  // },
   {
     title: true,
     name: "Equipment"

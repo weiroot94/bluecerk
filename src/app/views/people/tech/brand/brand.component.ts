@@ -5,11 +5,11 @@ import { ActivatedRoute, UrlTree, UrlSegmentGroup, UrlSegment, PRIMARY_OUTLET } 
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 
 
-import { ColorsService } from '../../../shared/colors/colors.service';
-import { UserService } from '../../../shared/users/user.service';
-import { EnvVariables } from '../../../service/env-variables';
+import { ColorsService } from '../../../../shared/colors/colors.service';
+import { UserService } from '../../../../shared/users/user.service';
+import { EnvVariables } from '../../../../service/env-variables';
 import { Router } from '@angular/router';
-import { StorageService } from '../../../shared/storage/storage.service';
+import { StorageService } from '../../../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 
 import * as AWS from 'aws-sdk/global';

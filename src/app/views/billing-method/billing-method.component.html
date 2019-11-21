@@ -57,7 +57,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h4 class="modal-title">Payment Details</h4>
+        <h4 class="modal-title">Card Details</h4>
         <button type="button" class="close" (click)="cardDlg.hide()" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -82,12 +82,12 @@
                   </div>
                 </div>
 
-              <div class="outcome">
+              <!-- <div class="outcome">
                 <div class="error" role="alert"></div>
                     <div class="success" >
                     Success! Your Stripe token is <span class="token"></span>
                 </div>
-              </div>
+              </div> -->
             </div>  
             <div class="form-group row">
               <div class="col-md-12">
@@ -137,7 +137,7 @@
       <div class="modal-footer">
         <img class="block-center img-rounded" src="assets/img/stripe_img/outd_powered_by_stripe.png" style="position: absolute; left:10px;" alt="Image" />
         <button type="button" class="btn btn-secondary" (click)="cardDlg.hide()">Close</button>
-        <button type="button" class="btn btn-primary" (click)="onPay()" >Pay</button>
+        <button type="button" class="btn btn-primary" (click)="onPay()" >Add</button>
       </div>
     </div><!-- /.modal-content -->
   </div><!-- /.modal-dialog -->

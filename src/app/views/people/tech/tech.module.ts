@@ -5,26 +5,24 @@ import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { DataTableModule } from 'angular2-datatable';
 import { ToasterModule } from 'angular2-toaster';
-import { GroupComponent } from './group.component';
-import { GroupRoutingModule } from './group-routing.module';
-import { Ng2Bs3ModalModule } from 'ng2-bs3-modal';
-import { SharedModule } from '../../shared/shared.module';
-import { CommonModule } from '@angular/common';
+import { Ng2Bs3ModalModule } from 'ng2-bs3-modal/ng2-bs3-modal';
+import { TechComponent } from './tech.component';
+import { TechRoutingModule } from './tech-routing.module';
+import { SharedModule } from '../../../shared/shared.module';
 
 @NgModule({
   imports: [
     FormsModule,
     ReactiveFormsModule,
-     GroupRoutingModule,
+    TechRoutingModule,
     ChartsModule,
     DataTableModule,
     ToasterModule,
-    BsDropdownModule,
     Ng2Bs3ModalModule,
-   SharedModule,
-    // CommonModule,
+    SharedModule,
+    BsDropdownModule,
     ButtonsModule.forRoot()
   ],
-  declarations: [ GroupComponent ]
+  declarations: [ TechComponent ]
 })
-export class GroupModule { }
+export class TechModule { }

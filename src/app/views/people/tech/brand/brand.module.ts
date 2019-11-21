@@ -6,15 +6,15 @@ import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { DataTableModule } from 'angular2-datatable';
 import { ToasterModule } from 'angular2-toaster';
 import { Ng2Bs3ModalModule } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { HistoryComponent } from './history.component';
-import { HistoryRoutingModule } from './history-routing.module';
-import { SharedModule } from '../../../shared/shared.module';
+import { BrandComponent } from './brand.component';
+import { BrandRoutingModule } from './brand-routing.module';
+import { SharedModule } from '../../../../shared/shared.module';
 
 @NgModule({
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    HistoryRoutingModule,
+    BrandRoutingModule,
     ChartsModule,
     DataTableModule,
     ToasterModule,
@@ -23,6 +23,6 @@ import { SharedModule } from '../../../shared/shared.module';
     BsDropdownModule,
     ButtonsModule.forRoot()
   ],
-  declarations: [ HistoryComponent ]
+  declarations: [ BrandComponent ]
 })
-export class HistoryModule { }
+export class BrandModule { }

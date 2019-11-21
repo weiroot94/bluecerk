@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 import { ManagerComponent } from './manager.component';
-import { ManagerGroupComponent } from '../manager-group/manager-group.component';
+import { ManagerGroupComponent } from '../../manager-group/manager-group.component';
 
 const routes: Routes = [
   {

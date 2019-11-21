@@ -60,7 +60,7 @@ import { ChartsModule } from 'ng2-charts';
 // import {AvatarModule} from 'ngx-avatar'
 import { CalendarComponent } from './components/calendar/calendar.component';
 import { HttpModule } from '@angular/http';
-import { CustomerComponent } from './views/customer/customer.component';
+// import { CustomerComponent } from './views/customer/customer.component';
 import {EmailScheduleComponent} from "./views/email-schedule/email-schedule.component";
 
 import { DragulaModule } from 'ng2-dragula';

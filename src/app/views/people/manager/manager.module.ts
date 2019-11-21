@@ -6,15 +6,15 @@ import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { DataTableModule } from 'angular2-datatable';
 import { ToasterModule } from 'angular2-toaster';
 import { Ng2Bs3ModalModule } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { SharedModule } from '../../shared/shared.module';
-import { OfficeAdminRouting } from './office-admin-routing.module';
-import { OfficeAdminComponent } from './office-admin.component';
+import { ManagerComponent } from './manager.component';
+import { ManagerRoutingModule } from './manager-routing.module';
+import { SharedModule } from '../../../shared/shared.module';
 
 @NgModule({
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    OfficeAdminRouting,
+    ManagerRoutingModule,
     ChartsModule,
     DataTableModule,
     ToasterModule,
@@ -23,6 +23,6 @@ import { OfficeAdminComponent } from './office-admin.component';
     BsDropdownModule,
     ButtonsModule.forRoot()
   ],
-  declarations: [ OfficeAdminComponent ]
+  declarations: [ ManagerComponent ]
 })
-export class OfficeAdminModule { }
+export class ManagerModule { }
