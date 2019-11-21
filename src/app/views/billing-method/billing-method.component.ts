@@ -260,6 +260,7 @@ export class BillingMethodComponent implements OnInit {
       console.log("delete cards",response)
       if (response['status'] == '1') {
         this.toast(response['message'], "success");
+        this.getCompanyCards();
       }else   if (response['status'] == '0'){
         this.toast(response['message'], "failed");
       }

@@ -2,11 +2,11 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Http } from '@angular/http';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { ColorsService } from '../../shared/colors/colors.service';
-import { UserService } from '../../shared/users/user.service';;
+import { ColorsService } from '../../../shared/colors/colors.service';
+import { UserService } from '../../../shared/users/user.service';;
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { CustomValidators } from 'ng2-validation';
-import { ApiProvider } from '../../service/api';
+import { ApiProvider } from '../../../service/api';
 @Component({
   selector: 'app-office-admin',
   templateUrl: './office-admin.component.html',

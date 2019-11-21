@@ -66,30 +66,26 @@ export const routes: Routes = [
         path: 'tech_manager',
         loadChildren: './views/tech-manager/tech-manager.module#TechManagerModule'
       },
-      {
-        path: 'group',
-        loadChildren: './views/group/group.module#GroupModule'
-      },
-      //    {
-      //   path: 'manager-group',
-      //   loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
+      // {
+      //   path: 'group',
+      //   loadChildren: './views/group/group.module#GroupModule'
       // },
       {
         path: 'manager-group',
         loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
       },
-      {
-        path: 'tech',
-        loadChildren: './views/tech/tech.module#TechModule'
-      },
-      {
-        path: 'manager',
-        loadChildren: './views/manager/manager.module#ManagerModule'
-      },
-      {
-        path: 'officeadmin',
-        loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
-      },
+      // {
+      //   path: 'tech',
+      //   loadChildren: './views/tech/tech.module#TechModule'
+      // },
+      // {
+      //   path: 'manager',
+      //   loadChildren: './views/manager/manager.module#ManagerModule'
+      // },
+      // {
+      //   path: 'officeadmin',
+      //   loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
+      // },
       {
         path: 'pastinvoice',
         loadChildren: './views/past-invoice/past-invoice.module#PastInvoiceModule'
@@ -184,6 +180,10 @@ export const routes: Routes = [
       {
         path: 'companyEquipmentList',
         loadChildren: './views/company-equipment/company-equipment.module#CompanyEquipmentModule'
+      },
+      {
+        path: 'people',
+        loadChildren: './views/people/people.module#PeopleModule'
       },
       
     ]       

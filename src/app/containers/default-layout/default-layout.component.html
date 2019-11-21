@@ -31,7 +31,9 @@
 
 <div class="app-body">
   <app-sidebar [fixed]="true" [display]="'lg'">
-    <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;"></app-sidebar-nav>
+    <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;">
+    </app-sidebar-nav>
+ 
     <app-sidebar-minimizer></app-sidebar-minimizer>
   </app-sidebar>
   <main class="main">

@@ -6,15 +6,15 @@ import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { DataTableModule } from 'angular2-datatable';
 import { ToasterModule } from 'angular2-toaster';
 import { Ng2Bs3ModalModule } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { TypeComponent } from './type.component';
-import { TypeRoutingModule } from './type-routing.module';
-import { SharedModule } from '../../../shared/shared.module';
+import { ProfileComponent } from './profile.component';
+import { ProfileRoutingModule } from './profile-routing.module';
+import { SharedModule } from '../../../../shared/shared.module';
 
 @NgModule({
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    TypeRoutingModule,
+    ProfileRoutingModule,
     ChartsModule,
     DataTableModule,
     ToasterModule,
@@ -23,6 +23,6 @@ import { SharedModule } from '../../../shared/shared.module';
     BsDropdownModule,
     ButtonsModule.forRoot()
   ],
-  declarations: [ TypeComponent ]
+  declarations: [ ProfileComponent ]
 })
-export class TypeModule { }
+export class ProfileModule { }

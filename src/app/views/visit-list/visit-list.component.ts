@@ -125,7 +125,7 @@ export class VisitListComponent {
 
         let list = []
         list = allJobs.filter((item) => {
-            return (item.status != 2);
+            return (item.status != 3);
         })
         // console.log("dataa", this.jobData)
         // console.log("list", list)
@@ -320,7 +320,7 @@ export class VisitListComponent {
     }
     selectEquipment(name) {
         console.log("equipment nameeee", name);
-        var id = this.equipmentData.find(x => x.info.location == name);
+        var id = this.equipmentData.find(x => x.info.model == name);
         this.equipment_id = id._id;
         console.log("equipment iIDdddddd", id._id);
     }

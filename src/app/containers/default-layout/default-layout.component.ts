@@ -9,6 +9,7 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ToasterService} from 'angular2-toaster';
  import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
+import {MatMenuModule} from '@angular/material/menu';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
@@ -27,6 +28,16 @@ export class DefaultLayoutComponent implements OnDestroy {
   imageUrl: any;
   constructor(private location: Location, public router: Router, private storage: StorageService, public apiProvider: ApiProvider, public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
+    
+    this.changes = new MutationObserver((mutations) => {
+      this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');
+    });
+    this.element = _document.body;
+    this.changes.observe(<Element>this.element, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  
     this.userdata = JSON.parse(user.getUserData('userInfo'));
     this.imageUrl = this.userdata['profile']['imageUrl']== "" ? "assets/img/user_avatar.png" : this.userdata['profile']['imageUrl'];
     console.log("image", this.imageUrl)
@@ -46,14 +57,7 @@ export class DefaultLayoutComponent implements OnDestroy {
     } else if (this.role == 4) {
       this.navItems = MenuGlobalAdmin
     }
-    this.changes = new MutationObserver((mutations) => {
-      this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');
-    });
-    this.element = _document.body;
-    this.changes.observe(<Element>this.element, {
-      attributes: true,
-      attributeFilter: ['class']
-    });
+   
   }
 
   logOut() {

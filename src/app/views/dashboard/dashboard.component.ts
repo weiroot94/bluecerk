@@ -1,10 +1,11 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation ,ViewChild} from '@angular/core';
 import { DragulaService } from 'ng2-dragula';
 import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import dragula from 'dragula';
 import { routes } from '../../app.routing';
+
 @Component({
   templateUrl: 'dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
@@ -63,9 +64,5 @@ export class DashboardComponent {
     }
 
   }
-  navigate(url) {
-    //window.location.href = url;
-    this.router.navigate([url]);
-    console.log("urlll222",url)
-  }
+
 }
