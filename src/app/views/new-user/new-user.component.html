@@ -173,74 +173,77 @@
             <button style="float: right;background-color: #44a225;color:white;font-size: 19px;padding: 3px 15px;border-radius: 4px;" mat-button matStepperNext>Next</button>
     </mat-step>
     <mat-step  [stepControl]="Group"  [completed]="false" >
-        <div class="panel-heading header_div" >
-            Permissions
-            <div class="checkbox c-checkbox pull-right " style="margin-top: 0px !important">
-                <label>
-                    <input type="checkbox" value="" />
-                    <span >Make Administrator</span></label>
-            </div>
+      <div class="panel-heading header_div" >
+        Permissions
+        <div class="checkbox c-checkbox pull-right " style="margin-top: 0px !important">
+          <label>
+            <input type="checkbox" value="" />
+            <span >Make Administrator</span>
+          </label>
         </div>
+      </div>
       
-          <div class="panel panel-default custom-size" >
-            <div clas="panel-body" style="margin: 20px" >
-              <div>
-                What level of permission would you like this user to have?
-              </div>
-              <div class="row" style="margin-top: 20px;" >
-                  <div class="col-3 user col_div" *ngFor="let user of Users" (click)="onClick(user)" [ngClass]="{ 'selected': user == selectedItem }">
-                    <p style="font-weight: bold;margin-top: 20px;">{{user.name}}</p>
-                      <p> Can View their schedule,mark work complete </p> 
-                      <div>
-                        <button *ngIf="user == selectedItem " style="background-color: #55cb19;color:white;margin: 13px;"  >{{btnSelect}}</button>
-                      </div>
-                  </div>
+      <div class="panel panel-default custom-size" >
+        <div clas="panel-body" style="margin: 20px" >
+          <div>
+            What level of permission would you like this user to have?
+          </div>
+          <div class="row" style="margin-top: 20px;" >
+            <div class="col-3 user col_div" *ngFor="let user of Users" (click)="onClick(user)" [ngClass]="{ 'selected': user == selectedItem }">
+              <p style="font-weight: bold;margin-top: 20px;">{{user.name}}</p>
+                <p> Can View their schedule,mark work complete </p> 
+                <div>
+                  <button *ngIf="user == selectedItem " style="background-color: #55cb19;color:white;margin: 13px;"  >{{btnSelect}}</button>
                 </div>
             </div>
-            <div>
-              <ul class="nav nav-tabs" style="justify-content: space-between;margin-top: 4%;">
-                <li><a data-toggle="tab" href="#Group">Group</a></li>
-                <li><a data-toggle="tab" href="#Permissions">Advanced Permissions</a></li>
-              </ul>
-              <div class="tab-content" style="padding: 30px;">
-               
-                <div id="Group" class="tab-pane fade">
-                  <div class="content-heading">
-                    <div style= "text-align: center;">
-                        <button class="btn btn-success" (click)="addgroup()"  >Add To Group</button>
-                   </div>
-                   <br/>
-                </div><br/>
-                </div>
-                <div id="Permissions" class="tab-pane fade">
-                  <label  type="checkbox">
-                       <ul style=" border: 1px solid lightgrey;list-style: none;">
-                          <li class="dropdown" style="padding: 10px">
-                              <a href="#" data-toggle="dropdown" class="dropdown-toggle" style="color: black"> View all permissions</a>
-                              <ul class="dropdown-menu custom_ul">
-                                  <li>
-                                      <div class="checkbox " style="margin: 10px;">
-                                          <label>
-                                              <input type="checkbox" class="custome_checkbox">
-                                              <p style="margin-left: 10px"> Add User</p>
-                                          </label>
-                                      </div>
-                                  </li>
-                                  <li>
-                                      <div class="checkbox" style="margin: 10px;">
-                                          <label>
-                                              <input type="checkbox" class="custome_checkbox">
-                                              <p style="margin-left: 10px">Add Group</p>
-                                          </label>
-                                      </div>
-                                  </li>
-                              </ul>
-                          </li>
-                      </ul>
-                  </label>
-                </div>    
-              </div>
           </div>
+        </div>
+        <div>
+          <ul class="nav nav-tabs" style="justify-content: space-between;margin-top: 4%;">
+            <li><a data-toggle="tab" href="#Group">Group</a></li>
+            <li><a data-toggle="tab" href="#Permissions">Advanced Permissions</a></li>
+          </ul>
+          <div class="tab-content" style="padding: 30px;">
+            <div id="Group" class="tab-pane fade">
+              <div class="content-heading">
+                <div style= "text-align: center;">
+                    <button class="btn btn-success" (click)="addgroup()"  >Add To Group</button>
+                </div>
+                <br/>
+            </div><br/>
+            </div>
+            <div id="Permissions" class="tab-pane fade">
+              <label  type="checkbox">
+                <ul style=" border: 1px solid lightgrey;list-style: none;">
+                  <li class="dropdown" style="padding: 10px">
+                    <a href="#" data-toggle="dropdown" class="dropdown-toggle" style="color: black"> View all permissions</a>
+                    <ul class="dropdown-menu custom_ul">
+                      <li>
+                        <div class="checkbox " style="margin: 10px;">
+                          <label>
+                            <input type="checkbox" class="custome_checkbox">
+                            <p style="margin-left: 10px"> Add User</p>
+                          </label>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="checkbox" style="margin: 10px;">
+                          <label>
+                            <input type="checkbox" class="custome_checkbox">
+                            <p style="margin-left: 10px">Add Group</p>
+                          </label>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </label>
+            </div>    
+          </div>
+        </div>
+        <div>
+            <button style="float: right;background-color: #44a225;color:white;font-size: 19px;padding: 3px 15px;border-radius: 4px;margin: 20px;"(click)="onConfirmUser()">Add</button>
+            </div>
         </div>
         <modal #groupDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
             <modal-header>
@@ -251,24 +254,19 @@
                 <div class="control-caption">Select Group  </div>
               </div>
               <div>
-                  <input class="form-control" type="text" [(ngModel)]="title"   (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete" (change)="selectGroup('')">
-                  <datalist id="dynmicUserIds">
-                      <option *ngFor="let k of groupData" [value]="k.title"></option>
-                  </datalist>
-                
+                <input class="form-control" type="text" [(ngModel)]="title"   (keyup)="addGroup($event)" list="dynmicUserIds" id="autocomplete" (change)="selectGroup('')">
+                <datalist id="dynmicUserIds">
+                  <option *ngFor="let k of groupData" [value]="k.title"></option>
+                </datalist>
               </div>
             </modal-body>
-        
             <modal-footer>
                 <button class="btn btn-success" (click)="onConfirmAdd()">OK</button>
                 <button class="btn btn-danger" (click)="onCancelAdd()">Cancel</button>
             </modal-footer>
         </modal>
-          <div>
-          <button style="float: right;background-color: #44a225;color:white;font-size: 19px;padding: 3px 15px;border-radius: 4px;"(click)="onConfirmUser()">Add</button>
-          </div>
-         
-    </mat-step>
+     
+  </mat-step>
     <!-- <mat-step    >
       <ng-template matStepLabel>Done</ng-template>
       You are now done.

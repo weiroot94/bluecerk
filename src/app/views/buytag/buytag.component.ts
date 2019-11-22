@@ -109,6 +109,8 @@ export class BuyTagComponent {
       if (response['status'] == "1") {
         this.toast(response['message'], "success");
         this.getTags();
+      }else{
+        this.toast(response['message'], "failed");
       }
       this.buyDlg.close();
     })

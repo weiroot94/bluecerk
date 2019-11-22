@@ -82,12 +82,12 @@
                   </div>
                 </div>
 
-              <!-- <div class="outcome">
+              <div class="outcome">
                 <div class="error" role="alert"></div>
                     <div class="success" >
-                    Success! Your Stripe token is <span class="token"></span>
+                    <span class="token"></span>
                 </div>
-              </div> -->
+              </div>
             </div>  
             <div class="form-group row">
               <div class="col-md-12">
@@ -221,4 +221,22 @@
       <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelviewCard()">Cancel</button>
   </modal-footer>
     <!-- </div> -->
+</modal>
+
+
+<modal #deleteDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+  <modal-header class="modelHeader" >
+      <div class="modal-header" style="border-bottom: none !important;" >
+          <h2  style="margin-top: 20px;">Add User</h2>
+      </div>
+  </modal-header>
+<modal-body>
+<div class="modalDiv">
+  <p class="agreeTxt">Do You Want To Delete This Card? </p>
+</div>
+</modal-body>
+<modal-footer>
+  <button class="btn btn-success" (click)="onDeleteCard()">Yes</button>
+  <button class="btn btn-danger" (click)="onCancelCard()">No</button>
+</modal-footer>
 </modal>

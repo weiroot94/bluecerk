@@ -14,6 +14,7 @@ import { publishable_key, secret_key } from '../../../Stripe_config'
 export class BillingMethodComponent implements OnInit {
   @ViewChild('cardDlg') cardDlg: ModalDirective;
   @ViewChild('viewCard') viewCard: ModalComponent;
+  @ViewChild('deleteDlg') deleteDlg: ModalComponent;
   
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
@@ -65,7 +66,7 @@ export class BillingMethodComponent implements OnInit {
   public years: number[] = [];
   public yy: number;
   cardData: any;
-
+  cardId:any;
   constructor(private storage: StorageService, public apiProvider: ApiProvider, public userinfo: UserService,  private mdToast: ToasterService, ) {
     this.getCompanyCards();
   }
@@ -226,7 +227,12 @@ export class BillingMethodComponent implements OnInit {
       console.log("cardsss", response)
       if (response['status'] == '1') {
         this.toast(response['message'], "success");
+        this.getCompanyCards();
+
+      }else{
+        this.toast(response['message'], "failed");
       }
+      this.cardDlg.hide();
     })
   }
   viewcard(item) {
@@ -249,24 +255,7 @@ export class BillingMethodComponent implements OnInit {
   onCancelviewCard() {
     this.viewCard.close();
   }
-  onDelete(item) {
-    console.log("item",item)
-    this.card_id = item._id
-    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
-    let param ={
-      cardId: this.card_id
-    }
-    this.apiProvider.removeCard(param).subscribe(response =>{
-      console.log("delete cards",response)
-      if (response['status'] == '1') {
-        this.toast(response['message'], "success");
-        this.getCompanyCards();
-      }else   if (response['status'] == '0'){
-        this.toast(response['message'], "failed");
-      }
-       
-    })
-  }
+ 
   getCompanyCards() {
     this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'))
     this.apiProvider.getCompanyCards().subscribe(response => {
@@ -284,5 +273,31 @@ export class BillingMethodComponent implements OnInit {
       showCloseButton: true
     };
     this.mdToast.pop(toast);
+  }
+  onDelete(item) {
+    console.log("item",item)
+    this.deleteDlg.open();
+    this.cardId=item._id
+  }
+  onDeleteCard(){
+    
+    this.card_id = this.cardId
+    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
+    let param ={
+      cardId: this.card_id
+    }
+    this.apiProvider.removeCard(param).subscribe(response =>{
+      console.log("delete cards",response)
+      if (response['status'] == '1') {
+        this.toast(response['message'], "success");
+        this.getCompanyCards();
+      }else   if (response['status'] == '0'){
+        this.toast(response['message'], "failed");
+      }
+      this.deleteDlg.close();
+    })
+  }
+  onCancelCard(){
+    this.deleteDlg.close();
   }
 }
