@@ -26,6 +26,7 @@ export class DefaultLayoutComponent implements OnDestroy {
   userdata: any;
   role: any;
   imageUrl: any;
+    private isSide: boolean = false;
   constructor(private location: Location, public router: Router, private storage: StorageService, public apiProvider: ApiProvider, public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
     
@@ -90,4 +91,19 @@ export class DefaultLayoutComponent implements OnDestroy {
      this.location.back();
 
   }
+  toggleSidebar() {
+    console.log("render")
+  //this.render.setElementClass("body","aside-menu-show",true);
+  //this.render.addClass(event.target,"show");
+  this.isSide = !this.isSide;
+  var x = document.getElementsByClassName("custom-mob-menu");
+  if(this.isSide){
+      x[0].className += ' custom-mob-menu-show'
+  }else{
+      //x[0].className += ' aside-menu-show'
+      x[0].classList.remove("custom-mob-menu-show");
+  }
+  
+
+}
 }

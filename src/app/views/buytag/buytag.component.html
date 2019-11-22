@@ -114,9 +114,9 @@
         </div>
     </modal-body>
     <modal-footer style="margin-top: 29px;">
-        <label style="position: absolute; left:10px; font-size:18px; font-weight:bold" >Sales: ${{(buyTagCnt * 5).toFixed(2)}}</label>
+        <label style="position: absolute; left:10px; font-size:18px; font-weight:bold" >Sales: ${{sales}}</label>
         <input type ="hidden"  [(ngModel)]="sales" >
-        <label style="font-size:18px; font-weight:bold; margin-right: 16px;" >Tax: ${{(buyTagCnt * 5 * 0.0825).toFixed(2)}}</label>
+        <label style="font-size:18px; font-weight:bold; margin-right: 16px;" >Tax: ${{tax}}</label>
         <input type ="hidden"  [(ngModel)]="tax" >
         <button class="mb-sm btn btn-success  btn-outline" style="width: 18%; font-size: 15px;" (click)="onConfirmBuy()">Buy</button>
         <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelBuy()">Cancel</button>

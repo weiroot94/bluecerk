@@ -3,17 +3,15 @@
     [fixed]="true"
     [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo'}"
     [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo'}"
-    [sidebarToggler]="'lg'"   >
+    [sidebarToggler]="'lg'" [mobileAsideMenuToggler]="false"   >
     <div class="search-container">
-      <!-- <form action="/action_page.php"> -->
         <input type="text" placeholder="Search.." name="search">
         <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
-      <!-- </form> -->
     </div>
 
     <a style="font-size: 19px;margin-right: 12px;" class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
 
-    <div dropdown > 
+    <div dropdown> 
       <a dropdownToggle role="button"  class=" dropdown-toggle">   
         <i class="cui-bell" aria-hidden="true"  style="font-size: 22px;margin-right: 20px;"> </i>
         <i class="icon-settings" style="font-size: 22px;margin-right: 20px;"></i>
@@ -27,15 +25,24 @@
         />
         
     </div>
+
+    <!-- <button class="mobile-menu" (click)="toggleSidebar()">
+        <i class="fa fa-bars" aria-hidden="true"></i>
+    </button> -->
+    
+
+
 </app-header>
 
 <div class="app-body">
   <app-sidebar [fixed]="true" [display]="'lg'">
     <app-sidebar-nav [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;">
+ 
     </app-sidebar-nav>
  
     <app-sidebar-minimizer></app-sidebar-minimizer>
   </app-sidebar>
+ 
   <main class="main">
     <cui-breadcrumb  style="font-size: 17px;">
       <button mat-button  style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;" (click)="goBack()" >Back</button>
@@ -45,7 +52,7 @@
       <router-outlet></router-outlet>
     </div>
   </main>
-  <app-aside [fixed]="true" [display]="false">
+  <app-aside class="view-more" [fixed]="true" [display]="false">
       <tabset>
           <tab>
             <ng-template tabHeading><i class="fa fa-history" title="History"></i></ng-template>
@@ -123,6 +130,14 @@
               </tab>
           </tabset>
   </app-aside>
+
+
+  <!-- <app-aside class="custom-mob-menu" [fixed]="true" [display]="false">
+    <ul>
+      <li>Menu1 </li>
+    </ul>
+  </app-aside> -->
+
 </div>
 <app-footer>
   <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
