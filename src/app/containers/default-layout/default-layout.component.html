@@ -1,17 +1,17 @@
 <app-header   [sidebarToggler]=false [asideMenuToggler]=false
     [navbarBrandRouterLink]="['/dashboard']"
     [fixed]="true"
-    [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo'}"
-    [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo'}"
+    [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo', class:'resp-left-menu'}"
+    [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo',class:'custom_image'}"
     [sidebarToggler]="'lg'" [mobileAsideMenuToggler]="false"   >
     <div class="search-container">
         <input type="text" placeholder="Search.." name="search">
         <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
     </div>
 
-    <a style="font-size: 19px;margin-right: 12px;" class="nav-link" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
+    <a  style="font-size: 19px;margin-right: 12px;" class="nav-link resp-left-menu" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
 
-    <div dropdown> 
+    <div dropdown class="resp-left-menu"  >       
       <a dropdownToggle role="button"  class=" dropdown-toggle">   
         <i class="cui-bell" aria-hidden="true"  style="font-size: 22px;margin-right: 20px;"> </i>
         <i class="icon-settings" style="font-size: 22px;margin-right: 20px;"></i>
@@ -20,18 +20,19 @@
         <li role="menuitem" class="custommenu"><a class="nav-link" href="javascript:void(0);" (click)="logOut()"><i class="fa fa-lock"></i> Logout</a></li>
       </ul> 
     </div> 
-    <div>
+    <div class="resp-left-menu" >
         <img #defaultImg  src="{{imageUrl}}"  style="width: 33px; height:33px;margin-right: 20px;border-radius: 50%;" (click)="goToProfile()" 
         />
         
     </div>
-
+       
+        <button class="mobile-menu" (click)="toggleSidebar()">
+          <a href="#sidebar" data-toggle="collapse"><i class="fa fa-navicon fa-lg"></i></a>
+      </button> 
     <!-- <button class="mobile-menu" (click)="toggleSidebar()">
         <i class="fa fa-bars" aria-hidden="true"></i>
     </button> -->
     
-
-
 </app-header>
 
 <div class="app-body">
@@ -131,6 +132,24 @@
           </tabset>
   </app-aside>
 
+  <div class="collapse " id="sidebar">
+    <a class="list-group list-group-item collapsed nav-link">
+        <img #defaultImg  src="{{imageUrl}}"  style="width: 33px; height:33px;margin: 10px;border-radius: 50%;" (click)="goToProfile()" 
+        /> 
+    </a>
+      <a class="list-group-item collapsed nav-link " aria-expanded="false" style="font-size: 17px;" href="https://dasolgroup.zendesk.com" target="_blank">
+        <i class="fa fa-question-circle" style="margin: 10px;"></i>Help</a>
+
+      <a class="list-group-item collapse nav-link"  aria-expanded="false" style="font-size: 17px;">  
+        <i class="cui-bell" aria-hidden="true" style="margin: 10px;" >Notification </i>
+      </a>
+
+        <a class="list-group-item collapsed nav-link" data-toggle="collapse"  aria-expanded="false" style="font-size: 17px;">
+            <i class="icon-settings" style="margin: 10px;"></i>Settings
+        </a>
+       <a class=" list-group-item collapsed nav-link" href="javascript:void(0);"  style="font-size: 17px;"(click)="logOut()">
+         <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a>
+  </div>
 
   <!-- <app-aside class="custom-mob-menu" [fixed]="true" [display]="false">
     <ul>
@@ -139,7 +158,7 @@
   </app-aside> -->
 
 </div>
-<app-footer>
+<app-footer class="footer" style="position: fixed !important;">
   <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
   <span class="ml-auto" style="text-align: center">Phone:512-846-6035 </span>
   <span class="ml-auto" style="margin-right: 130px"><a href="https://info@dasolgroup.com">info@dasolgroup.com</a></span>

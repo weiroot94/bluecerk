@@ -170,4 +170,11 @@ export class UserService {
         console.log("USERTS")
         this.profilePictureSource.next();
     }
+
+    private menu= new Subject<any>();
+   menuStatus = this.menu.asObservable();
+   Updatemenu(){
+    this.menu.next();
+
+   }
 }

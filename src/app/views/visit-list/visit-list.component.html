@@ -19,9 +19,10 @@
 <br/> -->
 <div  *ngIf="show"  class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{jobList?.length}}</strong></div>
+        <div class="pull-right text-muted">Number In List: <strong>{{jobList?.length}}</strong></div>
         <br/>
     </div>
+    <div class="table-responsive">
     <table class="table table-striped" [mfData]="jobList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
@@ -86,6 +87,8 @@
             </tr>
         </tfoot>
     </table> 
+    </div>
+    
     <!-- <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container> -->
     <!-- <toaster-container [toasterconfig]="config" class="toaster-icon"></toaster-container> -->
 </div>
@@ -93,7 +96,7 @@
 <toaster-container [toasterconfig]="config" class="toaster-icon"></toaster-container>
 
 <div [hidden]="show"  class="animated fadeIn">
-    <div class="card">
+    <div class="card custom_card">
       <div class="card-body">
         <div class="row text-center">
           <div class="col-md-4">

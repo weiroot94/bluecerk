@@ -1,4 +1,4 @@
-import { Component, OnDestroy, Inject, ViewChild, ElementRef, OnInit } from '@angular/core';
+import { Component, OnDestroy, Inject, ViewChild, ElementRef, OnInit,EventEmitter, Output } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { MenuSubscriber, Menutechnician, MenuGlobalAdmin} from '../../_nav';
 import Swal from 'sweetalert2';
@@ -10,6 +10,7 @@ import { ToasterService} from 'angular2-toaster';
  import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
 import {MatMenuModule} from '@angular/material/menu';
+import { Subject  } from 'rxjs/Subject';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
@@ -18,6 +19,8 @@ import {MatMenuModule} from '@angular/material/menu';
 export class DefaultLayoutComponent implements OnDestroy {
 
   @ViewChild('productImg') productImg: ElementRef;
+  // private menu= new Subject<any>();
+  // menuStatus = this.menu.asObservable();
   public navItems: any;
   public sidebarMinimized = true;
   private changes: MutationObserver;
@@ -27,7 +30,8 @@ export class DefaultLayoutComponent implements OnDestroy {
   role: any;
   imageUrl: any;
     private isSide: boolean = false;
-  constructor(private location: Location, public router: Router, private storage: StorageService, public apiProvider: ApiProvider, public http: Http, private mdToast: ToasterService, private user: UserService, @Inject(DOCUMENT) _document?: any,
+  constructor(private location: Location, public router: Router, private storage: StorageService, public apiProvider: ApiProvider, public http: Http, private mdToast: ToasterService,
+     private user: UserService, @Inject(DOCUMENT) _document?: any,
   ) {
     
     this.changes = new MutationObserver((mutations) => {
@@ -93,17 +97,15 @@ export class DefaultLayoutComponent implements OnDestroy {
   }
   toggleSidebar() {
     console.log("render")
-  //this.render.setElementClass("body","aside-menu-show",true);
-  //this.render.addClass(event.target,"show");
-  this.isSide = !this.isSide;
-  var x = document.getElementsByClassName("custom-mob-menu");
-  if(this.isSide){
-      x[0].className += ' custom-mob-menu-show'
-  }else{
-      //x[0].className += ' aside-menu-show'
-      x[0].classList.remove("custom-mob-menu-show");
+    //this.render.setElementClass("body","aside-menu-show",true);
+    //this.render.addClass(event.target,"show");
+    // this.isSide = !this.isSide;
+    var x = document.getElementsByClassName("aside-menu-fixed");
+    if(x){
+        //x[0].className += ' aside-menu-show'
+        x[0].classList.remove("aside-menu-show");
+    }
+    // this.menu.next();
+    this.user.Updatemenu()
   }
-  
-
-}
 }

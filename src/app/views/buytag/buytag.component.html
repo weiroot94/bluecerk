@@ -12,7 +12,7 @@
     <div class="pull-right text-muted"><strong>{{tagData?.length}}</strong> Purchases</div>
     <br/>
   </div>
-
+  <div class="table-responsive">
   <table class="table table-striped" [mfData]="tagData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
         <tr>
@@ -42,8 +42,8 @@
           </tr>
       </tfoot>
   </table>
-
-  <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
+</div>
+  <toaster-container [toasterconfig]="config" class="toaster-icons"></toaster-container>
 
 </div>
 
