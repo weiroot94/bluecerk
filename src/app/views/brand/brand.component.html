@@ -12,6 +12,7 @@
         <div class="pull-right text-muted"> Number In List: <strong>{{brandList?.length}}</strong></div>
     <br/>
     </div>
+    <div class="table-responsive">
     <table class="table table-striped" [mfData]="brandList" #mf="mfDataTable" [mfRowsOnPage]="10" >
         <thead>
             <tr>
@@ -37,6 +38,7 @@
             </tr>
         </tfoot>
     </table>
+    </div>
     <toaster-container [toasterconfig]="config"></toaster-container>
 </div>
 <modal #brandDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">

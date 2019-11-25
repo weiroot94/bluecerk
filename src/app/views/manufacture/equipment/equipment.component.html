@@ -9,16 +9,10 @@
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{equipList?.length}}</strong> equipments</div>
         Equipment List
     </div>
+    <div class="table-responsive">
     <table class="table table-striped" [mfData]="equipList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
-                <!-->
-                <th style="width: 5%"></th>
-                <th style="width: 5%"></th>
-                <-->
-                <!-->
-                <th style="width: 5%"></th>
-                <-->
                 <th style="width: 5%" class="text-right">
                     <mfDefaultSorter by="No">No.</mfDefaultSorter>
                 </th>
@@ -46,14 +40,7 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" (click)="onDetailEquipment(item)">
-                <!-->
-                <td class="text-right"><span class="del-icon fa fa-trash" (click)="onDeleteEquipment(item)" title="Delete Equipment"></span></td>
-                <td class="text-right"><span class="edit-icon fa fa-edit" (click)="onEditEquipment(item)" title="Edit Equipment"></span></td>
-                <-->
                 
-                <!-->
-                <td class="text-right"><span class="report-icon fa fa-file-text-o" (click)="onReportEquipment(idx, $event)" title="Report Equipment"></span></td>
-                <-->
                 <td class="text-right">{{item.No}}</td>
                 <td class="text-center"><img src="{{item.imgUrl}}" style="width: 40px;" (click)="onDetailImg($event, item.imgUrl)"></td>
                 <td class="text-center"><img src="{{item.imgUrl1}}" style="width: 40px;" (click)="onDetailImg($event, item.imgUrl1)"></td>
@@ -73,7 +60,7 @@
             </tr>
         </tfoot>
     </table>
-
+</div>
     <toaster-container [toasterconfig]="config"></toaster-container>
 
 </div>

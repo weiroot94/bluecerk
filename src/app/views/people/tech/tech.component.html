@@ -15,6 +15,7 @@
             <div class="pull-right text-muted" ><em class="fa fa-user mr-sm"></em><strong>{{techList?.length}}</strong> Technicians</div>
           <br/>
         </div>
+        <div class="table-responsive">
         <table class="table table-striped" [mfData]="techList" #mf="mfDataTable" [mfRowsOnPage]="10">
             <thead>
                 <tr>
@@ -68,6 +69,7 @@
                 </tr>
             </tfoot>
         </table>
+        </div>
         <toaster-container [toasterconfig]="config"></toaster-container>
     </div>
 

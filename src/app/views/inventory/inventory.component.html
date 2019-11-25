@@ -3,6 +3,7 @@
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{equipData?.length}}</strong> </div>
         <br/>
     </div>
+    <div class="table-responsive">
     <table class="table table-striped" [mfData]="equipData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
             <tr>
@@ -42,4 +43,5 @@
           </tr>
       </tfoot>
     </table>
+    </div>
 </div>

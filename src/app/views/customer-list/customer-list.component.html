@@ -18,6 +18,7 @@
       </div>
   </div>
   <br/>
+  <div class="table-responsive">
   <table class="table table-striped" [mfData]="custList" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
           <tr>
@@ -58,7 +59,7 @@
           </tr>
       </tfoot>
   </table> 
-
+</div>
   <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
 
 </div>

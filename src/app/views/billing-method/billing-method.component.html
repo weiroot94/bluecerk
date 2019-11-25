@@ -13,6 +13,7 @@
     </div>
       <br/>
   </div>
+  <div class="table-responsive">
   <table class="table table-striped" [mfData]="cardData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
           <tr>
@@ -50,7 +51,8 @@
         </tr>
       </tfoot>
   </table> 
-  <toaster-container [toasterconfig]="config" class="toaster-icon icon-success"></toaster-container>
+  </div>
+  <toaster-container [toasterconfig]="config" class="toaster-icon "></toaster-container>
 </div>
 
 <div bsModal #cardDlg="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="cardDlgLabel" aria-hidden="true">
@@ -227,7 +229,7 @@
 <modal #deleteDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
   <modal-header class="modelHeader" >
       <div class="modal-header" style="border-bottom: none !important;" >
-          <h2  style="margin-top: 20px;">Add User</h2>
+          <h2  style="margin-top: 20px;">Delete Card</h2>
       </div>
   </modal-header>
 <modal-body>

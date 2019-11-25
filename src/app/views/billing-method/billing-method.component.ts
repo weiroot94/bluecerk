@@ -231,6 +231,7 @@ export class BillingMethodComponent implements OnInit {
 
       }else{
         this.toast(response['message'], "failed");
+        this.getCompanyCards();
       }
       this.cardDlg.hide();
     })
