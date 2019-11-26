@@ -59,3 +59,11 @@
 .custom-size{
     font-size: 17px;
 }
+
+
+    @media screen and (max-width: 768px) {
+        .password{
+            margin-left: 0px !important;
+            padding: 3px;
+        }
+    }

@@ -144,7 +144,7 @@
 </modal-footer>
 </modal>
  -->
- <mat-vertical-stepper style="margin-bottom: 50px;" #stepper>
+ <mat-vertical-stepper style="margin-bottom: 50px;" #stepper >
     <mat-step [stepControl]="managerFrom"  [completed]="false">
         <div class="panel-heading" style="background-color:#0885c5 !important;color: #ffff !important;font-size: 17px">
             Personal Info
@@ -172,10 +172,10 @@
             </div>
             <button style="float: right;background-color: #44a225;color:white;font-size: 19px;padding: 3px 15px;border-radius: 4px;" mat-button matStepperNext>Next</button>
     </mat-step>
-    <mat-step  [stepControl]="Group"  [completed]="false" >
-      <div class="panel-heading header_div" >
+    <mat-step  [stepControl]="Group"  [completed]="false"  class="content">
+      <div class="panel-heading header_div resp_content " >
         Permissions
-        <div class="checkbox c-checkbox pull-right " style="margin-top: 0px !important">
+        <div class="checkbox c-checkbox pull-right resp_label" style="margin-top: 0px !important">
           <label>
             <input type="checkbox" value="" />
             <span >Make Administrator</span>
@@ -189,7 +189,7 @@
             What level of permission would you like this user to have?
           </div>
           <div class="row" style="margin-top: 20px;" >
-            <div class="col-3 user col_div" *ngFor="let user of Users" (click)="onClick(user)" [ngClass]="{ 'selected': user == selectedItem }">
+            <div class="col-md-3 user col_div responsive-col" *ngFor="let user of Users" (click)="onClick(user)" [ngClass]="{ 'selected': user == selectedItem }">
               <p style="font-weight: bold;margin-top: 20px;">{{user.name}}</p>
                 <p> Can View their schedule,mark work complete </p> 
                 <div>

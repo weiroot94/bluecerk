@@ -86,3 +86,10 @@
 .custom-size{
     font-size: 15px;
 }
+@media screen and (max-width: 768px) {
+   
+    .custom_label{
+      float: none!important;
+      margin-top: 10px;
+    }
+  }
