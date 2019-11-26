@@ -107,11 +107,51 @@ padding: 6px;
     display: none;
   }
 
+  .mob-search{
+    display: none;
+  }
 
 
 
   @media screen and (max-width: 768px) {
+.search{
+  max-width: 100%;
+  margin: 60px 0 0;
+}
 
+.mob-search{
+  display: block;
+  text-align: center;
+  //margin-top: 25px;
+  margin-top: 8px;
+}
+
+
+.custom_header{
+  display: inline-table;
+  position: fixed;//relative;//absolute;
+    left: 0;
+    right: 0;
+    text-align: left;
+    padding: 10px 10px 0;
+}
+.custom_header .navbar-toggler{
+  position: absolute!important;
+    left: 0!important;
+    top: 10px!important;
+}
+.resp_menu{
+    margin-bottom: 60px !important;
+
+}
+.resp_sidebar{
+  z-index: 9999;
+  top: 45px;
+}
+  .resp_left_sidebar{
+  z-index: 9999;
+  margin-top:45px;
+  }
       .resp-left-menu{
           display: none;
       }
@@ -126,6 +166,10 @@ padding: 6px;
 
       .app-header{
         margin-bottom: 0;
+      }
+      .container-fluid{
+        margin-bottom: 70px;
+    padding: 15px !important;
       }
 
       .app-body{

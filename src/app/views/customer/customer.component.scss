@@ -82,6 +82,16 @@
   display: inline-block; 
   width: 100%;
 }
+@media screen and (max-width: 768px) {
+  .footer{
+    margin-bottom: 35px;
+  }
+  .custom_label{
+    float: none!important;
+    margin-top: 10px;
+  }
+}
+
 
 
   

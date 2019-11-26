@@ -9,11 +9,12 @@
 <br/>
 <div class="panel panel-default custom-size">
     <div class="panel-heading">
-        <div>
+        <!-- <div> -->
             <button class="btn btn-oval btn-default" type="button"  (click)="getCustomer('true','false')">Active</button>
             <button class="btn btn-oval btn-default" type="button" (click)="getCustomer('false','true')">Inactive</button>
-            <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em> Number In List: <strong>{{custList?.length}}</strong></div>
-        </div>
+            <div class="pull-right text-muted custom_label"> Number In List: <strong>{{custList?.length}}</strong></div>
+        <!-- </div> -->
+        <br/>
     </div>
     <br/>
     <div class="table-responsive">
@@ -127,7 +128,7 @@
             </div>
         </div>
     </modal-body>
-    <modal-footer>
+    <modal-footer class="footer">
         <button class="btn btn-success" (click)="onConfirmCustomer()">OK</button>
         <button class="btn btn-danger" (click)="onCancelCustomer()">Cancel</button>
     </modal-footer>
