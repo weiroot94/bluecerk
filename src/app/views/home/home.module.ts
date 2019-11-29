@@ -48,6 +48,7 @@ import { BillingMethodComponent } from '../billing-method/billing-method.compone
 import { CompanyEquipmentComponent } from '../company-equipment/company-equipment.component';
 import { InventoryMoreComponent } from '../inventory-more/inventory-more.component';
 import { SubscriptionComponent } from '../subscription/subscription.component';
+import { DeleteUserComponent } from '../delete-user/delete-user.component';
 //import { SubscribeUserComponent } from '../subscribe-user/subscribe-user.component';
 
 
@@ -86,6 +87,7 @@ const routes: Routes = [
   {path:"viewgrouptechnician", component: ViewGroupTechnicianComponent},
   {path:"inventorydetails", component: InventoryMoreComponent},
   {path:"subscribeuser", component: SubscriptionComponent},
+  {path:"removeUser", component:DeleteUserComponent},
   // {path:"customerList", component: CustomerListComponent}
 ];
 
@@ -136,7 +138,8 @@ const routes: Routes = [
   GroupInventoryListComponent,
   ViewGroupTechnicianComponent,
   InventoryMoreComponent,
-  SubscriptionComponent
+  SubscriptionComponent,
+DeleteUserComponent
   //SubscribeUserComponent
   // CustomerListComponent
   ],

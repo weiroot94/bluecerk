@@ -85,6 +85,8 @@ export class VisitListComponent {
     public show: boolean = false;
     public buttonName: any = 'View List';
     cancel_comment = '';
+    companyAdmin:any;
+    listName:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -160,6 +162,8 @@ export class VisitListComponent {
             console.log("All employee", response['employees'])
             // if (response['status'] == '1') {
             this.Employeedata = response['employees']
+           this.companyAdmin = response['company']
+           this.Employeedata.push(this.companyAdmin)
             // }
         })
     }

@@ -1,0 +1,46 @@
+
+<div class="content-heading" >
+  <div class= "header_div">
+      <!-- <button class="custom-search"> 
+              <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)" placeholder="Search">
+      </button> -->
+  </div>
+</div>
+<br/>
+<div class="panel panel-default custom-size">
+    <div class="panel-heading">
+       <div class="pull-right text-muted"> Number In List: <strong>{{Employeedata?.length}}</strong></div>
+        <br/>
+    </div>
+  <div class="table-responsive">
+<table class="table table-striped" [mfData]="Employeedata" #mf="mfDataTable" [mfRowsOnPage]="10">
+  <thead>
+      <tr>
+          <th style="width: 5%;" ></th>
+          <th style="width: 20% ;text-align: center;">
+              <mfDefaultSorter by="name">Employee</mfDefaultSorter>
+          </th>
+         
+      </tr>
+  </thead>
+  <tbody>
+      <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >     
+          <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete card"></span></td>    
+          <td style="text-align: center;" >{{item.profile.displayName}}</td>   
+         
+        
+      </tr>
+  </tbody>
+  <tfoot>
+      <tr>
+          <td colspan="5">
+              <!-- <p *ngIf="mf.data.length == 0" style="margin: 100%;">No Data Found</p> -->
+              <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+          </td>
+      </tr>
+  </tfoot>
+</table>
+</div>
+<toaster-container [toasterconfig]="config"></toaster-container>
+
+</div>

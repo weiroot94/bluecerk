@@ -111,7 +111,10 @@ padding: 6px;
     display: none;
   }
 
-
+  // .container-fluid{
+  //   margin-bottom: 70px;
+  // padding:0px !important;
+  // }
 
   @media screen and (max-width: 768px) {
 .search{
@@ -125,6 +128,7 @@ padding: 6px;
   //margin-top: 25px;
   margin-top: 8px;
 }
+
 
 
 .custom_header{
@@ -169,7 +173,7 @@ padding: 6px;
       }
       .container-fluid{
         margin-bottom: 70px;
-    padding: 15px !important;
+      padding: 15px !important;
       }
 
       .app-body{

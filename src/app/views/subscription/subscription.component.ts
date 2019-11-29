@@ -4,7 +4,7 @@ import { ApiProvider } from '../../service/api';
 import { UserService } from '../../shared/users/user.service';
 import { ToasterService, Toast ,ToasterConfig} from 'angular2-toaster/angular2-toaster';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-subscription',
   templateUrl: './subscription.component.html',
@@ -23,7 +23,7 @@ export class SubscriptionComponent implements OnInit {
   notechnicians:any = "";
   groupList = "";
 
-  constructor(private storage: StorageService, public apiProvider: ApiProvider, public userInfo: UserService,  private mdToast: ToasterService, ) {
+  constructor(private storage: StorageService, public apiProvider: ApiProvider, public userInfo: UserService,  private mdToast: ToasterService, private router: Router, ) {
     console.log("Subscription")
   }
 
@@ -65,6 +65,9 @@ console.log("response",data)
   }
   onCancelsubscription(){
     this.subscriptionDlg.close();
+  }
+  onDelete(){
+    this.router.navigate(['/main/removeUser'])
   }
 
 }
