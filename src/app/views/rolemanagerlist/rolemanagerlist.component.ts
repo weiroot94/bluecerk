@@ -12,6 +12,8 @@ import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
 import { Location } from '@angular/common';
+import { ApiProvider } from '../../service/api';
+import { Theme } from '@fullcalendar/core';
 
 @Component({
   selector: 'app-rolemanagerlist',
@@ -35,6 +37,17 @@ export class RolemanagerlistComponent  {
     managername: '',
 };
 
+
+managerData:any;
+managerSelectData:any
+managerPermission:any;
+managerId:any;
+ManagerId:any;
+checked:boolean=true;
+managerValue:any;
+checkedValue:any=[];
+OnPermission:any=[];
+OffPermission:any=[];
   public config : ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
@@ -48,8 +61,12 @@ export class RolemanagerlistComponent  {
       private storage: StorageService,
       private mdToast: ToasterService,
       fb: FormBuilder,
-      private location: Location
+      private location: Location,
+      public apiProvider : ApiProvider
   ) {
+      this.getManagerPermission();
+      this.getManager();
+      
         if(this.userInfo.getUserInfo('type')== 1)
         {
         this.navItems= navItemsTechManager;
@@ -76,48 +93,136 @@ export class RolemanagerlistComponent  {
                 this.items.push(this.navItems[i]);
             }
         }
-        this.refreshInfo();
+       
     }
-    refreshInfo() {
-        let params = {
-            UserId: this.userInfo.getUserInfo('id'),
-            Token: this.userInfo.getUserInfo('token'),
-            LastId: 0,
-            Count: -1,
-        };
 
-        let url;
-        url = EnvVariables.SERVER_ADDR + EnvVariables.MANAGER_LIST;
-        this.http.post(url, params).subscribe(response => {
-            let result = response.json();
-            if(result.Success == true) {
-                let list = result.Data;
-                list.map((item, index) => {
-                    list[index]['No'] = index + 1;
-                    list[index]['name'] = item.firstName + ' ' + item.lastName;
-                });
-                this.userList = list;
-                this.managerList = list;
-            } else {
-                this.toast("Failed on loading users!", "failed");
-            }
-        }, error => {
-            this.toast("Error on http request!", "failed");
+    isChecked(item){
+
+        // console.log(item);
+        // console.log(this.checkedValue);
+       
+        return  this.checkedValue.includes(item);
+    }
+
+    getSelectedValue(){
+
+        console.log("ManagedSelectedData",this.managerSelectData);
+        this.managerValue=this.managerSelectData
+        this.checkedValue=this.managerValue['extraPermissions']['on']
+        //console.log("string data",this.checkedValue.toString())
+        this.OnPermission = this.managerValue['extraPermissions']['on']
+        console.log("ALL PERMISSIONS", this.managerPermission['on'])
+        console.log("GIVEN PERMISSION", this.OnPermission)
+        console.log(this.OnPermission.includes(10));
+        
+        let that = this;
+        this.OffPermission = this.managerPermission['on'].filter( function( el ) {
+            return that.OnPermission.indexOf( el ) < 0;
         });
+
+        console.log("OFF PEMRISSIONS", this.OffPermission);
+
+        console.log("Value checked",this.checkedValue)
+    }
+    getManager() {
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getManager().subscribe(response => {
+            console.log("Manager",response)
+            if (response['status'] == '1') {
+                this.managerData = response['users'];
+                this.managerList = this.managerData;
+            } 
+        })
+    }
+    getManagerPermission(){
+       
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        this.apiProvider.getManagerPermission().subscribe(response =>{
+            console.log("Manager Permission",response);
+            if (response['status'] == '1') {
+                this.managerPermission = response['permissions']; 
+                //this.OffPermission= response['permissions']; 
+            } 
+        })
+    }
+    updateUserPermissions(){
+        this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
+        let param={
+            employeeId:this.managerId,
+            onPermissions:this.OnPermission.toString(),
+            offPermissions :this.OffPermission.toString()
+
+        }
+        console.log("param",param)
+        this.apiProvider.upDateUserPermissions(param).subscribe(response =>{
+            console.log("Manager Permission",response);
+            if (response['status'] == '1') {
+                this.toast(response['message'],'success');
+                this.getManagerPermission(); 
+                
+            } else{
+                this.toast(response['message'],'failed');
+            }
+        })
+    }
+    callChecked(item){
+        let that =this;
+        console.log("i",item);
+        if(!this.OnPermission.includes(item)){
+            this.OnPermission.push(item);
+        }else{
+            //this.OnPermission.splice(item,1); 
+            //this.OnPermission.pop(item);
+            this.OnPermission = this.OnPermission.filter( function( el ) {
+                return that.OnPermission.indexOf( el ) < 0;
+            });
+
+        }
+        
+        console.log("checkedData",this.OnPermission)
+        console.log("checkedValue",this.checkedValue)
+
+        // let that = this;
+        this.OffPermission = this.managerPermission['on'].filter( function( el ) {
+            return that.OnPermission.indexOf( el ) < 0;
+        });
+        console.log("Value checked",this.OffPermission)
+
     }
     public toast(text, type) {
         var toast: Toast = {
             type: type,
             title: text,
             showCloseButton: true
-        };
+        }
         this.mdToast.pop(toast);
     }
-    onselectManager(id){
+    selectEmployee(name) {
+        console.log("employee bnameeee", name);
+        if(name) {
+            var id = this.managerData.find(x => x.profile.displayName == name);
+            this.managerSelectData=id;
+            console.log("managerSelectData",this.managerSelectData)
+            this.managerId = id._id;
+            this.getSelectedValue();
+            console.log("manager iIDdddddd", id._id);
+        }else{
+            //this.getSelectedValue();
+            this.checkedValue=this.managerPermission['off']
+            this.OffPermission = this.managerPermission['on'].filter( ( el ) =>{
+                return this.managerPermission['off'].indexOf( el ) < 0;
+            });
+
+            console.log("OFF PERMISSiONS", this.OffPermission)
+        }
+       
+        
+        
+        
     }
     filterSearch() {
       let list = [];
-      this.userList.map(item => {
+      /*this.userList.map(item => {
 
           if(this.searchOpt.managername.length > 0 && item.name.toLowerCase().indexOf(this.searchOpt.managername.toLowerCase()) == -1) {
               return;
@@ -126,6 +231,9 @@ export class RolemanagerlistComponent  {
           list.push(item);
       });
 
+      return list;*/
+      console.log("USER LIST");
+      console.log(this.userList);
       return list;
     }
     onChangeSearchValue(managername, value) {
@@ -136,6 +244,7 @@ export class RolemanagerlistComponent  {
         this.managerList = this.filterSearch();
     }
     addManager(event:any){
-        this.managerList = this.filterSearch();
+        //this.managerList = this.filterSearch();
+        console.log(event.target.value)
     }
 }

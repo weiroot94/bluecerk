@@ -41,7 +41,7 @@ export class AdminComponent implements OnInit {
         { name: "Add Job", click: 2, i: "fa fa-user fa" },
         { name: "Add Group", click: 3, i: "fa fa-user fa" },
         { name: "Add Equipment Type", click: 4, i: "fa fa-wrench" },
-        { name: "", click: "", i: "" },
+        { name: "Remove User", click: "/main/removeUser", i:"fa fa-user fa" },
         { name: "", click: "", i: "" }
         // { name: "Add Manager", click: 5, i: "fa fa-user fa" },
         // { name: "Add Technician", click: 6, i: "fa fa-wrench" },
@@ -238,6 +238,9 @@ export class AdminComponent implements OnInit {
     onCancelGroup(){
         this.groupDlg.close();
     }
+    onDeleteUser(){
+
+    }
     OnClick(click) {
         if (click == 1) {
             this.onCreateBrand();
@@ -247,7 +250,8 @@ export class AdminComponent implements OnInit {
             this.onCreateType();
         }else if (click == 3) {
             this.onCreateGroup();
-        }else {
+        }
+        else {
             // window.location.href = click;
             this.router.navigate([click]);
         }

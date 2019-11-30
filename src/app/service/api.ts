@@ -570,5 +570,34 @@ export class ApiProvider {
         return this.http.post(this.Base_URL+"/buySubscriptions",param,options)
     }
 
-
+    getManagerPermission(){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/getManagerPermissions",null,options)
+    }
+    upDateUserPermissions(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/updateUserPermissions",param,options)
+    }
+    getTechnicianPermission(){
+        let hearders = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = {
+            headers:hearders
+        };
+        return this.http.post(this.Base_URL+"/getTechPermissions",null,options)
+    }
 }

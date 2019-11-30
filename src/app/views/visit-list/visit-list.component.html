@@ -181,6 +181,7 @@
                     <input class="form-control" type="text" [(ngModel)]="technicianId"  (keyup)="addEmployee($event)" list="dynmicUserIds" id="autocomplete" (change)="selectEmployee(technicianId)">
                     <datalist id="dynmicUserIds">
                         <option *ngFor="let k of Employeedata" [value]="k.profile.displayName"></option>
+
                     </datalist>
                 </div>
             </div>

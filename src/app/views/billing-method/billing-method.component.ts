@@ -187,6 +187,7 @@ export class BillingMethodComponent implements OnInit {
       this.toast('Failed', 'Please input your information');
       return false;
     }
+
     var promise = this.stripeObj.createToken(this.card);
     promise.then((result) => {
       if (result.error) {

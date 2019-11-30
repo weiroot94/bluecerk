@@ -66,26 +66,26 @@ export const routes: Routes = [
         path: 'tech_manager',
         loadChildren: './views/tech-manager/tech-manager.module#TechManagerModule'
       },
-      // {
-      //   path: 'group',
-      //   loadChildren: './views/group/group.module#GroupModule'
-      // },
       {
-        path: 'manager-group',
-        loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
+        path: 'group',
+        loadChildren: './views/group/group.module#GroupModule'
       },
       // {
-      //   path: 'tech',
-      //   loadChildren: './views/tech/tech.module#TechModule'
+      //   path: 'manager-group',
+      //   loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
       // },
-      // {
-      //   path: 'manager',
-      //   loadChildren: './views/manager/manager.module#ManagerModule'
-      // },
-      // {
-      //   path: 'officeadmin',
-      //   loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
-      // },
+      {
+        path: 'tech',
+        loadChildren: './views/tech/tech.module#TechModule'
+      },
+      {
+        path: 'manager',
+        loadChildren: './views/manager/manager.module#ManagerModule'
+      },
+      {
+        path: 'officeadmin',
+        loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
+      },
       {
         path: 'pastinvoice',
         loadChildren: './views/past-invoice/past-invoice.module#PastInvoiceModule'
@@ -140,6 +140,11 @@ export const routes: Routes = [
         path: 'customer',
         loadChildren: './views/customer/customer.module#CustomerModule'
       },
+      {
+        path: "newcustomer",
+        loadChildren:
+          "./views/new-customer/new-customer.module#NewCustomerModule"
+      },
       // {
       //   path: 'group',
       //   loadChildren: './views/group/group.module#GroupModule'
@@ -178,13 +183,18 @@ export const routes: Routes = [
         loadChildren: './views/new-user/new-user.module#NewUserModule'
       },
       {
+        path: "newemployee",
+        loadChildren:
+          "./views/new-employee/new-employee.module#NewEmployeeModule"
+      },
+      {
         path: 'companyEquipmentList',
         loadChildren: './views/company-equipment/company-equipment.module#CompanyEquipmentModule'
       },
-      {
-        path: 'people',
-        loadChildren: './views/people/people.module#PeopleModule'
-      },
+      // {
+      //   path: 'people',
+      //   loadChildren: './views/people/people.module#PeopleModule'
+      // },
       
     ]       
   }

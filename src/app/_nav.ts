@@ -115,11 +115,6 @@ export const navItems: NavData[] = [
     url: "/customerlist",
     icon: "icon-user"
   },
-  // {
-  //   name: "Customer List",
-  //   url: "/user",
-  //   icon: "icon-user"
-  // },
   {
     name: "Create Work Order",
     url: "/google-maps",
@@ -217,10 +212,6 @@ export const navItemsManufacture: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    // badge: {
-    //   variant: "info",
-    //   text: "NEW"
-    // }
   },
   {
     title: true,
@@ -248,10 +239,6 @@ export const navItemsGym: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
-    // badge: {
-    //   variant: "info",
-    //   text: "NEW"
-    // }
   },
   {
     title: true,
@@ -321,11 +308,7 @@ export const navItemsTechManager: NavData[] = [
   {
     name: "Dashboard",
     url: "/dashboard",
-    icon: "icon-speedometer",
-    // badge: {
-    //  text: "NEW"
-    // } variant: "info",
-    //   
+    icon: "icon-speedometer", 
   },
   {
     title: true,
@@ -428,47 +411,10 @@ export const navTech: NavData[] = [
       },
     ]
   },
-  // {
-  //   title: true,
-  //   name: "People"
-  // },
-  // {
-  //   name: "Groups",
-  //   url: "/group",
-  //   icon: "fa fa-users"
-  // },
-  
-  // {
-  //   name: "Technicians",
-  //   url: "/tech",
-  //   icon: "icon-user"
-  // },
-  // {
-  //   name: "Managers",
-  //   url: "/manager",
-  //   icon: "icon-user-follow"
-  // },
-  // {
-  //   name: "Office Admin",
-  //   url: "/officeadmin",
-  //   icon: "icon-user-follow"
-  // },
-
- 
-  // {
-  //   name: "Add",
-  //   url: "/manager",
-  //   icon: "icon-note"
-  // },
   {
     title: true,
     name: "Equipment"
   },
-  // {
-  //   name: "Customer Equipment List",
-  //   url: "/equipment",
-  //   icon: "icon-wrench"
-  // },
   {
     name: "Equipment Type",
     url: "/type",
@@ -480,41 +426,25 @@ export const navTech: NavData[] = [
     icon: "icon-pencil"
 
   },
-  // {
-  //   name: "Assign Brand",
-  //   url: "/assignbrand",
-  //   icon: "icon-pencil"
-
-  // },
   {
     title: true,
     name: "Customers"
   },
-  // {
-  //   name: "Customer Equipment List",
-  //   url: "/equipment",
-  //   icon: "icon-wrench"
-  // },
-  // {
-  //   name: "Email Shedule",
-  //   url: "/email-schedule",
-  //   icon: "icon-user"
-  // },
   {
     name: "Customer List",
     url: "/customer",
     icon: "icon-list"
   },
   {
+    name: "New Customer",
+    url: "/newcustomer",
+    icon: "icon-user"
+  },
+  {
     name: "Schedule/Jobs",
     url: "/visitlist",
      icon: "fa fa-calendar"
 },
-  // {
-  //   name: "Group",
-  //   url: "/group",
-  //   icon: "icon-user"
-  // },
   {
     title: true,
     name: "Tags"
@@ -529,32 +459,6 @@ export const navTech: NavData[] = [
     url: '/buytag',
     icon: "icon-tag"
   },
-
-  // {
-  //   title: true,
-  //   name: "Profile"
-  // },     
-  // {
-  //   name: "Profile",
-  //   url: "/profile",
-  //   icon: "icon-envelope"
-  // },
-  // {
-  // {
-  //   name: "Groups",
-  //   url: "/group",
-  //   icon: "icon-user"
-  // },
-  // {
-  //   title: true,
-  //   name: "Billing"
-  // },
-
-  // {
-  //   title: true,
-  //   name: "Profile"
-  // },     
-//  f545aec7c828cca1c5bbf390e9f5db75b928f1b6
 {
   title: true,
   name: "Inventory"
@@ -582,28 +486,6 @@ export const navTech: NavData[] = [
 
 ];
 
-// export const navMainItems: NavData[] = [
-//   {
-//     name: "Dashboard",
-//     url: "/dashboard",
-//     icon: "icon-speedometer",
-//     badge: {
-//       variant: "info",
-//       text: "NEW"
-//     }
-//   },
-//   {
-//     title: true,
-//     name: "Equipment"
-//   },
-//   {
-//     name: "Brand",
-//     url: "/brand",
-//     icon: "icon-pencil"
-//   },
-
-// ];
-
 // role:3
 export const MenuSubscriber: NavData[] = [
   {
@@ -612,129 +494,126 @@ export const MenuSubscriber: NavData[] = [
     icon: "icon-speedometer",
   },
   {
-    name: 'People',
-    url: '/people',
-    icon: "icon-user",
+    name: "People",
+    icon: "fa fa-user-circle-o",
     children: [
       {
-          name: "Groups",
-          url: "/people/group",
-          icon: "fa fa-users"
+        name: "Groups",
+        url: "/group",
+        icon: "fa fa-users"
       },
       {
         name: "Technicians",
-        url: "/people/tech",
+        url: "/tech",
         icon: "icon-user"
-        
       },
       {
         name: "Managers",
-        url: "/people/manager",
+        url: "/manager",
         icon: "icon-user-follow"
       },
       {
         name: "Office Admin",
-        url: "/people/officeadmin",
+        url: "/officeadmin",
         icon: "icon-user-follow"
-      },
+      }
     ]
   },
-  // {
-  //   title: true,
-  //   name: "People"
-  // },
-  // {
-  //   name: "Groups",
-  //   url: "/group",
-  //   icon: "fa fa-users"
-  // },
-  // {
-  //   name: "Technicians",
-  //   url: "/tech",
-  //   icon: "icon-user"
-  // },
-  // {
-  //   name: "Managers",
-  //   url: "/manager",
-  //   icon: "icon-user-follow"
-  // },
-  // {
-  //   name: "Office Admin",
-  //   url: "/officeadmin",
-  //   icon: "icon-user-follow"
-  // },
-  {
-    title: true,
-    name: "Equipment"
-  },
-  {
-    name: "Equipment Type",
-    url: "/type",
-    icon: "icon-wrench"
-  },
-  // {
-  //   name: "Company Equipment List",
-  //   url: "/companyEquipmentList",
-  //   icon: "icon-wrench"
-  // },
-  {
-    name: "Brand",
-    url: "/brand",
-    icon: "icon-pencil"
 
-  },
-  {
-    title: true,
-    name: "Customers"
-  },
-  {
-    name: "Customer List",
-    url: "/customer",
-    icon: "icon-list"
-  },
-  {
-    name: "Schedule/Jobs",
-    url: "/schedule",
-     icon: "fa fa-calendar"
-  },
 
   {
-    title: true,
-    name: "Tags"
+    name: "Equipment",
+    icon: "fa fa-legal",
+    children: [
+      {
+        name: "Equipment Type",
+        url: "/type",
+        icon: "icon-wrench"
+      },
+      {
+        name: "Brand",
+        url: "/brand",
+        icon: "icon-pencil"
+      }
+    ]
   },
+
+
   {
-    name: "Purchased Tags",
-    url: "/purchasedtag",
-    icon: "fa fa-tags"
+    name: "Customers",
+    icon: "fa fa-address-book-o",
+    children: [
+      {
+        name: "Customer List",
+        url: "/customer",
+        icon: "icon-list"
+      },
+      {
+        name: "New Customer",
+        url: "/newcustomer",
+        icon: "icon-user"
+      },
+      {
+        name: "Schedule/Jobs",
+        url: "/schedule",
+        icon: "fa fa-calendar"
+      }
+    ]
   },
+
+
   {
-    name: 'Buy Blue Tag',
-    url: '/buytag',
-    icon: "icon-tag"
+    name: "Tags",
+    icon: "fa fa-tag",
+    children: [
+      {
+        name: "Purchased Tags",
+        url: "/purchasedtag",
+        icon: "fa fa-tags"
+      },
+      {
+        name: "Buy Blue Tag",
+        url: "/buytag",
+        icon: "icon-tag"
+      }
+    ]
   },
-{
-  title: true,
-  name: "Inventory"
-},
- {
-  name: "Company Inventory",
-  url: '/inventory',
-  icon: "fa fa-wrench"
-},
+
+
   {
-    title: true,
-    name: "Admin"
+    name: "Inventory",
+    icon: "fa fa-folder-o",
+    children: [
+      {
+        name: "Company Inventory",
+        url: "/inventory",
+        icon: "fa fa-wrench"
+      }
+    ]
   },
+
+
   {
+    name: "Admin",
+    icon: "fa fa-cubes",
+    children: [
+      {
         name: "Admin",
         url: "/admin",
         icon: "icon-user"
-    },
-    {
-      name: "New User",
-      url: "/newuser",
-      icon: "icon-user"
-  },
+      },
+      {
+        name: "New User",
+        url: "/newuser",
+        icon: "icon-user"
+      },
+      {
+        name: "New Employee",
+        url: "/newemployee",
+        icon: "icon-user"
+      }
+    ]
+  }
  
 
 ];
@@ -755,11 +634,6 @@ export const Menutechnician:NavData[] =[
     title: true,
     name: "Equipment"
   },
-  // {
-  //   name: "Customer Equipment List",
-  //   url: "/customerlist",
-  //   icon: "icon-wrench"
-  // },
   {
     name: "Equipment Type",
     url: "/type",
@@ -827,60 +701,86 @@ export const MenuGlobalAdmin:NavData[] =[
   url: "/schedule",
    icon: "fa fa-calendar"
 },
+
+
 {
-  title: true,
-  name: "Equipment"
+  // title: true,
+  name: "Equipment",
+  icon: "fa fa-legal",
+  children: [
+    {
+      name: "Equipment Type",
+      url: "/type",
+      icon: "icon-wrench"
+    },
+    {
+      name: "Brand",
+      url: "/brand",
+      icon: "icon-pencil"
+    },
+  ]
 },
+
+
 {
-  name: "Equipment Type",
-  url: "/type",
-  icon: "icon-wrench"
+  // title: true,
+  name: "Tags",
+  icon: "fa fa-tag",
+  children: [
+    {
+      name: "Purchased Tags",
+      url: "/purchasedtag",
+      icon: "fa fa-tags"
+    },
+  ]
 },
-{
-  name: "Brand",
-  url: "/brand",
-  icon: "icon-pencil"
-},
-{
-  title: true,
-  name: "Tags"
-},
-{
-  name: "Purchased Tags",
-  url: "/purchasedtag",
-  icon: "fa fa-tags"
-},
+
 {
   name: 'Buy Blue Tag',
   url: '/buytag',
   icon: "icon-tag"
 },
+
 {
-  title: true,
-  name: "Profile"
+  // title: true,
+  name: "Profile",
+  icon: "fa fa-user"
 },
-{
-  title: true,
-  name: "Inventory"
-},
- {
-  name: "Company Inventory",
-  url: '/inventory',
-  icon: "fa fa-wrench"
-},
+
   {
-    title: true,
-    name: "Admin"
+    // title: true,
+    name: "Inventory",
+    icon: "fa fa-folder-o",
+    children: [
+      {
+        name: "Company Inventory",
+        url: '/inventory',
+        icon: "fa fa-wrench"
+      },
+    ]
   },
+
   {
-        name: "Admin",
-        url: "/admin",
+    // title: true,
+    name: "Admin",
+    icon: "fa fa-cubes",
+    children: [
+      {
+            name: "Admin",
+            url: "/admin",
+            icon: "icon-user"
+        },
+        {
+          name: "New User",
+          url: "/newuser",
+          icon: "icon-user"
+      },
+      {
+        name: "New Employee",
+        url: "/newemployee",
         icon: "icon-user"
-    },
-    {
-      name: "New User",
-      url: "/newuser",
-      icon: "icon-user"
-  },
+      }
+    ]
+  }
 ];
 

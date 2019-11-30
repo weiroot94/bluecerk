@@ -60,8 +60,8 @@
                         <td style="text-align: center" *ngIf="jobInfo?.comment != ''">{{jobInfo?.comment}}</td>
                         <td style="text-align: center" *ngIf="jobInfo?.comment == ''">--</td>
                         <td style="text-align: center">{{jobInfo?.technician.profile.displayName}}</td>
-                        <td style="text-align: center">--</td>
-                        <td style="text-align: center">--</td>
+                        <td style="text-align: center">{{formatDate(jobInfo?.timeOfScan)}}</td>
+                        <td style="text-align: center">{{formatTime(jobInfo?.timeOfScan)}}</td>
                         <!-- <td style="text-align: center">123</td> -->
                     </tr>
                 </tbody>
