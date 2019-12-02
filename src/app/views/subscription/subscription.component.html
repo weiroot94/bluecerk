@@ -1,6 +1,6 @@
 <div class="content-heading">
-        <button class="btn btn-success" style="float: right;" (click)="onDelete()">Delete</button>
-        <button class="btn btn-success" style="float: right;margin-right: 10px;" (click)="onCreateSubscription()">Add More</button>
+        <button class="btn btn-success" style="float: right;" (click)="onDelete()"  *ngIf="isRole==3 || isRole==0" >Delete</button>
+        <button class="btn btn-success" style="float: right;margin-right: 10px;" (click)="onCreateSubscription()" *ngIf="isRole==3 || isRole==0" >Add More</button>
  
     <br/>
     </div>
@@ -24,9 +24,9 @@
         </thead>
         <tbody>
             <tr class="line-hover" >         
-                <td style="text-align: center;" >10</td>   
-                <td style="text-align: center;">10</td>              
-                <td style="text-align: center;">10</td>
+                <td style="text-align: center;" >0</td>   
+                <td style="text-align: center;">0</td>              
+                <td style="text-align: center;">0</td>
               
             </tr>
         </tbody>

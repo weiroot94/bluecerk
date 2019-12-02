@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import dragula from 'dragula';
 import { routes } from '../../app.routing';
+import { ApiProvider } from '../../service/api';
 
 @Component({
   templateUrl: 'dashboard.component.html',
@@ -41,7 +42,10 @@ export class DashboardComponent {
   hovered: boolean;
   userdata: any;
   role: any;
-  constructor(private dragulaService: DragulaService, private user: UserService,public router:Router) {
+  customerdata:any;
+  technicianData:any;
+  imageUrl:any;
+  constructor(private dragulaService: DragulaService, private user: UserService,public router:Router,public apiProvider:ApiProvider) {
     // this.isadmin = this.user.getUserInfo('type')
     // if (this.user.getUserInfo('email') == 'officeadmin@gmail.com') {
     //   this.dashboard = this.adminitems;
@@ -53,6 +57,9 @@ export class DashboardComponent {
     // this.dragulaService.drop.subscribe(value => {
 
     // });
+    this.getCustomer('true', 'false');
+    this.getTechnician();
+  
     this.userdata = JSON.parse(user.getUserData('userInfo'));
     this.role = this.userdata['permissions']['role'];
     console.log("role",this.role)
@@ -64,5 +71,30 @@ export class DashboardComponent {
     }
 
   }
+  getCustomer(includeActive, includeNonActive) {
+    this.apiProvider.apitoken = JSON.parse(this.user.getUserData('token'));
+    let params = {
+        includeActive: includeActive,
+        includeNonActive: includeNonActive,
+    }
+    this.apiProvider.getCustomer(params).subscribe(response => {
+        if (response['status'] == '1') {
+            this.customerdata = response['customers'];
+            // this.custList = this.customerdata
+            console.log(this.customerdata); 
+        } 
+    })
+}
+getTechnician() {
+  this.apiProvider.apitoken = JSON.parse(this.user.getUserData('token'));
+  this.apiProvider.getTechnician().subscribe(response => {
+      console.log("tech response",response)
+      if (response['status'] == '1') {
+          this.technicianData = response['users'];
+        console.log(this.technicianData)
+      }
+  })
+}
+
 
 }

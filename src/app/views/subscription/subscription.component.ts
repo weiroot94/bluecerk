@@ -22,9 +22,13 @@ export class SubscriptionComponent implements OnInit {
   nomanagers:any = "";
   notechnicians:any = "";
   groupList = "";
+  isRole:any;
+  userdata:any;
 
   constructor(private storage: StorageService, public apiProvider: ApiProvider, public userInfo: UserService,  private mdToast: ToasterService, private router: Router, ) {
     console.log("Subscription")
+    this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
+    this.isRole = this.userdata['permissions']['role'];
   }
 
   ngOnInit() {

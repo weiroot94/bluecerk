@@ -34,7 +34,9 @@ export class GroupManagerComponent {
     index: any;
     groupName: any;
     editable:any;
-
+iRole:any;
+userdata:any;
+isRole:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -50,6 +52,8 @@ export class GroupManagerComponent {
         console.log("Group name", this.groupName)
         console.log(this.member)
         console.log(this.manager)
+        this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
+        this.isRole = this.userdata['permissions']['role'];
         this.getTechnician();
         this.getManager();
         this.getGroups();
@@ -62,7 +66,7 @@ export class GroupManagerComponent {
 
         this.groupList = member;
 
-        if(manager != undefined){
+        if(manager != undefined && (this.isRole==3|| this.isRole==0)){
             this.groupList.push(manager);
         }
         

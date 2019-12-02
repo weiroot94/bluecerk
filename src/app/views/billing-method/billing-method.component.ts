@@ -19,6 +19,8 @@ export class BillingMethodComponent implements OnInit {
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
+isRole:any;
+userdata:any;
   Viewname: any;
   Viewcardnumber: any;
   Viewbsvalue: any;
@@ -69,6 +71,8 @@ export class BillingMethodComponent implements OnInit {
   cardId:any;
   constructor(private storage: StorageService, public apiProvider: ApiProvider, public userinfo: UserService,  private mdToast: ToasterService, ) {
     this.getCompanyCards();
+    this.userdata = JSON.parse(this.userinfo.getUserData('userInfo'));
+    this.isRole = this.userdata['permissions']['role'];
   }
 
   ngOnInit() {

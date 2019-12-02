@@ -10,7 +10,7 @@ import { EnvVariables } from '../../service/env-variables';
 import { Router } from '@angular/router';
 import { StorageService } from '../../shared/storage/storage.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
-import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
+// import { navItems, navTech , navItemsTechManager, navItemsGym, navItemsManufacture/*, navMainItems*/} from '../../_nav';
 import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
 import { Theme } from '@fullcalendar/core';
@@ -67,32 +67,32 @@ OffPermission:any=[];
       this.getManagerPermission();
       this.getManager();
       
-        if(this.userInfo.getUserInfo('type')== 1)
-        {
-        this.navItems= navItemsTechManager;
-        }
-        else if(this.userInfo.getUserInfo('type') == 6)
-        {
-        this.navItems = navItemsManufacture;
-        }
-        else if(this.userInfo.getUserInfo('type') == 2 ||this.userInfo.getUserInfo('type') == 5)
-        {
-        this.navItems = navItemsGym;
-        }
-        else if(this.userInfo.getUserInfo('type') == 0){
-        this.navItems = navTech;
-        }else if(this.userInfo.getUserInfo('type') == -1){
-        this.navItems = navTech;//navMainItems;
-        }
-        else{
-        this.navItems = navItems;
-        }  
-        for(let i = 0; i<this.navItems.length; i++){
-            if(!this.navItems[i].title)
-            {  
-                this.items.push(this.navItems[i]);
-            }
-        }
+        // if(this.userInfo.getUserInfo('type')== 1)
+        // {
+        // this.navItems= navItemsTechManager;
+        // }
+        // else if(this.userInfo.getUserInfo('type') == 6)
+        // {
+        // this.navItems = navItemsManufacture;
+        // }
+        // else if(this.userInfo.getUserInfo('type') == 2 ||this.userInfo.getUserInfo('type') == 5)
+        // {
+        // this.navItems = navItemsGym;
+        // }
+        // else if(this.userInfo.getUserInfo('type') == 0){
+        // this.navItems = navTech;
+        // }else if(this.userInfo.getUserInfo('type') == -1){
+        // this.navItems = navTech;//navMainItems;
+        // }
+        // else{
+        // this.navItems = navItems;
+        // }  
+        // for(let i = 0; i<this.navItems.length; i++){
+        //     if(!this.navItems[i].title)
+        //     {  
+        //         this.items.push(this.navItems[i]);
+        //     }
+        // }
        
     }
 

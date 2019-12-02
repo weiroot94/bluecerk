@@ -1,6 +1,6 @@
 import { Component, OnDestroy, Inject, ViewChild, ElementRef, OnInit,EventEmitter, Output } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { MenuSubscriber, Menutechnician, MenuGlobalAdmin} from '../../_nav';
+import { MenuSubscriber, Menutechnician, MenuGlobalAdmin,Menumanager} from '../../_nav';
 import Swal from 'sweetalert2';
 import { UserService } from '../../shared/users/user.service';
 import { Router } from '@angular/router';
@@ -55,11 +55,14 @@ export class DefaultLayoutComponent implements OnDestroy {
         this.imageUrl = this.userdata['profile']['imageUrl'];
       })
     }
-    if (this.role == 3) {
+    if (this.role == 3 || this.role == 0 ) {
       this.navItems = MenuSubscriber;
-    } else if (this.role == 0 || this.role == 1 || this.role == 2) {
-      this.navItems = MenuSubscriber;//Menutechnician;
-    } else if (this.role == 4) {
+    } else if (this.role == 1 ) {
+      this.navItems = Menutechnician;
+    } else if(this.role == 2){
+      this.navItems = Menumanager;
+    }
+    else if (this.role == 4) {
       this.navItems = MenuGlobalAdmin
     }
    
