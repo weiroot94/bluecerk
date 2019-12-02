@@ -35,6 +35,9 @@ export class BuyTagComponent {
   sales: any;
   tagData: any;
   name: any;
+  total:any;
+  isRole:any;
+  userdata:any;
   constructor(
     public colors: ColorsService,
     public http: Http,
@@ -44,6 +47,8 @@ export class BuyTagComponent {
     private mdToast: ToasterService,
     private location: Location
   ) {
+    this.userdata = JSON.parse(this.userinfo.getUserData('userInfo'));
+    this.isRole = this.userdata['permissions']['role'];
     this.getTags();
     this.getCompanyCards();
   }
@@ -88,14 +93,16 @@ export class BuyTagComponent {
   }
   setSales() {
     this.sales = (this.buyTagCnt * 5).toFixed(2);
-    this.tax = (this.buyTagCnt * 5 * 0.0825).toFixed(2)
+    this.tax = (this.buyTagCnt * 5 * 0.0825).toFixed(2);
+    this.total = (this.sales+ this.tax )
+    console.log("total",this.total)
   }
 
   addTags() {
     this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
     let param = {
       noOfTags: this.buyTagCnt,
-      total: this.sales,
+      total: this.total,
       tax: this.tax,
       cardId: this.card_id,
       street: this.addressForPayment,

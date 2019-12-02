@@ -8,6 +8,7 @@ import { UserService } from '../../shared/users/user.service';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
+import { Router } from '@angular/router';
 // import { ApiProvider } from '../../service/api';
 
 @Component({
@@ -41,13 +42,15 @@ export class TechComponent {
     isCollapsed: boolean = false;
     collapseId:any= -1;
     expandedId:any;
+    employeeData:any =[];
     constructor(
         public colors: ColorsService,
         public http: Http,
         private userInfo: UserService,
         private mdToast: ToasterService,
         fb: FormBuilder, private location: Location,
-        public apiProvider: ApiProvider
+        public apiProvider: ApiProvider,
+        private router :Router
     ) {
         this.managerFrom = fb.group({
             'email': ['', Validators.compose([Validators.required, CustomValidators.email])],
@@ -110,7 +113,12 @@ export class TechComponent {
     checkValidation() {
         this.onConfirmTechnician();
     }
-
+    goToEmployee(item){
+        console.log("item",item)
+        this.employeeData = item
+        let profile =item['pofile']
+        this.router.navigate(['/newemployee'],{ queryParams: {"employeeData":JSON.stringify(item) }})
+    }
     onConfirmTechnician() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let params = {

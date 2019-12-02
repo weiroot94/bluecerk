@@ -3,7 +3,7 @@
         <button class="custom-search"> 
             <input class="form-control" [(ngModel)]="searchOpt.name" (input)="onChangeSearchValue('name',searchOpt.name)" placeholder="Search" >
     </button>
-        <button class="btn btn-success" (click)="onCreateGroup()">Add</button>
+        <button class="btn btn-success" (click)="onCreateGroup()" *ngIf="isRole==3 || isRole==0">Add</button>
    </div>
 </div>
 <br/>
@@ -28,7 +28,7 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >
-                <td><span  class="cui-wrench"  tooltip="Inventory" (click)="Inventory(item)" ></span></td>
+                <td><span  class="cui-wrench"  tooltip="Inventory" (click)="Inventory(item)" *ngIf="isRole==3 || isRole==0" ></span></td>
                 <td><span class="edit-icon fa fa-users" (click)="onMembers(item,idx)" tooltip="Members"></span></td>
                 <td>{{idx + 1}}</td>
                 <td>{{item.title}}</td>

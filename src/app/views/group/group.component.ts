@@ -29,6 +29,8 @@ export class GroupComponent {
     manager: any;
     group_Id: any;
     groupName: any;
+    isRole:any;
+    userdata:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -38,6 +40,8 @@ export class GroupComponent {
         private apiProvider: ApiProvider
     ) {
         this.getGroups();
+        this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
+    this.isRole = this.userdata['permissions']['role'];
     }
 
     getGroups() {

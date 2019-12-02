@@ -1,6 +1,6 @@
 <div class="content-heading">
-        <button class="btn btn-success" style="float: right;" (click)="onCreateMember()">Add Members</button>
-    <button class="btn btn-success managerbtn" (click)="onCreateManager()">Add Manager</button>
+        <button class="btn btn-success" style="float: right;" (click)="onCreateMember()" *ngIf="isRole==3 || isRole==0">Add Members</button>
+    <button class="btn btn-success managerbtn" (click)="onCreateManager()" *ngIf="isRole==3 || isRole==0">Add Manager</button>
     <br/>
 </div>
 <br/>
@@ -27,7 +27,7 @@
         </thead>
         <tbody>
             <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;"  >
-                <td  ><span class="del-icon fa fa-trash" (click)="Opendelete()" tooltip="Remove Member From Group"></span></td>           
+                <td  ><span class="del-icon fa fa-trash" (click)="Opendelete()" tooltip="Remove Member From Group" *ngIf="isRole==3 || isRole==0"></span></td>           
                 <td >{{item?.profile?.displayName}}</td>   
                 <td >{{item?.auth?.email}}</td>              
                 <td  *ngIf="item?.permissions?.role==2">Manager</td>

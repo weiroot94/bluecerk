@@ -1,7 +1,7 @@
 <div class="content-heading">
   <div style="float: right; font-size: 20px;" class="custom_label">
      <button class="btn btn-oval btn-default" style=" margin-right: 8px; margin-bottom: 10px;background-color: #5d9cec;font-size: 15px;" 
-     type="button" (click)="onBuyTag()" >Buy More</button>
+     type="button" (click)="onBuyTag()"  *ngIf="isRole==3 || isRole==0 " >Buy More</button>
      <b>{{curTagCnt}}</b> tags not coded
   </div>
   <br/>
@@ -116,9 +116,14 @@
     <modal-footer style="margin-top: 29px;margin-bottom:45px;">
         <label style="position: absolute; left:10px; font-size:18px; font-weight:bold" >Sales: ${{sales}}</label>
         <input type ="hidden"  [(ngModel)]="sales" >
-        <label style="font-size:18px; font-weight:bold; margin-right: 16px;" >Tax: ${{tax}}</label>
+        <label style="font-size:18px; font-weight:bold; margin-right: 30px;" >Tax: ${{tax}}</label>
         <input type ="hidden"  [(ngModel)]="tax" >
-        <button class="mb-sm btn btn-success  btn-outline" style="width: 18%; font-size: 15px;" (click)="onConfirmBuy()">Buy</button>
-        <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelBuy()">Cancel</button>
+        <label style="position: absolute; font-size:18px; font-weight:bold" >Total: ${{total}}</label>
+        <input type ="hidden"  [(ngModel)]="total" >
+        <div style="position: relative;top: 32px;margin-top: 20px;">
+                <button class="mb-sm btn btn-success  btn-outline" style=" font-size: 15px;" (click)="onConfirmBuy()">Buy</button>
+                <button class="mb-sm btn btn-danger btn-outline" (click)="onCancelBuy()">Cancel</button>
+        </div>
+       
     </modal-footer>
 </modal>

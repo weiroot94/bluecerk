@@ -27,7 +27,11 @@
                 <th style="width: 5%;">
                     <mfDefaultSorter by="View"> </mfDefaultSorter>
                 </th>
-                <th  style="width: 5%;">
+                <th style="width: 5%;">
+                        <mfDefaultSorter by="View"> </mfDefaultSorter>
+                    </th>
+                   
+                <th  style="width: 5%;" >
                     <mfDefaultSorter by="View">View</mfDefaultSorter>
                 </th>
                 <th style="width: 10%;" >
@@ -49,6 +53,7 @@
                 <td ><span class="cui-file"  aria-hidden="true" tooltip="View Job List" (click)="goToVisitList(item)" ></span> </td>
                 <td ><span  class="cui-wrench"  tooltip="View Equipment"(click)="Equiplist(item)"></span></td>
                 <td><span class="edit-icon fa fa-edit" (click)="onEditCustomer(item)"  tooltip="Edit Contact Information"></span></td>
+                <td  *ngIf=" role==0"><span class="del-icon fa fa-trash" (click)="Opendelete()" tooltip="Delete Customer" ></span></td>     
                 <td>{{idx + 1}}</td>
                 <td>{{item?.info?.name}}</td>
                 <td>{{item?.info?.email}}</td>

@@ -49,11 +49,11 @@ export class AdminComponent implements OnInit {
     ]
     roles = [
         { name: "Billing", click: "/main/billing", i: "fa fa-money" },
-        { name: "Roles", click: "/roles", i: "fa fa-user fa" },
-        { name: "Add Brand", click: 1, i: "fa fa-tag" },
-        { name: "Add Job", click: 2, i: "fa fa-user fa" },
-        { name: "Add Group", click: 3, i: "fa fa-user fa" },
-        { name: "Add Equipment Type", click: 4, i: "fa fa-wrench" },
+        // { name: "Roles", click: "/roles", i: "fa fa-user fa" },
+        // { name: "Add Brand", click: 1, i: "fa fa-tag" },
+        // { name: "Add Job", click: 2, i: "fa fa-user fa" },
+        // { name: "Add Group", click: 3, i: "fa fa-user fa" },
+        // { name: "Add Equipment Type", click: 4, i: "fa fa-wrench" },
         { name: "", click: "", i: "" },
         // { name: "Add Manager", click: 5, i: "fa fa-user fa" },
         // { name: "Add Technician", click: 6, i: "fa fa-wrench" },
@@ -128,9 +128,9 @@ export class AdminComponent implements OnInit {
         this.equipmentType = 'HVAC';
         this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
         this.role = this.userdata['permissions']['role'];
-        if (this.role == 3 || this.role == 2) {
+        if (this.role == 3 || this.role == 0) {
             this.navItems = this.subscriberrole;
-        } else if (this.role == 0 || this.role == 1 ) {
+        } else if (this.role == 2 || this.role == 1 ) {
             this.navItems = this.roles;
         }
     }
