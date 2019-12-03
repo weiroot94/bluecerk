@@ -130,9 +130,10 @@ export class AdminComponent implements OnInit {
         this.role = this.userdata['permissions']['role'];
         if (this.role == 3 || this.role == 0) {
             this.navItems = this.subscriberrole;
-        } else if (this.role == 2 || this.role == 1 ) {
-            this.navItems = this.roles;
         }
+        //  else if (this.role == 2 || this.role == 1 ) {
+        //     this.navItems = this.roles;
+        // }
     }
 
     ngOnInit() {

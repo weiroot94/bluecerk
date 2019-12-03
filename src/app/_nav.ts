@@ -442,32 +442,32 @@ export const Menutechnician:NavData[] =[
       }
     ]
   },
-  {
-    name: "Tags",
-    icon: "fa fa-tag",
-    children: [
-      {
-        name: "Purchased Tags",
-        url: "/purchasedtag",
-        icon: "fa fa-tags"
-      },
-      {
-        name: "Buy Blue Tag",
-        url: "/buytag",
-        icon: "icon-tag"
-      }
-    ]
-  },
-    {
-      title: true,
-      name: "Admin"
-    },
-    {
-          name: "Admin",
-          url: "/admin",
-          icon: "icon-user"
-    },
-  ];
+  // {
+  //   name: "Tags",
+  //   icon: "fa fa-tag",
+  //   children: [
+  //     {
+  //       name: "Purchased Tags",
+  //       url: "/purchasedtag",
+  //       icon: "fa fa-tags"
+  //     },
+  //     {
+  //       name: "Buy Blue Tag",
+  //       url: "/buytag",
+  //       icon: "icon-tag"
+  //     }
+  //   ]
+  // },
+  //   {
+  //     title: true,
+  //     name: "Admin"
+  //   },
+  //   {
+  //         name: "Admin",
+  //         url: "/admin",
+  //         icon: "icon-user"
+  //   },
+   ];
 
   //role:2 Manager
   export const Menumanager: NavData[] = [
@@ -487,33 +487,33 @@ export const Menutechnician:NavData[] =[
         },
       ]
     },
-    {
-      name: "Tags",
-      icon: "fa fa-tag",
-      children: [
-        {
-          name: "Purchased Tags",
-          url: "/purchasedtag",
-          icon: "fa fa-tags"
-        },
-        {
-          name: "Buy Blue Tag",
-          url: "/buytag",
-          icon: "icon-tag"
-        }
-      ]
-    },
-    {
-      name: "Admin",
-      icon: "fa fa-cubes",
-      children: [
-        {
-          name: "Admin",
-          url: "/admin",
-          icon: "icon-user"
-        },
-      ]
-    }
+    // {
+    //   name: "Tags",
+    //   icon: "fa fa-tag",
+    //   children: [
+    //     {
+    //       name: "Purchased Tags",
+    //       url: "/purchasedtag",
+    //       icon: "fa fa-tags"
+    //     },
+    //     {
+    //       name: "Buy Blue Tag",
+    //       url: "/buytag",
+    //       icon: "icon-tag"
+    //     }
+    //   ]
+    // },
+    // {
+    //   name: "Admin",
+    //   icon: "fa fa-cubes",
+    //   children: [
+    //     {
+    //       name: "Admin",
+    //       url: "/admin",
+    //       icon: "icon-user"
+    //     },
+    //   ]
+    // }
   ];
 // //role:0,1,2
 // export const Menutechnician:NavData[] =[

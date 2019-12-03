@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from "@angular/core";
+import { Component, ViewEncapsulation , ViewChild,ElementRef,NgZone} from "@angular/core";
 import { Http } from "@angular/http";
 import { ToasterService, Toast, ToasterConfig } from "angular2-toaster";
 import { ColorsService } from "../../shared/colors/colors.service";
@@ -8,6 +8,7 @@ import { ModalComponent } from "ng2-bs3-modal/ng2-bs3-modal";
 import { ApiProvider } from "../../service/api";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { CustomValidators } from "ng2-validation";
+import { MapsAPILoader, MouseEvent } from '@agm/core';
 
 @Component({
   selector: "app-add-customer",
@@ -16,14 +17,19 @@ import { CustomValidators } from "ng2-validation";
   encapsulation: ViewEncapsulation.None
 })
 export class NewCustomerComponent {
+  @ViewChild('search')
+  public searchElementRef: ElementRef;
   public config: ToasterConfig = new ToasterConfig({
     positionClass: "toast-bottom-right"
   });
   //gmap
-  title: string = "";
-  lat: number = 37.431489;
-  lng: number = -122.163719;
-  zoom: number = 11;
+  title: string = "AGM project";
+  latitude: number ;
+  longitude: number ;
+  zoom: number ;
+  private geoCoder;
+  address:any=[];
+  newAddress:any;
   //form
   name: any;
   email: any;
@@ -52,19 +58,31 @@ export class NewCustomerComponent {
     private userInfo: UserService,
     private mdToast: ToasterService,
     public apiProvider: ApiProvider,
-    fb: FormBuilder
+    fb: FormBuilder,
+    private mapsAPILoader: MapsAPILoader,
+    private ngZone: NgZone
   ) {
     //this.getCustomer('true', 'false');
     //this.userdata = JSON.parse(this.userInfo.getUserData('userInfo'));
     // this.role = this.userdata['permissions']['role'];
     this.customerFrom = fb.group({
       email: [
-        null,
+        null, 
         Validators.compose([Validators.required, CustomValidators.email])
       ],
       name: [null, Validators.required]
     });
+    this.setCurrentLocation();
+
+   
+
+
+
   }
+
+
+ 
+
   addCustomerToServer() {
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData("token"));
     let params = {
@@ -80,6 +98,9 @@ export class NewCustomerComponent {
     this.apiProvider.createCustomer(params).subscribe(response => {
       if (response["status"] == "1") {
         this.toast(response["message"], "success");
+        this.address={"state":this.state,"city":this.city}
+        console.log(this.address)
+       // this.getAddress(this.address);
         //this.getCustomer("true", "false");
         this.email = "";
         this.name = "";
@@ -89,13 +110,24 @@ export class NewCustomerComponent {
         this.state = "";
         this.street = "";
         this.zipCode = "";
+
       } else {
         this.toast(response["message"], "danger");
       }
     });
   }
+  addAddress(){
+    this.address={"state":this.state,"city":this.city,"street":this.street}
+    console.log(this.address)
+    this.latitude = this.address.latitude;
+    this.longitude = this.address.logitude;
+    console.log(this.latitude)
+    console.log(this.longitude)
+    this.getAddress()
+  }
   onConfirmCustomer() {
-    this.addCustomerToServer();
+    //this.addCustomerToServer();
+    this.addAddress()
   }
   public toast(text, type) {
     var toast: Toast = {
@@ -108,6 +140,46 @@ export class NewCustomerComponent {
   onCancelCustomer(){
     
   }
+  private setCurrentLocation() {
+  
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        this.latitude = position.coords.latitude;
+        this.longitude = position.coords.longitude;
+        this.zoom = 15;
+        console.log("/logitude....",this.latitude,this.latitude);
+        //this.getAddress(this.latitude,this.longitude) 
+      });
+     
+    }
+  }
+
+ 
+  getAddress() {
+    
+    // this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
+      console.log(this.address)
+    //   var geocoder = new google.maps.Geocoder();
+    // geocoder.geocode({ 'address': "kolhapur,maharashtra" }, (results, status) => {
+    //   console.log(results);
+    //   console.log(status);
+    //   // if (status === 'OK') {
+    //   //   if (results[0]) {
+    //   //     this.zoom = 12;
+    //   //     this.newAddress = results[0].formatted_address;
+    //   //   } else {
+    //   //     window.alert('No results found');
+    //   //   }
+    //   // } else {
+    //   //   window.alert('Geocoder failed due to: ' + status);
+    //   // }
+ 
+    // });
+
+
+
+  }
+
 
   //gmap
   markers: Marker[] = [
@@ -120,6 +192,16 @@ export class NewCustomerComponent {
     }
   ];
 }
+// markers: Marker[] = [
+//   {
+//     lat:this.state,
+//     lng: this.state,
+//     label: "S",
+//     draggable: false,
+//     title:this.state
+//   }
+// ];
+// }
 
 // just an interface for type safety. gmap
 interface Marker {
@@ -129,3 +211,4 @@ interface Marker {
   draggable: boolean;
   title: string;
 }
+

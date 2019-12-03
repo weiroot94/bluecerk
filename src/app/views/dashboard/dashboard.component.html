@@ -136,7 +136,8 @@
                 <tr *ngFor="let item of technicianData; let idx=index;">
                   <td>
                     <div class="avatar">
-                      <img src="assets/img/user_avatar.png" class="img-avatar" >
+                        <img src="{{item.profile.imageUrl}}" alt="Avatar" class="img-avatar" onerror="src='assets/img/dummy.png'">
+                      <!-- <img src="assets/img/user_avatar.png" class="img-avatar" > -->
                     </div>
                   </td>
                   <td>
