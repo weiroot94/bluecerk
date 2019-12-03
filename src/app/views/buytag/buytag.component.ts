@@ -93,8 +93,11 @@ export class BuyTagComponent {
   }
   setSales() {
     this.sales = (this.buyTagCnt * 5).toFixed(2);
+    console.log("slas",this.sales)
     this.tax = (this.buyTagCnt * 5 * 0.0825).toFixed(2);
-    this.total = (this.sales+ this.tax )
+    console.log("tax",this.tax)
+    this.total = (parseFloat( this.sales)  + parseFloat(this.tax )).toFixed(2)
+    
     console.log("total",this.total)
   }
 

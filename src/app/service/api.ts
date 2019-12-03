@@ -600,4 +600,5 @@ export class ApiProvider {
         };
         return this.http.post(this.Base_URL+"/getTechPermissions",null,options)
     }
+   
 }

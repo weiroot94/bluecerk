@@ -13,12 +13,14 @@ export class NewEmployeeComponent implements OnInit {
   name:any;
   email:any;
   constructor(private route:ActivatedRoute) { 
-    this.employeeData = JSON.parse(this.route.snapshot.queryParams["employeeData"]);
-    console.log(this.employeeData)
+
+    // console.log(this.route.snapshot.queryParams["employeeData"]);
+    // this.employeeData = JSON.parse(this.route.snapshot.queryParams["employeeData"]);
+    // console.log(this.employeeData)
     
-    this.name = this.employeeData['profile']['displayName'];
-    console.log(this.name)
-    this.email = this.employeeData['auth']['email'];
+    // this.name = this.employeeData['profile']['displayName'];
+    // console.log(this.name)
+    // this.email = this.employeeData['auth']['email'];
   }
 
   ngOnInit() {

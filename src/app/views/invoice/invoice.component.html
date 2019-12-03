@@ -42,7 +42,9 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <!-- <th  style="text-align: center">#</th> -->
+                       
+                        <th style="text-align: center"></th>
+                        <th  style="text-align: center">Serial Number</th>
                         <th style="text-align: center">Unit (equipment info) </th>
                         <!-- <th  style="text-align: center">Completed (Y/N )</th> -->
                         <th style="text-align: center">Note</th>
@@ -54,8 +56,9 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <!-- <td style="text-align: center">1</td> -->
-                        <td style="text-align: center">--</td>
+                       <td style="text-align: center"> <img src="{{jobInfo?.equipmentId?.info?.imageUrl}}" alt="Avatar" class="avatar equip_avatar" onerror="src='assets/img/dummy.png'"></td>
+                       <td style="text-align: center">{{jobInfo?.equipmentId?.info?.serialNumber}}</td>
+                        <td style="text-align: center">{{jobInfo?.equipmentId?.info?.model}}</td>
                         <!-- <td style="text-align: center">Y</td> -->
                         <td style="text-align: center" *ngIf="jobInfo?.comment != ''">{{jobInfo?.comment}}</td>
                         <td style="text-align: center" *ngIf="jobInfo?.comment == ''">--</td>
