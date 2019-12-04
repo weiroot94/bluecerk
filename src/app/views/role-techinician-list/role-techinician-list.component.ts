@@ -64,8 +64,8 @@ export class RoleTechinicianListComponent {
         fb: FormBuilder,
         private location: Location
     ) {
-        // this.getTechnicianPermission();
-        // this.getTechnician();
+         this.getTechnicianPermission();
+       this.getTechnician();
         // if (this.userInfo.getUserInfo('type') == 1) {
         //     this.navItems = navItemsTechManager;
         // }
