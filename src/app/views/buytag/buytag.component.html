@@ -16,19 +16,21 @@
   <table class="table table-striped" [mfData]="tagData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
         <tr>
-            <th style="width: 10%;text-align: center;">
+            <th style="width: 5%;text-align: center;"></th>
+            <th style="width: 20%;text-align: center;">
                 <mfDefaultSorter by="No">Tags Bought</mfDefaultSorter>
             </th>
-            <th style="width: 10%;text-align: center;">
+            <th style="width:20%;text-align: center;">
                 <mfDefaultSorter by="No">Invoice# </mfDefaultSorter>
             </th>
-            <th style="width: 10%;text-align: center;">
+            <th style="width:20%;text-align: center;">
                 <mfDefaultSorter by="tagCnt">Amount</mfDefaultSorter>
             </th>
         </tr>
       </thead>
       <tbody>
-        <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;"  (click)="goToInvoice()" >
+        <tr class="line-hover"  *ngFor="let item of mf.data; let idx=index;" >
+            <td  style="text-align: center;"><span class="cui-file" tooltip="Show Report"  aria-hidden="true" (click)="goToInvoice(item)" ></span> </td>
             <td  style="text-align: center;" >{{item.info.noOfTags}} </td>
             <td  style="text-align: center;">#90-98792</td>
             <td  style="text-align: center;" >{{item.info.total}}</td>

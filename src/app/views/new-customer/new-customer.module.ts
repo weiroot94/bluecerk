@@ -26,10 +26,12 @@ import { AgmCoreModule } from '@agm/core';
     SharedModule,
     ButtonsModule.forRoot(),
     AgmCoreModule.forRoot({
-      apiKey: 'AIzaSyASyYRBZmULmrmw_P9kgr7_266OhFNinPA'
+      apiKey:'AIzaSyCih6AZmiTGOe8N0lJXfIL7y8FXOXzJd7w' ,//'AIzaSyASyYRBZmULmrmw_P9kgr7_266OhFNinPA',
+      libraries: ["places"]
       // To use the Google Maps JavaScript API, you must register your app project on the Google API Console and get a Google API key which you can add to your app
     })
   ],
   declarations: [NewCustomerComponent]
 })
 export class NewCustomerModule {}
+

@@ -138,7 +138,8 @@ export class BuyTagComponent {
     this.mdToast.pop(toast);
   }
 
-  goToInvoice() {
-    this.router.navigate(['/main/taginvoice']);
+  goToInvoice(item) {
+    console.log(item)
+    this.router.navigate(['/main/taginvoice'],{queryParams:{"tagInfo":JSON.stringify(item)}});
   }
 }

@@ -1,3 +1,4 @@
+
 <div class="animated fadeIn">
   <toaster-container
     [toasterconfig]="config"
@@ -74,7 +75,7 @@
                   </div>
                 </div>
               </form>
-              <div class="control-div">
+              <div class="control-div" >
                 <strong>Other Information</strong><br /><br />
                 <div class="row">
                   <div class="col-sm-6">
@@ -97,23 +98,33 @@
                   </div>
                 </div>
 
+                <div class="control-div">
+                    <div class="">Address</div>
+                    <div id="locationField">
+                      <input class="form-control" id="autocomplete"
+                              placeholder="Enter your address"
+                              
+                              type="text"
+                              value=""/>
+                    </div>
+                </div>
+                
+                  <div id="address">
                 <div class="row">
                   <div class="col-sm-6">
                     <div class="">Street</div>
-                    <input 
+                    <input id="street_number" disabled="true"
                       class="form-control"
-                      type="text"
-                      placeholder="Street"
-                      [(ngModel)]="street"
+                      type="numbar"
+                     
                     />
                   </div>
                   <div class="col-sm-6">
                     <div class="">City</div>
-                    <input
+                    <input  id="locality" disabled="true"
+                    type="text"
                       class="form-control"
-                      type="text"
-                      placeholder="City"
-                      [(ngModel)]="city"
+                    
                     />
                   </div>
                 </div>
@@ -121,25 +132,26 @@
                 <div class="row">
                   <div class="col-sm-6">
                     <div class="">State</div>
-                    <input
+                    <input id="administrative_area_level_1" disabled="true"
+                    
                       class="form-control"
-                      type="text"
-                      placeholder="State"
-                      [(ngModel)]="state"
+                      
+                     
                     />
                   </div>
                   <div class="col-sm-6">
                     <div class="">ZipCode</div>
-                    <input
+                    <input id="postal_code" disabled="true"
                       class="form-control"
-                      type="text"
+                      type="number"
                       placeholder="Zip Code"
-                      [(ngModel)]="zipCode"
+                     
                     />
                   </div>
                 </div>
               </div>
             </div>
+          </div>
             <div class="col-sm-6">
               <div class="control-div">
                 Location in google map
@@ -147,12 +159,12 @@
                   <div class="col-sm-12">
                     
                       <!-- <div id="googleMap" style="width:100%;height:400px;"></div> -->
-                      <!-- <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom">
-                          <agm-marker [latitude]="latitude" [longitude]="longitude" [markerDraggable]="true"
-                            (dragEnd)="markerDragEnd($event)"></agm-marker>
-                        </agm-map> -->
+                      <agm-map [latitude]="lat" [longitude]="lng" [zoom]="15">
+                          <agm-marker [latitude]="lat"
+                [longitude]="lng"></agm-marker>
+                        </agm-map>
 
-                      <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom">
+                      <!-- <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom">
                           <agm-marker *ngFor="let m of markers; let i = index"
                                       [latitude]="m.lat" [longitude]="m.lng"
                                       [label]="m.label" [title]="m.title" >
@@ -160,7 +172,7 @@
                               <a href="{{m.www}}" target="_blank"><strong>{{m.title}}</strong></a>
                             </agm-info-window>
                           </agm-marker>
-                        </agm-map>
+                        </agm-map> -->
                         
                   </div>
                 </div>

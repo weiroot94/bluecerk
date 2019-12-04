@@ -64,6 +64,7 @@ import { HttpModule } from '@angular/http';
 import {EmailScheduleComponent} from "./views/email-schedule/email-schedule.component";
 
 import { DragulaModule } from 'ng2-dragula';
+import { GoogleMapsAPIWrapper } from '@agm/core';
 //import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 // https://github.com/ocombe/ng2-translate/issues/218
 export function createTranslateLoader(http: Http) {
