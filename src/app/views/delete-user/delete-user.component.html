@@ -25,7 +25,7 @@
   </thead>
   <tbody>
       <tr class="line-hover" *ngFor="let item of mf.data; let idx=index;" >     
-          <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete card"></span></td>    
+          <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)=" activeDlg(item)" tooltip="Make Active"></span></td>    
           <td style="text-align: center;" >{{item.profile.displayName}}</td>   
          
         
@@ -44,3 +44,20 @@
 <toaster-container [toasterconfig]="config"></toaster-container>
 
 </div>
+
+<modal #cancelDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader" >
+        <div class="modal-header" style="border-bottom: none !important;" >
+            <h2  style="margin-top: 20px;">Active Employee</h2>
+        </div>
+    </modal-header>
+    <modal-body>
+        <div class="modalDiv">
+        <p class="agreeTxt">Do you want to make this user Active?</p>
+        </div>
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success" (click)="activeEmployee()">Yes</button>
+        <button class="btn btn-danger" (click)="dismissView()">No</button>
+    </modal-footer>
+</modal>

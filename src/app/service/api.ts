@@ -600,5 +600,15 @@ export class ApiProvider {
         };
         return this.http.post(this.Base_URL+"/getTechPermissions",null,options)
     }
+    activeEmployee(param){
+        let headers = new HttpHeaders({
+            'Content-Type':'application/json',
+            "Authorization":this.apitoken
+        })
+        let options = { 
+            headers:headers
+        };
+        return this.http.post(this.Base_URL+"/activateEmployee",param,options)
+    }
    
 }
