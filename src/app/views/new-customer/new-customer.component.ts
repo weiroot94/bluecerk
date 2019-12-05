@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation , ViewChild,ElementRef,NgZone} from "@angular/core";
+import { Component, ViewEncapsulation, ViewChild, ElementRef, NgZone } from "@angular/core";
 import { Http } from "@angular/http";
 import { ToasterService, Toast, ToasterConfig } from "angular2-toaster";
 import { ColorsService } from "../../shared/colors/colors.service";
@@ -9,6 +9,7 @@ import { ApiProvider } from "../../service/api";
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { CustomValidators } from "ng2-validation";
 import { MapsAPILoader, MouseEvent } from '@agm/core';
+import { consoleTestResultHandler } from 'tslint/lib/test';
 var autocomplete
 
 @Component({
@@ -24,16 +25,16 @@ export class NewCustomerComponent {
     positionClass: "toast-bottom-right"
   });
 
-  
+
 
   //gmap
   title: string = "AGM project";
-  latitude: number=0 ;
-  longitude: number=0 ;
-  zoom: number ;
+  latitude: number = 0;
+  longitude: number = 0;
+  zoom: number;
   private geoCoder;
-  address:any=[];
-  newAddress:any;
+  address: any = [];
+  newAddress: any;
   //form
   name: any;
   email: any;
@@ -54,9 +55,13 @@ export class NewCustomerComponent {
   customerId: any;
 
   customerFrom: FormGroup;
-  lat:any;
-  lng:any;
-
+  lat: any;
+  lng: any;
+  postal_code:any;
+  administrative_area_level_1:any;
+  locality:any;
+  street_number:any;
+  sublocality_level_1:any;
   constructor(
     public colors: ColorsService,
     public http: Http,
@@ -73,45 +78,48 @@ export class NewCustomerComponent {
     // this.role = this.userdata['permissions']['role'];
     this.customerFrom = fb.group({
       email: [
-        null, 
+        null,
         Validators.compose([Validators.required, CustomValidators.email])
       ],
       name: [null, Validators.required]
     });
     this.getSearchAddress();
     this.setCurrentLocation();
-   
-    // if (navigator.geolocation) {
-    //   navigator.geolocation.getCurrentPosition(function(position) {
-    //       this.lat = position.coords.latitude;
-    //       this.lng = position.coords.longitude;
-    //   });
-    // }  
-
   }
 
 
- 
+
 
   addCustomerToServer() {
+    this.postal_code = (<HTMLInputElement>document.getElementById('postal_code')).value;
+    console.log("postal_code",this.postal_code);
+
+    this.administrative_area_level_1 = (<HTMLInputElement>document.getElementById('administrative_area_level_1')).value;
+    console.log("administrative_area_level_1",this.administrative_area_level_1);
+
+    this.locality = (<HTMLInputElement>document.getElementById('locality')).value;
+    console.log("locality",this.locality);
+
+        this.sublocality_level_1 = (<HTMLInputElement>document.getElementById('sublocality_level_1')).value;
+    console.log("sublocality_level_1",this.sublocality_level_1);
+    
     this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData("token"));
     let params = {
       email: this.email,
       name: this.name,
       contactName: this.contactName,
       phone: this.phone,
-      city: this.city,
-      state: this.state,
-      street: this.street,
-      zipCode: this.zipCode
-    };
+      city: this.locality,//this.city,
+      state:this.administrative_area_level_1,  //this.state,
+      street:this.sublocality_level_1,//this.street,
+      zipCode:this.postal_code // this.zipCode
+    }
+    console.log("param",params)
     this.apiProvider.createCustomer(params).subscribe(response => {
       if (response["status"] == "1") {
         this.toast(response["message"], "success");
-        this.address={"state":this.state,"city":this.city}
-        console.log(this.address)
-       // this.getAddress(this.address);
-        //this.getCustomer("true", "false");
+        this.router.navigate(['/customer']);
+      //this.getCustomer("true", "false");
         this.email = "";
         this.name = "";
         this.contactName = "";
@@ -126,14 +134,9 @@ export class NewCustomerComponent {
       }
     });
   }
-  addAddress(){
-    this.address={"state":this.state,"city":this.city,"street":this.street}
-    console.log(this.address)
-    
-  }
   onConfirmCustomer() {
-    //this.addCustomerToServer();
-    this.addAddress()
+    this.addCustomerToServer();
+    
   }
   public toast(text, type) {
     var toast: Toast = {
@@ -143,88 +146,60 @@ export class NewCustomerComponent {
     };
     this.mdToast.pop(toast);
   }
-  onCancelCustomer(){
-    
+  onCancelCustomer() {
+
   }
   private setCurrentLocation() {
-  
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition((position) => {
-
-        //console.log("## ",position);
         this.lat = position.coords.latitude;
         this.lng = position.coords.longitude;
-      
-        //console.log(this.latitude+" "+this.longitude);
-        // this.latitude = //37.431489;
-        // this.longitude = //-122.163719;
-        // this.zoom = 15;
-        //console.log(this.latitude+" "+this.longitude);
-        
       });
-     
     }
   }
-  fillInAddress() {
-    // Get the place details from the autocomplete object.
-    
 
-    var componentForm = {
-      street_number: 'short_name',
-      locality: 'long_name',
-      administrative_area_level_1: 'short_name',
-      postal_code: 'short_name'
-    };
-    //console.log(autocomplete.getPlace().geometry.location)
-    //autocomplete.geocode
-    var place = autocomplete.getPlace();
-  //console.log("place",place.geometry.location)
-    for (var component in componentForm) {
-        
-       // console.log(component);
-        (<HTMLInputElement>document.getElementById(component)).value = "";
-        (<HTMLInputElement>document.getElementById(component)).disabled = false;
-        var x = document.getElementById(component);
-        //x.value = 
-        //console.log(component);
-    //console.log((<HTMLInputElement>document.getElementById(component)).value)
-    }
-  
-    for (var i = 0; i < place.address_components.length; i++) {
-      var addressType = place.address_components[i].types[0];
-      console.log(componentForm[addressType])
-      if (componentForm[addressType]) {
-        //console.log( place.address_components[i][componentForm[addressType]])
-        var val = place.address_components[i][componentForm[addressType]];
-        (<HTMLInputElement>document.getElementById(addressType)).value = val;
-      }
-    }
-  }
+  // fillInAddress() {
+  //   var componentForm = {
+  //     sublocality_level_1: 'short_name',
+  //     locality: 'long_name',
+  //     administrative_area_level_1: 'short_name',
+  //     postal_code: 'short_name'
+  //   };
+  //   var place = autocomplete.getPlace();
+  //   for (var component in componentForm) {
+  //     (<HTMLInputElement>document.getElementById(component)).value = "";
+  //     (<HTMLInputElement>document.getElementById(component)).disabled = false;
+  //     var x = document.getElementById(component);
+  //   }
+  //   for (var i = 0; i < place.address_components.length; i++) {
+  //     var addressType = place.address_components[i].types[0];
+  //     console.log(componentForm[addressType])
+  //     if (componentForm[addressType]) {
+  //       var val = place.address_components[i][componentForm[addressType]];
+  //       (<HTMLInputElement>document.getElementById(addressType)).value = val;
+  //     }
+  //   }
+  // }
 
   geolocate() {
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(function(position) {
-      var geolocation = {
-        lat: position.coords.latitude,
-        lng: position.coords.longitude
-      };
-      var circle = new google.maps.Circle(
-          {center: geolocation, radius: position.coords.accuracy});
-      autocomplete.setBounds(circle.getBounds());
-    });
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (position) {
+        var geolocation = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        };
+        var circle = new google.maps.Circle(
+          { center: geolocation, radius: position.coords.accuracy });
+        autocomplete.setBounds(circle.getBounds());
+      });
+    }
   }
-
-
-    console.log((<HTMLInputElement>document.getElementById("autocomplete")).value)
-
-
-}
   getSearchAddress() {
-    
+
     // this.mapsAPILoader.load().then(() => {
     //   this.setCurrentLocation();
     //   this.geoCoder = new google.maps.Geocoder;
- 
+
     //   let autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement, {
     //     // types: ["address"]
     //   });
@@ -232,12 +207,12 @@ export class NewCustomerComponent {
     //     this.ngZone.run(() => {
     //       //get the place result
     //       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
- 
+
     //       //verify result
     //       if (place.geometry === undefined || place.geometry === null) {
     //         return;
     //       }
- 
+
     //       //set latitude, longitude and zoom
     //       this.latitude = place.geometry.location.lat();
     //       this.longitude = place.geometry.location.lng();
@@ -245,141 +220,81 @@ export class NewCustomerComponent {
     //     });
     //   });
 
-     //  load Places Autocomplete
-       this.mapsAPILoader.load().then(() => {
-        //this.setCurrentLocation();
-        this.geoCoder = new google.maps.Geocoder();
-   
-        autocomplete = new google.maps.places.Autocomplete( <HTMLInputElement>document.getElementById('autocomplete'), {types: ['geocode']});
+    //  load Places Autocomplete
+    this.mapsAPILoader.load().then(() => {
+      this.geoCoder = new google.maps.Geocoder();
 
-        //console.log(autocomplete)
-    
-      // Avoid paying for data that you don't need by restricting the set of
-      // place fields that are returned to just the address components.
+      autocomplete = new google.maps.places.Autocomplete(<HTMLInputElement>document.getElementById('autocomplete'), { types: ['geocode'] });
       autocomplete.setFields(['address_component']);
-    
-      // When the user selects an address from the drop-down, populate the
-      // address fields in the form.
-      //autocomplete.addListener('place_changed', this.fillInAddress);
-
-
       autocomplete.addListener("place_changed", () => {
         this.ngZone.run(() => {
-          //get the place result
-          //let place: google.maps.places.PlaceResult = autocomplete.getPlace();
+          var componentForm = {
+            sublocality_level_1: 'short_name',
+            locality: 'long_name',
+            administrative_area_level_1: 'short_name',
+            postal_code: 'short_name'
+          };
+          var place = autocomplete.getPlace();
+          for (var component in componentForm) {
+            (<HTMLInputElement>document.getElementById(component)).value = "";
+            (<HTMLInputElement>document.getElementById(component)).disabled = false;
+            var x = document.getElementById(component);
+          }
 
-          // console.log(place);
+          for (var i = 0; i < place.address_components.length; i++) {
+            var addressType = place.address_components[i].types[0];
+            console.log(componentForm[addressType])
+            if (componentForm[addressType]) {
+              var val = place.address_components[i][componentForm[addressType]];
+              (<HTMLInputElement>document.getElementById(addressType)).value = val;
+            }
+          }
 
-          // console.log(place.geometry.location.lat());
+          let addr = (<HTMLInputElement>document.getElementById('autocomplete')).value;
 
-          // console.log(place.geometry.location.lng());
- 
-          // //verify result
-          // if (place.geometry === undefined || place.geometry === null) {
-          //   return;
-          // }
-
-              var componentForm = {
-                street_number: 'short_name',
-                locality: 'long_name',
-                administrative_area_level_1: 'short_name',
-                postal_code: 'short_name'
-              };
-              //console.log(autocomplete.getPlace().geometry.location)
-              //autocomplete.geocode
-              var place = autocomplete.getPlace();
-            //console.log("place",place.geometry.location)
-              for (var component in componentForm) {
-                  
-                // console.log(component);
-                  (<HTMLInputElement>document.getElementById(component)).value = "";
-                  (<HTMLInputElement>document.getElementById(component)).disabled = false;
-                  var x = document.getElementById(component);
-                  //x.value = 
-                  //console.log(component);
-              //console.log((<HTMLInputElement>document.getElementById(component)).value)
-              }
-            
-              for (var i = 0; i < place.address_components.length; i++) {
-                var addressType = place.address_components[i].types[0];
-                console.log(componentForm[addressType])
-                if (componentForm[addressType]) {
-                  //console.log( place.address_components[i][componentForm[addressType]])
-                  var val = place.address_components[i][componentForm[addressType]];
-                  (<HTMLInputElement>document.getElementById(addressType)).value = val;
-                }
-              }
-
-              let addr = (<HTMLInputElement>document.getElementById('autocomplete')).value;
-  
-              fetch(`https://maps.googleapis.com/maps/api/geocode/json?address=${addr}&key=AIzaSyCih6AZmiTGOe8N0lJXfIL7y8FXOXzJd7w`).then((res)=>{
-                return res.json()
-              }).then(data=>{
-                  console.log(data)
-                      // this.markers.push({
-                      //   lat: data.results[0].geometry.location.lat,//16.431489,
-                      //   lng: data.results[0].geometry.location.lng//74.163719
-                      // });
-                      this.lat = data.results[0].geometry.location.lat;
-                      this.lng = data.results[0].geometry.location.lng;
-
-                      
-              })
-
+          fetch(`https://maps.googleapis.com/maps/api/geocode/json?address=${addr}&key=AIzaSyCih6AZmiTGOe8N0lJXfIL7y8FXOXzJd7w`).then((res) => {
+            return res.json()
+          }).then(data => {
+            console.log(data)
+            // this.markers.push({
+            //   lat: data.results[0].geometry.location.lat,//16.431489,
+            //   lng: data.results[0].geometry.location.lng//74.163719
+            // });
+            this.lat = data.results[0].geometry.location.lat;
+            this.lng = data.results[0].geometry.location.lng;
+          })
         });
       });
-
-
     })
   }
-    
-    // this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
-    //   console.log(this.address)
-    //   var geocoder = new google.maps.Geocoder();
-    // geocoder.geocode({ 'address': "kolhapur,maharashtra" }, (results, status) => {
-    //   console.log(results);
-    //   console.log(status);
-    //   if (status === 'OK') {
-    //     if (results[0]) {
-    //       this.zoom = 12;
-    //       this.newAddress = results[0].formatted_address;
-    //       console.log("new address",this.newAddress)
-    //     } else {
-    //       window.alert('No results found');
-    //     }
-    //   } else {
-    //     window.alert('Geocoder failed due to: ' + status);
-    //   }
- 
-    // });
 
-    // getAddress(latitude, longitude) {
-    //   this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
-    //     console.log(results);
-    //     console.log(status);
-    //     if (status === 'OK') {
-    //       if (results[0]) {
-    //         this.zoom = 12;
-    //         this.address = results[0].formatted_address;
-    //       } else {
-    //         window.alert('No results found');
-    //       }
-    //     } else {
-    //       window.alert('Geocoder failed due to: ' + status);
-    //     }
-   
-    //   });
-    // }
+  // this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
+  //   console.log(this.address)
+  //   var geocoder = new google.maps.Geocoder();
+  // geocoder.geocode({ 'address': "kolhapur,maharashtra" }, (results, status) => {
+  //   console.log(results);
+  //   console.log(status);
+  //   if (status === 'OK') {
+  //     if (results[0]) {
+  //       this.zoom = 12;
+  //       this.newAddress = results[0].formatted_address;
+  //       console.log("new address",this.newAddress)
+  //     } else {
+  //       window.alert('No results found');
+  //     }
+  //   } else {
+  //     window.alert('Geocoder failed due to: ' + status);
+  //   }
 
-  
-  
+  // });
+
   markerDragEnd($event: MouseEvent) {
     console.log($event);
     this.latitude = $event.coords.lat;
     this.longitude = $event.coords.lng;
     // this.getAddress(this.latitude, this.longitude);
   }
- 
+
   //gmap
   public markers: Marker[] = [
     {

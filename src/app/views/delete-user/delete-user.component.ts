@@ -1,18 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit ,ViewChild} from '@angular/core';
 import { ColorsService } from '../../shared/colors/colors.service';
 import { UserService } from '../../shared/users/user.service';
 import { ApiProvider } from '../../service/api';
 import { Http } from '@angular/http';
 import { ToasterService, Toast, ToasterConfig } from 'angular2-toaster';
 import { Router } from '@angular/router';
+import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 @Component({
   selector: 'app-delete-user',
   templateUrl: './delete-user.component.html',
   styleUrls: ['./delete-user.component.scss']
 })
 export class DeleteUserComponent implements OnInit {
+  @ViewChild('cancelDlg') cancelDlg: ModalComponent;
   Employeedata:any;
   employeeId:any;
+  employee_ID:any;
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
@@ -54,6 +57,26 @@ export class DeleteUserComponent implements OnInit {
         this.toast(response['message'], "failed");
     }
     })
+  }
+  activeDlg(item){
+    this.cancelDlg.open();
+    this.employee_ID =item._id
+  }
+  activeEmployee(){
+    this.apiProvider.apitoken= JSON.parse(this.userInfo.getUserData('token'));
+    let param = {
+      employeeId:this.employee_ID
+    }
+    this.apiProvider.activeEmployee(param).subscribe(response =>{
+      console.log("active employee",response);
+      if(response["status"]=='1'){
+        this.toast(response['message'], "success");
+        this.cancelDlg.close();
+      }
+    })
+  }
+  dismissView(){
+    this.cancelDlg.close();
   }
   public toast(text, type) {
     var toast: Toast = {

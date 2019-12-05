@@ -1,4 +1,4 @@
-<app-header class="custom_header"  [sidebarToggler]=false [asideMenuToggler]=false
+<!-- <app-header class="custom_header"  [sidebarToggler]=false [asideMenuToggler]=false
     [navbarBrandRouterLink]= "{class:'aTag'} ['/dashboard']"
     [fixed]="true"
     [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo', class:'img'}"
@@ -8,11 +8,6 @@
         <input class="search" type="text" placeholder="Search.." name="search">
         <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
     </div>
-
-    <!-- <button appsidebartoggler="" type="button" ng-reflect-breakpoint="" class="navbar-toggler d-lg-none custom-btn">
-        <span class="navbar-toggler-icon"></span>
-      </button> -->
-
     <a  style="font-size: 19px;margin-right: 12px;" class="nav-link resp-left-menu" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
 
     <div dropdown class="resp-left-menu"  >       
@@ -33,9 +28,6 @@
         <button class="mobile-menu" (click)="toggleSidebar()">
           <a href="#sidebar" data-toggle="collapse"><i class="fa fa-navicon fa-lg"></i></a>
       </button> 
-    <!-- <button class="mobile-menu" (click)="toggleSidebar()">
-        <i class="fa fa-bars" aria-hidden="true"></i>
-    </button> -->
 
    
 
@@ -162,15 +154,245 @@
          <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a>
   </div>
 
-  <!-- <app-aside class="custom-mob-menu" [fixed]="true" [display]="false">
-    <ul>
-      <li>Menu1 </li>
-    </ul>
-  </app-aside> -->
-
 </div>
 <app-footer class="footer" style="position: fixed !important;">
   <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
   <span class="ml-auto" style="text-align: center">Phone:512-846-6035 </span>
   <span class="ml-auto" style="margin-right: 130px"><a href="https://info@dasolgroup.com">info@dasolgroup.com</a></span>
+</app-footer> -->
+
+<app-header
+  class="custom_header"
+  [sidebarToggler]="false"
+  [asideMenuToggler]="false"
+  [navbarBrandRouterLink]="{ class: 'aTag' }['/dashboard']"
+  [fixed]="true"
+  [navbarBrandFull]="{
+    src: 'assets/img/logo.jpg',
+    width: '100%',
+    height: '97%',
+    alt: 'BlueClerk Logo',
+    class: 'img'
+  }"
+  [navbarBrandMinimized]="{
+    src: 'assets/img/brand/sygnet.svg',
+    width: 30,
+    height: 30,
+    alt: 'BlueClerk Logo',
+    class: 'custom_image'
+  }"
+  [sidebarToggler]="'lg'"
+  [mobileAsideMenuToggler]="true"
+>
+  <div class="search-container resp-left-menu">
+    <input class="search" type="text" placeholder="Search.." name="search" />
+    <button class="searchButton" type="submit">
+      <i class="fa fa-search"></i>
+    </button>
+  </div>
+
+  <!-- <button appsidebartoggler="" type="button" ng-reflect-breakpoint="" class="navbar-toggler d-lg-none custom-btn">
+        <span class="navbar-toggler-icon"></span>
+      </button> -->
+
+  <a
+    style="font-size: 19px;margin-right: 12px;"
+    class="nav-link resp-left-menu"
+    href="https://dasolgroup.zendesk.com"
+    target="_blank"
+    >Help</a
+  >
+
+  <div dropdown class="resp-left-menu">
+    <a dropdownToggle role="button" class=" dropdown-toggle">
+      <i
+        class="cui-bell"
+        aria-hidden="true"
+        style="font-size: 22px;margin-right: 20px;"
+      >
+      </i>
+      <i class="icon-settings" style="font-size: 22px;margin-right: 20px;"></i>
+    </a>
+    <ul
+      *dropdownMenu
+      class="dropdown-menu dropdown-menu-right"
+      style="min-width: 141px;margin: 0px 59px 0"
+    >
+      <li role="menuitem" class="custommenu">
+        <a class="nav-link" href="javascript:void(0);" (click)="logOut()"
+          ><i class="fa fa-lock"></i> Logout</a
+        >
+      </li>
+    </ul>
+  </div>
+  <div class="resp-left-menu">
+    <img
+      #defaultImg
+      src="{{ imageUrl }}"
+      style="width: 33px; height:33px;margin-right: 20px;border-radius: 50%;"
+      (click)="goToProfile()"
+    />
+  </div>
+
+  <!-- <button class="mobile-menu" (click)="toggleSidebar()">
+    <a href="#sidebar" data-toggle="collapse"
+      ><i class="fa fa-navicon fa-lg"></i
+    ></a>
+  </button> -->
+  <!-- <button class="mobile-menu" (click)="toggleSidebar()">
+        <i class="fa fa-bars" aria-hidden="true"></i>
+    </button> -->
+
+  <div class="mob-search">
+    <input class="search" type="text" placeholder="Search.." name="search" />
+    <button class="searchButton" type="submit">
+      <i class="fa fa-search"></i>
+    </button>
+  </div>
+</app-header>
+
+<div class="app-body">
+  <app-sidebar class="resp_sidebar" [fixed]="true" [display]="'lg'">
+    <app-sidebar-nav
+      class="resp_menu"
+      [navItems]="navItems"
+      [perfectScrollbar]
+      [disabled]="sidebarMinimized"
+      style="font-size: 16px;"
+    >
+    </app-sidebar-nav>
+
+    <app-sidebar-minimizer></app-sidebar-minimizer>
+  </app-sidebar>
+
+  <main class="main">
+    <cui-breadcrumb style="font-size: 17px;">
+      <button
+        mat-button
+        style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;"
+        (click)="goBack()"
+      >
+        Back
+      </button>
+    </cui-breadcrumb>
+
+    <div class="container-fluid">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+  <app-aside class="view-more right-panel" [fixed]="true" [display]="false">
+    <a
+      class="list-group list-group-item collapsed nav-link"
+      (click)="toggleSidebar()"
+    >
+      <img
+        #defaultImg
+        src="{{ imageUrl }}"
+        style="width: 33px; height:33px;margin: 10px;border-radius: 50%;"
+        (click)="goToProfile()"
+      />
+    </a>
+    <a
+      class="list-group-item collapsed nav-link "
+      aria-expanded="false"
+      style="font-size: 17px;"
+      href="https://dasolgroup.zendesk.com"
+      target="_blank"
+      (click)="toggleSidebar()"
+    >
+      <i class="fa fa-question-circle" style="margin: 10px;"></i>Help</a
+    >
+
+    <a
+      class="list-group-item collapse nav-link"
+      aria-expanded="false"
+      style="font-size: 17px;"
+      (click)="toggleSidebar()"
+    >
+      <i class="cui-bell" aria-hidden="true" style="margin: 10px;"
+        >Notification
+      </i>
+    </a>
+
+    <a
+      class="list-group-item collapsed nav-link"
+      data-toggle="collapse"
+      aria-expanded="false"
+      style="font-size: 17px;"
+      (click)="toggleSidebar()"
+    >
+      <i class="icon-settings" style="margin: 10px;"></i>Settings
+    </a>
+    <a
+      class=" list-group-item collapsed nav-link"
+      href="javascript:void(0);"
+      style="font-size: 17px;"
+      (click)="logOut()"
+    >
+      <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a
+    >
+  </app-aside>
+
+  <!-- <div class="collapse resp_left_sidebar" id="sidebar">
+    <a class="list-group list-group-item collapsed nav-link">
+      <img
+        #defaultImg
+        src="{{ imageUrl }}"
+        style="width: 33px; height:33px;margin: 10px;border-radius: 50%;"
+        (click)="goToProfile()"
+      />
+    </a>
+    <a
+      class="list-group-item collapsed nav-link "
+      aria-expanded="false"
+      style="font-size: 17px;"
+      href="https://dasolgroup.zendesk.com"
+      target="_blank"
+    >
+      <i class="fa fa-question-circle" style="margin: 10px;"></i>Help</a
+    >
+
+    <a
+      class="list-group-item collapse nav-link"
+      aria-expanded="false"
+      style="font-size: 17px;"
+    >
+      <i class="cui-bell" aria-hidden="true" style="margin: 10px;"
+        >Notification
+      </i>
+    </a>
+
+    <a
+      class="list-group-item collapsed nav-link"
+      data-toggle="collapse"
+      aria-expanded="false"
+      style="font-size: 17px;"
+    >
+      <i class="icon-settings" style="margin: 10px;"></i>Settings
+    </a>
+    <a
+      class=" list-group-item collapsed nav-link"
+      href="javascript:void(0);"
+      style="font-size: 17px;"
+      (click)="logOut()"
+    >
+      <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a
+    >
+  </div> -->
+
+  <!-- <app-aside class="custom-mob-menu" [fixed]="true" [display]="false">
+    <ul>
+      <li>Menu1 </li>
+    </ul>
+  </app-aside> -->
+</div>
+<app-footer class="footer" style="position: fixed !important;">
+  <span
+    ><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019
+    <a href="https://www.dasolgroup.com">DasolGroup</a>.</span
+  >
+  <span class="ml-auto" style="text-align: center">Phone:512-846-6035 </span>
+  <span class="ml-auto" style="margin-right: 130px"
+    ><a href="https://info@dasolgroup.com">info@dasolgroup.com</a></span
+  >
 </app-footer>

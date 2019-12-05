@@ -402,11 +402,11 @@ export const MenuSubscriber: NavData[] = [
         url: "/newuser",
         icon: "icon-user"
       },
-      {
-        name: "New Employee",
-        url: "/newemployee",
-        icon: "icon-user"
-      }
+      // {
+      //   name: "New Employee",
+      //   url: "/newemployee",
+      //   icon: "icon-user"
+      // }
     ]
   }
  

@@ -8,7 +8,7 @@
     <div class="card-body ">
         <div class="row mb-4">
             <div class="col-sm-4">
-                <h6 class="mb-3">From:</h6>
+                <h6 class="mb-3">Billed To:</h6>
                 <div><strong>--</strong></div>
                 <div>--</div>
                 <div>------------</div>
@@ -17,7 +17,7 @@
             </div><!--/.col-->
 
             <div class="col-sm-4">
-                <h6 class="mb-3">To:</h6>
+                <h6 class="mb-3">Shipping Information:</h6>
                 <div><strong>-------</strong></div>
                 <div>--------</div>
                 <div>----------</div>
@@ -28,7 +28,6 @@
             <div class="col-sm-4">
                 <h6 class="mb-3">Details:</h6>
                 <div>Date <strong>--</strong></div>
-                <div>UserName  <strong>--</strong></div>
             </div><!--/.col-->
 
         </div><!--/.row-->
@@ -37,29 +36,32 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th>Type Of Tags</th>
-                        <th>Quantity </th>
-                        <th>Cost</th>
-                        <th>Sales </th>
-                        <th>Tax</th>
-                        <th>Total</th>
-                    </tr>
+                        <th>Username</th>
+                        <th>Date</th>
+                        <th>Type of Tag</th>
+                        <th>Quantity</th>
+                        <th class="center">Cost</th>
+                        <th class="right">Sales Tax</th>
+                        <th class="right">Total</th>
+                      </tr>
+            
                 </thead>
                 <tbody>
                     <tr>
-                        <td >---</td>
-                        <td>{{tagInfo.info.noOfTags}}</td>
-                        <td>---</td>
-                        <td>---</td>
-                        <td>{{tagInfo.info.tax}}</td>
-                        <td>{{tagInfo.info.total}}</td>
+                        <td class="center">----</td>
+                        <td class="left">--</td>
+                        <td class="left">---</td>
+                        <td class="center">{{tagInfo.info.noOfTags}}</td>
+                        <td class="right">---</td>
+                        <td class="right">{{tagInfo.info.tax}}</td>
+                        <td class="right">{{tagInfo.info.total}}</td>
                     </tr>
                 </tbody>
             </table>
         </div>
-    </div>
-    <div class="textDiv">
-        <p>Thank You For Your Business</p>
+        <div class="c-alert">
+            Thank You For Your Business
+        </div>
     </div>
 </div>
     

@@ -1,3 +1,27 @@
+// // If you want to override variables do it here
+// @import "variables";
+
+// // Import styles with default layout.
+// // If you are going to use dark layout please comment next line
+// @import "~@coreui/coreui-pro/scss/coreui";
+
+// // Import styles with dark layout
+// // If you want to use dark layout uncomment next line
+// //@import "~@coreui/coreui-pro/scss/themes/dark/coreui-dark";
+
+// // If you want to add something do it here
+// @import "custom";
+
+// // Spinkit
+// $spinkit-spinner-color: $body-color;
+// @import '~spinkit/scss/spinkit.scss';
+// @import '~@angular/material/prebuilt-themes/indigo-pink.css';
+// @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+// @import 'node_modules/angular2-toaster/toaster';
+// @import 'sweetalert2/src/sweetalert2.scss';
+// @import "../app/shared/styles/bootstrap.scss";
+// @import '../scss/vendors/toastr/toastr.scss';
+
 // If you want to override variables do it here
 @import "variables";
 
@@ -14,10 +38,20 @@
 
 // Spinkit
 $spinkit-spinner-color: $body-color;
-@import '~spinkit/scss/spinkit.scss';
-@import '~@angular/material/prebuilt-themes/indigo-pink.css';
-@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
-@import 'node_modules/angular2-toaster/toaster';
-@import 'sweetalert2/src/sweetalert2.scss';
+@import "~spinkit/scss/spinkit.scss";
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "~@angular/material/prebuilt-themes/deeppurple-amber.css";
+@import "node_modules/angular2-toaster/toaster";
+@import "sweetalert2/src/sweetalert2.scss";
 @import "../app/shared/styles/bootstrap.scss";
-@import '../scss/vendors/toastr/toastr.scss';
+@import "../scss/vendors/toastr/toastr.scss";
+
+.app-header > button:last-child {
+  position: fixed;
+  right: 10px;
+  top: 12px;
+}
+.right-panel {
+  z-index: 1020 !important;
+  top: 45px;
+}
