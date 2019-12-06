@@ -53,11 +53,11 @@
         <modal-body>
             <div class="panel-body ">
                 <div class="control-caption">Number Of Office Admins</div>
-                <input class="form-control" style="width: 100%;font-size: 17px;margin-bottom: 10px;" type="text" [(ngModel)]="noadmins">
+                <input class="form-control" style="width: 100%;font-size: 17px;margin-bottom: 10px;" type="number" [(ngModel)]="noadmins" min="0">
                 <div class="control-caption">Number Of Managers</div>
-                <input class="form-control" style="width: 100%;font-size: 17px;margin-bottom: 10px;" type="text" [(ngModel)]="nomanagers">
+                <input class="form-control" style="width: 100%;font-size: 17px;margin-bottom: 10px;" type="number" [(ngModel)]="nomanagers" min="0">
                 <div class="control-caption">Number Of Technicians</div>
-                <input class="form-control" style="width: 100%;font-size: 17px;margin-bottom: 10px;" type="text" [(ngModel)]="notechnicians">
+                <input class="form-control form-control-lg" style="width: 100%;font-size: 17px;margin-bottom: 10px;" type="number" [(ngModel)]="notechnicians" min="0">
                 <!-- <button class="btn btn-success" style="margin-top: 10px; float: right;"  (click)="getSubscriptions()">Get Subscriptions</button> -->
             </div>
         </modal-body>

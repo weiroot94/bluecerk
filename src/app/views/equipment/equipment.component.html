@@ -1,4 +1,85 @@
+<div class="w3-sidebar w3-bar-block w3-collapse w3-card w3-animate-right custom-sidebar" style="width:200px;right:0;" id="mySidebar">
+        <button class="w3-bar-item w3-button w3-large w3-hide-large custom_close" (click)="w3_close()"> &times;</button>
+        <!-- <a href="#" class="w3-bar-item w3-button">Link 1</a>
+        <a href="#" class="w3-bar-item w3-button">Link 2</a>
+        <a href="#" class="w3-bar-item w3-button">Link 3</a> -->
+    <tabset>
+        <tab>
+            <ng-template tabHeading><i class="fa fa-history" title="History"></i></ng-template>
+            <div class="list-group list-group-accent">
+            <div class="list-group-item list-group-item-accent-warning list-group-item-divider">
+                <div>Meeting with
+                <strong>Lucas</strong>
+                </div>
+                <small class="text-muted mr-3">
+                <i class="icon-calendar"></i>  1 - 3pm</small>
+                <small class="text-muted">
+                <i class="icon-location-pin"></i>  Palo Alto, CA</small>
+            </div>
+            <div class="list-group-item list-group-item-accent-info">
+                <div>Skype with
+                <strong>Megan</strong>
+                </div>
+                <small class="text-muted mr-3">
+                <i class="icon-calendar"></i>  4 - 5pm</small>
+                <small class="text-muted">
+                <i class="icon-social-skype"></i>  On-line</small>
+            </div>
+            <div class="list-group-item list-group-item-accent-danger list-group-item-divider">
+                <div>New UI Project -
+                <strong>deadline</strong>
+                </div>
+                <small class="text-muted mr-3">
+                <i class="icon-calendar"></i>  10 - 11pm</small>
+                <small class="text-muted">
+                <i class="icon-home"></i>  creativeLabs HQ</small>
+            </div>
+            <div class="list-group-item list-group-item-accent-primary list-group-item-divider">
+                <div>
+                <strong>Team meeting</strong>
+                </div>
+                <small class="text-muted mr-3">
+                <i class="icon-calendar"></i>  4 - 6pm</small>
+                <small class="text-muted">
+                <i class="icon-home"></i>  creativeLabs HQ</small>
+            </div>
+            </div>
+        </tab>
 
+
+        <tab>
+            <ng-template tabHeading><i class="fa fa-tags" title="Count of Tags"></i></ng-template>
+            <div class="list-group list-group-accent">
+                <div class="list-group-item list-group-item-accent-warning list-group-item-divider">
+                
+                <div>Tag 1
+                    <strong>Lucas</strong>
+                </div>
+                <small class="text-muted">
+                    <i class="icon-location-pin"></i>  Palo Alto, CA</small>
+                </div>
+                <div class="list-group-item list-group-item-accent-info">
+                <div>Tag ABC
+                    <strong>Megan</strong>
+                </div>
+                <small class="text-muted mr-3">
+                    <i class="icon-calendar"></i>  4 - 5pm</small>
+                <small class="text-muted">
+                    <i class="icon-social-skype"></i>  On-line</small>
+                </div>
+                <div class="list-group-item list-group-item-accent-danger list-group-item-divider">
+                <div>New UI Project -
+                    <strong>deadline</strong>
+                </div>
+                <small class="text-muted mr-3">
+                    <i class="icon-calendar"></i>  10 - 11pm</small>
+                <small class="text-muted">
+                    <i class="icon-home"></i>  creativeLabs HQ</small>
+                </div>
+            </div>
+        </tab>
+    </tabset>
+</div>
 
 <div class="content-heading">
     <div class="customerName row"> 

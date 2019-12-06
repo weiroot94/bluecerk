@@ -17,20 +17,21 @@
   <table class="table table-striped" [mfData]="cardData" #mf="mfDataTable" [mfRowsOnPage]="10">
       <thead>
           <tr>
-              <th style="width: 10%;text-align: center;">
+              <th style="width: 5%;text-align: center;">
                 <mfDefaultSorter by="View"> </mfDefaultSorter>
               </th>
-              <th style="width: 10%;text-align: center;">
+              <th style="width: 5%;text-align: center;">
                 <mfDefaultSorter by="View"> </mfDefaultSorter>
               </th>
-              <!-- <th style="width: 10%;text-align: center;" >
-                  <mfDefaultSorter by="No">No.</mfDefaultSorter>
-              </th> -->
-              <th style="width: 25% ;text-align: center;">
+              
+              <th style="width: 20% ;text-align: center;">
                   <mfDefaultSorter by="cardname ">CardHolder Name</mfDefaultSorter>
               </th>
-              <th style="width: 25% ;text-align: center;">
+              <th style="width: 20% ;text-align: center;">
                   <mfDefaultSorter by="cardnumber">Card Number</mfDefaultSorter> 
+              </th>
+              <th style="width: 20%;text-align: center;" >
+                  <mfDefaultSorter by="No">Expiration Date</mfDefaultSorter>
               </th>
           </tr>
       </thead>
@@ -39,8 +40,9 @@
             <td style="text-align: center;"><span class="cui-file" style="color: brown; font-size: 20px;" aria-hidden="true" tooltip="View card" (click)="viewcard(item)"  *ngIf="isRole==3 || isRole==0" ></span> </td>
             <td style="text-align: center;"><span style="color: brown; font-size: 20px;"  class="del-icon fa fa-trash" (click)="onDelete(item)" tooltip="Delete card"  *ngIf="isRole==3 || isRole==0" ></span></td>
             <!-- <td style="text-align: center;">{{idx + 1}}</td> -->
-            <td style="text-align: center;">{{item.cardname}}</td>
+            <td style="text-align: center;">{{item.name}}</td>
             <td style="text-align: center;">{{item.ending}}</td>
+            <td style="text-align: center;">{{item.expiryMonth}}/{{item.expiryYear}}</td>
           </tr>
       </tbody>
       <tfoot>
@@ -73,7 +75,7 @@
                   <div class="input-group-prepend">
                       <span class="input-group-text"><i class="fa fa-credit-card"></i></span>
                   </div>
-                  <input type="text" id="nameOnCard" name="nameOnCard" [(ngModel)]="nameOnCard" class="form-control field is-empty" placeholder="Name On Card">
+                  <input type="text" id="name" name="nameOnCard" [(ngModel)]="name" class="form-control field is-empty" placeholder="Name On Card">
                 </div>
               </div>
             </div>
@@ -154,9 +156,7 @@
         <div class="row viewcard_row" >
           <div class="col-sm-12"  >
             <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Select card :</div>
-            <select class="form-control" id="industry" [(ngModel)]="ViewCard">
-                <option *ngFor="let card of items" [value]="card.name" selected>{{ViewCard}}</option>
-            </select>
+            <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "ViewCard">
           </div>
         </div>
 
@@ -198,7 +198,7 @@
         <div class="row viewcard_row" >
           <div class="col-sm-12" >
             <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Expiration date</div>
-            <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text" [(ngModel)]="Viewbsvalue">
+            <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text" [(ngModel)]="Viewexpirydate">
           </div> 
         </div>
 
@@ -212,7 +212,7 @@
         <div class="row viewcard_row" >
           <div class="col-sm-12">
               <div class="control-caption" style="float: left;font-weight: 600;font-size: 17px">Card number</div>
-              <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "lastDigit">
+              <input class="form-control" style="width: 100%;font-size: 17px;background-color: white !important" type="text"  [(ngModel)]= "Viewcardnumber">
           </div>   
         </div>
     </div>
