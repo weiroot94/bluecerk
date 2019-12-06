@@ -36,11 +36,13 @@ userdata:any;
   cityForPayment = "";
   stateForPayment = "";
   zipForPayment = "";
-  nameOnCard = "";
+  name = "";
   stripeObj: any;
   token: any;
   ending: any;
   card_id:any;
+  Viewexpirydate:any;
+  expiryDate:any;
   items = [
     { 'id': 1, 'name': 'Visa' },
     { 'id': 2, 'name': 'Mastercard' },
@@ -187,7 +189,7 @@ userdata:any;
   }
 
   onPay() {
-    if (this.addressForPayment == "" || this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
+    if (this.addressForPayment == "" || this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.name == "") {
       this.toast('Failed', 'Please input your information');
       return false;
     }
@@ -200,6 +202,7 @@ userdata:any;
       }
       console.log("stripe result", result)
       // if(result=="token"){
+      
       this.token = result.token.id;
       this.ending = result.token.card.last4;
       console.log("token idddd", this.token)
@@ -242,18 +245,19 @@ userdata:any;
     })
   }
   viewcard(item) {
+    this.expiryDate=item.expiryMonth + '/' + item.expiryYear;   
     this.viewCard.open();
-    this.Viewname = item.cardname;
-    this.Viewcardnumber = item.cardnumber;
-    this.Viewbsvalue = item.bsvalue;
+    this.Viewname = item.name;
+    this.Viewcardnumber = item.ending;
+    this.Viewexpirydate = this.expiryDate;
     this.Viewaddress = item.address;
     this.Viewcvv = item.cvv;
     this.ViewCity = item.city;
     this.ViewState = item.state;
     this.ViewZipcode = item.zipcode;
-    this.ViewCard = item.card;
-    var number = this.Viewcardnumber.toString();
-    this.lastDigit = number.slice(0, 12).replace(/\d/g, 'x') + number.slice(-4);
+    this.ViewCard = item.cardType;
+    // var number = this.Viewcardnumber.toString();
+    // this.lastDigit = number.slice(0, 12).replace(/\d/g, 'x') + number.slice(-4);
   }
   onConfirmviewCard() {
     this.viewCard.close();

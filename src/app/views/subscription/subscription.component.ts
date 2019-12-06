@@ -18,9 +18,9 @@ export class SubscriptionComponent implements OnInit {
     positionClass: 'toast-bottom-right'
 });
 
-  noadmins:any = "";
-  nomanagers:any = "";
-  notechnicians:any = "";
+  noadmins:any = 0;
+  nomanagers:any = 0;
+  notechnicians:any = 0;
   groupList = "";
   isRole:any;
   userdata:any;
@@ -42,7 +42,7 @@ export class SubscriptionComponent implements OnInit {
         // param.append('', );
         let param = { "noOfOfficeAdmins": this.noadmins, "noOfManagers": this.nomanagers, "noOfTechnicians": this.notechnicians}
         this.apiProvider.buySubscription(param).subscribe(data => {
-console.log("response",data)
+        console.log("response",data)
               if(data["status"] == 0){
                 this.toast(data["message"], "failed");
               }else{
