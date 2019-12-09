@@ -191,6 +191,10 @@ export const routes: Routes = [
         path: 'companyEquipmentList',
         loadChildren: './views/company-equipment/company-equipment.module#CompanyEquipmentModule'
       },
+      {
+        path: 'chat',
+        loadChildren: './views/chat/chat.module#ChatModule'
+      },
       // {
       //   path: 'people',
       //   loadChildren: './views/people/people.module#PeopleModule'

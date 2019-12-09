@@ -277,6 +277,11 @@ export const navTech: NavData[] = [
       url: "/newuser",
       icon: "icon-user"
   },
+  {
+    name: "Chat",
+    url: "/chat",
+    icon: "icon-user"
+},
  
 
 ];
@@ -402,6 +407,11 @@ export const MenuSubscriber: NavData[] = [
         url: "/newuser",
         icon: "icon-user"
       },
+      {
+        name: "Chat",
+        url: "/chat",
+        icon: "icon-user"
+    },
       // {
       //   name: "New Employee",
       //   url: "/newemployee",

@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 import { Location } from '@angular/common';
 import { ApiProvider } from '../../service/api';
+import { publishable_key, secret_key } from '../../../Stripe_config'
 @Component({
   selector: 'app-buytag',
   templateUrl: './buytag.component.html',
@@ -52,6 +53,7 @@ export class BuyTagComponent {
     this.getTags();
     this.getCompanyCards();
   }
+  
 
   ngOnInit() {
     this.buyTagCnt = 0;
@@ -90,7 +92,8 @@ export class BuyTagComponent {
     var id = this.cardData.find(x => x.ending == name);
     this.card_id = id._id;
     console.log("card iIDdddddd", id._id);
-  }
+   
+    }
   setSales() {
     this.sales = (this.buyTagCnt * 5).toFixed(2);
     console.log("slas",this.sales)
@@ -102,7 +105,18 @@ export class BuyTagComponent {
   }
 
   addTags() {
+    var stripe = window['Stripe'](publishable_key);
+    this.stripeObj = stripe;
+    var promise = this.stripeObj.createToken(this.card_id);
+    promise.then((result) => {
+        if (result.error) {
+            this.mdToast.pop('Failed', result.error.message);
+            return false;
+        }
+        console.log("stripe result", result)
+          });
     this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
+
     let param = {
       noOfTags: this.buyTagCnt,
       total: this.total,
@@ -124,7 +138,8 @@ export class BuyTagComponent {
       }
       this.buyDlg.close();
     })
-  }
+
+}
   onCancelBuy() {
     this.buyDlg.close();
   }
