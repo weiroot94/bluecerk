@@ -66,64 +66,114 @@ export const routes: Routes = [
         path: 'tech_manager',
         loadChildren: './views/tech-manager/tech-manager.module#TechManagerModule'
       },
+
+
+      {
+        path: 'people',
+        loadChildren: './views/people/people.module#PeopleModule'
+      },
       {
         path: 'group',
-        loadChildren: './views/group/group.module#GroupModule'
+        loadChildren: './views/people/group/group.module#GroupModule'
       },
-      // {
-      //   path: 'manager-group',
-      //   loadChildren: './views/manager-group/manager-group.module#ManagerGroupModule'
-      // },
       {
         path: 'tech',
-        loadChildren: './views/tech/tech.module#TechModule'
+        loadChildren: './views/people/tech/tech.module#TechModule'
       },
       {
         path: 'manager',
-        loadChildren: './views/manager/manager.module#ManagerModule'
+        loadChildren: './views/people/manager/manager.module#ManagerModule'
       },
       {
         path: 'officeadmin',
-        loadChildren: './views/office-admin/office-admin.module#OfficeAdminModule'
+        loadChildren: './views/people/office-admin/office-admin.module#OfficeAdminModule'
       },
+
+
+      {
+        path: 'equipments',
+        loadChildren: './views/equipments/equipments.module#EquipmentsModule'
+      },    
+      {
+        path: 'equipment',
+        loadChildren: './views/equipments/equipment/equipment.module#EquipmentModule'
+      },
+      {
+        path: 'brand',
+        loadChildren: './views/equipments/brand/brand.module#BrandModule' 
+      },
+
+
+
+      {
+        path: 'customers',
+        loadChildren: './views/customers/customers.module#CustomersModule'
+      },
+      {
+        path: 'customerlist',
+        loadChildren: './views/customers/customer-list/customer-list.module#CustomerListModule'
+      },
+      {
+        path: 'schedule',
+        loadChildren: './views/customers/visit-list/visit-list.module#VisitListModule'
+      },
+      {
+        path: 'customer',
+        loadChildren: './views/customers/customer/customer.module#CustomerModule'
+      },
+      {
+        path: "newcustomer",
+        loadChildren:
+          "./views/customers/new-customer/new-customer.module#NewCustomerModule"
+      },
+
+
+
+      {
+        path: 'tags',
+        loadChildren: './views/tags/tags.module#TagsModule'
+      },
+      {
+        path: 'buytag',
+        loadChildren: './views/tags/buytag/buytag.module#BuytagModule'
+      },
+      {
+        path: 'purchasedtag',
+        loadChildren: './views/tags/purchased-tag/purchased-tag.module#PurchasedTagModule'
+      },
+
+
+      {
+        path: 'inventorys',
+        loadChildren: './views/inventorys/inventorys.module#InventorysModule'
+      },
+      {
+        path: 'inventory',
+        loadChildren: './views/inventorys/inventory/inventory.module#InventoryModule'
+      },
+
+
+
+
       {
         path: 'pastinvoice',
         loadChildren: './views/past-invoice/past-invoice.module#PastInvoiceModule'
       },
-      {
-        path: 'buytag',
-        loadChildren: './views/buytag/buytag.module#BuytagModule'
-      },
-      {
-        path: 'purchasedtag',
-        loadChildren: './views/purchased-tag/purchased-tag.module#PurchasedTagModule'
-      },
-      {
-        path: 'equipment',
-        loadChildren: './views/equipment/equipment.module#EquipmentModule'
-      },
-      {
-        path: 'customerlist',
-        loadChildren: './views/customer-list/customer-list.module#CustomerListModule'
-      },
+     
+     
+      
       {
         path: 'generate-invoice',
         loadChildren: './views/generate-invoice/generate-invoice.module#GenerateInvoiceModule'
       },
 
-      {
-        path: 'schedule',
-        loadChildren: './views/visit-list/visit-list.module#VisitListModule'
-      },
+     
       
       {
         path: 'type',
         loadChildren: './views/type/type.module#TypeModule'
       },
-      {
-        path: 'brand',
-        loadChildren: './views/brand/brand.module#BrandModule' 
-      },
+     
       {
         path: 'assignbrand',
         loadChildren: './views/assignbrand/assignbrand.module#AssignBrandModule' 
@@ -132,31 +182,26 @@ export const routes: Routes = [
         path: 'profile',
         loadChildren: './views/profile/profile.module#ProfileModule'
       },
-      // {
-      //   path: 'group',
-      //   loadChildren: './views/group/group.module#GroupModule'
-      // },
+    
+     
+
+
       {
-        path: 'customer',
-        loadChildren: './views/customer/customer.module#CustomerModule'
+        path: 'admins',
+        loadChildren: './views/admins/admins.module#AdminsModule'   
+      },
+
+      {
+        path: 'admin',
+        loadChildren: './views/admins/admin/admin.module#AdminModule'   
       },
       {
-        path: "newcustomer",
-        loadChildren:
-          "./views/new-customer/new-customer.module#NewCustomerModule"
+        path: 'newuser',
+        loadChildren: './views/admins/new-user/new-user.module#NewUserModule'
       },
-      // {
-      //   path: 'group',
-      //   loadChildren: './views/group/group.module#GroupModule'
-      // },
-      // {
-      //   path: 'email-schedule',
-      //   loadChildren: './views/email-schedule/email-schedule.module#EmailScheduleModule'
-      // },
-      {
-        path: 'inventory',
-        loadChildren: './views/inventory/inventory.module#InventoryModule'
-      },
+   
+
+
 
       {
         path: 'roles',
@@ -174,14 +219,7 @@ export const routes: Routes = [
         path: 'viewuser',
         loadChildren: './views/viewuser/viewuser.module#ViewuserModule'   
       },
-      {
-        path: 'admin',
-        loadChildren: './views/admin/admin.module#AdminModule'   
-      },
-      {
-        path: 'newuser',
-        loadChildren: './views/new-user/new-user.module#NewUserModule'
-      },
+     
       {
         path: "newemployee",
         loadChildren:
@@ -195,10 +233,6 @@ export const routes: Routes = [
         path: 'chat',
         loadChildren: './views/chat/chat.module#ChatModule'
       },
-      // {
-      //   path: 'people',
-      //   loadChildren: './views/people/people.module#PeopleModule'
-      // },
       
     ]       
   }

@@ -292,9 +292,11 @@ export const MenuSubscriber: NavData[] = [
     name: "Dashboard",
     url: "/dashboard",
     icon: "icon-speedometer",
+    
   },
   {
     name: "People",
+    url: "/people",
     icon: "fa fa-user-circle-o",
     children: [
       {
@@ -323,6 +325,7 @@ export const MenuSubscriber: NavData[] = [
 
   {
     name: "Equipment",
+    url: "/equipments",
     icon: "fa fa-legal",
     children: [
       {
@@ -341,6 +344,7 @@ export const MenuSubscriber: NavData[] = [
 
   {
     name: "Customers",
+    url: "/customers",
     icon: "fa fa-address-book-o",
     children: [
       {
@@ -365,6 +369,7 @@ export const MenuSubscriber: NavData[] = [
   {
     name: "Tags",
     icon: "fa fa-tag",
+    url: "/tags",
     children: [
       {
         name: "Purchased Tags",
@@ -382,6 +387,7 @@ export const MenuSubscriber: NavData[] = [
 
   {
     name: "Inventory",
+    url: "/inventorys",
     icon: "fa fa-folder-o",
     children: [
       {
@@ -395,6 +401,7 @@ export const MenuSubscriber: NavData[] = [
 
   {
     name: "Admin",
+    url: "/admins",
     icon: "fa fa-cubes",
     children: [
       {
@@ -407,19 +414,19 @@ export const MenuSubscriber: NavData[] = [
         url: "/newuser",
         icon: "icon-user"
       },
-      {
-        name: "Chat",
-        url: "/chat",
-        icon: "icon-user"
-    },
+   
       // {
       //   name: "New Employee",
       //   url: "/newemployee",
       //   icon: "icon-user"
       // }
     ]
-  }
- 
+  },
+  {
+    name: "Chat",
+    url: "/chat",
+    icon: "icon-user"
+},
 
 ];
 
@@ -433,6 +440,7 @@ export const Menutechnician:NavData[] =[
   },
   {
     name: "Customers",
+    url: "/customers",
     icon: "fa fa-address-book-o",
     children: [
       {
@@ -488,6 +496,7 @@ export const Menutechnician:NavData[] =[
     },
     {
       name: "People",
+      url: "/people",
       icon: "fa fa-user-circle-o",
       children: [
         {
@@ -613,6 +622,7 @@ export const MenuGlobalAdmin:NavData[] =[
 {
   // title: true,
   name: "Equipment",
+  url: "/equipments",
   icon: "fa fa-legal",
   children: [
     {
@@ -632,6 +642,7 @@ export const MenuGlobalAdmin:NavData[] =[
 {
   // title: true,
   name: "Tags",
+  url: "/tags",
   icon: "fa fa-tag",
   children: [
     {
@@ -657,6 +668,7 @@ export const MenuGlobalAdmin:NavData[] =[
   {
     // title: true,
     name: "Inventory",
+    url: "/inventorys",
     icon: "fa fa-folder-o",
     children: [
       {
@@ -670,6 +682,7 @@ export const MenuGlobalAdmin:NavData[] =[
   {
     // title: true,
     name: "Admin",
+    url: "/admins",
     icon: "fa fa-cubes",
     children: [
       {
