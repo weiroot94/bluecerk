@@ -1,6 +1,7 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { Subject  } from 'rxjs/Subject';
 import { Observable  } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable()
 export class UserService {
@@ -177,4 +178,10 @@ export class UserService {
     this.menu.next();
 
    }
+
+   private customer_name = new BehaviorSubject('default name');
+   customer = this.customer_name.asObservable();
+   changeName(name:any) {
+    this.customer_name.next(name)
+  }
 }

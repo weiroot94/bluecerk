@@ -55,3 +55,18 @@ $spinkit-spinner-color: $body-color;
   z-index: 1020 !important;
   top: 45px;
 }
+.sidebar .nav-link {
+  background: #444;
+}
+.sidebar .nav-link.active {
+  background: #20a8d8;
+  i {
+    color: #fff;
+  }
+}
+ .custom_side a:not([href]):not([tabindex]) {
+  color: inherit;
+  text-decoration: none;
+  background: black;
+}
+
