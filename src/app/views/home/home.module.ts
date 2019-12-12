@@ -49,6 +49,8 @@ import { CompanyEquipmentComponent } from '../company-equipment/company-equipmen
 import { InventoryMoreComponent } from '../inventory-more/inventory-more.component';
 import { SubscriptionComponent } from '../subscription/subscription.component';
 import { DeleteUserComponent } from '../delete-user/delete-user.component';
+import { ContractorsComponent } from '../contractors/contractors.component';
+import { CustomWorkReportComponent } from '../custom-work-report/custom-work-report.component';
 //import { SubscribeUserComponent } from '../subscribe-user/subscribe-user.component';
 
 
@@ -88,6 +90,8 @@ const routes: Routes = [
   {path:"inventorydetails", component: InventoryMoreComponent},
   {path:"subscribeuser", component: SubscriptionComponent},
   {path:"removeUser", component:DeleteUserComponent},
+  {path:"addContractor", component:ContractorsComponent},
+  {path:"customWork", component:CustomWorkReportComponent},
   // {path:"customerList", component: CustomerListComponent}
 ];
 
@@ -139,7 +143,9 @@ const routes: Routes = [
   ViewGroupTechnicianComponent,
   InventoryMoreComponent,
   SubscriptionComponent,
-DeleteUserComponent
+DeleteUserComponent,
+ContractorsComponent,
+CustomWorkReportComponent
   //SubscribeUserComponent
   // CustomerListComponent
   ],

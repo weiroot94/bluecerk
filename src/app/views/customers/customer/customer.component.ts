@@ -222,7 +222,8 @@ export class CustomerComponent {
         let customer = item['info']['name'];
         var customer_data= {"_id": customer_id, "customer":customer }
         this.userInfo.changeName(customer_data)
-        this.router.navigate(['/schedule']);
+        this.router.navigate(['/customers',customer]);
         
     }
+
 }

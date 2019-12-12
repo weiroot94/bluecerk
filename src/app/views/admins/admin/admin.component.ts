@@ -20,17 +20,17 @@ export class AdminComponent implements OnInit {
     @ViewChild('typeDlg') typeDlg: ModalComponent;
     @ViewChild('managerDlg') managerDlg: ModalComponent;
     @ViewChild('JobDlg') JobDlg: ModalComponent;
-    @ViewChild('techDlg') techDlg: ModalComponent;
     @ViewChild('groupDlg') groupDlg: ModalComponent;
+    @ViewChild('contractDlg') contractDlg: ModalComponent;
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-    Brands:any;
-    typeData:any;
-    brandtitle:any;
-    typetitle:any;
+    Brands: any;
+    typeData: any;
+    brandtitle: any;
+    typetitle: any;
     custom_add: any;
-    grouptitle:any;
+    grouptitle: any;
 
     subscriberrole = [
         { name: "Billing", click: "/main/billing", i: "fa fa-money" },
@@ -40,11 +40,13 @@ export class AdminComponent implements OnInit {
         { name: "Add Job", click: 2, i: "fa fa-user fa" },
         { name: "Add Group", click: 3, i: "fa fa-user fa" },
         { name: "Add Equipment Type", click: 4, i: "fa fa-wrench" },
-        { name: "Remove User", click: "/main/removeUser", i:"fa fa-user fa" },
-        { name: "", click: "", i: "" }
+        { name: "Remove User", click: "/main/removeUser", i: "fa fa-user fa" },
+        { name: "Add  Outside Users", click: 5, i: "fa fa-user fa" },
+        { name: "Custom Work Orders", click: "/main/customWork", i: "fa fa-user fa" },
+        { name: "", click: "", i: "" },
         // { name: "Add Manager", click: 5, i: "fa fa-user fa" },
         // { name: "Add Technician", click: 6, i: "fa fa-wrench" },
-        // { name: "", click: "", i: "" }
+        { name: "", click: "", i: "" }
     ]
     roles = [
         { name: "Billing", click: "/main/billing", i: "fa fa-money" },
@@ -58,7 +60,13 @@ export class AdminComponent implements OnInit {
         // { name: "Add Technician", click: 6, i: "fa fa-wrench" },
         { name: "", click: "", i: "" }
     ]
-
+    items = [
+        { 'id': 1, 'name': 'Maintenance' },
+        { 'id': 2, 'name': 'Repair' },
+        { 'id': 3, 'name': 'Diagnosis' },
+        { 'id': 4, 'name': 'Installation' },
+        { 'id': 5, 'name': 'Cleaning' },
+    ];
     actionType = 0;
     equipmentType: any = '';
     info: any = {};
@@ -100,23 +108,14 @@ export class AdminComponent implements OnInit {
         Type: 1,
         list: [],
     };
-
-    items = [
-        { 'id': 1, 'name': 'Maintenance' },
-        { 'id': 2, 'name': 'Repair' },
-        { 'id': 3, 'name': 'Diagnosis' },
-        { 'id': 4, 'name': 'Installation' },
-        { 'id': 5, 'name': 'Cleaning' },
-    ];
     types: any = '';
     typename: any = '';
-    //new api
     title: any;
-   
     jobTypeData: any;
     userdata: any;
     role: any;
     public navItems: any;
+
     constructor(public colors: ColorsService,
         public http: Http,
         private route: ActivatedRoute,
@@ -163,7 +162,6 @@ export class AdminComponent implements OnInit {
             title: text,
             showCloseButton: true
         };
-
         this.mdToast.pop(toast);
     }
 
@@ -207,49 +205,58 @@ export class AdminComponent implements OnInit {
             title: this.brandtitle
         }
         this.apiProvider.createEquipmentBrand(params).subscribe(response => {
-            console.log("brands",response)
+            console.log("brands", response)
             if (response['status'] == '1') {
                 this.toast(response['message'], "success");
             }
             this.getBrand();
         })
     }
-    onCreateGroup(){
+    onCreateGroup() {
         this.groupDlg.open();
     }
 
-    onConfirmGroup(){
+    onAddContractor(){
+        this.contractDlg.open();
+    }
+
+    onCancelAddContractor(){
+        this.contractDlg.close();
+    }
+
+    onConfirmGroup() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         let params = {
             title: this.grouptitle
         }
         this.apiProvider.createGroup(params).subscribe(response => {
-            console.log("groups",response)
+            console.log("groups", response)
             if (response['status'] == '1') {
                 this.toast(response['message'], "success");
-
             }
-            else{
+            else {
                 this.toast(response['message'], "failed");
             }
             this.groupDlg.close();
         })
     }
-    onCancelGroup(){
+    onCancelGroup() {
         this.groupDlg.close();
     }
-    onDeleteUser(){
+    onDeleteUser() {
 
     }
     OnClick(click) {
         if (click == 1) {
             this.onCreateBrand();
-        }else if (click == 2) {
+        } else if (click == 2) {
             this.onCreateJobType();
-        }else if (click == 4) {
+        } else if (click == 4) {
             this.onCreateType();
-        }else if (click == 3) {
+        } else if (click == 3) {
             this.onCreateGroup();
+        } else if (click == 5) {
+            this.onAddContractor();
         }
         else {
             // window.location.href = click;
@@ -296,12 +303,12 @@ export class AdminComponent implements OnInit {
         });
         return list;
     }
-    
+
     onConfirmBrand() {
         this.addBrandToServer();
         this.brandDlg.close();
     }
-  
+
     onConfirmType() {
         this.addTypeToServer();
         this.typeDlg.close();
@@ -314,14 +321,12 @@ export class AdminComponent implements OnInit {
         this.apiProvider.getEquipmentTypes(params).subscribe(response => {
             if (response['status'] == '1') {
                 this.typeData = response['types'];
-                console.log(this.typeData)
-                
+                console.log(this.typeData);
             }
         })
     }
     addTypeToServer() {
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
-
         let params = {
             title: this.typetitle,
         }
