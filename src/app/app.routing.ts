@@ -118,6 +118,10 @@ export const routes: Routes = [
         loadChildren: './views/customers/visit-list/visit-list.module#VisitListModule'
       },
       {
+        path: 'customers/:id',
+        loadChildren: './views/customers/visit-list/visit-list.module#VisitListModule'
+      },
+      {
         path: 'customer',
         loadChildren: './views/customers/customer/customer.module#CustomerModule'
       },

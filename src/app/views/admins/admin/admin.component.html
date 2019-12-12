@@ -21,7 +21,7 @@
         <input class="form-control" style="width: 100%" type="text"   [(ngModel)]="brandtitle" (keyup)="addBrand($event)" list="dynmicUserIds" id="autocomplete">
         <datalist id="dynmicUserIds">
             <option *ngFor="let k of Brands">  {{k.title}} </option>
-         </datalist>
+        </datalist>
         <span class="valmsg">*Field Required</span>
     </modal-body>
     <modal-footer>
@@ -32,7 +32,7 @@
 
 <modal #typeDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-            <h2 style="margin-top: 20px;">Add Equipment Type</h2>
+        <h2 style="margin-top: 20px;">Add Equipment Type</h2>
     </modal-header>
     
     <modal-body >
@@ -50,7 +50,7 @@
 
 <modal #JobDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
     <modal-header class="modelHeader">         
-            <h2>{{actionType == 0 ? 'Add Job Type' : 'Update Job Type'}}</h2>
+        <h2>{{actionType == 0 ? 'Add Job Type' : 'Update Job Type'}}</h2>
     </modal-header>
 
     <modal-body >
@@ -76,6 +76,18 @@
         <button class="btn btn-success" (click)="onConfirmGroup()">OK</button>
         <button class="btn btn-danger" (click)="onCancelGroup()">Cancel</button>
     </modal-footer>
-  
 </modal>
+<modal #contractDlg data-toggle="modal" data-backdrop="static" data-keyboard="false">
+    <modal-header class="modelHeader">         
+            <h2>Add  Outside Users</h2>
+    </modal-header>
 
+    <modal-body >
+        <div class="control-caption">Search User</div>
+        <input class="form-control" id="title" [(ngModel)]="grouptitle" type="text" name="title" placeholder="Email" />
+    </modal-body>
+    <modal-footer>
+        <button class="btn btn-success">OK</button>
+        <button class="btn btn-danger" (click)="onCancelAddContractor()">Cancel</button>
+    </modal-footer>
+</modal>

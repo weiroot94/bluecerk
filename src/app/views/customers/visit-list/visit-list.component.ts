@@ -99,6 +99,7 @@ export class VisitListComponent {
         public route: ActivatedRoute,
         private renderer2: Renderer2
     ) {
+        
         this.userInfo.customer.subscribe(data =>{
             console.log("data",data)
             this.data_customer= data['customer']
@@ -111,10 +112,13 @@ export class VisitListComponent {
         this.getCustomer('true', 'false');
         this.getAllEmployee();
         this.getAllEmployeeForJob();
+    
     }
 
     getJob(name) {
+        this.userInfo.changeName('default name');
         this.customer_name = name;
+        console.log("customer name",this.customer_name)
         this.apiProvider.apitoken = JSON.parse(this.userInfo.getUserData('token'));
         this.apiProvider.getJob().subscribe(response => {
             console.log("response", response);
@@ -124,7 +128,7 @@ export class VisitListComponent {
                 console.log("job Data", this.jobData)
             } else {
                 this.jobList = this.removeCancelFromJobList(response['jobs'])//response['jobs'];
-                this.getJobEvents();;
+                this.getJobEvents();
             }
         })
     }

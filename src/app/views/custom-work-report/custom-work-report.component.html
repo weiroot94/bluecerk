@@ -1,0 +1,25 @@
+<div class="panel panel-default custom-size">
+    <div class="table-responsive">
+        <table class="table table-striped" [mfData]="orders" #mf="mfDataTable" [mfRowsOnPage]="10">
+            <thead>
+                <tr>
+                    <th style="text-align: center;" >
+                        <mfDefaultSorter by="name">Report Numbers</mfDefaultSorter>
+                    </th>   
+                </tr>
+            </thead> 
+            <tbody>
+                <tr  class="line-hover" *ngFor="let item of mf.data">
+                    <td style=" text-align: center;" (click)="goToReport(item)">{{item.No}}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5">
+                        <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
