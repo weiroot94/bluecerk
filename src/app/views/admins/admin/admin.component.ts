@@ -41,7 +41,7 @@ export class AdminComponent implements OnInit {
         { name: "Add Group", click: 3, i: "fa fa-user fa" },
         { name: "Add Equipment Type", click: 4, i: "fa fa-wrench" },
         { name: "Remove User", click: "/main/removeUser", i: "fa fa-user fa" },
-        { name: "Add  Outside Users", click: 5, i: "fa fa-user fa" },
+        { name: "Authorize Outside Users", click:"/main/outsideUser", i: "fa fa-user fa" },
         { name: "Custom Work Orders", click: "/main/customWork", i: "fa fa-user fa" },
         { name: "", click: "", i: "" },
         // { name: "Add Manager", click: 5, i: "fa fa-user fa" },
@@ -255,9 +255,7 @@ export class AdminComponent implements OnInit {
             this.onCreateType();
         } else if (click == 3) {
             this.onCreateGroup();
-        } else if (click == 5) {
-            this.onAddContractor();
-        }
+        } 
         else {
             // window.location.href = click;
             this.router.navigate([click]);

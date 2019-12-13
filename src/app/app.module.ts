@@ -33,6 +33,7 @@ import { LoginComponent } from './views/login/login.component';
 import { AccessComponent} from './views/access/access.component';
 import { RecoverComponent } from './views/recover/recover.component';
 import { ngxZendeskWebwidgetModule,ngxZendeskWebwidgetConfig } from 'ngx-zendesk-webwidget';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import {ApiProvider} from './service/api'
 // <<<<<<< HEAD
 import { DragDropModule } from '@angular/cdk/drag-drop';
@@ -65,6 +66,7 @@ import {EmailScheduleComponent} from "./views/email-schedule/email-schedule.comp
 
 import { DragulaModule } from 'ng2-dragula';
 import { GoogleMapsAPIWrapper } from '@agm/core';
+import { NgSelectMultipleOption } from '@angular/forms/src/directives';
 //import { ConfirmationDialogComponent } from './components/shared/confirmation-dialog/confirmation-dialog.component';
 // https://github.com/ocombe/ng2-translate/issues/218
 export function createTranslateLoader(http: Http) {
@@ -104,6 +106,7 @@ export class ZendeskConfig extends ngxZendeskWebwidgetConfig {
     CKEditorModule,
     DragDropModule,
     DragulaModule,
+
     ModalModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
