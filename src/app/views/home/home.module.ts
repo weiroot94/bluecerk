@@ -49,8 +49,13 @@ import { CompanyEquipmentComponent } from '../company-equipment/company-equipmen
 import { InventoryMoreComponent } from '../inventory-more/inventory-more.component';
 import { SubscriptionComponent } from '../subscription/subscription.component';
 import { DeleteUserComponent } from '../delete-user/delete-user.component';
-import { ContractorsComponent } from '../contractors/contractors.component';
 import { CustomWorkReportComponent } from '../custom-work-report/custom-work-report.component';
+import { OutsideUserComponent } from '../outside-user/outside-user.component';
+import { ViewAuthorizedUserComponent } from '../view-authorized-user/view-authorized-user.component';
+import { InviteUserComponent } from '../invite-user/invite-user.component';
+import { AddNewUserComponent } from '../add-new-user/add-new-user.component';
+import { ViewNewUserComponent } from '../view-new-user/view-new-user.component';
+import { ViewUserInfoComponent } from '../view-user-info/view-user-info.component';
 //import { SubscribeUserComponent } from '../subscribe-user/subscribe-user.component';
 
 
@@ -90,8 +95,13 @@ const routes: Routes = [
   {path:"inventorydetails", component: InventoryMoreComponent},
   {path:"subscribeuser", component: SubscriptionComponent},
   {path:"removeUser", component:DeleteUserComponent},
-  {path:"addContractor", component:ContractorsComponent},
   {path:"customWork", component:CustomWorkReportComponent},
+  {path:"outsideUser", component:OutsideUserComponent},
+  {path:"authorisedUser", component:ViewAuthorizedUserComponent},
+  {path:"inventUser", component:InviteUserComponent},
+  {path:"addNewUser", component:AddNewUserComponent},
+  {path:"viewNewUser", component:ViewNewUserComponent},
+  {path:"viewUserInfo", component:ViewUserInfoComponent},
   // {path:"customerList", component: CustomerListComponent}
 ];
 
@@ -144,8 +154,13 @@ const routes: Routes = [
   InventoryMoreComponent,
   SubscriptionComponent,
 DeleteUserComponent,
-ContractorsComponent,
-CustomWorkReportComponent
+CustomWorkReportComponent,
+OutsideUserComponent,
+ViewAuthorizedUserComponent,
+InviteUserComponent,
+AddNewUserComponent,
+ViewNewUserComponent,
+ViewUserInfoComponent
   //SubscribeUserComponent
   // CustomerListComponent
   ],

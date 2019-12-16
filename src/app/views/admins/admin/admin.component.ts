@@ -41,12 +41,12 @@ export class AdminComponent implements OnInit {
         { name: "Add Group", click: 3, i: "fa fa-user fa" },
         { name: "Add Equipment Type", click: 4, i: "fa fa-wrench" },
         { name: "Remove User", click: "/main/removeUser", i: "fa fa-user fa" },
-        { name: "Add  Outside Users", click: 5, i: "fa fa-user fa" },
+        // { name: "Authorize Outside Users", click:"/main/outsideUser", i: "fa fa-user fa" },
         { name: "Custom Work Orders", click: "/main/customWork", i: "fa fa-user fa" },
-        { name: "", click: "", i: "" },
+        // { name: "", click: "", i: "" },
         // { name: "Add Manager", click: 5, i: "fa fa-user fa" },
         // { name: "Add Technician", click: 6, i: "fa fa-wrench" },
-        { name: "", click: "", i: "" }
+        // { name: "", click: "", i: "" }
     ]
     roles = [
         { name: "Billing", click: "/main/billing", i: "fa fa-money" },
@@ -59,6 +59,10 @@ export class AdminComponent implements OnInit {
         // { name: "Add Manager", click: 5, i: "fa fa-user fa" },
         // { name: "Add Technician", click: 6, i: "fa fa-wrench" },
         { name: "", click: "", i: "" }
+    ]
+
+    work = [
+        { name: "Users:12" },
     ]
     items = [
         { 'id': 1, 'name': 'Maintenance' },
@@ -135,6 +139,9 @@ export class AdminComponent implements OnInit {
     }
 
     ngOnInit() {
+    }
+    goToViewUser(){
+        this.router.navigate(['/main/viewNewUser'])
     }
     navigate(url) {
         // window.location.href = url;
@@ -255,9 +262,7 @@ export class AdminComponent implements OnInit {
             this.onCreateType();
         } else if (click == 3) {
             this.onCreateGroup();
-        } else if (click == 5) {
-            this.onAddContractor();
-        }
+        } 
         else {
             // window.location.href = click;
             this.router.navigate([click]);
@@ -293,6 +298,7 @@ export class AdminComponent implements OnInit {
         });
         return list;
     }
+   
     jobfilterSerach() {
         let list = [];
         this.items.map(item => {
@@ -339,5 +345,8 @@ export class AdminComponent implements OnInit {
                 this.toast(response['message'], "failed");
             }
         })
+    }
+    goToUser(){
+        this.router.navigate(['/main/outsideUser'])
     }
 }

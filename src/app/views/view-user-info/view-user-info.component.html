@@ -1,0 +1,53 @@
+
+<div class="custom_size">
+  <ul class="nav nav-tabs" >
+    <li><a data-toggle="tab" href="#Account">Account</a></li>
+    <li><a data-toggle="tab" href="#Permissions">Advanced Permissions</a></li>
+  </ul>
+  <div class="row"> 
+    <div class="col-6">
+      <div class="tab-content" style="padding: 30px;margin:30px">
+        <div id="Account" class="tab-pane fade">
+          <div class="content-heading">
+            <div style= "text-align: center;">
+                <div class="card">
+                  <div class="card-header" style="text-align: initial;">
+                    <p>{{userInfo.name}}</p>
+                  </div>
+                  <div class="card-body">
+                    <label>Added On</label>
+                    <span>{{userInfo.date}}</span>
+                  </div>
+  
+                </div>
+            </div>
+            <br/>
+          </div><br/>
+        </div>
+        <div id="Permissions" class="tab-pane fade">
+        
+        </div>    
+      </div>
+    </div>
+    <div  class="col-6" style="padding:30px ;">
+      <div class="card">
+        <div class="card-header custom_header">
+          <p>Permissions</p>
+        </div>
+        <div class="card-body">
+           <div class="row">
+            <div class="col-4"  *ngFor="let permission of permissions">
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" id="defaultUnchecked">
+                <label >{{permission.name}}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="custom_btn">
+          <button class="btn btn-success">Edit</button>
+         </div>
+      </div>
+    </div>
+  </div>
+</div>

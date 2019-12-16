@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ContractorsComponent } from './contractors.component';
+import { ViewNewUserComponent } from './view-new-user.component';
 
-describe('ContractorsComponent', () => {
-  let component: ContractorsComponent;
-  let fixture: ComponentFixture<ContractorsComponent>;
+describe('ViewNewUserComponent', () => {
+  let component: ViewNewUserComponent;
+  let fixture: ComponentFixture<ViewNewUserComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ContractorsComponent ]
+      declarations: [ ViewNewUserComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ContractorsComponent);
+    fixture = TestBed.createComponent(ViewNewUserComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
