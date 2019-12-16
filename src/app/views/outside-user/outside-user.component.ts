@@ -8,16 +8,18 @@ import { Router } from '@angular/router';
 })
 export class OutsideUserComponent implements OnInit {
 userEmail=[
-  {email:'abc@getMaxListeners.com'},
-  {email:'test@getMaxListeners.com'},
-  {email:'abc111@getMaxListeners.com'}
+  {id:1,email:'abc@getMaxListeners.com'},
+  {id:2,email:'test@getMaxListeners.com'},
+  {id:3,email:'abc111@getMaxListeners.com'}
 ]
 
-permissions=[
-  {permission:'1'},
-  {permission:'2'},
-  {permission:'3'}
-]
+organization=[
+  {id:'1',name:'Web'},
+  {id:'2',name:'Dev'},
+];
+id:any;
+org:any;
+email_Id:any
   constructor(public route:Router) { }
 
   ngOnInit() {
@@ -28,20 +30,32 @@ permissions=[
 
   }
 
-  selectUser(){
-
+  selectUser(name){
+    console.log("id",id)
+    var id = this.userEmail.find(x => x.email == name);
+    this.email_Id = id.id;
+    console.log(this.email_Id);
+   if(this.email_Id ==1)
+   {
+     this.org= 'web'
+   }else{
+    this.org= 'dev'
+   }
   }
   addPermissions($event){
 
   }
 
   selectPermissions(){
-
+   
   }
   goToUser(){
     this.route.navigate(['/main/authorisedUser']);
   }
   goToInvite(){
     this.route.navigate(['/main/inventUser']);
+  }
+  addNewUser(){
+    this.route.navigate(['/main/addNewUser'])
   }
 }

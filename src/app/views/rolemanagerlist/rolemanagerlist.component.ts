@@ -212,7 +212,6 @@ OffPermission:any=[];
             this.OffPermission = this.managerPermission['on'].filter( ( el ) =>{
                 return this.managerPermission['off'].indexOf( el ) < 0;
             });
-
             console.log("OFF PERMISSiONS", this.OffPermission)
         }
        
