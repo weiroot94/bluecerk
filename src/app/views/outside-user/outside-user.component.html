@@ -10,10 +10,11 @@
                     <div >Add Authorized User</div>
                 </div>
                 <div class="col-6">
-                    <input class="form-control" type="text"  (keyup)="addUser($event)" list="dynmicCutsomerIds" id="autocomplete" [(ngModel)]='id' (change)="selectUser(id)">
+                    <input  class="form-control" type="text" [(ngModel)]="email">
+                    <!-- <input class="form-control" type="text"  (keyup)="addUser($event)" list="dynmicCutsomerIds" id="autocomplete" [(ngModel)]='id' (change)="selectUser(id)">
                     <datalist id="dynmicCutsomerIds">
                         <option *ngFor="let userEmails of userEmail"  [value]="userEmails.email"></option>
-                    </datalist>
+                    </datalist> -->
                 </div>
             </div>
             <div class="row">

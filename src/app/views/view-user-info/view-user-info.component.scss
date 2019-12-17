@@ -1,4 +1,7 @@
-.active a{
+.nav-tabs  li.active a,
+ .nav-tabs  li.active  a:hover, 
+ .nav-tabs 
+ li.active  a:focus{
     color: black;
 }
 .custom_btn{
@@ -9,4 +12,8 @@ padding: 10px;
 }
 .custom_header{
     background: #5d9cec;
+    height: 50px;
+}
+.card_div{
+    margin: 20px;
 }

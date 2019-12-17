@@ -91,7 +91,26 @@
     margin-top: 10px;
   }
 }
-
+.p0 {
+  padding: 0;
+}
+.table-middle-align {
+  tbody {
+    tr {
+      td {
+        vertical-align: middle;
+      }
+    }
+  }
+}
+.avatar {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid;
+}
 
 
   
