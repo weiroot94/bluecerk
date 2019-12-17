@@ -1,53 +1,87 @@
 
 <div class="custom_size">
+  <div>
+    <p>{{userInfo.name}}</p>
+  </div>
   <ul class="nav nav-tabs" >
-    <li><a data-toggle="tab" href="#Account">Account</a></li>
-    <li><a data-toggle="tab" href="#Permissions">Advanced Permissions</a></li>
+    <li  class="active"><a class="nav-link active" data-toggle="tab" href="#Account"  aria-controls="account" aria-expanded="true"> Account</a></li>
+    <li><a class="nav-link"  data-toggle="tab" href="#Permissions">Permissions</a></li>
+    <li><a class="nav-link"  data-toggle="tab" href="#History">History</a></li>
   </ul>
   <div class="row"> 
     <div class="col-6">
       <div class="tab-content" style="padding: 30px;margin:30px">
-        <div id="Account" class="tab-pane fade">
+        <div id="Account" class="tab-pane fade active in">
           <div class="content-heading">
             <div style= "text-align: center;">
                 <div class="card">
-                  <div class="card-header" style="text-align: initial;">
-                    <p>{{userInfo.name}}</p>
+                  <div class="card-header custom_header">
                   </div>
                   <div class="card-body">
-                    <label>Added On</label>
-                    <span>{{userInfo.date}}</span>
-                  </div>
+                    <div class="row" style="margin: 20px;">
+                      <img src="assets/img/user_avatar.png"
+                      style="width: 50px; height:50px;border-radius: 50%;"
+                    />
+                    </div>
+
+                    <div class="card_div">
+                      <div class="row">
+                        <label>Name: </label>
+                        <span>{{userInfo.name}}</span>
+                      </div>
+
+                      <div class="row">
+                        <label>Added On: </label>
+                        <span>{{userInfo.date}}</span>
+                      </div>
+                      
+                      <div class="row">
+                        <label>Contact:</label>
+                        <span>{{userInfo.contact}}</span>
+                      </div>
   
+                      <div class="row">
+                        <label>Address:</label>
+                        <span>{{userInfo.address}}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
             </div>
             <br/>
           </div><br/>
         </div>
         <div id="Permissions" class="tab-pane fade">
-        
-        </div>    
-      </div>
-    </div>
-    <div  class="col-6" style="padding:30px ;">
-      <div class="card">
-        <div class="card-header custom_header">
-          <p>Permissions</p>
-        </div>
-        <div class="card-body">
-           <div class="row">
-            <div class="col-4"  *ngFor="let permission of permissions">
-              <div class="custom-control custom-checkbox">
-                <input type="checkbox" id="defaultUnchecked">
-                <label >{{permission.name}}</label>
+          <div class="card">
+            <div class="card-header custom_header">
+              <p>Permissions</p>
+            </div>
+            <div class="card-body">
+               <div class="row">
+                <div class="col-4"  *ngFor="let permission of permissions">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" id="defaultUnchecked">
+                    <label >{{permission.name}}</label>
+                  </div>
+                </div>
               </div>
             </div>
+            <div class="custom_btn">
+              <button class="btn btn-success">Edit</button>
+             </div>
           </div>
-        </div>
-        <div class="custom_btn">
-          <button class="btn btn-success">Edit</button>
-         </div>
+        </div>    
+        <div id="History" class="tab-pane fade">
+          <div class="card">
+            <div class="card-header custom_header">
+              <p>History</p>
+            </div>
+          </div>
+        </div>   
       </div>
-    </div>
+    <!-- </div>
+    <div  class="col-6" style="padding:30px ;">
+     
+    </div> -->
   </div>
 </div>

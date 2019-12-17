@@ -64,9 +64,16 @@ $spinkit-spinner-color: $body-color;
     color: #fff;
   }
 }
- .custom_side a:not([href]):not([tabindex]) {
-  color: inherit;
-  text-decoration: none;
-  background: black;
+//  .custom_side a:not([href]):not([tabindex]) {
+//   color: inherit;
+//   text-decoration: none;
+//   background: black;
+// }
+
+@media only screen and (max-width: 768px) {
+  .custom-toast #toast-container {
+    width: 90% !important;
+    left: 10% !important;
+  }
 }
 

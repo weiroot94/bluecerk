@@ -9,11 +9,11 @@ import { Router, ActivatedRoute } from '@angular/router';
 export class ViewUserInfoComponent implements OnInit {
   userInfo:any;
   permissions=[
-    {name:'Add'},
-    {name:'Edit'},
-    {name:'Delete'},
-    {name:'Update'},
-    {name:'Remove'},
+    {name:'1'},
+    {name:'2'},
+    {name:'3'},
+    {name:'4'},
+    {name:'5'},
 
   ]
   constructor(public router:Router,public route:ActivatedRoute) {
