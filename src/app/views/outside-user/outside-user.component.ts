@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { UserService } from '../../shared/users/user.service';
 
 @Component({
   selector: 'app-outside-user',
@@ -25,7 +26,7 @@ org:any;
 email_Id:any;
 userinfo:any;
 userEmailList:any=[];
-  constructor(public router:Router) { 
+  constructor(public router:Router,public userInfo:UserService) { 
    
   }
 
@@ -66,9 +67,16 @@ userEmailList:any=[];
   }
   addNewUser(){
     console.log("hello")
-
-    this.userinfo= {id:1,name:'test',date:'11/12/2019',email:'test@gmail.com',contact:'96385274111',address:'kolhapur'};
-    console.log("userInfo11",this.userinfo)
-    this.router.navigate(['/main/viewUserInfo'],{queryParams:{"item": JSON.stringify(this.userinfo)}, skipLocationChange: true});
+    // let user=
+    //   {id:1,name:'test',date:'11/12/2019',email:'test@gmail.com',contact:'96385274111',address:'kolhapur'}
+    
+    let userinfo= {'id': 1,'userName': "test", 'user':JSON.stringify({ id:1,name:'test',date:'11/12/2019',email:'test@gmail.com',contact:'96385274111',address:'kolhapur'})};
+    // this.userinfo= {"user":JSON.stringify(user)};
+    console.log("userInfo11",userinfo)
+    let userName= 'test'//userinfo.user.name;
+    console.log("userName",userName)
+    this.userInfo.UserName(userinfo);
+    this.router.navigate(['/viewuserinfo',userName]);
+    //this.router.navigate(['/main/viewUserInfo'],{queryParams:{"item": JSON.stringify(this.userinfo)}, skipLocationChange: true});
   }
 }

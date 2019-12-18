@@ -62,7 +62,7 @@ export class AdminComponent implements OnInit {
     ]
 
     work = [
-        { name: "Users:12" },
+        { name: "Users:3" },
     ]
     items = [
         { 'id': 1, 'name': 'Maintenance' },
@@ -141,7 +141,7 @@ export class AdminComponent implements OnInit {
     ngOnInit() {
     }
     goToViewUser(){
-        this.router.navigate(['/main/viewNewUser'])
+        this.router.navigate(['/viewnewuser'])
     }
     navigate(url) {
         // window.location.href = url;

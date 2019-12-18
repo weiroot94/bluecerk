@@ -80,7 +80,9 @@ export class CustomerComponent {
 
     onCreateCustomer() {
         this.flag = 0;
-        this.custDlg.open();
+        this.router.navigate(['/newcustomer'])
+        //this.custDlg.open();
+
     }
     onCancelCustomer() {
         this.custDlg.close();
