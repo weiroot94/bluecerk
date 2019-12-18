@@ -184,4 +184,10 @@ export class UserService {
    changeName(name:any) {
     this.customer_name.next(name)
   }
+
+  private userName = new BehaviorSubject('default name');
+    userData= this.userName.asObservable();
+  UserName(name:any) {
+   this.userName.next(name)
+ }
 }

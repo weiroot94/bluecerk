@@ -99,9 +99,10 @@ const routes: Routes = [
   {path:"outsideUser", component:OutsideUserComponent},
   {path:"authorisedUser", component:ViewAuthorizedUserComponent},
   {path:"inventUser", component:InviteUserComponent},
-  {path:"addNewUser", component:AddNewUserComponent},
-  {path:"viewNewUser", component:ViewNewUserComponent},
-  {path:"viewUserInfo", component:ViewUserInfoComponent},
+  // {path:"addNewUser", component:AddNewUserComponent},
+  // {path:"viewNewUser", component:ViewNewUserComponent},
+  // {path: 'viewNewUser/:id', component:ViewNewUserComponent},
+  // {path:"viewUserInfo", component:ViewUserInfoComponent},
   // {path:"customerList", component: CustomerListComponent}
 ];
 
@@ -159,8 +160,8 @@ OutsideUserComponent,
 ViewAuthorizedUserComponent,
 InviteUserComponent,
 AddNewUserComponent,
-ViewNewUserComponent,
-ViewUserInfoComponent
+// ViewNewUserComponent,
+// ViewUserInfoComponent
   //SubscribeUserComponent
   // CustomerListComponent
   ],

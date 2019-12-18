@@ -237,6 +237,23 @@ export const routes: Routes = [
         path: 'chat',
         loadChildren: './views/chat/chat.module#ChatModule'
       },
+
+      {
+        path: "viewnewuser",
+        loadChildren:
+          "./views/view-new-user/view-new-user.module#ViewNewUserModule"
+      },
+      // {
+      //   path: "viewuserinfo",
+      //   loadChildren:
+      //     "./views/view-user-info/view-user-info.module#ViewUserInfoModule"
+      // },
+      {
+        path: "viewuserinfo/:id",
+        loadChildren:
+          "./views/view-user-info/view-user-info.module#ViewUserInfoModule"
+      },
+      
       
     ]       
   }
