@@ -33,7 +33,7 @@
 //   constructor(private location: Location, public router: Router, private storage: StorageService, public apiProvider: ApiProvider, public http: Http, private mdToast: ToasterService,
 //      private user: UserService, @Inject(DOCUMENT) _document?: any,
 //   ) {
-    
+
 //     this.changes = new MutationObserver((mutations) => {
 //       this.sidebarMinimized = _document.body.classList.contains('sidebar-minimized');
 //     });
@@ -42,7 +42,7 @@
 //       attributes: true,
 //       attributeFilter: ['class']
 //     });
-  
+
 //     this.userdata = JSON.parse(user.getUserData('userInfo'));
 //     this.imageUrl = this.userdata['profile']['imageUrl']== "" ? "assets/img/user_avatar.png" : this.userdata['profile']['imageUrl'];
 //     console.log("image", this.imageUrl)
@@ -65,7 +65,7 @@
 //     else if (this.role == 4) {
 //       this.navItems = MenuGlobalAdmin
 //     }
-   
+
 //   }
 
 //   logOut() {

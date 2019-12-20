@@ -253,7 +253,7 @@
   </div>
 </app-header>
 
-<div class="app-body"> 
+<div class="app-body" style="height: 100px !important;"> 
   <app-sidebar class="resp_sidebar custom_side" [fixed]="true" [display]="'lg'">
     <app-sidebar-nav
       class="resp_menu"
@@ -279,9 +279,41 @@
       </button>
     </cui-breadcrumb>
 
-    <div class="container-fluid">
+    <div class="container-fluid custom-fluid">
       <router-outlet></router-outlet>
     </div>
+
+    <div style="font-size: 17px;border:0.55px solid lightgrey;display: flex; flex-direction: row;">
+      <div class="col-4 text-center" style="padding: 10px;">
+        <p style="font-weight: 600; margin-bottom: 0px;">Company</p>
+        <a href="https://www.blueclerk.com">Overview</a>&nbsp;
+        <a href="https://www.dasolgroup.com">About</a>&nbsp;
+        <a href="#!">Blog</a>
+      </div>
+      <div class="col-4  text-center" style="padding: 10px;">
+        <p class="ml-auto text-align: center"  style=" font-weight: 600; margin-bottom: 0px;">Phone
+        <p>512-846-6035</p>
+      </div>
+      <div class="col-4  text-center icon"  style="padding: 10px;" >
+        <p style="font-weight: 600; margin-bottom: 0px;">Social</p>
+      
+        <a href="#!"  target="blank"> 
+           <button type="button" class="btn btn-brand btn-sm btn-twitter fa fa-twitter mr-1" style="margin-bottom: 4px">
+          </button>
+        </a>&nbsp;
+  
+        <a href="https://www.facebook.com/blueclerk" target="blank" >
+          <button class="btn btn-facebook  fa fa-facebook btn-brand btn-sm mr-1" type="button" style="margin-bottom: 4px">
+          </button>
+        </a>&nbsp;
+  
+        <a href="#!">
+          <button type="button" class="btn btn-brand btn-sm btn-instagram  fa fa-instagram mr-1" style="margin-bottom: 4px">
+        </button></a>
+  
+        
+      </div >
+    </div> 
   </main>
   <app-aside class="view-more right-panel" [fixed]="true" [display]="false">
     <a
@@ -336,48 +368,77 @@
     >
   </app-aside>
 </div>
-  <app-footer class="footer" style="font-size: 17px;">
-    <div class="row" style="flex: auto;flex-direction: inherit; border: 0.55px solid lightgrey;">
-      <!-- <div class="col-6"> -->
-        <div class="col-md-6 mt-md-0 mt-3" style="text-align: center;">
-  
-          <!-- Links -->
-          <p style="font-weight: 600;margin-top: 15px;">Company</p>
+
+<!-- <app-footer style="font-size: 17px;border:0.55px solid lightgrey">
+    <div class="col-4 text-center" style="padding: 10px;">
+      <p style="font-weight: 600; margin-bottom: 0px;">Company</p>
+      <a href="https://www.blueclerk.com">Overview</a>&nbsp;
+      <a href="https://www.dasolgroup.com">About</a>&nbsp;
+      <a href="#!">Blog</a>
+    </div>
+    <div class="col-4  text-center" style="padding: 10px;">
+      <p class="ml-auto text-align: center"  style=" font-weight: 600; margin-bottom: 0px;">Phone
+      <p>512-846-6035</p>
+    </div>
+    <div class="col-4  text-center icon"  style="padding: 10px;" >
+      <p style="font-weight: 600; margin-bottom: 0px;">Social</p>
     
-          <ul class="list-unstyled">
-            <li>
-              <a href="https://www.blueclerk.com">OverView</a>
-            </li>
-            <li>
-              <a href="https://www.dasolgroup.com">About</a>
-            </li>
-            <!-- <li>
-              <a href="#!">Jobs</a>
-            </li> -->
-            <li>
-              <a href="#!">Blog</a>
-            </li>
-          </ul>
-    
-        </div>
-      <!-- </div> -->
-      <!-- <div class="col-6"> -->
-        <div  class="col-md-6 mt-md-0 mt-3" style="text-align: center;">
+      <a href="#!"  target="blank"> 
+         <button type="button" class="btn btn-brand btn-sm btn-twitter fa fa-twitter mr-1" style="margin-bottom: 4px">
+        </button>
+      </a>&nbsp;
+
+      <a href="https://www.facebook.com/blueclerk" target="blank" >
+        <button class="btn btn-facebook  fa fa-facebook btn-brand btn-sm mr-1" type="button" style="margin-bottom: 4px">
+        </button>
+      </a>&nbsp;
+
+      <a href="#!">
+        <button type="button" class="btn btn-brand btn-sm btn-instagram  fa fa-instagram mr-1" style="margin-bottom: 4px">
+      </button></a>
+
+      
+    </div >
+</app-footer> -->
+
+
+<!-- <app-footer class="footer" style="font-size: 17px;">
+  <div class="row" style="flex-direction: inherit; border: 0.55px solid lightgrey;">
+  <div  class="footer" >
+ 
+      <div class="col-md-6 mt-md-0 mt-3" style="text-align: center;">
+
+        <p style="font-weight: 600;margin-top: 15px;">Company</p>
   
-          <!-- Links -->
-          <p style="font-weight: 600;    margin-top: 15px;">Social</p>
-            <a href="#!"><i class="fa fa-github" aria-hidden="true"></i></a>
-            <a href="#!"><i class="fa fa-twitter-square" aria-hidden="true"></i></a>
-            <a href="https://www.facebook.com/blueclerk" target="_blank"><i class="fa fa-facebook-square" aria-hidden="true"></i></a>
-            <a href="#!"><i class="fa fa-instagram" aria-hidden="true"></i></a>
-             
-            <p style="font-weight: 600;    margin-top: 15px;">Phone:512-846-6035</p>
-        </div>
+        <ul class="list-unstyled">
+          <li>
+            <a href="https://www.blueclerk.com">OverView</a>
+          </li>
+          <li>
+            <a href="https://www.dasolgroup.com">About</a>
+          </li>
+          <li>
+            <a href="#!">Blog</a>
+          </li>
+        </ul>
+  
       </div>
-    <!-- </div> -->
-    
-    
-  </app-footer>
+    </div>
+    <div class="col-6">
+      <div  class="col-md-6 mt-md-0 mt-3 icon" style="text-align: center;">
+        <p style="font-weight: 600;    margin-top: 15px;">Social</p>
+          <a href="#!"><i class="fa fa-twitter-square" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/blueclerk" target="_blank"><i class="fa fa-facebook-square" aria-hidden="true"></i></a>
+          <a href="#!"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+            
+          <p style="font-weight: 600;    margin-top: 15px;">Phone:512-846-6035</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</app-footer> -->
+
+
   <!-- <div class="collapse resp_left_sidebar" id="sidebar">
     <a class="list-group list-group-item collapsed nav-link">
       <img
