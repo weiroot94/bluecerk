@@ -1,63 +1,188 @@
-
 .table-middle-align {
-    tbody {
-      tr {
-        td {
-          vertical-align: middle;
-        }
+  tbody {
+    tr {
+      td {
+        vertical-align: middle;
       }
     }
   }
-  .avatar{
-  position: relative;
-    display: inline-block;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid;
 }
-  .card-header{
-    font-size: 17px;
-    font-weight: bold;
+/* .card-box-list{
+  padding: 10px 40px;
+} */
+.card-box-inner {
+  border-radius: 15px;
 }
-a{
-    color: #00C5FB;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
+.card-box-count {
+  font-size: 18px;
+  font-weight: bold;
 }
-i{
-    font-size: 50px;
-    color: #00C5FB;
+.card-box-title {
+  font-size: 14px;
+  font-weight: bold;
 }
-.card-body:hover{
-    cursor: pointer;
+.box-purple {
+  background-color: #6f3bdd;
+  border-color: #6f3bdd;
 }
-.img-avatar{
-  width: 100%;
-  border-radius: 50%;
+.box-primary {
+  background-color: #48b8ff;
+  border-color: #48b8ff;
+}
+.box-orange {
+  background-color: #e95b23;
+  border-color: #e95b23;
+}
+.box-info {
+  background-color: #0282c5;
+  border-color: #0282c5;
+}
+.customTableHeader {
+  background: #282c31;
+  color: darkgray;
+  font-weight: bold;
+  border-radius: 8px;
+}
+.float-right {
+  float: right;
+}
+.tableRightBack {
+  background: #575b62;
+  color: #d4d3d8;
+  padding: 17px 15px 14px 10px !important;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.customTableHeaderTop {
+  border-radius: 8px;
+}
+.customTableTitleLeft {
+  padding: 14px 16px;
+}
+
+table {
+  tr {
+    th {
+      font-weight: 600;
+    }
+    th,
+    td {
+      font-size: 13px;
+      .job-schedule {
+        color: #0282c1;
+        padding: 7px 10px;
+        background: rgba(1, 130, 195, 0.1);
+        border-radius: 15px;
+        .pointer {
+          background: #0282c1;
+          width: 10px;
+          display: inline-block;
+          height: 10px;
+          border-radius: 10px;
+          margin-right: 5px;
+        }
+      }
+      .pending {
+        color: #febc35;
+        padding: 7px 10px;
+        background: rgba(254, 188, 53, 0.1);
+        border-radius: 15px;
+        .pointer {
+          background: #febc35;
+          width: 10px;
+          display: inline-block;
+          height: 10px;
+          border-radius: 10px;
+          margin-right: 5px;
+        }
+      }
+      .active {
+        color: #6bdb2e;
+        padding: 7px 10px;
+        background: rgba(107, 219, 46, 0.1);
+        border-radius: 15px;
+        .pointer {
+          background: #6bdb2e;
+          width: 10px;
+          display: inline-block;
+          height: 10px;
+          border-radius: 10px;
+          margin-right: 5px;
+        }
+      }
+      .not-schedule {
+        color: #9ea5b7;
+        padding: 7px 10px;
+        background: rgba(158, 165, 183, 0.1);
+        border-radius: 15px;
+        .pointer {
+          background: #9ea5b7;
+          width: 10px;
+          display: inline-block;
+          height: 10px;
+          border-radius: 10px;
+          margin-right: 5px;
+        }
+      }
+    }
+
+    th.text-start {
+      text-align: start !important;
+    }
+  }
+}
+
+.invoice-paid {
+  display: block;
+  background: #755edc;
+  border-radius: 7px;
+  color: white;
   height: 100%;
+  .customTableHeader {
+    background: #755edc;
+    color: white;
+    border-bottom: 0;
+  }
+  .tableRightBack {
+    background: #755edc;
+    color: white;
+  }
+  .details {
+    padding: 6px 0px 37px 16px;
+    b {
+      font-size: x-large;
+    }
+    p {
+      margin: 0;
+      font-weight: bold;
+      color: #cda7fc;
+    }
+  }
+  canvas {
+    padding: 10px;
+  }
 }
 
+.recent-info-boxes {
+  .card {
+    margin-bottom: 2em;
+  }
+}
 
+.no-record {
+  text-align: center;
+  padding: 138px 0;
+}
 
-// .p0 {
-//   padding: 0;
-// }
-// .table-middle-align {
-//   tbody {
-//     tr {
-//       td {
-//         vertical-align: middle;
-//       }
-//     }
-//   }
-// }
-// .avatar {
-//   position: relative;
-//   display: inline-block;
-//   width: 36px;
-//   height: 36px;
-//   border-radius: 50%;
-//   border: 1px solid;
-// }
+.table-container {
+  &.card-body {
+    height: 283px;
+  }
+}
+
+.dashboard-counts {
+  .col-lg-3 {
+    padding-left: 15px;
+    padding-right: 8px;
+  }
+}
