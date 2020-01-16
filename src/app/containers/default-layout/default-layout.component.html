@@ -1,211 +1,42 @@
-<!-- <app-header class="custom_header"  [sidebarToggler]=false [asideMenuToggler]=false
-    [navbarBrandRouterLink]= "{class:'aTag'} ['/dashboard']"
-    [fixed]="true"
-    [navbarBrandFull]="{src: 'assets/img/logo.jpg', width: '100%', height: '97%', alt: 'BlueClerk Logo', class:'img'}"
-    [navbarBrandMinimized]="{src: 'assets/img/brand/sygnet.svg', width: 30, height: 30, alt: 'BlueClerk Logo',class:'custom_image'}"
-    [sidebarToggler]="'lg'" [mobileAsideMenuToggler]="false"   >
-    <div class="search-container resp-left-menu">
-        <input class="search" type="text" placeholder="Search.." name="search">
-        <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
-    </div>
-    <a  style="font-size: 19px;margin-right: 12px;" class="nav-link resp-left-menu" href="https://dasolgroup.zendesk.com" target="_blank">Help</a>
-
-    <div dropdown class="resp-left-menu"  >       
-      <a dropdownToggle role="button"  class=" dropdown-toggle">   
-        <i class="cui-bell" aria-hidden="true"  style="font-size: 22px;margin-right: 20px;"> </i>
-        <i class="icon-settings" style="font-size: 22px;margin-right: 20px;"></i>
-      </a> 
-      <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" style="min-width: 141px;margin: 0px 59px 0"  >
-        <li role="menuitem" class="custommenu"><a class="nav-link" href="javascript:void(0);" (click)="logOut()"><i class="fa fa-lock"></i> Logout</a></li>
-      </ul> 
-    </div> 
-    <div class="resp-left-menu" >
-        <img #defaultImg  src="{{imageUrl}}"  style="width: 33px; height:33px;margin-right: 20px;border-radius: 50%;" (click)="goToProfile()" 
-        />
-        
-    </div>
-       
-        <button class="mobile-menu" (click)="toggleSidebar()">
-          <a href="#sidebar" data-toggle="collapse"><i class="fa fa-navicon fa-lg"></i></a>
-      </button> 
-
-   
-
-    <div class="mob-search">
-        <input class="search" type="text" placeholder="Search.." name="search">
-        <button class="searchButton" type="submit"><i class="fa fa-search"></i></button>
-    </div>
-    
-</app-header>
-
-<div class="app-body">
-  <app-sidebar class="resp_sidebar" [fixed]="true" [display]="'lg'">
-    <app-sidebar-nav class="resp_menu" [navItems]="navItems" [perfectScrollbar] [disabled]="sidebarMinimized"  style="font-size: 16px;">
- 
-    </app-sidebar-nav>
- 
-    <app-sidebar-minimizer></app-sidebar-minimizer>
-  </app-sidebar>
- 
-  <main class="main">
-    <cui-breadcrumb  style="font-size: 17px;">
-      <button mat-button  style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;" (click)="goBack()" >Back</button>
-    </cui-breadcrumb>
-       
-    <div class="container-fluid">
-      <router-outlet></router-outlet>
-    </div>
-  </main>
-  <app-aside class="view-more" [fixed]="true" [display]="false">
-      <tabset>
-          <tab>
-            <ng-template tabHeading><i class="fa fa-history" title="History"></i></ng-template>
-            <div class="list-group list-group-accent">
-              <div class="list-group-item list-group-item-accent-warning list-group-item-divider">
-                <div>Meeting with
-                  <strong>Lucas</strong>
-                </div>
-                <small class="text-muted mr-3">
-                  <i class="icon-calendar"></i>  1 - 3pm</small>
-                <small class="text-muted">
-                  <i class="icon-location-pin"></i>  Palo Alto, CA</small>
-              </div>
-              <div class="list-group-item list-group-item-accent-info">
-                <div>Skype with
-                  <strong>Megan</strong>
-                </div>
-                <small class="text-muted mr-3">
-                  <i class="icon-calendar"></i>  4 - 5pm</small>
-                <small class="text-muted">
-                  <i class="icon-social-skype"></i>  On-line</small>
-              </div>
-              <div class="list-group-item list-group-item-accent-danger list-group-item-divider">
-                <div>New UI Project -
-                  <strong>deadline</strong>
-                </div>
-                <small class="text-muted mr-3">
-                  <i class="icon-calendar"></i>  10 - 11pm</small>
-                <small class="text-muted">
-                  <i class="icon-home"></i>  creativeLabs HQ</small>
-              </div>
-              <div class="list-group-item list-group-item-accent-primary list-group-item-divider">
-                <div>
-                  <strong>Team meeting</strong>
-                </div>
-                <small class="text-muted mr-3">
-                  <i class="icon-calendar"></i>  4 - 6pm</small>
-                <small class="text-muted">
-                  <i class="icon-home"></i>  creativeLabs HQ</small>
-              </div>
-            </div>
-          </tab>
-
-
-          <tab>
-              <ng-template tabHeading><i class="fa fa-tags" title="Count of Tags"></i></ng-template>
-              <div class="list-group list-group-accent">
-                <div class="list-group-item list-group-item-accent-warning list-group-item-divider">
-                  
-                  <div>Tag 1
-                    <strong>Lucas</strong>
-                  </div>
-                  <small class="text-muted">
-                    <i class="icon-location-pin"></i>  Palo Alto, CA</small>
-                </div>
-                <div class="list-group-item list-group-item-accent-info">
-                  <div>Tag ABC
-                    <strong>Megan</strong>
-                  </div>
-                  <small class="text-muted mr-3">
-                    <i class="icon-calendar"></i>  4 - 5pm</small>
-                  <small class="text-muted">
-                    <i class="icon-social-skype"></i>  On-line</small>
-                </div>
-                <div class="list-group-item list-group-item-accent-danger list-group-item-divider">
-                  <div>New UI Project -
-                    <strong>deadline</strong>
-                  </div>
-                  <small class="text-muted mr-3">
-                    <i class="icon-calendar"></i>  10 - 11pm</small>
-                  <small class="text-muted">
-                    <i class="icon-home"></i>  creativeLabs HQ</small>
-                </div>
-              </div>
-              </tab>
-          </tabset>
-  </app-aside>
-
-  <div class="collapse resp_left_sidebar" id="sidebar">
-    <a class="list-group list-group-item collapsed nav-link">
-        <img #defaultImg  src="{{imageUrl}}"  style="width: 33px; height:33px;margin: 10px;border-radius: 50%;" (click)="goToProfile()" 
-        /> 
-    </a>
-      <a class="list-group-item collapsed nav-link " aria-expanded="false" style="font-size: 17px;" href="https://dasolgroup.zendesk.com" target="_blank">
-        <i class="fa fa-question-circle" style="margin: 10px;"></i>Help</a>
-
-      <a class="list-group-item collapse nav-link"  aria-expanded="false" style="font-size: 17px;">  
-        <i class="cui-bell" aria-hidden="true" style="margin: 10px;" >Notification </i>
-      </a>
-
-        <a class="list-group-item collapsed nav-link" data-toggle="collapse"  aria-expanded="false" style="font-size: 17px;">
-            <i class="icon-settings" style="margin: 10px;"></i>Settings
-        </a>
-       <a class=" list-group-item collapsed nav-link" href="javascript:void(0);"  style="font-size: 17px;"(click)="logOut()">
-         <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a>
-  </div>
-
-</div>
-<app-footer class="footer" style="position: fixed !important;">
-  <span><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019 <a href="https://www.dasolgroup.com">DasolGroup</a>.</span>
-  <span class="ml-auto" style="text-align: center">Phone:512-846-6035 </span>
-  <span class="ml-auto" style="margin-right: 130px"><a href="https://info@dasolgroup.com">info@dasolgroup.com</a></span>
-</app-footer> -->
-
-
-
 <app-header
-  class="custom_header"
   [sidebarToggler]="false"
   [asideMenuToggler]="false"
-  [navbarBrandRouterLink]="{ class: 'aTag' }['/dashboard']"
+  [navbarBrandRouterLink]="['/dashboard']"
   [fixed]="true"
   [navbarBrandFull]="{
     src: 'assets/img/logo.jpg',
     width: '100%',
     height: '97%',
-    alt: 'BlueClerk Logo',
-    class: 'img'
+    alt: 'BlueClerk Logo'
   }"
   [navbarBrandMinimized]="{
     src: 'assets/img/brand/sygnet.svg',
     width: 30,
     height: 30,
-    alt: 'BlueClerk Logo',
-    class: 'custom_image'
+    alt: 'BlueClerk Logo'
   }"
   [sidebarToggler]="'lg'"
-  [mobileAsideMenuToggler]="true"
 >
-  <div class="search-container resp-left-menu">
-    <input class="search" type="text" placeholder="Search.." name="search" />
+  <div class="search-container">
+    <!-- <form action="/action_page.php"> -->
+    <input type="text" placeholder="Search.." name="search" />
     <button class="searchButton" type="submit">
       <i class="fa fa-search"></i>
     </button>
+    <!-- </form> -->
   </div>
-<!-- old comment
-  <button appsidebartoggler="" type="button" ng-reflect-breakpoint="" class="navbar-toggler d-lg-none custom-btn">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      old comment -->
-  <a
-    style="font-size: 19px;margin-right: 12px;"
-    class="nav-link resp-left-menu"
-    href="https://dasolgroup.zendesk.com"
-    target="_blank"
-    >Help</a
-  >
 
-  <div dropdown class="resp-left-menu">
+  <div>
+    <a href="http://zendesk.dasolgroup.com" target="_blank">
+      <i
+        class="fa fa-question-circle"
+        aria-hidden="true"
+        style="font-size: 22px;margin-right: 20px;"
+      >
+      </i>
+    </a>
+  </div>
+  <div dropdown>
     <a dropdownToggle role="button" class=" dropdown-toggle">
       <i
         class="cui-bell"
@@ -227,273 +58,146 @@
       </li>
     </ul>
   </div>
-  <div class="resp-left-menu">
+
+  <div>
     <img
       #defaultImg
       src="{{ imageUrl }}"
-      style="width: 33px; height:33px;margin-right: 20px;border-radius: 50%;"
+      style="width: 33px; height:33px;margin-right: 20px;border-radius: 50%;cursor: pointer;"
       (click)="goToProfile()"
     />
-  </div>
-  <!-- old comment
-  <button class="mobile-menu" (click)="toggleSidebar()">
-    <a href="#sidebar" data-toggle="collapse"
-      ><i class="fa fa-navicon fa-lg"></i
-    ></a>
-  </button>
-  <button class="mobile-menu" (click)="toggleSidebar()">
-        <i class="fa fa-bars" aria-hidden="true"></i>
-    </button>
-    old comment -->
-  <div class="mob-search">
-    <input class="search" type="text" placeholder="Search.." name="search" />
-    <button class="searchButton" type="submit">
-      <i class="fa fa-search"></i>
-    </button>
+    <span style="margin-right:20px;">{{
+      userdata && userdata.profile ? userdata.profile.displayName : ""
+    }}</span>
   </div>
 </app-header>
 
-<div class="app-body" style="height: 100px !important;"> 
-  <app-sidebar class="resp_sidebar custom_side" [fixed]="true" [display]="'lg'">
+<div class="app-body">
+  <app-sidebar [fixed]="true" [display]="'lg'">
     <app-sidebar-nav
-      class="resp_menu"
       [navItems]="navItems"
       [perfectScrollbar]
       [disabled]="sidebarMinimized"
       style="font-size: 16px;"
-      
-    >
-    </app-sidebar-nav>
-
+    ></app-sidebar-nav>
     <app-sidebar-minimizer></app-sidebar-minimizer>
   </app-sidebar>
-
   <main class="main">
-    <cui-breadcrumb style="font-size: 17px;">
-      <button
-        mat-button
-        style="margin-left: 10px;top: -5px;color: lightskyblue;font-weight: 500;font-size: 16px;"
-        (click)="goBack()"
-      >
-        Back
-      </button>
-    </cui-breadcrumb>
-
-    <div class="container-fluid custom-fluid">
+    <div class="container-fluid">
       <router-outlet></router-outlet>
     </div>
-
-    <div style="font-size: 17px;border:0.55px solid lightgrey;display: flex; flex-direction: row;">
-      <div class="col-4 text-center" style="padding: 10px;">
-        <p style="font-weight: 600; margin-bottom: 0px;">Company</p>
-        <a href="https://www.blueclerk.com">Overview</a>&nbsp;
-        <a href="https://www.dasolgroup.com">About</a>&nbsp;
-        <a href="#!">Blog</a>
-      </div>
-      <div class="col-4  text-center" style="padding: 10px;">
-        <p class="ml-auto text-align: center"  style=" font-weight: 600; margin-bottom: 0px;">Phone
-        <p>512-846-6035</p>
-      </div>
-      <div class="col-4  text-center icon"  style="padding: 10px;" >
-        <p style="font-weight: 600; margin-bottom: 0px;">Social</p>
-      
-        <a href="#!"  target="blank"> 
-           <button type="button" class="btn btn-brand btn-sm btn-twitter fa fa-twitter mr-1" style="margin-bottom: 4px">
-          </button>
-        </a>&nbsp;
-  
-        <a href="https://www.facebook.com/blueclerk" target="blank" >
-          <button class="btn btn-facebook  fa fa-facebook btn-brand btn-sm mr-1" type="button" style="margin-bottom: 4px">
-          </button>
-        </a>&nbsp;
-  
-        <a href="#!">
-          <button type="button" class="btn btn-brand btn-sm btn-instagram  fa fa-instagram mr-1" style="margin-bottom: 4px">
-        </button></a>
-  
-        
-      </div >
-    </div> 
   </main>
-  <app-aside class="view-more right-panel" [fixed]="true" [display]="false">
-    <a
-      class="list-group list-group-item collapsed nav-link"
-      (click)="toggleSidebar()"
-    >
-      <img
-        #defaultImg
-        src="{{ imageUrl }}"
-        style="width: 33px; height:33px;margin: 10px;border-radius: 50%;"
-        (click)="goToProfile()"
-      />
-    </a>
-    <a
-      class="list-group-item collapsed nav-link "
-      aria-expanded="false"
-      style="font-size: 17px;"
-      href="https://dasolgroup.zendesk.com"
-      target="_blank"
-      (click)="toggleSidebar()"
-    >
-      <i class="fa fa-question-circle" style="margin: 10px;"></i>Help</a
-    >
+  <app-aside [fixed]="true" [display]="false">
+    <tabset>
+      <tab>
+        <ng-template tabHeading
+          ><i class="fa fa-history" title="History"></i
+        ></ng-template>
+        <div class="list-group list-group-accent">
+          <div
+            class="list-group-item list-group-item-accent-warning list-group-item-divider"
+          >
+            <div>
+              Meeting with
+              <strong>Lucas</strong>
+            </div>
+            <small class="text-muted mr-3">
+              <i class="icon-calendar"></i> 1 - 3pm</small
+            >
+            <small class="text-muted">
+              <i class="icon-location-pin"></i> Palo Alto, CA</small
+            >
+          </div>
+          <div class="list-group-item list-group-item-accent-info">
+            <div>
+              Skype with
+              <strong>Megan</strong>
+            </div>
+            <small class="text-muted mr-3">
+              <i class="icon-calendar"></i> 4 - 5pm</small
+            >
+            <small class="text-muted">
+              <i class="icon-social-skype"></i> On-line</small
+            >
+          </div>
+          <div
+            class="list-group-item list-group-item-accent-danger list-group-item-divider"
+          >
+            <div>
+              New UI Project -
+              <strong>deadline</strong>
+            </div>
+            <small class="text-muted mr-3">
+              <i class="icon-calendar"></i> 10 - 11pm</small
+            >
+            <small class="text-muted">
+              <i class="icon-home"></i> creativeLabs HQ</small
+            >
+          </div>
+          <div
+            class="list-group-item list-group-item-accent-primary list-group-item-divider"
+          >
+            <div>
+              <strong>Team meeting</strong>
+            </div>
+            <small class="text-muted mr-3">
+              <i class="icon-calendar"></i> 4 - 6pm</small
+            >
+            <small class="text-muted">
+              <i class="icon-home"></i> creativeLabs HQ</small
+            >
+          </div>
+        </div>
+      </tab>
 
-    <a
-      class="list-group-item collapse nav-link"
-      aria-expanded="false"
-      style="font-size: 17px;"
-      (click)="toggleSidebar()"
-    >
-      <i class="cui-bell" aria-hidden="true" style="margin: 10px;"
-        >Notification
-      </i>
-    </a>
-
-    <a
-      class="list-group-item collapsed nav-link"
-      data-toggle="collapse"
-      aria-expanded="false"
-      style="font-size: 17px;"
-      (click)="toggleSidebar()"
-    >
-      <i class="icon-settings" style="margin: 10px;"></i>Settings
-    </a>
-    <a
-      class=" list-group-item collapsed nav-link"
-      href="javascript:void(0);"
-      style="font-size: 17px;"
-      (click)="logOut()"
-    >
-      <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a
-    >
+      <tab>
+        <ng-template tabHeading
+          ><i class="fa fa-tags" title="Count of Tags"></i
+        ></ng-template>
+        <div class="list-group list-group-accent">
+          <div
+            class="list-group-item list-group-item-accent-warning list-group-item-divider"
+          >
+            <div>
+              Tag 1
+              <strong>Lucas</strong>
+            </div>
+            <small class="text-muted">
+              <i class="icon-location-pin"></i> Palo Alto, CA</small
+            >
+          </div>
+          <div class="list-group-item list-group-item-accent-info">
+            <div>
+              Tag ABC
+              <strong>Megan</strong>
+            </div>
+            <small class="text-muted mr-3">
+              <i class="icon-calendar"></i> 4 - 5pm</small
+            >
+            <small class="text-muted">
+              <i class="icon-social-skype"></i> On-line</small
+            >
+          </div>
+          <div
+            class="list-group-item list-group-item-accent-danger list-group-item-divider"
+          >
+            <div>
+              New UI Project -
+              <strong>deadline</strong>
+            </div>
+            <small class="text-muted mr-3">
+              <i class="icon-calendar"></i> 10 - 11pm</small
+            >
+            <small class="text-muted">
+              <i class="icon-home"></i> creativeLabs HQ</small
+            >
+          </div>
+        </div>
+      </tab>
+    </tabset>
   </app-aside>
 </div>
-
-<!-- <app-footer style="font-size: 17px;border:0.55px solid lightgrey">
-    <div class="col-4 text-center" style="padding: 10px;">
-      <p style="font-weight: 600; margin-bottom: 0px;">Company</p>
-      <a href="https://www.blueclerk.com">Overview</a>&nbsp;
-      <a href="https://www.dasolgroup.com">About</a>&nbsp;
-      <a href="#!">Blog</a>
-    </div>
-    <div class="col-4  text-center" style="padding: 10px;">
-      <p class="ml-auto text-align: center"  style=" font-weight: 600; margin-bottom: 0px;">Phone
-      <p>512-846-6035</p>
-    </div>
-    <div class="col-4  text-center icon"  style="padding: 10px;" >
-      <p style="font-weight: 600; margin-bottom: 0px;">Social</p>
-    
-      <a href="#!"  target="blank"> 
-         <button type="button" class="btn btn-brand btn-sm btn-twitter fa fa-twitter mr-1" style="margin-bottom: 4px">
-        </button>
-      </a>&nbsp;
-
-      <a href="https://www.facebook.com/blueclerk" target="blank" >
-        <button class="btn btn-facebook  fa fa-facebook btn-brand btn-sm mr-1" type="button" style="margin-bottom: 4px">
-        </button>
-      </a>&nbsp;
-
-      <a href="#!">
-        <button type="button" class="btn btn-brand btn-sm btn-instagram  fa fa-instagram mr-1" style="margin-bottom: 4px">
-      </button></a>
-
-      
-    </div >
-</app-footer> -->
-
-
-<!-- <app-footer class="footer" style="font-size: 17px;">
-  <div class="row" style="flex-direction: inherit; border: 0.55px solid lightgrey;">
-  <div  class="footer" >
- 
-      <div class="col-md-6 mt-md-0 mt-3" style="text-align: center;">
-
-        <p style="font-weight: 600;margin-top: 15px;">Company</p>
-  
-        <ul class="list-unstyled">
-          <li>
-            <a href="https://www.blueclerk.com">OverView</a>
-          </li>
-          <li>
-            <a href="https://www.dasolgroup.com">About</a>
-          </li>
-          <li>
-            <a href="#!">Blog</a>
-          </li>
-        </ul>
-  
-      </div>
-    </div>
-    <div class="col-6">
-      <div  class="col-md-6 mt-md-0 mt-3 icon" style="text-align: center;">
-        <p style="font-weight: 600;    margin-top: 15px;">Social</p>
-          <a href="#!"><i class="fa fa-twitter-square" aria-hidden="true"></i></a>
-          <a href="https://www.facebook.com/blueclerk" target="_blank"><i class="fa fa-facebook-square" aria-hidden="true"></i></a>
-          <a href="#!"><i class="fa fa-instagram" aria-hidden="true"></i></a>
-            
-          <p style="font-weight: 600;    margin-top: 15px;">Phone:512-846-6035</p>
-      </div>
-    </div>
-  </div>
-  </div>
-</app-footer> -->
-
-
-  <!-- <div class="collapse resp_left_sidebar" id="sidebar">
-    <a class="list-group list-group-item collapsed nav-link">
-      <img
-        #defaultImg
-        src="{{ imageUrl }}"
-        style="width: 33px; height:33px;margin: 10px;border-radius: 50%;"
-        (click)="goToProfile()"
-      />
-    </a>
-    <a
-      class="list-group-item collapsed nav-link "
-      aria-expanded="false"
-      style="font-size: 17px;"
-      href="https://dasolgroup.zendesk.com"
-      target="_blank"
-    >
-      <i class="fa fa-question-circle" style="margin: 10px;"></i>Help</a
-    >
-
-    <a
-      class="list-group-item collapse nav-link"
-      aria-expanded="false"
-      style="font-size: 17px;"
-    >
-      <i class="cui-bell" aria-hidden="true" style="margin: 10px;"
-        >Notification
-      </i>
-    </a>
-
-    <a
-      class="list-group-item collapsed nav-link"
-      data-toggle="collapse"
-      aria-expanded="false"
-      style="font-size: 17px;"
-    >
-      <i class="icon-settings" style="margin: 10px;"></i>Settings
-    </a>
-    <a
-      class=" list-group-item collapsed nav-link"
-      href="javascript:void(0);"
-      style="font-size: 17px;"
-      (click)="logOut()"
-    >
-      <i class="fa fa-lock" style="margin: 10px;"> </i> Logout</a
-    >
-  </div>  -->
-
-  <!-- <app-aside class="custom-mob-menu" [fixed]="true" [display]="false">
-    <ul>
-      <li>Menu1 </li>
-    </ul>
-  </app-aside> -->
- 
-<!-- </div>
-<app-footer class="footer" style="position: fixed !important;">
+<app-footer>
   <span
     ><a href="https://www.blueclerk.com">BlueClerk</a> &copy; 2019
     <a href="https://www.dasolgroup.com">DasolGroup</a>.</span
@@ -502,5 +206,4 @@
   <span class="ml-auto" style="margin-right: 130px"
     ><a href="https://info@dasolgroup.com">info@dasolgroup.com</a></span
   >
-</app-footer>  -->
-
+</app-footer>

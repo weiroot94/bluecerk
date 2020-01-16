@@ -19,8 +19,8 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 })
 export class TechManagerComponent {
 
-    @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
 
     public userList: Array<any> = [];

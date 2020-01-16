@@ -25,8 +25,6 @@ export class TaginvoiceComponent {
     name: any = '';
     hourOffset = 0;
 
-
-    tagInfo:any;
     constructor(
         public colors: ColorsService,
         public http: Http,
@@ -36,12 +34,79 @@ export class TaginvoiceComponent {
         private storage: StorageService,
         private mdToast: ToasterService,
     ) {
-        this.tagInfo = JSON.parse(this.route.snapshot.queryParams["tagInfo"]);
-        console.log(this.tagInfo)
 
     }
 
-  
+    refreshInfo(flag, id) {
+        let params = {
+            UserId: this.userInfo.getUserInfo('id'),
+            Token: this.userInfo.getUserInfo('token'),
+            HourOffset: this.hourOffset,
+            LastId: 0,
+            Count: -1,
+        };
+
+        let url;
+        if (flag == 'USER') {
+            params['UserReportId'] = id;
+            url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_USER;
+        } else {
+            params['GymId'] = id;
+            url = EnvVariables.SERVER_ADDR + EnvVariables.REPORT_GYM;
+        }
+
+        this.http.post(url, params).subscribe(response => {
+            let result = response.json();
+            if (result.Success == true) {
+                let list = result.Data;
+                if (list) {
+                    list.map((item, index) => {
+                        list[index]['No'] = index + 1;
+                    });
+                    this.reportList = list;
+                } else {
+                    this.reportList = [];
+                }
+            } else {
+                this.toast("Failed on loading reports!", "failed");
+            }
+        }, error => {
+            this.toast("Error on http request!", "failed");
+        });
+    }
+
+    exportPDF() {
+        let header = ['No.', this.flag == 'USER' ? 'Gym' : 'User', 'Time', 'Equipment', 'Model', 'Serial Number'];
+
+        let rows = [header];
+        this.reportList.map(row => {
+            let tableRow = [];
+            tableRow.push(row.No);
+            tableRow.push(this.flag == 'USER' ? row.gymName : row.userName);
+            tableRow.push(row.use_date);
+            tableRow.push(row.machineType);
+            tableRow.push(row.model);
+            tableRow.push(row.serial);
+            rows.push(tableRow);
+        });
+
+        var docDefinition = {
+            pageSize: {
+                width: 1340,
+                height: 1000,
+            },
+            content: [{
+                table: {
+                    headerRows: 1,
+                    widths: [200, 200, 200, 200, 200, 200],
+                    body: rows
+                }
+            }]
+        };
+
+        pdfMake.createPdf(docDefinition).download(this.name + ' report.pdf');
+    }
+
     formatDate(date) {
         let time = new Date(date);
         let year = time.getFullYear();

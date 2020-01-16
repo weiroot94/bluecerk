@@ -7,56 +7,49 @@
                     <div class="control-caption">Select technician </div>
                 </div>
                 <div class="col-4">
-                    <input class="form-control" type="text"   [(ngModel)]="technicianId" (keyup)="addtechnician($event)" list="dynmicUserIds" id="autocomplete"
-                    (change)="selectEmployee(technicianId)">
+                    <input class="form-control" type="text"   [(ngModel)]="techname" (keyup)="addtechnician($event)" list="dynmicUserIds" id="autocomplete">
                     <datalist id="dynmicUserIds">
-                        <option *ngFor="let k of technicianData"  [value]="k.profile.displayName">  </option>
+                        <option *ngFor="let technicianLists of technicianList"> {{technicianLists.firstName}} {{technicianLists.lastName}}</option>
                     </datalist>
                 </div>
-                <button class="btn btn-success" style="float: right;" (click)="updateUserPermissions()">Update</button>
             </div>  
         </div>
     </div>
    
-    <div class="table-responsive">
-        <table class="table table-striped" [mfData]="" #mf="mfDataTable" [mfRowsOnPage]="10">
-            <thead>
-                <tr>
-                    <th style="text-align: center;" >
-                        <mfDefaultSorter by="name">Permissions</mfDefaultSorter>
-                    </th>
-                    <!-- <th style="width: 25%;text-align: center;" >
-                        <mfDefaultSorter by="name">OFF</mfDefaultSorter>
-                    </th> -->
-                    <th style="text-align: center;">
-                        <mfDefaultSorter by="name">ON / OFF</mfDefaultSorter>
-                    </th>    
-                </tr>
-            </thead> 
-            <tbody>
-                <tr  class="line-hover" *ngFor="let item of technicianPermission?.on;let i=index" >
-                    <td style=" text-align: center;" >{{item}}</td>
-              
-                    <!-- <td style="width: 25%; text-align: center;"  >{{managerPermission?.off}}</td> -->
-                     <!-- <td style="width: 15%;text-align: center;"  >
-                            <input type="checkbox" name="Add"  />
-                        </td> -->
-                    <td style="text-align: center;"  >
-                        <input type="checkbox" name="Add" [checked]="isChecked(item)" (click)="callChecked(item)" />
-                        <!-- {{isChecked(i)}} -->
-                    </td>
-                    <td></td> 
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="5">
-                        <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-        <toaster-container [toasterconfig]="config"></toaster-container>
-    </div>
-    
+    <table class="table table-striped" [mfData]="technicianList" #mf="mfDataTable" [mfRowsOnPage]="10">
+        <thead>
+            <tr>
+                <th style="width: 40%;text-align: center;" >
+                    <mfDefaultSorter by="name">Functionility</mfDefaultSorter>
+                </th>
+                <th style="width: 15%;text-align: center;">
+                    <mfDefaultSorter by="name">View</mfDefaultSorter>
+                </th>
+                <th style="width: 15%;text-align: center;">
+                    <mfDefaultSorter by="name">Add / Edit</mfDefaultSorter>
+                </th>    
+            </tr>
+        </thead> 
+        <tbody>
+            <tr  class="line-hover"  *ngFor="let navItem of items " >
+                 <td style="width: 5%; text-align: center;" >{{navItem.name}}</td>
+                 <td style="width: 15%;text-align: center;">
+                    <input type="checkbox" value="" name="View" />
+                </td>
+                <td style="width: 15%;text-align: center;">
+                    <input type="checkbox" value="" name="Add" />
+                </td>
+                <td></td> 
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5">
+                    <mfBootstrapPaginator [rowsOnPageSet]="[5,10,15]"></mfBootstrapPaginator>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <toaster-container [toasterconfig]="config"></toaster-container>
+</div>

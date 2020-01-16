@@ -20,10 +20,10 @@ import { AgmMap } from '@agm/core';
 })
 export class ATrainerComponent {
 
-    @ViewChild('gMap') gMap: AgmMap;
-    @ViewChild('gymDlg') gymDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('mapDlg') mapDlg: ModalComponent;
+    @ViewChild('gMap',{static:false}) gMap: AgmMap;
+    @ViewChild('gymDlg',{static:false}) gymDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
+    @ViewChild('mapDlg',{static:false}) mapDlg: ModalComponent;
 
     actionType = 0;
     trainerInfo: any = {};

@@ -24,8 +24,8 @@ import * as S3 from 'aws-sdk/clients/s3';
     styleUrls: ['./email-schedule.component.scss']
 })
 export class EmailScheduleComponent {
-    @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
     settings: any;
 
     public showDialog = false;
