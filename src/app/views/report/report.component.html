@@ -1,36 +1,144 @@
-<div class="content-heading">
-    <button class="btn btn-success" style="float: right;" (click)="exportPDF()">Export To PDF</button>
-    Report
-    <small>{{ 'dashboard.WELCOME' | translate }} !</small>
-</div>
-<br/>
-<div class="panel panel-default">
-    <div class="panel-heading">
-        Report List
+<div class="row">
+  <div class="col-md-12">
+    <div class="card customTableHeaderTop">
+      <div class="card-header customTableHeader p-0">
+        <label class="p-10 m-0 customTableTitleLeft"
+          >Work Report: #90-98792
+        </label>
+      </div>
+      <div class="reports-container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="col-md-4 no-padding">
+              <div class="card mr-15">
+                <div class="report-card-header">
+                  <b>From</b>
+                </div>
+                <div>
+                  <h4>HB Mechanical</h4>
+                </div>
+                <ul>
+                  <li><i class="fa fa-mobile"></i> 415-647-4902</li>
+                  <li>
+                    <i class="fa fa-map-marker"></i> 2375 Rebecca Street Lake
+                    Zurich. IL 60047
+                  </li>
+                  <li>
+                    <i class="fa fa-envelope-o"></i> customer420@gmail.com
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-4 no-padding">
+              <div class="card mr-15">
+                <div class="report-card-header">
+                  <b>From</b>
+                </div>
+                <div>
+                  <h4>Sajal Jahan</h4>
+                </div>
+                <ul>
+                  <li><i class="fa fa-mobile"></i> 415-647-4902</li>
+                  <li>
+                    <i class="fa fa-map-marker"></i> 2375 Rebecca Street Lake
+                    Zurich. IL 60047
+                  </li>
+                  <li>
+                    <i class="fa fa-envelope-o"></i> customer420@gmail.com
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-4 no-padding">
+              <div class="card details">
+                <div class="report-card-header">
+                  <b>Details</b>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="col-md-6 no-padding">Job Type</div>
+                    <div class="col-md-6 text-right no-padding">Diagnosis</div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="col-md-6 no-padding">Date</div>
+                    <div class="col-md-6 text-right no-padding">12/11/2019</div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="col-md-6 no-padding">Time</div>
+                    <div class="col-md-6 text-right no-padding">9:20PM</div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="col-md-6 no-padding">Technician</div>
+                    <div class="col-md-6 text-right no-padding">
+                      Michelle Harvey
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <table
+              class="table table-responsive-sm table-hover table-outline mb-0"
+            >
+              <thead>
+                <tr>
+                  <th>Logo</th>
+                  <th>Serial Number</th>
+                  <th>Work Report</th>
+                  <th>Unit (Equipment Info)</th>
+                  <th>Notes</th>
+                  <th>Date</th>
+                  <th>Time Of Scan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="avatar">
+                      <img
+                        src="https://www.bootdey.com/img/Content/avatar/avatar7.png"
+                        class="img-avatar"
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    787894375
+                  </td>
+                  <td>
+                    #90-98792
+                  </td>
+                  <td>
+                    Unit (Equipment Info)
+                  </td>
+                  <td>
+                    Lorem Ipsum Dolor Sit...
+                  </td>
+                  <td>
+                    12/10/2019
+                  </td>
+                  <td>
+                    9:20 PM
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-12 mt-4">
+            <div class="card">
+              <h5>Job Details</h5>
+              <p class="text-gray">
+                Lorem Ipsum is simply dummy text of the printing and typesetting
+                industry. Lorem Ipsum has been the industry's standard dummy
+                text ever since the 1500s, when an unknown printer took a galley
+                of type and scrambled it to make a type specimen book. It has
+                survived not only five centuries, but also the leap into
+                electronic typesetting, remaining essentially unchanged
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <table style="width: 100%;">
-        <thead style="background: #7b7b7b; color: white;">
-            <tr>
-                <th style="width: 5%">No.</th>
-                <th style="width: 20%">{{flag == 'USER' ? 'GYM' : 'User'}}</th>
-                <th style="width: 20%">Time</th>
-                <th style="width: 15%">Equipment</th>
-                <th style="width: 20%">Model</th>
-                <th style="width: 15%">Serial Number</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr [class.odd]="idx % 2 == 1" *ngFor="let item of reportList; let idx=index;">
-                <td>{{item.No}}</td>
-                <td>{{flag == 'USER' ? item.gymName : item.userName}}</td>
-                <td>{{item.use_date}}</td>
-                <td>{{item.machineType}}</td>
-                <td>{{item.model}}</td>
-                <td>{{item.serial}}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <toaster-container [toasterconfig]="config"></toaster-container>
-
+  </div>
 </div>

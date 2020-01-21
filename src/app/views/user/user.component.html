@@ -8,7 +8,6 @@
         <div class="pull-right text-muted"><em class="fa fa-user mr-sm"></em><strong>{{userList?.length}}</strong> Users</div>
         User List
     </div>
-    <div class="table-responsive">
     <table class="table table-striped" [mfData]="userList" #mf="mfDataTable" [mfRowsOnPage]="10">
         <thead>
             <tr>
@@ -53,7 +52,7 @@
             </tr>
         </tfoot>
     </table>
-</div>
+
     <toaster-container [toasterconfig]="config"></toaster-container>
 
 </div>

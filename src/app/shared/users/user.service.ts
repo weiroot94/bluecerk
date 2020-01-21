@@ -1,7 +1,6 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { Subject  } from 'rxjs/Subject';
 import { Observable  } from 'rxjs/Observable';
-import { BehaviorSubject } from 'rxjs';
 
 @Injectable()
 export class UserService {
@@ -171,23 +170,4 @@ export class UserService {
         console.log("USERTS")
         this.profilePictureSource.next();
     }
-
-    private menu= new Subject<any>();
-   menuStatus = this.menu.asObservable();
-   Updatemenu(){
-    this.menu.next();
-
-   }
-
-   private customer_name = new BehaviorSubject('default name');
-   customer = this.customer_name.asObservable();
-   changeName(name:any) {
-    this.customer_name.next(name)
-  }
-
-  private userName = new BehaviorSubject('default name');
-    userData= this.userName.asObservable();
-  UserName(name:any) {
-   this.userName.next(name)
- }
 }

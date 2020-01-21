@@ -1,10 +1,17 @@
 // Here you can add other styles
 
-.modelHeader{
-    background-color:#0885c5;;
-    color: #ffff;
+.modelHeader {
+  background-color: #0885c5;
+  color: #ffff;
 }
-.valmsg{
-    color: red;
-    font-size: smaller;
+.valmsg {
+  color: red;
+  font-size: smaller;
+}
+
+.progress-xs {
+  height: 2px !important;
+}
+.badge-danger {
+  background-color: #f86c6b;
 }

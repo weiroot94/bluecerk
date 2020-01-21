@@ -1,353 +1,320 @@
 <div class="animated fadeIn">
-  <div class="row">
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-header">
-          Customer Info
-        </div>
-        <div class="card-body">
-           
-            <table class="table table-responsive-sm table-hover table-outline mb-0 table-middle-align"  >
-              <thead class="thead-light">
-                <tr>
-                  <th>Logo</th>
-                  <th>Name</th>
-                  <th>Recent Activity</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of customerdata; let idx=index;">
-                  <td>
-                    <div class="avatar">
-                      <img src="assets/img/user_avatar.png" class="img-avatar" alt="admin@bootstrapmaster.com">
-                    </div>
-                  </td>
-                  <td>
-                    <div>{{item.info.name}}</div>
-                  </td>
-                  <td>
-                    <div class="clearfix">
-                      <div >
-                        Job Schedule
-                      </div>
-                      <small class="text-muted">--</small>
-                    </div>
-                  </td>
-                  
-                </tr>
-                
-              </tbody>
-            </table>
+  <div class="row dashboard-counts">
+    <div class="col-sm-6 col-lg-3 card-box-list">
+      <div class="card text-white  box-purple card-box-inner">
+        <div class="card-body pb-0 mt-3 mb-4">
+          <div class="col-md-3  col-xs-3">
+            <i class="fa fa-user-circle-o fa-3x" aria-hidden="true"></i>
+          </div>
+          <div class="col-md-9  col-xs-9">
+            <div class="text-value card-box-count">{{ counts.customers }}</div>
+            <div class="mb-2 card-box-title">Customers Added</div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-header">
-          Tech Info
+
+    <div class="col-sm-6 col-lg-3 card-box-list">
+      <div class="card text-white box-orange card-box-inner">
+        <div class="card-body pb-0 mt-3 mb-4">
+          <div class="col-md-3 col-xs-3">
+            <i class="fa fa-user-circle-o fa-3x" aria-hidden="true"></i>
+          </div>
+          <div class="col-md-9 col-xs-9">
+            <div class="text-value card-box-count">
+              {{ counts.technicians }}
+            </div>
+            <div class="mb-2 card-box-title">Technicians Added</div>
+          </div>
         </div>
-        <div class="card-body">
-          
-          <table class="table table-responsive-sm table-hover table-outline mb-0 table-middle-align">
-            <thead class="thead-light">
-              <tr >
-                <th>Photo</th>
-                <th>Technician Name</th>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3 card-box-list">
+      <div class="card text-white box-primary card-box-inner">
+        <div class="card-body pb-0 mt-3 mb-4">
+          <div class="col-md-3 col-xs-3">
+            <i class="fa fa-sticky-note-o fa-3x" aria-hidden="true"></i>
+          </div>
+          <div class="col-md-9 col-xs-9" style="padding-right: 0;">
+            <div class="text-value card-box-count">{{ counts.reports }}</div>
+            <div class="mb-2 card-box-title">
+              Reports <small>(to be Approved)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3 card-box-list">
+      <div class="card text-white box-info card-box-inner">
+        <div class="card-body pb-0 mt-3 mb-4">
+          <div class="col-md-3 col-xs-3">
+            <i class="fa fa-user-circle-o fa-3x" aria-hidden="true"></i>
+          </div>
+          <div class="col-md-9 col-xs-9">
+            <div class="text-value card-box-count">{{ counts.jobs }}</div>
+            <div class="mb-2 card-box-title">Jobs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jobs Chart -->
+  <div class="row mt-2">
+    <div class="col-md-6">
+      <div class="card customTableHeaderTop">
+        <div class="card-header customTableHeader p-0">
+          <label class="p-10 m-0 customTableTitleLeft">Jobs</label>
+          <small class="m-0 float-right  tableRightBack"
+            ><i class="fa fa-plus"></i> New Job</small
+          >
+        </div>
+        <div class="card-body p-0">
+          <div
+            *ngIf="barChartData.length"
+            style="display: block;padding: 20px 10px;"
+          >
+            <canvas
+              baseChart
+              [datasets]="barChartData"
+              [labels]="barChartLabels"
+              [options]="barChartOptions"
+              [plugins]="barChartPlugins"
+              [legend]="barChartLegend"
+              [chartType]="barChartType"
+            >
+            </canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card customTableHeaderTop">
+        <div class="card-body p-0">
+          <div class="invoice-paid">
+            <div class="card-header customTableHeader  p-0">
+              <label class="p-10 m-0 customTableTitleLeft">Jobs</label>
+              <!-- <small class="m-0 float-right  tableRightBack"
+                ><i class="fa fa-plus"></i> New Job</small
+              > -->
+            </div>
+            <div class="details">
+              <b>{{ counts.jobs }}</b>
+              <p>Active Jobs</p>
+            </div>
+            <div *ngIf="lineChartData && lineChartData.length">
+              <canvas
+                baseChart
+                width="400"
+                height="342"
+                [datasets]="lineChartData"
+                [labels]="lineChartLabels"
+                [options]="lineChartOptions"
+                [colors]="lineChartColors"
+                [legend]="lineChartLegend"
+                [chartType]="lineChartType"
+                [plugins]="lineChartPlugins"
+              >
+              </canvas>
+            </div>
+            <div *ngIf="!lineChartData || !lineChartData.length">
+              <div style="width:400px;height:200px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card customTableHeaderTop">
+        <div class="card-header customTableHeader p-0">
+          <label class="p-10 m-0 customTableTitleLeft">Groups</label>
+          <small class="m-0 float-right  tableRightBack"
+            ><i class="fa fa-plus"></i> New Group</small
+          >
+        </div>
+        <div class="table-container card-body p-0">
+          <table
+            *ngIf="groupData && groupData.length"
+            class="table table-responsive-sm table-hover table-outline mb-0"
+          >
+            <thead>
+              <tr>
+                <th class="text-center">S/N</th>
+                <th>Group Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let group of groupData; let i = index">
+                <td class="text-center">
+                  {{ i + 1 }}
+                </td>
+                <td>
+                  <div>{{ group.name }}</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-center" colspan="2">View all</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="no-record" *ngIf="!groupData.length">
+            <b>No Groups Found</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Info -->
+  <div class="row mt-2">
+    <div class="col-md-4">
+      <div class="card customTableHeaderTop">
+        <div class="card-header customTableHeader p-0">
+          <label class="p-10 m-0 customTableTitleLeft">Customer Info</label>
+          <small
+            routerLink="/newcustomer"
+            class="m-0 float-right  tableRightBack"
+            ><i class="fa fa-plus"></i> New Customer</small
+          >
+        </div>
+        <div class="table-container card-body p-0">
+          <table
+            class="table table-responsive-sm table-hover table-outline mb-0"
+            *ngIf="customerData && customerData.length"
+          >
+            <thead>
+              <tr>
+                <th class="text-center">Logo</th>
+                <th>Name</th>
                 <th>Recent Activity</th>
               </tr>
             </thead>
             <tbody>
-              
-              <tr *ngFor="let item of technicianData; let idx=index;">
-                <td>
+              <tr *ngFor="let customer of customerData">
+                <td class="text-center">
                   <div class="avatar">
-                      <img src="{{item.profile.imageUrl}}" alt="Avatar" class="img-avatar" onerror="src='assets/img/dummy.png'">
+                    <img
+                      [src]="customer.info.imageUrl || dummyUser"
+                      class="img-avatar"
+                    />
                   </div>
                 </td>
                 <td>
-                  <div>{{item.profile.displayName}}</div>
+                  <div>{{ customer.info.name }}</div>
                 </td>
                 <td>
-                  <div class="clearfix">
-                    <div>
-                      Job Schedule
-                    </div>
-                      <small class="text-muted">--</small>
+                  <span class="avatar-status badge-primary"></span>
+                  <div class="activity-badge {{ customer.class }}">
+                    <span class="pointer"></span>
+                    {{ customer.activity }}
                   </div>
                 </td>
               </tr>
             </tbody>
           </table>
+          <div class="no-record" *ngIf="!customerData.length">
+            <b>No Customer Found</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="card customTableHeaderTop">
+        <div class="card-header customTableHeader p-0">
+          <label class="p-10 m-0 customTableTitleLeft">Technicians</label>
+          <small class="m-0 float-right  tableRightBack"
+            ><i class="fa fa-plus"></i> New Technician</small
+          >
+        </div>
+        <div class="table-container card-body p-0">
+          <table
+            *ngIf="technicianData.length"
+            class="table table-responsive-sm table-hover table-outline mb-0"
+          >
+            <thead>
+              <tr>
+                <th class="text-center">Photo</th>
+                <th>Name</th>
+                <th>Recent Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tech of technicianData">
+                <td class="text-center">
+                  <div class="avatar">
+                    <img
+                      [src]="tech.profile.imageUrl || dummyUser"
+                      class="img-avatar"
+                    />
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    {{ tech.profile.displayName }}
+                  </div>
+                </td>
+                <td>
+                  <span class="avatar-status badge-primary"></span>
+                  <div class="activity-badge {{ tech.profile.status }}">
+                    <span class="pointer"></span>
+                    {{ tech.profile.status }}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="no-record" *ngIf="!technicianData.length">
+            <b>No Technician Found</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 recent-info-boxes">
+      <div class="col-md-12 p-0">
+        <div class="card text-white  box-purple card-box-inner">
+          <div class="card-body pb-0 mt-3 mb-4">
+            <div class="col-md-3 col-xs-3">
+              <i class="fa fa-gift fa-3x" aria-hidden="true"></i>
+            </div>
+            <div class="col-md-9 col-xs-9">
+              <div class="text-value card-box-count">
+                {{ counts.inventories }}
+              </div>
+              <div class="mb-2 card-box-title">Recent Inventories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 p-0">
+        <div class="card text-white  box-primary card-box-inner">
+          <div class="card-body pb-0 mt-3 mb-4">
+            <div class="col-md-3 col-xs-3">
+              <i class="fa fa-wrench fa-3x" aria-hidden="true"></i>
+            </div>
+            <div class="col-md-9 col-xs-9">
+              <div class="text-value card-box-count">{{ counts.repaired }}</div>
+              <div class="mb-2 card-box-title">Recent Repaired</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 p-0">
+        <div class="card text-white  box-orange card-box-inner">
+          <div class="card-body pb-0 mt-3 mb-4">
+            <div class="col-md-3 col-xs-3">
+              <i class="fa fa-wrench fa-3x" aria-hidden="true"></i>
+            </div>
+            <div class="col-md-9 col-xs-9">
+              <div class="text-value card-box-count">{{ counts.others }}</div>
+              <div class="mb-2 card-box-title">Inventory Reports</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-  
-   <!-- <div class="animated fadeIn">
-    <div class="row">
-      <div class="col-md-6">
-        <div class="card">
-          <div class="card-header">
-            Customer Info
-          </div>
-          <div class="card-body p0">
-            <div class="table-responsive">
-              <table class="table table-striped mb-0 table-middle-align">
-                <thead>
-                  <tr>
-                    <th>Logo</th>
-                    <th>Name</th>
-                    <th>Recent Activity</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of customerdata; let idx = index">
-                    <td>
-                      <div class="avatar">
-                        <img
-                          src="assets/img/user_avatar.png"
-                          class="img-avatar"
-                          alt="admin@bootstrapmaster.com"
-                        />
-                      </div>
-                    </td>
-                    <td>
-                      <div>{{ item.info.name }}</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Schedule
-                        </div>
-                        <small class="text-muted">--</small>
-                      </div>
-                    </td>
-                  </tr>
-                  Old comment
-                  <tr *ngFor="let item of mf.data; let idx=index;">
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/7.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>{{item.info.name}}</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Schedule
-                        </div>
-                          <small class="text-muted">Nov 21, 2019 3:00 PM</small>
-                      </div>
-                    </td>
-                    
-                  </tr>
-                  <tr *ngFor="let item of mf.data; let idx=index;">
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/1.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>Ed K. Griffin</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Done
-                        </div>
-                          <small class="text-muted">April 11, 2019 5:00 PM</small>
-                      </div>
-                    </td>
-                    
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/4.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>Kim M. Hadley</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Done
-                        </div>
-                          <small class="text-muted">May 11, 2019 11:00 AM</small>
-                      </div>
-                    </td>
-                    
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/5.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>Lucile J. Jones</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Done
-                        </div>
-                          <small class="text-muted">Jun 11, 2019 10:00 AM</small>
-                      </div>
-                    </td>
-                  </tr>
-                  oldcomment
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-md-6">
-        <div class="card">
-          <div class="card-header">
-            Tech Info
-          </div>
-          <div class="card-body p0">
-            <div class="table-responsive">
-              <table
-                class="table table-striped mb-0 table-middle-align"
-              >
-                <thead >
-                  <tr>
-                    <th>Photo</th>
-                    <th>Technician Name</th>
-                    <th>Recent Activity</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of technicianData; let idx = index">
-                    <td>
-                      <div class="avatar">
-                        <img
-                          src="{{ item.profile.imageUrl }}"
-                          alt="Avatar"
-                          class="img-avatar"
-                          onerror="src='assets/img/dummy.png'"
-                        />
-                      </div>
-                    </td>
-                    <td>
-                      <div>{{ item.profile.displayName }}</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Schedule
-                        </div>
-                        <small class="text-muted">--</small>
-                      </div>
-                    </td>
-                  </tr>
-                  oldcomment
-                  <tr>
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/3.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>William R. Lorenz</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Schedule
-                        </div>
-                          <small class="text-muted">Nov 21, 2019 2:00 PM</small>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/1.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>Yiorgos Avraamu</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Done
-                        </div>
-                        <small class="text-muted">April 11, 2019 5:00 PM</small>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/1.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>Yiorgos Avraamu</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Done
-                        </div>
-                        <small class="text-muted">May 11, 2019 11:00 AM</small>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="avatar">
-                        <img src="assets/img/avatars/1.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
-                      </div>
-                    </td>
-                    <td>
-                      <div>Yiorgos Avraamu</div>
-                    </td>
-                    <td>
-                      <div class="clearfix">
-                        <div>
-                          Job Done
-                        </div>
-                        <small class="text-muted">Jun 11, 2019 10:00 AM</small>
-                      </div>
-                    </td>
-                  </tr>
-                  oldcomment
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  oldcomment
-  
-  <div class="animated fadeIn" style="overflow: hidden;">
-    <div class="row " >
-        <div class="col-md-4 dragdrop" [dragula]='"second-bag"'  [(dragulaModel)]="items" *ngFor="let item of dashboard" >
-            <div class="card card-accent-secondary"  (mouseenter)="item.hovered = true" (mouseleave)="item.hovered = false"  [style.background-color]="item.hovered ? 'red' : 'white'" (click)="navigate(item.href)">
-                <div class="card-header drag">
-                {{item.name}}
-           
-                </div>
-                <div class="card-body" style=" text-align: center;"> 
-                    <i class="{{item.i}}" aria-hidden="true"></i>
-                </div>
-             </div>
-        </div>
-    </div> 
-     oldcomment
-  
-  </div> -->
-  

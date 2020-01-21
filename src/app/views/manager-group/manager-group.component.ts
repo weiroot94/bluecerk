@@ -17,9 +17,9 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 })
 export class ManagerGroupComponent {
 
-    //   @ViewChild('addDlg') addDlg: ModalComponent;
-    //     @ViewChild('addTechDlg') addTechDlg: ModalComponent;
-    //     @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    //   @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+    //     @ViewChild('addTechDlg',{static:false}) addTechDlg: ModalComponent;
+    //     @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
     //     public userList: Array<any> = [];
     //     public config : ToasterConfig = new ToasterConfig({
@@ -338,8 +338,8 @@ export class ManagerGroupComponent {
     //         this.mdToast.pop(toast);
     //     }
     // }
-    @ViewChild('groupDlg') groupDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('groupDlg',{static:false}) groupDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
     actionType = 0;
     groupInfo: any = {};

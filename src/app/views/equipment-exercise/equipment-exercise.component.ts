@@ -18,8 +18,8 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
     styleUrls: ['./equipment-exercise.component.scss']
 })
 export class EquipmentExerciseComponent {
-    @ViewChild('exerciseDlg') exerciseDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('exerciseDlg',{static:false}) exerciseDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
     actionType = 0;
     info: any = {};

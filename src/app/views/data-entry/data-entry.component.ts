@@ -20,8 +20,8 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
 })
 export class DataEntryComponent {
 
-    @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
     public techList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
