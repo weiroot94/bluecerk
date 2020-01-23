@@ -12,9 +12,9 @@ import { publishable_key, secret_key } from '../../../Stripe_config'
   styleUrls: ['./billing-method.component.scss']
 })
 export class BillingMethodComponent implements OnInit {
-  @ViewChild('cardDlg') cardDlg: ModalDirective;
-  @ViewChild('viewCard') viewCard: ModalComponent;
-  @ViewChild('deleteDlg') deleteDlg: ModalComponent;
+  @ViewChild('cardDlg',{static:false}) cardDlg: ModalDirective;
+  @ViewChild('viewCard',{static:false}) viewCard: ModalComponent;
+  @ViewChild('deleteDlg',{static:false}) deleteDlg: ModalComponent;
   
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'

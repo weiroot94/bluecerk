@@ -24,9 +24,9 @@ import { ApiProvider } from '../../service/api';
 export class RoleTechinicianListComponent {
 
 
-    @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('confirmDeleteDlg') confirmDeleteDlg: ModalComponent;
+    @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
+    @ViewChild('confirmDeleteDlg',{static:false}) confirmDeleteDlg: ModalComponent;
 
     public userList: Array<any> = [];
 

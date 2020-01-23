@@ -13,8 +13,8 @@ import { ApiProvider } from '../../service/api';
 })
 export class TypeComponent {
 
-    @ViewChild('typeDlg') typeDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('typeDlg',{static:false}) typeDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
     name: '';
     searchOpt: any = {
         name: '',

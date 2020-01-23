@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
 })
 export class SubscriptionComponent implements OnInit {
   
-  @ViewChild('subscriptionDlg') subscriptionDlg: ModalComponent;
+  @ViewChild('subscriptionDlg',{static:false}) subscriptionDlg: ModalComponent;
   
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'

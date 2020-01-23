@@ -17,9 +17,9 @@ import { ApiProvider } from '../../../service/api';
     styleUrls: ['./customer.component.scss']
 })
 export class CustomerComponent {
-    @ViewChild('custDlg') custDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('custeditDlg') custeditDlg: ModalComponent;
+    @ViewChild('custDlg',{static:false}) custDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
+    @ViewChild('custeditDlg',{static:false}) custeditDlg: ModalComponent;
 
     public customerList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({

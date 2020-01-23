@@ -16,8 +16,8 @@ export class GroupComponent {
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });
-    @ViewChild('groupDlg') groupDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('groupDlg',{static:false}) groupDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
     list: any = [];
     title: any;
     groupData: any;

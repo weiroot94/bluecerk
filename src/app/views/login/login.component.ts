@@ -36,8 +36,8 @@ export class LoginComponent implements OnInit {
 
   subscribe = 0;
   y: any = {};
-  @ViewChild("myModal") public myModal: ModalDirective;
-  @ViewChild("termDlg") termDlg: ModalDirective;
+  @ViewChild("myModal",{static:false}) public myModal: ModalDirective;
+  @ViewChild("termDlg",{static:false}) termDlg: ModalDirective;
   valForm1: FormGroup;
   valForm: FormGroup;
   showLoadingSpinner = false;

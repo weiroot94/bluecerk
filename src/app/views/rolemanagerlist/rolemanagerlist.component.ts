@@ -21,9 +21,9 @@ import { Theme } from '@fullcalendar/core';
   styleUrls: ['./rolemanagerlist.component.scss']
 })
 export class RolemanagerlistComponent  {
-  @ViewChild('addDlg') addDlg: ModalComponent;
-  @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-  @ViewChild('confirmDeleteDlg') confirmDeleteDlg: ModalComponent;
+  @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+  @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
+  @ViewChild('confirmDeleteDlg',{static:false}) confirmDeleteDlg: ModalComponent;
 
   public userList: Array<any> = [];
 

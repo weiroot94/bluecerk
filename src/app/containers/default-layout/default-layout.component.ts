@@ -146,7 +146,7 @@ import { Subject } from "rxjs/Subject";
   styleUrls: ["./default-layout.component.scss"]
 })
 export class DefaultLayoutComponent implements OnDestroy {
-  @ViewChild("productImg") productImg: ElementRef;
+  @ViewChild("productImg",{static:false}) productImg: ElementRef;
   // private menu= new Subject<any>();
   // menuStatus = this.menu.asObservable();
   public navItems: any;

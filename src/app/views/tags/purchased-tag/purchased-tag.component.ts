@@ -18,7 +18,7 @@ declare var Stripe: any;
   styleUrls: ['./purchased-tag.component.scss']
 })
 export class PurchasedTagComponent implements OnInit {
-  @ViewChild('buyDlg') buyDlg: ModalComponent;
+  @ViewChild('buyDlg',{static:false}) buyDlg: ModalComponent;
 
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'

@@ -19,7 +19,7 @@ var autocomplete
   encapsulation: ViewEncapsulation.None
 })
 export class NewCustomerComponent {
-  @ViewChild('search')
+  @ViewChild('search',{static:false})
   public searchElementRef: ElementRef;
   public config: ToasterConfig = new ToasterConfig({
     positionClass: "toast-bottom-right"

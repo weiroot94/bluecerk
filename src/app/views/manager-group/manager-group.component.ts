@@ -338,8 +338,8 @@ export class ManagerGroupComponent {
     //         this.mdToast.pop(toast);
     //     }
     // }
-    @ViewChild('groupDlg') groupDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('groupDlg',{static:false}) groupDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
     actionType = 0;
     groupInfo: any = {};

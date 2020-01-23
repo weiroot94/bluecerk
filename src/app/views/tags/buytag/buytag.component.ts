@@ -14,7 +14,7 @@ import { publishable_key, secret_key } from '../../../../Stripe_config'
   styleUrls: ['./buytag.component.scss']
 })
 export class BuyTagComponent {
-  @ViewChild('buyDlg') buyDlg: ModalComponent;
+  @ViewChild('buyDlg',{static:false}) buyDlg: ModalComponent;
 
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'

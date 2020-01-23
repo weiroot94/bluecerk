@@ -35,9 +35,9 @@ import {CalendarEvent, CalendarEventTimesChangedEvent} from 'angular-calendar'; 
 })
 
 export class VisitListComponent {
-    @ViewChild('cancelDlg') cancelDlg: ModalComponent;
-    @ViewChild('custDlg') custDlg: ModalComponent;
-    @ViewChild('elem') elem: ElementRef;
+    @ViewChild('cancelDlg',{static:false}) cancelDlg: ModalComponent;
+    @ViewChild('custDlg',{static:false}) custDlg: ModalComponent;
+    @ViewChild('elem',{static:false}) elem: ElementRef;
     public customerList: Array<any> = [];
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right',

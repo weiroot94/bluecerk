@@ -19,10 +19,10 @@ import { Location } from '@angular/common';
     styleUrls: ['./generate-invoice.component.scss']
 })
 export class GenerateInvoiceComponent {
-    @ViewChild('equipmentDlg') equipmentDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('fileInput') fileInput: ElementRef;
-    @ViewChild('productImg') productImg: ElementRef;
+    @ViewChild('equipmentDlg',{static:false}) equipmentDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
+    @ViewChild('fileInput',{static:false}) fileInput: ElementRef;
+    @ViewChild('productImg',{static:false}) productImg: ElementRef;
 
     toasterService: ToasterService;
     Unitname:'';

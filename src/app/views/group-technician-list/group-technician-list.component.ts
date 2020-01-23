@@ -20,8 +20,8 @@ import { Location } from '@angular/common';
 })
 export class GroupTechnicianListComponent {
 
-    @ViewChild('addDlg') addDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
     GroupId: '';
     GroupName: '';
     equipmentType: any = '';

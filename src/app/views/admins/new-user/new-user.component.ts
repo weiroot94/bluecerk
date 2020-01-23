@@ -13,8 +13,8 @@ import { CustomValidators } from 'ng2-validation';
   styleUrls: ['./new-user.component.scss']
 })
 export class NewUserComponent implements OnInit {
-  @ViewChild('groupDlg') groupDlg: ModalComponent;
-  @ViewChild('addDlg') addDlg: ModalComponent;
+  @ViewChild('groupDlg',{static:false}) groupDlg: ModalComponent;
+  @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
 
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'

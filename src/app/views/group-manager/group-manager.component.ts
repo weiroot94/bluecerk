@@ -13,9 +13,9 @@ import { ApiProvider } from '../../service/api';
 })
 export class GroupManagerComponent {
 
-    @ViewChild('addManagerDlg') addManagerDlg: ModalComponent;
-    @ViewChild('addMemberDlg') addMemberDlg: ModalComponent;
-    @ViewChild('deleteDlg') deleteDlg: ModalComponent;
+    @ViewChild('addManagerDlg',{static:false}) addManagerDlg: ModalComponent;
+    @ViewChild('addMemberDlg',{static:false}) addMemberDlg: ModalComponent;
+    @ViewChild('deleteDlg',{static:false}) deleteDlg: ModalComponent;
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });

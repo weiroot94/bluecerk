@@ -25,11 +25,11 @@ declare var $: any;
 })
 export class HistoryComponent {
 
-    @ViewChild('gMap') gMap: AgmMap;
-    @ViewChild('gymDlg') gymDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
-    @ViewChild('mapDlg') mapDlg: ModalComponent;
-    @ViewChild(CalendarComponent) ucCalendar: CalendarComponent;
+    @ViewChild('gMap',{static:false}) gMap: AgmMap;
+    @ViewChild('gymDlg',{static:false}) gymDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
+    @ViewChild('mapDlg',{static:false}) mapDlg: ModalComponent;
+    @ViewChild(CalendarComponent,{static:false}) ucCalendar: CalendarComponent;
     //calendarOptions: Options;
 
     actionType = 0;

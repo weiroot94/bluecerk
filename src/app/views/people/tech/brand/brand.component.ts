@@ -25,8 +25,8 @@ import { link } from 'fs';
 })
 export class BrandComponent {
 
-    @ViewChild('brandDlg') brandDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('brandDlg',{static:false}) brandDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
 
     actionType = 0;
     info: any = {};
