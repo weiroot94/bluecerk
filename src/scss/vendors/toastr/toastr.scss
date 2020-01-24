@@ -1,5 +1,5 @@
 // Import variables
-@import '../variables';
+@import "../variables";
 
 .toast-title {
   font-weight: bold;
@@ -18,7 +18,7 @@
 }
 .toast-close-button {
   position: relative;
-  right: -0.3em;
+  right: 0px !important;
   top: -0.3em;
   float: right;
   font-size: 20px;
@@ -60,7 +60,7 @@ button.toast-close-button {
   width: 100%;
 }
 .toast-top-full-width {
-  top: 0;
+  top: 5%;
   right: 0;
   width: 100%;
 }
@@ -89,7 +89,6 @@ button.toast-close-button {
   position: fixed;
   z-index: 999999;
   /*overrides*/
-
 }
 #toast-container * {
   -moz-box-sizing: border-box;
@@ -133,9 +132,7 @@ button.toast-close-button {
   margin: 13px 0 0 -35px;
 }
 #toast-container .icon-success {
-
   background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR…0CWuABKgnRki9lLseS7g2AlqwHWQSKH4oKLrILpRGhEQCw2LiRUIa4lwAAAABJRU5ErkJggg==) !important;
-
 }
 #toast-container .toast-warning:before {
   content: "\e01c";
@@ -182,7 +179,7 @@ progress-bar,
   bottom: 0;
   height: 4px;
   background-color: #000000;
-  opacity: .2;
+  opacity: 0.2;
   -ms-filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=20);
   filter: alpha(opacity=20);
 }
@@ -196,7 +193,7 @@ div[toast],
 div[toast].ng-enter,
 .toast.ng-enter {
   opacity: 0 !important;
-  transition: opacity .3s linear;
+  transition: opacity 0.3s linear;
 }
 
 div[toast].ng-enter.ng-enter-active,
@@ -207,7 +204,7 @@ div[toast].ng-enter.ng-enter-active,
 div[toast].ng-leave,
 .toast.ng-leave {
   opacity: 1;
-  transition: opacity .3s linear;
+  transition: opacity 0.3s linear;
 }
 
 div[toast].ng-leave.ng-leave-active,
@@ -246,18 +243,19 @@ div[toast].ng-leave.ng-leave-active,
 .toaster-icon.icon-info {
   display: none;
 }
-.custom-toast #toast-container{
-  // position: absolute;
-  // // top: 50%;
-  // left: 50%;
-  transform: translate(-50%, -50%);
-  left: 42%;
-  width: 14%;
-  div{
-    height: 250px;
-    width: 95%;
-    font-size: 18px;
-    left: 43%;
-    transform: translateY(15%);
-  }
-}
+
+// .custom-toast #toast-container{
+//   // position: absolute;
+//   // // top: 50%;
+//   // left: 50%;
+//   transform: translate(-50%, -50%);
+//   left: 42%;
+//   width: 14%;
+//   div{
+//     height: 250px;
+//     width: 95%;
+//     font-size: 18px;
+//     left: 43%;
+//     transform: translateY(15%);
+//   }
+// }

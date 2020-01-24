@@ -19,8 +19,6 @@ export class BillingMethodComponent implements OnInit {
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
 });
-isRole:any;
-userdata:any;
   Viewname: any;
   Viewcardnumber: any;
   Viewbsvalue: any;
@@ -36,13 +34,11 @@ userdata:any;
   cityForPayment = "";
   stateForPayment = "";
   zipForPayment = "";
-  name = "";
+  nameOnCard = "";
   stripeObj: any;
   token: any;
   ending: any;
   card_id:any;
-  Viewexpirydate:any;
-  expiryDate:any;
   items = [
     { 'id': 1, 'name': 'Visa' },
     { 'id': 2, 'name': 'Mastercard' },
@@ -70,11 +66,9 @@ userdata:any;
   public years: number[] = [];
   public yy: number;
   cardData: any;
-  cardId:any;
+
   constructor(private storage: StorageService, public apiProvider: ApiProvider, public userinfo: UserService,  private mdToast: ToasterService, ) {
     this.getCompanyCards();
-    this.userdata = JSON.parse(this.userinfo.getUserData('userInfo'));
-    this.isRole = this.userdata['permissions']['role'];
   }
 
   ngOnInit() {
@@ -189,11 +183,10 @@ userdata:any;
   }
 
   onPay() {
-    if (this.addressForPayment == "" || this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.name == "") {
+    if (this.addressForPayment == "" || this.cityForPayment == "" || this.stateForPayment == "" || this.zipForPayment == "" || this.nameOnCard == "") {
       this.toast('Failed', 'Please input your information');
       return false;
     }
-
     var promise = this.stripeObj.createToken(this.card);
     promise.then((result) => {
       if (result.error) {
@@ -202,7 +195,6 @@ userdata:any;
       }
       console.log("stripe result", result)
       // if(result=="token"){
-      
       this.token = result.token.id;
       this.ending = result.token.card.last4;
       console.log("token idddd", this.token)
@@ -235,29 +227,22 @@ userdata:any;
       console.log("cardsss", response)
       if (response['status'] == '1') {
         this.toast(response['message'], "success");
-        this.getCompanyCards();
-
-      }else{
-        this.toast(response['message'], "failed");
-        this.getCompanyCards();
       }
-      this.cardDlg.hide();
     })
   }
   viewcard(item) {
-    this.expiryDate=item.expiryMonth + '/' + item.expiryYear;   
     this.viewCard.open();
-    this.Viewname = item.name;
-    this.Viewcardnumber = item.ending;
-    this.Viewexpirydate = this.expiryDate;
+    this.Viewname = item.cardname;
+    this.Viewcardnumber = item.cardnumber;
+    this.Viewbsvalue = item.bsvalue;
     this.Viewaddress = item.address;
     this.Viewcvv = item.cvv;
     this.ViewCity = item.city;
     this.ViewState = item.state;
     this.ViewZipcode = item.zipcode;
-    this.ViewCard = item.cardType;
-    // var number = this.Viewcardnumber.toString();
-    // this.lastDigit = number.slice(0, 12).replace(/\d/g, 'x') + number.slice(-4);
+    this.ViewCard = item.card;
+    var number = this.Viewcardnumber.toString();
+    this.lastDigit = number.slice(0, 12).replace(/\d/g, 'x') + number.slice(-4);
   }
   onConfirmviewCard() {
     this.viewCard.close();
@@ -265,7 +250,23 @@ userdata:any;
   onCancelviewCard() {
     this.viewCard.close();
   }
- 
+  onDelete(item) {
+    console.log("item",item)
+    this.card_id = item._id
+    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
+    let param ={
+      cardId: this.card_id
+    }
+    this.apiProvider.removeCard(param).subscribe(response =>{
+      console.log("delete cards",response)
+      if (response['status'] == '1') {
+        this.toast(response['message'], "success");
+      }else   if (response['status'] == '0'){
+        this.toast(response['message'], "failed");
+      }
+       
+    })
+  }
   getCompanyCards() {
     this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'))
     this.apiProvider.getCompanyCards().subscribe(response => {
@@ -283,31 +284,5 @@ userdata:any;
       showCloseButton: true
     };
     this.mdToast.pop(toast);
-  }
-  onDelete(item) {
-    console.log("item",item)
-    this.deleteDlg.open();
-    this.cardId=item._id
-  }
-  onDeleteCard(){
-    
-    this.card_id = this.cardId
-    this.apiProvider.apitoken = JSON.parse(this.userinfo.getUserData('token'));
-    let param ={
-      cardId: this.card_id
-    }
-    this.apiProvider.removeCard(param).subscribe(response =>{
-      console.log("delete cards",response)
-      if (response['status'] == '1') {
-        this.toast(response['message'], "success");
-        this.getCompanyCards();
-      }else   if (response['status'] == '0'){
-        this.toast(response['message'], "failed");
-      }
-      this.deleteDlg.close();
-    })
-  }
-  onCancelCard(){
-    this.deleteDlg.close();
   }
 }
