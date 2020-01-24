@@ -16,12 +16,12 @@ import { ApiProvider } from '../../../service/api';
     styleUrls: ['./admin.component.scss']
 })
 export class AdminComponent implements OnInit {
-    @ViewChild('brandDlg') brandDlg: ModalComponent;
-    @ViewChild('typeDlg') typeDlg: ModalComponent;
-    @ViewChild('managerDlg') managerDlg: ModalComponent;
-    @ViewChild('JobDlg') JobDlg: ModalComponent;
-    @ViewChild('groupDlg') groupDlg: ModalComponent;
-    @ViewChild('contractDlg') contractDlg: ModalComponent;
+    @ViewChild('brandDlg',{static:false}) brandDlg: ModalComponent;
+    @ViewChild('typeDlg',{static:false}) typeDlg: ModalComponent;
+    @ViewChild('managerDlg',{static:false}) managerDlg: ModalComponent;
+    @ViewChild('JobDlg',{static:false}) JobDlg: ModalComponent;
+    @ViewChild('groupDlg',{static:false}) groupDlg: ModalComponent;
+    @ViewChild('contractDlg',{static:false}) contractDlg: ModalComponent;
     public config: ToasterConfig = new ToasterConfig({
         positionClass: 'toast-bottom-right'
     });

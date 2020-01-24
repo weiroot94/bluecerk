@@ -14,7 +14,7 @@ import { ApiProvider } from '../../../service/api';
   styleUrls: ['./office-admin.component.scss']
 })
 export class OfficeAdminComponent implements OnInit {
-  @ViewChild('addDlg') addDlg: ModalComponent;
+  @ViewChild('addDlg',{static:false}) addDlg: ModalComponent;
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'
   });

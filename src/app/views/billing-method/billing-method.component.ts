@@ -14,6 +14,7 @@ import { publishable_key, secret_key } from '../../../Stripe_config'
 export class BillingMethodComponent implements OnInit {
   @ViewChild('cardDlg',{static:false}) cardDlg: ModalDirective;
   @ViewChild('viewCard',{static:false}) viewCard: ModalComponent;
+  @ViewChild('deleteDlg',{static:false}) deleteDlg: ModalComponent;
   
   public config: ToasterConfig = new ToasterConfig({
     positionClass: 'toast-bottom-right'

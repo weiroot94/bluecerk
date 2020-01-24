@@ -5,7 +5,7 @@ import { StorageService } from './shared/storage/storage.service';
 import { ColorsService } from '../app/shared/colors/colors.service';
 import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import {ngxZendeskWebwidgetModule, ngxZendeskWebwidgetConfig,ngxZendeskWebwidgetService} from 'ngx-zendesk-webwidget';
+// import {ngxZendeskWebwidgetModule, ngxZendeskWebwidgetConfig,ngxZendeskWebwidgetService} from 'ngx-zendesk-webwidget';
 
 //import { ModalComponent } from './modal/modal.component';
 
@@ -18,19 +18,19 @@ import {ngxZendeskWebwidgetModule, ngxZendeskWebwidgetConfig,ngxZendeskWebwidget
 })
 export class AppComponent implements OnInit {
  
-  constructor(private router: Router,private ngxZendeskWebwidgetService: ngxZendeskWebwidgetService, private user:UserService) { 
-    ngxZendeskWebwidgetService.identify({
-      name: 'Tester',
-      email: 'websitedesignanddeveloper@gmail.com'
-     })
-     ngxZendeskWebwidgetService.show();
-     ngxZendeskWebwidgetService.setSettings({
-      webWidget
-  : {
-      color
-  : { theme: '#78a300' }
-    }
-  })
+  constructor(private router: Router, private user:UserService) { 
+  //   ngxZendeskWebwidgetService.identify({
+  //     name: 'Tester',
+  //     email: 'websitedesignanddeveloper@gmail.com'
+  //    })
+  //    ngxZendeskWebwidgetService.show();
+  //    ngxZendeskWebwidgetService.setSettings({
+  //     webWidget
+  // : {
+  //     color
+  // : { theme: '#78a300' }
+  //   }
+  // })
     // ngxZendeskWebwidgetService.activate();
   }
 //   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
@@ -66,12 +66,12 @@ export class AppComponent implements OnInit {
     });
   }
 }
-export class ZendeskConfig extends ngxZendeskWebwidgetConfig {
-  accountUrl: 'app.blueclerk.zendesk.com';
-  beforePageLoad(zE) {
-    zE.setLocale('en');
-    zE.hide();
-  }
+// export class ZendeskConfig extends ngxZendeskWebwidgetConfig {
+//   accountUrl: 'app.blueclerk.zendesk.com';
+//   beforePageLoad(zE) {
+//     zE.setLocale('en');
+//     zE.hide();
+//   }
  
   
-}
+// }

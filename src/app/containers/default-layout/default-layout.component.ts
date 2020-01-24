@@ -22,7 +22,9 @@ import { ApiProvider } from "../../service/api";
   styleUrls: ["./default-layout.component.scss"]
 })
 export class DefaultLayoutComponent implements OnDestroy {
-  @ViewChild("productImg", { static: false }) productImg: ElementRef;
+  @ViewChild("productImg",{static:false}) productImg: ElementRef;
+  // private menu= new Subject<any>();
+  // menuStatus = this.menu.asObservable();
   public navItems: any;
   public sidebarMinimized = true;
   private changes: MutationObserver;

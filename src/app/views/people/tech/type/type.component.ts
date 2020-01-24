@@ -25,8 +25,8 @@ import { link } from 'fs';
 })
 export class TypeComponent {
 
-    @ViewChild('typeDlg') typeDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('typeDlg',{static:false}) typeDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
     isAdmin: any;
     actionType = 0;
     info: any = {};

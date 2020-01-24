@@ -8,7 +8,7 @@ import { ModalComponent } from 'ng2-bs3-modal';
   styleUrls: ['./custom-work-report.component.scss']
 })
 export class CustomWorkReportComponent implements OnInit {
-  @ViewChild('numDlg') numDlg: ModalComponent;
+  @ViewChild('numDlg',{static:false}) numDlg: ModalComponent;
 number =[
   {No:'0001', doc:"Work Orders/Tickets"},
   {No:'0001', doc:"Quotes"}, 

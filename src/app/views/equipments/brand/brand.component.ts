@@ -14,8 +14,8 @@ import { ApiProvider } from '../../../service/api';
 })
 export class BrandComponent {
 
-    @ViewChild('brandDlg') brandDlg: ModalComponent;
-    @ViewChild('confirmDlg') confirmDlg: ModalComponent;
+    @ViewChild('brandDlg',{static:false}) brandDlg: ModalComponent;
+    @ViewChild('confirmDlg',{static:false}) confirmDlg: ModalComponent;
     searchOpt: any = {
         brand: '',
     };

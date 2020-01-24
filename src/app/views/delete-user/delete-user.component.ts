@@ -12,7 +12,7 @@ import { ModalComponent } from 'ng2-bs3-modal/ng2-bs3-modal';
   styleUrls: ['./delete-user.component.scss']
 })
 export class DeleteUserComponent implements OnInit {
-  @ViewChild('cancelDlg') cancelDlg: ModalComponent;
+  @ViewChild('cancelDlg',{static:false}) cancelDlg: ModalComponent;
   Employeedata:any;
   employeeId:any;
   employee_ID:any;

@@ -20,7 +20,7 @@ import { ApiProvider } from '../../../service/api';
   styleUrls: ['./inventory.component.scss']
 })
 export class InventoryComponent {
-  @ViewChild('inventDlg') inventDlg: ModalComponent;
+  @ViewChild('inventDlg',{static:false}) inventDlg: ModalComponent;
 equipData:any;
   constructor(public colors: ColorsService,
     public http: Http,
