@@ -10,7 +10,9 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { CustomValidators } from "ng2-validation";
 import { MapsAPILoader, MouseEvent } from '@agm/core';
 import { consoleTestResultHandler } from 'tslint/lib/test';
+
 var autocomplete
+declare const google: any;
 
 @Component({
   selector: "app-add-customer",
